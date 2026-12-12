@@ -37,3 +37,6 @@ R0035,The candles are already lit.,蜡烛已经点着了。,CANDLES-FCN 组合�
 R0036,The candles are lit.,蜡烛点着了。,CANDLES-FCN 组合描述
 R0037,The candles are burning.,蜡烛燃烧着。,CANDLES-FCN 组合描述
 R0038,The candles are out.,蜡烛熄灭了。,CANDLES-FCN 组合描述
+R0039,"You are on the reservoir, or have you forgotten?",你正处在水库，还是你已经忘了？,RBOAT-FUNCTION 组合描述
+R0040,"You are on the stream, or have you forgotten?",你正处在溪流，还是你已经忘了？,RBOAT-FUNCTION 组合描述
+R0041,"You are on the river, or have you forgotten?",你正处在河上，还是你已经忘了？,RBOAT-FUNCTION 组合描述

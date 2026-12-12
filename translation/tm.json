@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T13:06:53.280374+00:00",
+  "generated": "2026-12-12T13:10:33.373390+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -7323,6 +7323,1446 @@
       "category": "routine",
       "contexts": "routine:RAINBOW-FCN"
     },
+    "T94224cae": {
+      "id": "T94224cae",
+      "source": "You'll have to say which way...",
+      "translation": "你得说明往哪边走……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RAINBOW-FCN"
+    },
+    "T00d3c5eb": {
+      "id": "T00d3c5eb",
+      "source": "Can you walk on water vapor?",
+      "translation": "你能在水蒸气上走吗？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RAINBOW-FCN"
+    },
+    "T33624783": {
+      "id": "T33624783",
+      "source": "The Frigid River flows under the rainbow.",
+      "translation": "冰冷河从彩虹下流过。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RAINBOW-FCN"
+    },
+    "Tb68e08ba": {
+      "id": "Tb68e08ba",
+      "source": "No chance. Some moron punctured it.",
+      "translation": "没戏。某个白痴把它戳破了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DBOAT-FUNCTION"
+    },
+    "Tcdff27c3": {
+      "id": "Tcdff27c3",
+      "source": "Well done. The boat is repaired.",
+      "translation": "干得好。船修好了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIX-BOAT"
+    },
+    "Te1f07e7c": {
+      "id": "Te1f07e7c",
+      "source": "You splash around for a while, fighting the current, then you drown.",
+      "translation": "你在水里扑腾了一会儿，与水流搏斗，然后淹死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RIVER-FUNCTION"
+    },
+    "T5973c214": {
+      "id": "T5973c214",
+      "source": "You should get in the boat then launch it.",
+      "translation": "你应该先上船，再把它推下水。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RIVER-FUNCTION"
+    },
+    "T513e3347": {
+      "id": "T513e3347",
+      "source": " floats for a moment, then sinks.",
+      "translation": "漂了一会儿，然后沉了下去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RIVER-FUNCTION"
+    },
+    "Tc1251bf8": {
+      "id": "Tc1251bf8",
+      "source": " splashes into the water and is gone forever.",
+      "translation": "哗啦一声掉进水里，永远消失了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RIVER-FUNCTION"
+    },
+    "T2d413ffd": {
+      "id": "T2d413ffd",
+      "source": "A look before leaping reveals that the river is wide and dangerous,\nwith swift currents and large, half-hidden rocks. You decide to forgo your\nswim.",
+      "translation": "先看清再跳，你会发现这条河又宽又危险，\n水流湍急，还有大量半隐半现的岩石。你决定\n放弃游泳。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RIVER-FUNCTION"
+    },
+    "Tc60812ab": {
+      "id": "Tc60812ab",
+      "source": "The flow of the river carries you downstream.",
+      "translation": "水流把你带向下游。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RIVER"
+    },
+    "Te865f04f": {
+      "id": "Te865f04f",
+      "source": "Unfortunately, the magic boat doesn't provide protection from\nthe rocks and boulders one meets at the bottom of waterfalls.\nIncluding this one.",
+      "translation": "不幸的是，魔法船并不能保护你免受\n瀑布底部的岩石和巨石的撞击。\n包括这一座瀑布。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RIVER"
+    },
+    "Tf0c88f40": {
+      "id": "Tf0c88f40",
+      "source": "Read the label for the boat's instructions.",
+      "translation": "读标签上的说明来操作船。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T7fa41ccf": {
+      "id": "T7fa41ccf",
+      "source": "You are on the ",
+      "translation": "你正处在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T5f4fb936": {
+      "id": "T5f4fb936",
+      "source": "reservoir",
+      "translation": "水库",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "Tc82e3d72": {
+      "id": "Tc82e3d72",
+      "source": "stream",
+      "translation": "溪流",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T1615e644": {
+      "id": "T1615e644",
+      "source": ", or have you forgotten?",
+      "translation": "，还是你已经忘了？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T3be2e961": {
+      "id": "T3be2e961",
+      "source": "You can't launch it here.",
+      "translation": "你不能在这里把船推下水。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T4300404b": {
+      "id": "T4300404b",
+      "source": "It seems that the ",
+      "translation": "看来",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T8d2d0dde": {
+      "id": "T8d2d0dde",
+      "source": " didn't agree with the boat, as evidenced\nby the loud hissing noise issuing therefrom. With a pathetic sputter, the\nboat deflates, leaving you without.",
+      "translation": "和船不太合得来，证据就是\n它发出的响亮嘶嘶声。随着一声可悲的噗嗤，\n船瘪了下去，把你留在了水里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "Td752b5b9": {
+      "id": "Td752b5b9",
+      "source": "Another pathetic sputter, this time from you, heralds your drowning.",
+      "translation": "又一声可悲的噗嗤，这次是你发出来的，预示着你的溺亡。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T026b96e3": {
+      "id": "T026b96e3",
+      "source": "In other words, fighting the fierce currents of the Frigid River. You\nmanage to hold your own for a bit, but then you are carried over a\nwaterfall and into some nasty rocks. Ouch!",
+      "translation": "换句话说，就是在冰冷河的湍急水流中挣扎。你\n勉强撑了一会儿，但随后被冲过\n瀑布，撞进一些讨厌的岩石里。哎哟！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T92b5846f": {
+      "id": "T92b5846f",
+      "source": "You're not in the boat!",
+      "translation": "你不在船里！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T17d976c8": {
+      "id": "T17d976c8",
+      "source": "Oops! Something sharp seems to have slipped and punctured the boat.\nThe boat deflates to the sounds of hissing, sputtering, and cursing.",
+      "translation": "哎呀！好像有什么锋利的东西滑了一下，把船戳破了。\n船在嘶嘶声、噗嗤声和咒骂声中瘪了下去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T714acd60": {
+      "id": "T714acd60",
+      "source": "Inflating it further would probably burst it.",
+      "translation": "再充气可能会把它撑爆。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T6b69c6f3": {
+      "id": "T6b69c6f3",
+      "source": "You can't deflate the boat while you're in it.",
+      "translation": "你在船里的时候不能给它放气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T86a9d867": {
+      "id": "T86a9d867",
+      "source": "The boat must be on the ground to be deflated.",
+      "translation": "船必须在地上才能放气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T0db135a3": {
+      "id": "T0db135a3",
+      "source": "The boat deflates.",
+      "translation": "船瘪了下去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RBOAT-FUNCTION"
+    },
+    "T2eccaaf0": {
+      "id": "T2eccaaf0",
+      "source": "The boat must be on the ground to be inflated.",
+      "translation": "船必须在地上才能充气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:IBOAT-FUNCTION"
+    },
+    "T0ba43913": {
+      "id": "T0ba43913",
+      "source": "The boat inflates and appears seaworthy.",
+      "translation": "船充了气，看起来可以航行了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:IBOAT-FUNCTION"
+    },
+    "T34fb3667": {
+      "id": "T34fb3667",
+      "source": "A tan label is lying inside the boat.",
+      "translation": "船里放着一张棕褐色的标签。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:IBOAT-FUNCTION"
+    },
+    "Tdc083de6": {
+      "id": "Tdc083de6",
+      "source": "You don't have enough lung power to inflate it.",
+      "translation": "你的肺活量不够，吹不起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:IBOAT-FUNCTION"
+    },
+    "T3f1462ed": {
+      "id": "T3f1462ed",
+      "source": "? Surely you jest!",
+      "translation": "？你肯定是在开玩笑！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:IBOAT-FUNCTION"
+    },
+    "T78f6447a": {
+      "id": "T78f6447a",
+      "source": "You notice something funny about the feel of the buoy.",
+      "translation": "你觉得浮标的手感有点奇怪。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RIVR4-ROOM"
+    },
+    "T0a266b18": {
+      "id": "T0a266b18",
+      "source": "The hole collapses, smothering you.",
+      "translation": "洞塌了，把你闷死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAND-FUNCTION"
+    },
+    "Te19ee89b": {
+      "id": "Te19ee89b",
+      "source": "You can see a scarab here in the sand.",
+      "translation": "你可以在沙子里看到一只圣甲虫。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAND-FUNCTION"
+    },
+    "Tfebd6084": {
+      "id": "Tfebd6084",
+      "source": "You are about 10 feet above the ground nestled among some large\nbranches. The nearest branch above you is above your reach.",
+      "translation": "你在大约十英尺高的地方，窝在一些粗大的\n树枝之间。离你最近的上方树枝也够不着。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREE-ROOM"
+    },
+    "Te98dbebb": {
+      "id": "Te98dbebb",
+      "source": "On the ground below you can see:  ",
+      "translation": "你能看到下方地面上：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREE-ROOM"
+    },
+    "T793aeb4c": {
+      "id": "T793aeb4c",
+      "source": "The nest falls to the ground, and the egg spills out of it, seriously\ndamaged.",
+      "translation": "鸟巢掉到地上，蛋从里面摔了出来，\n严重损坏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREE-ROOM"
+    },
+    "T62ba7551": {
+      "id": "T62ba7551",
+      "source": "The egg falls to the ground and springs open, seriously damaged.",
+      "translation": "蛋掉到地上，弹开了，严重损坏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREE-ROOM"
+    },
+    "T102500ab": {
+      "id": "T102500ab",
+      "source": " falls to the ground.",
+      "translation": "掉到地上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREE-ROOM"
+    },
+    "T37ed2a4c": {
+      "id": "T37ed2a4c",
+      "source": "That was just a bit too far down.",
+      "translation": "那离下面太远了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREE-ROOM"
+    },
+    "T10b35d68": {
+      "id": "T10b35d68",
+      "source": "The egg is already open.",
+      "translation": "蛋已经打开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "Tc9efdb97": {
+      "id": "Tc9efdb97",
+      "source": "You have neither the tools nor the expertise.",
+      "translation": "你既没有工具，也没有那个本事。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "Ta9c4ddd5": {
+      "id": "Ta9c4ddd5",
+      "source": "I doubt you could do that without damaging it.",
+      "translation": "我怀疑你那样做会把它弄坏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "T83294121": {
+      "id": "T83294121",
+      "source": "The egg is now open, but the clumsiness of your attempt has seriously\ncompromised its esthetic appeal.",
+      "translation": "蛋现在打开了，但你笨手笨脚的操作严重\n损害了它的美观。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "Te0ae587f": {
+      "id": "Te0ae587f",
+      "source": "Not to say that using the ",
+      "translation": "倒不是说用",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "T385dc4b6": {
+      "id": "T385dc4b6",
+      "source": " isn't original too...",
+      "translation": "就不算原创……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "Td2d9fbd6": {
+      "id": "Td2d9fbd6",
+      "source": "The concept of using a ",
+      "translation": "用",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "Ta199ffc7": {
+      "id": "Ta199ffc7",
+      "source": " is certainly original.",
+      "translation": "这个主意确实很有创意。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "T137bc721": {
+      "id": "T137bc721",
+      "source": "There is a noticeable crunch from beneath you, and inspection reveals\nthat the egg is lying open, badly damaged.",
+      "translation": "你脚下传来明显的咔嚓声，仔细一看，\n蛋已经裂开，损坏严重。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "T87674d8c": {
+      "id": "T87674d8c",
+      "source": "Your rather indelicate handling of the egg has caused it some damage,\nalthough you have succeeded in opening it.",
+      "translation": "你相当粗鲁地摆弄鸡蛋，把它弄坏了一些，\n不过你总算把它打开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EGG-OBJECT"
+    },
+    "T2e834da7": {
+      "id": "T2e834da7",
+      "source": "The canary chirps, slightly off-key, an aria from a forgotten opera.\nFrom out of the greenery flies a lovely songbird. It perches on a\nlimb just over your head and opens its beak to sing. As it does so\na beautiful brass bauble drops from its mouth, bounces off the top of\nyour head, and lands glimmering in the grass. As the canary winds\ndown, the songbird flies away.",
+      "translation": "金丝雀跑了调，唱起一段被遗忘的歌剧咏叹调。\n绿丛中飞出一只可爱的小鸣鸟。它落在\n你头顶的树枝上，张开嘴歌唱。就在这时，\n一件漂亮的黄铜小饰物从它嘴里落下，弹过\n你的头顶，闪着光落进草丛。金丝雀的歌声\n渐渐停息，那只鸣鸟也飞走了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANARY-OBJECT"
+    },
+    "Tba5dab39": {
+      "id": "Tba5dab39",
+      "source": "The canary chirps blithely, if somewhat tinnily, for a short time.",
+      "translation": "金丝雀欢快地鸣叫着，虽然声音有点发金属音，持续了一小会儿。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANARY-OBJECT"
+    },
+    "T3eea254e": {
+      "id": "T3eea254e",
+      "source": "There is an unpleasant grinding noise from inside the canary.",
+      "translation": "金丝雀内部传来一阵难听的摩擦声。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANARY-OBJECT"
+    },
+    "T5bc57601": {
+      "id": "T5bc57601",
+      "source": "You hear in the distance the chirping of a song bird.",
+      "translation": "你听见远处传来一只鸣鸟的啁啾声。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-FOREST-ROOM"
+    },
+    "T1bfc9b51": {
+      "id": "T1bfc9b51",
+      "source": "The cliff is too steep for climbing.",
+      "translation": "悬崖太陡，爬不上去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WCLIF-OBJECT"
+    },
+    "Td4a0ebe9": {
+      "id": "Td4a0ebe9",
+      "source": "That would be very unwise. Perhaps even fatal.",
+      "translation": "那会非常不明智。甚至可能致命。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CLIFF-OBJECT"
+    },
+    "T9c60f5a9": {
+      "id": "T9c60f5a9",
+      "source": " tumbles into the river and is seen no more.",
+      "translation": "翻进河里，再也看不见了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CLIFF-OBJECT"
+    },
+    "T1ec8abc9": {
+      "id": "T1ec8abc9",
+      "source": "You can't tie the rope to that.",
+      "translation": "你不能把绳子系在那上面。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "Tef9b7711": {
+      "id": "Tef9b7711",
+      "source": "The rope is already tied to it.",
+      "translation": "绳子已经系在那上面了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T8e82dd7b": {
+      "id": "T8e82dd7b",
+      "source": "The rope drops over the side and comes within ten feet of the floor.",
+      "translation": "绳子从边上垂下去，离地面还有十英尺。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T3ff63750": {
+      "id": "T3ff63750",
+      "source": "Your attempt to tie up the ",
+      "translation": "你试图把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T1603c543": {
+      "id": "T1603c543",
+      "source": " awakens him.",
+      "translation": "捆起来，却把他弄醒了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T304d5a9f": {
+      "id": "T304d5a9f",
+      "source": " struggles and you cannot tie him up.",
+      "translation": "挣扎着，你没法把他捆起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T8fe69484": {
+      "id": "T8fe69484",
+      "source": "Why would you tie up a ",
+      "translation": "你为什么要捆",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "Ta7fbba51": {
+      "id": "Ta7fbba51",
+      "source": "The rope is now untied.",
+      "translation": "绳子现在解开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T0f2db4f8": {
+      "id": "T0f2db4f8",
+      "source": "It is not tied to anything.",
+      "translation": "它没有系在任何东西上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "Tf2d8aaab": {
+      "id": "Tf2d8aaab",
+      "source": "The rope drops gently to the floor below.",
+      "translation": "绳子轻轻落到下面的地板上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T1bd8a278": {
+      "id": "T1bd8a278",
+      "source": "The rope is tied to the railing.",
+      "translation": "绳子系在栏杆上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROPE-FUNCTION"
+    },
+    "T57648c1b": {
+      "id": "T57648c1b",
+      "source": "It's not attached to that!",
+      "translation": "它没有系在那上面！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:UNTIE-FROM"
+    },
+    "T50539b95": {
+      "id": "T50539b95",
+      "source": "You tumble down the slide....",
+      "translation": "你从滑梯上滚了下去……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SLIDE-FUNCTION"
+    },
+    "Te19d1f7b": {
+      "id": "Te19d1f7b",
+      "source": " falls into the slide and is gone.",
+      "translation": "掉进滑梯里，不见了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SLIDER"
+    },
+    "Tfcd08ded": {
+      "id": "Tfcd08ded",
+      "source": "It smells of hot peppers.",
+      "translation": "它闻起来有辣胡椒味。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SANDWICH-BAG-FCN"
+    },
+    "T7b1d98de": {
+      "id": "T7b1d98de",
+      "source": "You cannot enter in your condition.",
+      "translation": "以你现在的状态，你进不去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T00f073f1": {
+      "id": "T00f073f1",
+      "source": "All such attacks are vain in your condition.",
+      "translation": "以你现在的状态，所有这些攻击都是徒劳。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T0e106af7": {
+      "id": "T0e106af7",
+      "source": "Even such an action is beyond your capabilities.",
+      "translation": "就算是这种动作，也超出了你现在的能力。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf767cb03": {
+      "id": "Tf767cb03",
+      "source": "Might as well. You've got an eternity.",
+      "translation": "倒也无妨。你有的是永恒。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb90dd1ae": {
+      "id": "Tb90dd1ae",
+      "source": "You need no light to guide you.",
+      "translation": "你不需要光来引路。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tdd12ac8d": {
+      "id": "Tdd12ac8d",
+      "source": "You're dead! How can you think of your score?",
+      "translation": "你已经死了！怎么还想着分数？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Te785cd8b": {
+      "id": "Te785cd8b",
+      "source": "You have no possessions.",
+      "translation": "你没有物品。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf435396d": {
+      "id": "Tf435396d",
+      "source": "You are dead.",
+      "translation": "你死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T7f493ece": {
+      "id": "T7f493ece",
+      "source": "The room looks strange and unearthly",
+      "translation": "房间看起来陌生而诡异",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T79480a79": {
+      "id": "T79480a79",
+      "source": " and objects appear indistinct.",
+      "translation": "，物体也显得模糊不清。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb4750af4": {
+      "id": "Tb4750af4",
+      "source": "Although there is no light, the room seems dimly illuminated.",
+      "translation": "虽然没有光，房间似乎仍被昏暗地照亮。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T204ed204": {
+      "id": "T204ed204",
+      "source": "From the distance the sound of a lone trumpet is heard. The room\nbecomes very bright and you feel disembodied. In a moment, the\nbrightness fades and you find yourself rising as if from a long\nsleep, deep in the woods. In the distance you can faintly hear a\nsongbird and the sounds of the forest.",
+      "translation": "远处传来一声孤独的号角。房间\n变得非常明亮，你感到自己脱离了肉体。片刻之后，\n亮光消退，你发现自己仿佛从长眠中\n醒来，身处森林深处。远处隐约传来鸣鸟的歌声\n和森林的声响。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T44b95f58": {
+      "id": "T44b95f58",
+      "source": "Your prayers are not heard.",
+      "translation": "你的祈祷没有被听见。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T0730b3f9": {
+      "id": "T0730b3f9",
+      "source": "You can't even do that.",
+      "translation": "你连那个都做不到。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf6c318d8": {
+      "id": "Tf6c318d8",
+      "source": "There's not much lake left....",
+      "translation": "湖里没剩下多少水了……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LAKE-PSEUDO"
+    },
+    "Tba8555f5": {
+      "id": "Tba8555f5",
+      "source": "It's too wide to cross.",
+      "translation": "它太宽了，过不去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LAKE-PSEUDO"
+    },
+    "Te3e109d9": {
+      "id": "Te3e109d9",
+      "source": "You can't swim in this lake.",
+      "translation": "你不能在这个湖里游泳。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LAKE-PSEUDO"
+    },
+    "T1a949710": {
+      "id": "T1a949710",
+      "source": "You can't swim in the stream.",
+      "translation": "你不能在这条溪流里游泳。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STREAM-PSEUDO"
+    },
+    "T19154218": {
+      "id": "T19154218",
+      "source": "The other side is a sheer rock cliff.",
+      "translation": "对岸是一面陡峭的岩壁。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STREAM-PSEUDO"
+    },
+    "T910151b1": {
+      "id": "T910151b1",
+      "source": "You look before leaping, and realize that you would never survive.",
+      "translation": "你跳之前先看了看，意识到自己绝不可能活下来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHASM-PSEUDO"
+    },
+    "Tb57c3e9e": {
+      "id": "Tb57c3e9e",
+      "source": "It's too far to jump, and there's no bridge.",
+      "translation": "太远了，跳不过去，而且没有桥。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHASM-PSEUDO"
+    },
+    "Tfa363a19": {
+      "id": "Tfa363a19",
+      "source": " drops out of sight into the chasm.",
+      "translation": "从视野中消失，掉进了深渊。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHASM-PSEUDO"
+    },
+    "Tb8b9f136": {
+      "id": "Tb8b9f136",
+      "source": "No.",
+      "translation": "不。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DOME-PSEUDO"
+    },
+    "T2d13018b": {
+      "id": "T2d13018b",
+      "source": "The gate is protected by an invisible force. It makes your\nteeth ache to touch it.",
+      "translation": "大门被一股无形的力量保护着。一碰它，\n你的牙齿就发酸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GATE-PSEUDO"
+    },
+    "T4b4aa531": {
+      "id": "T4b4aa531",
+      "source": "The door won't budge.",
+      "translation": "门纹丝不动。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DOOR-PSEUDO"
+    },
+    "T405db684": {
+      "id": "T405db684",
+      "source": "Some paint chips away, revealing more paint.",
+      "translation": "一些油漆剥落，露出更多油漆。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PAINT-PSEUDO"
+    },
+    "Ta8f2b96f": {
+      "id": "Ta8f2b96f",
+      "source": "There is too much gas to blow away.",
+      "translation": "煤气太浓，吹不散。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GAS-PSEUDO"
+    },
+    "T8dfe7b58": {
+      "id": "T8dfe7b58",
+      "source": "It smells like coal gas in here.",
+      "translation": "这里闻起来像煤气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GAS-PSEUDO"
+    },
+    "T197b605a": {
+      "id": "T197b605a",
+      "source": "melee actions (object functions for villains called with these",
+      "translation": "近战动作（调用这些时，恶棍的对象函数",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Taf81cbaa": {
+      "id": "Taf81cbaa",
+      "source": "blow results",
+      "translation": "打击结果",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb4fce74a": {
+      "id": "Tb4fce74a",
+      "source": "tables of melee results",
+      "translation": "近战结果表",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb8059dbc": {
+      "id": "Tb8059dbc",
+      "source": "useful constants",
+      "translation": "有用的常量",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T13de8fe4": {
+      "id": "T13de8fe4",
+      "source": "I-FIGHT moved to DEMONS",
+      "translation": "I-FIGHT 已移至 DEMONS",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3ed0b73b": {
+      "id": "T3ed0b73b",
+      "source": "takes a remark, defender, and good-guy's weapon",
+      "translation": "接收一句台词、防御者和正派一方的武器",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T33109115": {
+      "id": "T33109115",
+      "source": "Strength of the player is a basic value (S) adjusted by his P?STRENGTH\nproperty, which is normally 0",
+      "translation": "玩家的力量是一个基础值（S），由他的 P?STRENGTH\n属性调整，该属性通常为 0",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Td585f4af": {
+      "id": "Td585f4af",
+      "source": "find a weapon (if any) in possession of argument",
+      "translation": "找到一件武器（如果有的话），由参数持有",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf01e02e9": {
+      "id": "Tf01e02e9",
+      "source": " slowly regains his feet.",
+      "translation": "慢慢重新站了起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:VILLAIN-BLOW"
+    },
+    "T91687afc": {
+      "id": "T91687afc",
+      "source": "Fortunately, you still have a ",
+      "translation": "幸运的是，你还有一把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:VILLAIN-BLOW"
+    },
+    "Tf4f1254c": {
+      "id": "Tf4f1254c",
+      "source": "You are still recovering from that last blow, so your attack is\nineffective.",
+      "translation": "你还没从上一击中缓过来，所以你的攻击\n没有效果。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "T85f727d5": {
+      "id": "T85f727d5",
+      "source": "Well, you really did it that time. Is suicide painless?",
+      "translation": "好吧，这次你可真干成了。自杀疼吗？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "T7c7e461d": {
+      "id": "T7c7e461d",
+      "source": "Attacking the ",
+      "translation": "攻击",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "T75eb4211": {
+      "id": "T75eb4211",
+      "source": " is pointless.",
+      "translation": "毫无意义。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "T56394eec": {
+      "id": "T56394eec",
+      "source": "unconscious",
+      "translation": "昏迷的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "Tb5fea1a2": {
+      "id": "Tb5fea1a2",
+      "source": "unarmed",
+      "translation": "徒手的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "Te4019766": {
+      "id": "Te4019766",
+      "source": " cannot defend himself: He dies.",
+      "translation": "无法自卫：他死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HERO-BLOW"
+    },
+    "Tfb42cf9d": {
+      "id": "Tfb42cf9d",
+      "source": "It appears that that last blow was too much for you. I'm afraid you\nare dead.",
+      "translation": "看来最后一击对你来说太重了。恐怕你\n已经死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WINNER-RESULT"
+    },
+    "T6eb27057": {
+      "id": "T6eb27057",
+      "source": "Almost as soon as the ",
+      "translation": "几乎就在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:VILLAIN-RESULT"
+    },
+    "T7129e109": {
+      "id": "T7129e109",
+      "source": " breathes his last breath, a cloud\nof sinister black fog envelops him, and when the fog lifts, the\ncarcass has disappeared.",
+      "translation": "咽下最后一口气的同时，一团\n险恶的黑雾笼罩了他，等雾气散去，\n尸体已经消失了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:VILLAIN-RESULT"
+    },
+    "Tba596fd3": {
+      "id": "Tba596fd3",
+      "source": "Your ",
+      "translation": "你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb737ec03": {
+      "id": "Tb737ec03",
+      "source": " misses the ",
+      "translation": "没有击中",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T0938a923": {
+      "id": "T0938a923",
+      "source": " by an inch.",
+      "translation": "，只差一英寸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T8315539c": {
+      "id": "T8315539c",
+      "source": "A good slash, but it misses the ",
+      "translation": "漂亮的一劈，但没有击中",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T48ccc791": {
+      "id": "T48ccc791",
+      "source": " by a mile.",
+      "translation": "，差得远了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb44f25ee": {
+      "id": "Tb44f25ee",
+      "source": "You charge, but the ",
+      "translation": "你冲了上去，但",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tecbb0447": {
+      "id": "Tecbb0447",
+      "source": " jumps nimbly aside.",
+      "translation": "敏捷地跳到一边。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T31920986": {
+      "id": "T31920986",
+      "source": "Clang! Crash! The ",
+      "translation": "哐！哗啦！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T955adf8a": {
+      "id": "T955adf8a",
+      "source": " parries.",
+      "translation": "招架住了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tc39aaa79": {
+      "id": "Tc39aaa79",
+      "source": "A quick stroke, but the ",
+      "translation": "迅捷的一击，但",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Te92a44b0": {
+      "id": "Te92a44b0",
+      "source": " is on guard.",
+      "translation": "有所防备。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T15bbddf6": {
+      "id": "T15bbddf6",
+      "source": "A good stroke, but it's too slow; the ",
+      "translation": "漂亮的一击，但太慢了；",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3f127139": {
+      "id": "T3f127139",
+      "source": " dodges.",
+      "translation": "躲开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf2c3f854": {
+      "id": "Tf2c3f854",
+      "source": " crashes down, knocking the ",
+      "translation": "猛砸下来，把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T8fd16818": {
+      "id": "T8fd16818",
+      "source": " into dreamland.",
+      "translation": "打进了梦乡。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T89ddf4f2": {
+      "id": "T89ddf4f2",
+      "source": " is battered into unconsciousness.",
+      "translation": "被打得不省人事。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Te7d65f97": {
+      "id": "Te7d65f97",
+      "source": "A furious exchange, and the ",
+      "translation": "一阵激烈的交锋，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb6d28e07": {
+      "id": "Tb6d28e07",
+      "source": " is knocked out!",
+      "translation": "被打晕了！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Teac2a1a9": {
+      "id": "Teac2a1a9",
+      "source": "The haft of your ",
+      "translation": "你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Te3099bb8": {
+      "id": "Te3099bb8",
+      "source": " knocks out the ",
+      "translation": "的剑柄击晕了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta3ab5d0c": {
+      "id": "Ta3ab5d0c",
+      "source": "It's curtains for the ",
+      "translation": "完蛋了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3f49b5d1": {
+      "id": "T3f49b5d1",
+      "source": " as your ",
+      "translation": "，因为你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T66dd7414": {
+      "id": "T66dd7414",
+      "source": " removes his head.",
+      "translation": "砍掉了他的头。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Te580fc91": {
+      "id": "Te580fc91",
+      "source": "The fatal blow strikes the ",
+      "translation": "致命的一击击中了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T2df4a3fa": {
+      "id": "T2df4a3fa",
+      "source": " square in the heart: He dies.",
+      "translation": "的心脏：他死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf2c870fa": {
+      "id": "Tf2c870fa",
+      "source": " takes a fatal blow and slumps to the floor dead.",
+      "translation": "受到致命一击，瘫倒在地死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T5ac21171": {
+      "id": "T5ac21171",
+      "source": " is struck on the arm; blood begins to trickle down.",
+      "translation": "手臂中了一击；血开始往下流。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T7e293235": {
+      "id": "T7e293235",
+      "source": " pinks the ",
+      "translation": "刺中了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T77023916": {
+      "id": "T77023916",
+      "source": " on the wrist, but it's not serious.",
+      "translation": "的手腕，但不严重。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T80de15dc": {
+      "id": "T80de15dc",
+      "source": "Your stroke lands, but it was only the flat of the blade.",
+      "translation": "你的一击命中了，但只是剑面拍了一下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T5668459c": {
+      "id": "T5668459c",
+      "source": "The blow lands, making a shallow gash in the ",
+      "translation": "这一击命中，在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T144e2ffc": {
+      "id": "T144e2ffc",
+      "source": "'s arm!",
+      "translation": "的手臂上划出一道浅口子！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta7c3576c": {
+      "id": "Ta7c3576c",
+      "source": " receives a deep gash in his side.",
+      "translation": "的侧身被划出一道深口子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T79c5f19a": {
+      "id": "T79c5f19a",
+      "source": "A savage blow on the thigh! The ",
+      "translation": "大腿上挨了一记狠击！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T6c9ae58a": {
+      "id": "T6c9ae58a",
+      "source": " is stunned but can still fight!",
+      "translation": "被打懵了，但还能战斗！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T51f13c75": {
+      "id": "T51f13c75",
+      "source": "Slash! Your blow lands! That one hit an artery, it could be serious!",
+      "translation": "砍中了！你的攻击命中了！那一击打中了动脉，可能很严重！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb6150fd0": {
+      "id": "Tb6150fd0",
+      "source": "Slash! Your stroke connects! This could be serious!",
+      "translation": "砍中了！你的一击连上了！这可能很严重！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta226c398": {
+      "id": "Ta226c398",
+      "source": " is staggered, and drops to his knees.",
+      "translation": "摇摇晃晃，跪倒在地。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T87fd7540": {
+      "id": "T87fd7540",
+      "source": " is momentarily disoriented and can't fight back.",
+      "translation": "一时失去了方向，无法反击。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T33cfb758": {
+      "id": "T33cfb758",
+      "source": "The force of your blow knocks the ",
+      "translation": "你这一击的力量把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta897bb53": {
+      "id": "Ta897bb53",
+      "source": " back, stunned.",
+      "translation": "打得后退，晕头转向。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T72d1e4f6": {
+      "id": "T72d1e4f6",
+      "source": " is confused and can't fight back.",
+      "translation": "被打糊涂了，无法反击。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf2152acb": {
+      "id": "Tf2152acb",
+      "source": "The quickness of your thrust knocks the ",
+      "translation": "你刺得极快，把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T1754250f": {
+      "id": "T1754250f",
+      "source": "'s weapon is knocked to the floor, leaving him unarmed.",
+      "translation": "的武器打落在地，让他没了武器。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T49b5db7a": {
+      "id": "T49b5db7a",
+      "source": " is disarmed by a subtle feint past his guard.",
+      "translation": "被一个绕过他防御的巧妙虚招缴了械。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T616b8270": {
+      "id": "T616b8270",
+      "source": "The Cyclops misses, but the backwash almost knocks you over.",
+      "translation": "独眼巨人没打中，但带起的风几乎把你掀倒。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta020cde2": {
+      "id": "Ta020cde2",
+      "source": "The Cyclops rushes you, but runs into the wall.",
+      "translation": "独眼巨人朝你冲来，却撞到了墙上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T28775244": {
+      "id": "T28775244",
+      "source": "The Cyclops sends you crashing to the floor, unconscious.",
+      "translation": "独眼巨人把你打倒在地，你失去了知觉。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T74121672": {
+      "id": "T74121672",
+      "source": "The Cyclops breaks your neck with a massive smash.",
+      "translation": "独眼巨人一记重砸，打断了你的脖子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T0225cfaf": {
+      "id": "T0225cfaf",
+      "source": "A quick punch, but it was only a glancing blow.",
+      "translation": "一记快拳，但只是擦了一下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T7b92b977": {
+      "id": "T7b92b977",
+      "source": "A glancing blow from the Cyclops' fist.",
+      "translation": "独眼巨人的拳头擦了你一下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tee128b5e": {
+      "id": "Tee128b5e",
+      "source": "The monster smashes his huge fist into your chest, breaking several\nribs.",
+      "translation": "怪物巨大的拳头砸在你的胸口，打断了\n几根肋骨。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3348b5d0": {
+      "id": "T3348b5d0",
+      "source": "The Cyclops almost knocks the wind out of you with a quick punch.",
+      "translation": "独眼巨人一记快拳，几乎把你打得喘不过气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T07d6239e": {
+      "id": "T07d6239e",
+      "source": "The Cyclops lands a punch that knocks the wind out of you.",
+      "translation": "独眼巨人一拳打中，把你打得喘不过气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tbc789379": {
+      "id": "Tbc789379",
+      "source": "Heedless of your weapons, the Cyclops tosses you against the rock\nwall of the room.",
+      "translation": "独眼巨人不管你的武器，把你扔向房间的\n岩壁。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf62c1909": {
+      "id": "Tf62c1909",
+      "source": "The Cyclops grabs your ",
+      "translation": "独眼巨人抓住了你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T65de1631": {
+      "id": "T65de1631",
+      "source": ", tastes it, and throws it to the\nground in disgust.",
+      "translation": "，尝了尝，然后厌恶地\n扔到地上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T87cadb79": {
+      "id": "T87cadb79",
+      "source": "The monster grabs you on the wrist, squeezes, and you drop your\n",
+      "translation": "怪物抓住你的手腕，用力一捏，你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
     "R0001": {
       "id": "R0001",
       "source": "There is a small mailbox here.",
@@ -7623,6 +9063,30 @@
       "id": "R0038",
       "source": "The candles are out.",
       "translation": "蜡烛熄灭了。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0039": {
+      "id": "R0039",
+      "source": "You are on the reservoir, or have you forgotten?",
+      "translation": "你正处在水库，还是你已经忘了？",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0040": {
+      "id": "R0040",
+      "source": "You are on the stream, or have you forgotten?",
+      "translation": "你正处在溪流，还是你已经忘了？",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0041": {
+      "id": "R0041",
+      "source": "You are on the river, or have you forgotten?",
+      "translation": "你正处在河上，还是你已经忘了？",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"
