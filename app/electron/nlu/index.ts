@@ -94,7 +94,7 @@ export class NluService {
 
     try {
       const content = await this.resolved.client.chat(
-        commandMessages(utterance, context, this.glossary, this.vocabulary),
+        commandMessages(utterance, context, this.glossary),
         320
       );
       const parsed = parseCommandResponse(content);
