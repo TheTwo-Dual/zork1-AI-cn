@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T13:29:57.097997+00:00",
+  "generated": "2026-12-12T13:31:23.393640+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -4378,6 +4378,30 @@
       "priority": "P1",
       "category": "routine",
       "contexts": "routine:MOUNTAIN-RANGE-F"
+    },
+    "Tb26be692": {
+      "id": "Tb26be692",
+      "source": "There is now a puddle in the bottom of the ",
+      "translation": "现在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "Td1655021": {
+      "id": "Td1655021",
+      "source": "The water leaks out of the ",
+      "translation": "水从",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "T32dc3bf4": {
+      "id": "T32dc3bf4",
+      "source": " and evaporates immediately.",
+      "translation": "里漏出来，立刻蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
     },
     "T0a6ef158": {
       "id": "T0a6ef158",
@@ -14311,6 +14335,22 @@
       "id": "P0140",
       "source": "The {actor} leaves the room.",
       "translation": "{actor}离开了房间。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0141": {
+      "id": "P0141",
+      "source": "There is now a puddle in the bottom of the {obj}.",
+      "translation": "现在{obj}底部有一摊水。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0142": {
+      "id": "P0142",
+      "source": "The water leaks out of the {obj} and evaporates immediately.",
+      "translation": "水从{obj}里漏出来，立刻蒸发了。",
       "priority": "PATTERN",
       "category": "pattern",
       "contexts": "runtime:pattern"

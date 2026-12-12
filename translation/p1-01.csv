@@ -210,9 +210,9 @@ T31e9488d,You will have to specify a direction.,你得指定一个方向。,,,P1
 T21a72ea5,You cannot see the forest for the trees.,你只见树木，不见森林。,,,P1,routine,routine:FOREST-F,1,40,8,no,Forest → 森林
 T49d8f451,The pines and the hemlocks seem to be murmuring.,松树和铁杉似乎在低语。,,,P1,routine,routine:FOREST-F,1,48,9,no,
 T0d572d01,Don't you believe me? The mountains are impassable!,你不信我吗？那些山根本过不去！,,,P1,routine,routine:MOUNTAIN-RANGE-F,1,51,8,no,
-Tb26be692,There is now a puddle in the bottom of the ,,,,P1,routine,routine:WATER-F,2,42,10,yes,
-Td1655021,The water leaks out of the ,,,,P1,routine,routine:WATER-F,1,26,6,yes,water → 水; out → 出去
-T32dc3bf4, and evaporates immediately.,,,,P1,routine,routine:WATER-F,1,27,3,yes,
+Tb26be692,There is now a puddle in the bottom of the ,现在,,,P1,routine,routine:WATER-F,2,42,10,yes,
+Td1655021,The water leaks out of the ,水从,,,P1,routine,routine:WATER-F,1,26,6,yes,water → 水; out → 出去
+T32dc3bf4, and evaporates immediately., 里漏出来，立刻蒸发了。,,,P1,routine,routine:WATER-F,1,27,3,yes,
 T0a6ef158,The bottle is closed.,瓶子是关着的。,,,P1,routine,routine:WATER-F,2,21,4,no,
 T453e433e,The bottle is now full of water.,瓶子现在装满了水。,,,P1,routine,routine:WATER-F,1,32,7,no,water → 水
 Tb9d67675,The water slips through your fingers.,水从你的指缝间流走了。,,,P1,routine,routine:WATER-F,2,37,6,no,water → 水

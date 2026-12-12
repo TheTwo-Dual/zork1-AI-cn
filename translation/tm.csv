@@ -1192,9 +1192,9 @@ T31e9488d,You will have to specify a direction.,你得指定一个方向。,P1,r
 T21a72ea5,You cannot see the forest for the trees.,你只见树木，不见森林。,P1,routine,routine:FOREST-F
 T49d8f451,The pines and the hemlocks seem to be murmuring.,松树和铁杉似乎在低语。,P1,routine,routine:FOREST-F
 T0d572d01,Don't you believe me? The mountains are impassable!,你不信我吗？那些山根本过不去！,P1,routine,routine:MOUNTAIN-RANGE-F
-Tb26be692,There is now a puddle in the bottom of the ,,P1,routine,routine:WATER-F
-Td1655021,The water leaks out of the ,,P1,routine,routine:WATER-F
-T32dc3bf4, and evaporates immediately.,,P1,routine,routine:WATER-F
+Tb26be692,There is now a puddle in the bottom of the ,现在,P1,routine,routine:WATER-F
+Td1655021,The water leaks out of the ,水从,P1,routine,routine:WATER-F
+T32dc3bf4, and evaporates immediately.,里漏出来，立刻蒸发了。,P1,routine,routine:WATER-F
 T0a6ef158,The bottle is closed.,瓶子是关着的。,P1,routine,routine:WATER-F
 T453e433e,The bottle is now full of water.,瓶子现在装满了水。,P1,routine,routine:WATER-F
 Tb9d67675,The water slips through your fingers.,水从你的指缝间流走了。,P1,routine,routine:WATER-F
@@ -3037,3 +3037,5 @@ P0137,The {obj} comes to a rest on the shore.,{obj}在岸边停了下来。,PATT
 P0138,The {obj} comes to a stop.,{obj}停了下来。,PATTERN,pattern,runtime:pattern
 P0139,"Oh, no! A lurking grue slithered into the {obj} and devoured you!",哦，不！一只潜伏的格鲁溜进了{obj}，把你吞了！,PATTERN,pattern,runtime:pattern
 P0140,The {actor} leaves the room.,{actor}离开了房间。,PATTERN,pattern,runtime:pattern
+P0141,There is now a puddle in the bottom of the {obj}.,现在{obj}底部有一摊水。,PATTERN,pattern,runtime:pattern
+P0142,The water leaks out of the {obj} and evaporates immediately.,水从{obj}里漏出来，立刻蒸发了。,PATTERN,pattern,runtime:pattern

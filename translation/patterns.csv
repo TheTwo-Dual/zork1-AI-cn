@@ -139,3 +139,5 @@ P0137,The {obj} comes to a rest on the shore.,{obj}在岸边停了下来。,动�
 P0138,The {obj} comes to a stop.,{obj}停了下来。,动态组合文本
 P0139,"Oh, no! A lurking grue slithered into the {obj} and devoured you!",哦，不！一只潜伏的格鲁溜进了{obj}，把你吞了！,动态组合文本
 P0140,The {actor} leaves the room.,{actor}离开了房间。,动态组合文本
+P0141,There is now a puddle in the bottom of the {obj}.,现在{obj}底部有一摊水。,动态组合文本
+P0142,The water leaks out of the {obj} and evaporates immediately.,水从{obj}里漏出来，立刻蒸发了。,动态组合文本
