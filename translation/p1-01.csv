@@ -1,0 +1,203 @@
+﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
+T38e99a98,up to your ankles.,,,,P1,action,1actions.zil:1285,1,18,4,yes,
+Tb6357c28,up to your shin.,,,,P1,action,1actions.zil:1286,1,16,4,yes,
+T99d305c5,up to your knees.,,,,P1,action,1actions.zil:1287,1,17,4,yes,
+Tff7bbf4d,up to your hips.,,,,P1,action,1actions.zil:1288,1,16,4,yes,
+T60c11044,up to your waist.,,,,P1,action,1actions.zil:1289,1,17,4,yes,
+T84d911a2,up to your chest.,,,,P1,action,1actions.zil:1290,1,17,4,yes,
+T6588997d,up to your neck.,,,,P1,action,1actions.zil:1291,1,16,4,yes,
+T4aea515e,over your head.,,,,P1,action,1actions.zil:1292,1,15,3,yes,
+Tf1f81cde,high in your lungs.,,,,P1,action,1actions.zil:1293,1,19,4,yes,
+T5f363933,The cyclops seems somewhat agitated.,,,,P1,action,1actions.zil:1646,1,36,5,no,Cyclops → 独眼巨人
+Ta90032d6,The cyclops appears to be getting more agitated.,,,,P1,action,1actions.zil:1647,1,48,8,no,Cyclops → 独眼巨人
+Ta6ddf5e0,"The cyclops is moving about the room, looking for something.",,,,P1,action,1actions.zil:1648,1,60,10,no,Cyclops → 独眼巨人
+T86c71012,"The cyclops was looking for salt and pepper. No doubt they are
+condiments for his upcoming snack.",,,,P1,action,1actions.zil:1649,1,97,17,no,Cyclops → 独眼巨人
+T5348246b,The cyclops is moving toward you in an unfriendly manner.,,,,P1,action,1actions.zil:1651,1,57,10,no,Cyclops → 独眼巨人
+Tbd508900,You have two choices: 1. Leave  2. Become dinner.,,,,P1,action,1actions.zil:1652,1,48,9,no,
+T7baeff95,INTERACTION WITH ADVENTURER -- RETURNS T IF THIEF FINISHED.,,,,P1,action,1actions.zil:1762,1,59,9,no,Thief → 盗贼
+T9053fa17,SNARF STILETTO IF DROPPED IT,,,,P1,action,1actions.zil:1882,1,28,5,yes,
+T79530388,PUT HIS BOOTY IN TREASURE ROOM,,,,P1,action,1actions.zil:1886,1,30,6,no,Treasure Room → 宝藏室
+T854f88cb,TAKE ALL OF THE VALUABLES SOMEWHERE AND PUT THEM SOMEWHERE ELSE,,,,P1,action,1actions.zil:1911,1,63,11,no,take → 拿
+Tb5ff0db5,MOVED TO DEMONS,,,,P1,action,1actions.zil:1913,1,15,3,yes,
+T5b4a5054,ROB MAZE,,,,P1,action,1actions.zil:1915,1,8,2,yes,
+T0a07d014,STEAL SOME JUNK - moved to DEMONS,,,,P1,action,1actions.zil:1935,1,33,7,no,
+T04043262,DROP SOME JUNK - moved to DEMONS,,,,P1,action,1actions.zil:1937,1,32,7,no,drop → 放下
+T222cfe8d,ROBBER-FUNCTION -- more prosaic thiefly occupations,,,,P1,action,1actions.zil:1943,1,51,6,no,
+Tdd9fefa0,"There is a suspicious-looking individual, holding a bag, leaning
+against one wall. He is armed with a vicious-looking stiletto.",,,,P1,action,1actions.zil:2087,1,127,19,no,
+T2f9b04a1,"There is a suspicious-looking individual lying unconscious on the
+ground.",,,,P1,action,1actions.zil:2091,1,73,10,no,
+Tcd5f4edb,The lamp appears a bit dimmer.,,,,P1,action,1actions.zil:2223,1,30,6,no,
+T3a32b8f2,The lamp is definitely dimmer now.,,,,P1,action,1actions.zil:2225,1,34,6,no,
+T46167642,The lamp is nearly out.,,,,P1,action,1actions.zil:2227,1,23,5,no,out → 出去
+T6e007473,The candles grow shorter.,,,,P1,action,1actions.zil:2409,1,25,4,no,
+Tac31a52d,The candles are becoming quite short.,,,,P1,action,1actions.zil:2411,1,37,6,no,
+T37f2d441,The candles won't last long now.,,,,P1,action,1actions.zil:2413,1,32,6,no,
+Td4d0a068,You seem to be digging a hole here.,,,,P1,action,1actions.zil:2872,1,35,8,no,
+T48dee8ee,"The hole is getting deeper, but that's about it.",,,,P1,action,1actions.zil:2873,1,48,9,no,
+T7fa1eb0b,You are surrounded by a wall of sand on all sides.,,,,P1,action,1actions.zil:2874,1,50,11,no,
+Ted0ec3f9,MORE RANDOMNESS,,,,P1,action,1actions.zil:3111,1,15,2,yes,
+Tf905610a,The grating is closed!,,,,P1,routine,routine:GRATING-EXIT,1,22,4,no,
+T432cd91c,You can't go that way.,,,,P1,routine,routine:GRATING-EXIT; routine:V-CLIMB-UP; routine:V-WALK; routine:TRAP-DOOR-EXIT,5,22,5,no,
+T9b5cb321,"Nice view, lousy place to jump.",,,,P1,routine,routine:CANYON-VIEW-F,1,31,6,no,jump → 跳
+Te602a606,Those things aren't here!,,,,P1,routine,routine:NOT-HERE-OBJECT-F,1,25,4,no,
+T800281ae,You can't see any ,,,,P1,routine,routine:NOT-HERE-OBJECT-F,1,17,4,yes,
+T751e9b87, here!,,,,P1,routine,routine:NOT-HERE-OBJECT-F,1,5,1,yes,
+T93ef0dd8,The ,,,,P1,routine,routine:NOT-HERE-OBJECT-F; routine:MAIN-LOOP-1; routine:V-ALARM; routine:PRE-BOARD; routine:V-BURN; routine:V-CLIMB-UP,74,3,1,yes,
+T771c6eee," seems confused. ""I don't see any ",,,,P1,routine,routine:NOT-HERE-OBJECT-F,1,32,6,yes,
+T6832ea7f," here!""",,,,P1,routine,routine:NOT-HERE-OBJECT-F,1,6,1,yes,
+Tdfbf0425,You should say whether you want to go up or down.,,,,P1,routine,routine:STAIRS-F,1,49,11,no,down → 下; say → 说
+T27c2b487,You can't talk to the sailor that way.,,,,P1,routine,routine:SAILOR-FCN,1,38,8,no,
+T3a0d5f9d,He looks like a sailor.,,,,P1,routine,routine:SAILOR-FCN,1,23,5,no,
+T26e8886e,There is no sailor to be seen.,,,,P1,routine,routine:SAILOR-FCN,1,30,7,no,
+Ta2968d8a,"The seaman looks up and maneuvers the boat toward shore. He cries out ""I
+have waited three ages for someone to say those words and save me from
+sailing this endless ocean. Please accept this gift. You may find it
+useful!"" He throws something which falls near you in the sand, then sails
+off toward the west, singing a lively, but somewhat uncouth, sailor song.",,,,P1,routine,routine:SAILOR-FCN,1,360,65,no,shore → 河岸; boat → 船; save → 存档; west → 西; say → 说; out → 出去
+Td5f546c6,Nothing happens anymore.,,,,P1,routine,routine:SAILOR-FCN,1,24,3,no,
+Tb184572f,Nothing happens yet.,,,,P1,routine,routine:SAILOR-FCN,1,20,3,no,
+T8dd68135,Nothing happens here.,,,,P1,routine,routine:SAILOR-FCN,2,21,3,no,
+Tb96aad6a,You seem to be repeating yourself.,,,,P1,routine,routine:SAILOR-FCN,1,34,6,no,
+T00bcb8e0,I think that phrase is getting a bit worn out.,,,,P1,routine,routine:SAILOR-FCN,1,46,10,no,out → 出去
+T7ed231ab,The ground is too hard for digging here.,,,,P1,routine,routine:GROUND-FUNCTION,1,40,8,no,
+T8229cc2d,"The grue is a sinister, lurking presence in the dark places of the
+earth. Its favorite diet is adventurers, but its insatiable
+appetite is tempered by its fear of light. No grue has ever been
+seen by the light of day, and few have survived its fearsome jaws
+to tell the tale.",,,,P1,routine,routine:GRUE-FUNCTION,1,275,52,no,Grue → 格鲁
+Ta9ff7c13,"There is no grue here, but I'm sure there is at least one lurking
+in the darkness nearby. I wouldn't let my light go out if I were
+you!",,,,P1,routine,routine:GRUE-FUNCTION,1,135,29,no,Grue → 格鲁; out → 出去
+T9cacb98d,It makes no sound but is always lurking in the darkness nearby.,,,,P1,routine,routine:GRUE-FUNCTION,1,63,12,no,
+T21ccb437,Talking to yourself is said to be a sign of impending mental collapse.,,,,P1,routine,routine:CRETIN-FCN,1,70,13,no,
+T4fc7e44a,Only you can do that.,,,,P1,routine,routine:CRETIN-FCN,1,21,5,no,
+T4bcdcb4f,You'll have to do that on your own.,,,,P1,routine,routine:CRETIN-FCN,1,35,8,no,
+Tdde063c8,Auto-cannibalism is not the answer.,,,,P1,routine,routine:CRETIN-FCN,1,35,5,no,
+T12097306,"If you insist.... Poof, you're dead!",,,,P1,routine,routine:CRETIN-FCN,1,36,6,no,
+Tdb3343c6,Suicide is not the answer.,,,,P1,routine,routine:CRETIN-FCN,1,26,5,no,
+T8eb893ec,Why don't you just walk like normal people?,,,,P1,routine,routine:CRETIN-FCN,1,43,8,no,
+T5683d5bb,How romantic!,,,,P1,routine,routine:CRETIN-FCN,1,13,2,no,
+T821c9366,Your image in the mirror looks tired.,,,,P1,routine,routine:CRETIN-FCN,1,37,7,no,mirror → 镜子
+T3fdb244c,"A good trick, as you are currently invisible.",,,,P1,routine,routine:CRETIN-FCN,1,45,8,no,
+Tf841a03b,"What you can see looks pretty much as usual, sorry to say.",,,,P1,routine,routine:CRETIN-FCN,1,58,12,no,say → 说
+T00f0efd7,That's difficult unless your eyes are prehensile.,,,,P1,routine,routine:CRETIN-FCN,1,49,7,no,
+T4f77bd6b,You must specify a direction to go.,,,,P1,routine,routine:PATH-OBJECT,1,35,7,no,
+Teb302507,I can't help you there....,,,,P1,routine,routine:PATH-OBJECT,1,26,5,no,
+Td2e8902e,Not a chance.,,,,P1,routine,routine:PATH-OBJECT,1,13,3,no,
+T489ef4fc,The zorkmid is the unit of currency of the Great Underground Empire.,,,,P1,routine,routine:ZORKMID-FUNCTION,1,68,12,no,Zorkmid → 佐克米德
+T1126e2aa,The best way to find zorkmids is to go out and look for them.,,,,P1,routine,routine:ZORKMID-FUNCTION,1,61,14,no,out → 出去
+T8bc396c6,Nothing happens.,,,,P1,routine,routine:UNKNOWN-WORD; routine:CANT-USE; routine:V-DISENCHANT; routine:V-ENCHANT; routine:V-INCANT; routine:V-SAY,7,16,2,no,
+T34fd1ea0,"I don't know the word """,,,,P1,routine,routine:UNKNOWN-WORD,1,23,6,no,
+Tf8d1786c,""".",,,,P1,routine,routine:UNKNOWN-WORD; routine:MANY-CHECK,2,2,1,no,
+Tc071e14d,"You used the word """,,,,P1,routine,routine:CANT-USE,1,19,5,no,
+T012c9bfe,""" in a way that I don't understand.",,,,P1,routine,routine:CANT-USE,1,35,8,no,
+T48a0b27e,There was no verb in that sentence!,,,,P1,routine,routine:SYNTAX-CHECK,1,35,7,no,
+Tb3eabaa6,That sentence isn't one I recognize.,,,,P1,routine,routine:SYNTAX-CHECK,1,36,6,no,
+T36407fcf,That question can't be answered.,,,,P1,routine,routine:SYNTAX-CHECK,1,32,5,no,
+Tde89759f,What do you want to ,,,,P1,routine,routine:SYNTAX-CHECK,1,19,5,yes,
+T47b8015d,tell,,,,P1,routine,routine:SYNTAX-CHECK; routine:MANY-CHECK,2,4,1,yes,
+T5bab61eb,?,,,,P1,routine,routine:SYNTAX-CHECK; routine:WHICH-PRINT; routine:V-ATTACK; routine:V-KNOCK; routine:V-PUMP; routine:PRE-READ,12,1,1,no,
+Tba61ea8f,"""I don't understand! What are you referring to?""",,,,P1,routine,routine:CANT-ORPHAN,1,48,8,no,
+T5c10b5b2,", ",,,,P1,routine,routine:BUFFER-PRINT; routine:WHICH-PRINT; routine:PRINT-CONTENTS,4,1,1,yes,
+Tbbccdf2e,the ,,,,P1,routine,routine:BUFFER-PRINT; routine:GWIM; routine:WHICH-PRINT,3,3,1,yes,
+Tbe6a563e,through,,,,P1,routine,routine:PREP-PRINT,1,7,1,yes,
+T28ed3a79,(,,,,P1,routine,routine:GWIM,1,1,1,yes,
+Tde04fa0e, of,,,,P1,routine,routine:GWIM,1,2,1,yes,
+T91158d59,your hands,,,,P1,routine,routine:GWIM,1,10,2,yes,
+Te7064f0b,),,,,P1,routine,routine:GWIM; routine:DESCRIBE-OBJECT,3,1,1,yes,
+T3dd7bd93,There seems to be a noun missing in that sentence!,,,,P1,routine,routine:GET-OBJECT,2,50,10,no,
+T8644c064,(How about the ,,,,P1,routine,routine:GET-OBJECT,1,14,3,yes,
+T920ffb81,?),,,,P1,routine,routine:GET-OBJECT,1,2,1,yes,
+T807bd86b,It's too dark to see!,,,,P1,routine,routine:GET-OBJECT,1,21,5,no,
+T343e8057,Which ,,,,P1,routine,routine:WHICH-PRINT,1,5,1,yes,
+Tca404201," do you mean, ",,,,P1,routine,routine:WHICH-PRINT,1,12,3,yes,
+T1758356d, or ,,,,P1,routine,routine:WHICH-PRINT,1,2,1,yes,
+Tc2884822,I don't see what you're referring to.,,,,P1,routine,routine:ITAKE-CHECK,1,37,7,no,
+T237fbb23,You don't have that!,,,,P1,routine,routine:ITAKE-CHECK,1,20,4,no,
+T7faa7744,You don't have the ,,,,P1,routine,routine:ITAKE-CHECK; routine:V-PUT,2,18,4,yes,
+T3a52ce78,.,,,,P1,routine,routine:ITAKE-CHECK; routine:V-ATTACK; routine:V-BOARD; routine:V-BURN; routine:V-CLIMB-ON; routine:V-CLOSE,51,1,1,no,
+T53489c99,(Taken),,,,P1,routine,routine:ITAKE-CHECK,1,7,1,yes,
+Td68c07c0,You can't use multiple ,,,,P1,routine,routine:MANY-CHECK,1,22,4,yes,
+Taf10ef20,in,,,,P1,routine,routine:MANY-CHECK; routine:V-BURN,2,2,1,yes,
+Tc628d2e2,"direct objects with """,,,,P1,routine,routine:MANY-CHECK,1,21,4,yes,
+T04169288,It's too dark to see.,,,,P1,routine,routine:MAIN-LOOP-1,1,21,5,no,
+T6af1b9f5,It's not clear what you're referring to.,,,,P1,routine,routine:MAIN-LOOP-1,1,40,7,no,
+Td0941e68,other ,,,,P1,routine,routine:MAIN-LOOP-1,1,5,1,yes,
+T1615307c,object,,,,P1,routine,routine:MAIN-LOOP-1,1,6,1,yes,
+Ta0f1490a,s,,,,P1,routine,routine:MAIN-LOOP-1,1,1,1,yes,
+Tb5a4eb0e, that you mentioned ,,,,P1,routine,routine:MAIN-LOOP-1,1,18,3,yes,
+T5f9e5802,are,,,,P1,routine,routine:MAIN-LOOP-1,1,3,1,yes,
+Tb47f363e,is,,,,P1,routine,routine:MAIN-LOOP-1,1,2,1,yes,
+Ta3cff5c9,n't here.,,,,P1,routine,routine:MAIN-LOOP-1,1,9,2,yes,
+Tdcdee037,There's nothing here you can take.,,,,P1,routine,routine:MAIN-LOOP-1,1,34,6,no,take → 拿
+T05a79f06,: ,,,,P1,routine,routine:MAIN-LOOP-1,1,1,1,no,
+T75c1556d,[Perform: ,,,,P1,routine,routine:PERFORM,1,9,1,no,
+T42099b4a,/,,,,P1,routine,routine:PERFORM,2,1,1,yes,
+T4ff447b8,],,,,P1,routine,routine:PERFORM,1,1,1,yes,
+T1c017659,** PERFORM: PRSA = ,,,,P1,routine,routine:PERFORM,1,18,4,yes,
+T725b8a3a," 
+ PRSO = ",,,,P1,routine,routine:PERFORM,1,6,2,yes,
+Td2ab4561," 
+ PRSI = ",,,,P1,routine,routine:PERFORM,1,6,2,yes,
+T0966eaab,Not Here,,,,P1,routine,routine:PERFORM,1,8,2,yes,
+Tcbd19b5c,Actor,,,,P1,routine,routine:PERFORM,1,5,1,yes,
+Td12a7f2b,Room (M-BEG),,,,P1,routine,routine:PERFORM,1,12,2,yes,
+Tb8c77cc3,Preaction,,,,P1,routine,routine:PERFORM,1,9,1,yes,
+Te9f80e3e,PRSI,,,,P1,routine,routine:PERFORM,1,4,1,yes,
+Te6443af9,Container,,,,P1,routine,routine:PERFORM,1,9,1,yes,
+T895f207e,PRSO,,,,P1,routine,routine:PERFORM,1,4,1,yes,
+T1e5c2f36,[,,,,P1,routine,routine:DD-APPLY,1,1,1,yes,
+T791defda,=],,,,P1,routine,routine:DD-APPLY,1,2,1,yes,
+T0d7b26d5,"You are standing in an open field west of a white house, with a boarded
+front door.",,,,P1,routine,routine:WEST-HOUSE,1,83,17,no,White House → 白房子; door → 门; open → 打开; west → 西
+T4324e3f2, A secret path leads southwest into the forest.,,,,P1,routine,routine:WEST-HOUSE,1,46,8,yes,southwest → 西南; Forest → 森林
+T5867ca0c,"You are behind the white house. A path leads into the forest
+to the east. In one corner of the house there is a small window
+which is ",,,,P1,routine,routine:EAST-HOUSE,1,133,28,no,White House → 白房子; Forest → 森林; window → 窗; east → 东
+T309a631d,open.,,,,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN; routine:MACHINE-ROOM-FCN,3,5,1,yes,open → 打开
+T1218064a,slightly ajar.,,,,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN,2,14,2,yes,
+T02419896,The boards are securely fastened.,,,,P1,routine,routine:BOARD-F,1,33,5,no,
+T8ca1f2ac,"Well, you seem to have been brushing your teeth with some sort of
+glue. As a result, your mouth gets glued together (with your nose)
+and you die of respiratory failure.",,,,P1,routine,routine:TEETH-F,1,168,31,no,
+Td301b84d,"Dental hygiene is highly recommended, but I'm not sure what you want
+to brush them with.",,,,P1,routine,routine:TEETH-F,1,88,16,no,
+Ta8c3c187,"A nice idea, but with a ",,,,P1,routine,routine:TEETH-F,1,23,6,yes,
+T64ff14fc,The west wall is solid granite here.,,,,P1,routine,routine:GRANITE-WALL-F,1,36,7,no,west → 西
+T3a42f760,It's solid granite.,,,,P1,routine,routine:GRANITE-WALL-F,2,19,3,no,
+Tb8ed24c3,The east wall is solid granite here.,,,,P1,routine,routine:GRANITE-WALL-F,1,36,7,no,east → 东
+Te147a9ef,"It only SAYS ""Granite Wall"".",,,,P1,routine,routine:GRANITE-WALL-F,1,28,5,no,
+T73ae8a0c,The wall isn't granite.,,,,P1,routine,routine:GRANITE-WALL-F,1,23,4,no,
+Ta1773ed1,There is no granite wall here.,,,,P1,routine,routine:GRANITE-WALL-F,1,30,6,no,
+T75941301,The songbird is not here but is probably nearby.,,,,P1,routine,routine:SONGBIRD-F,1,48,9,no,
+T74437d1c,You can't hear the songbird now.,,,,P1,routine,routine:SONGBIRD-F,1,32,6,no,
+Tf8f40f59,It can't be followed.,,,,P1,routine,routine:SONGBIRD-F,1,21,4,no,
+T1fac198a,You can't see any songbird here.,,,,P1,routine,routine:SONGBIRD-F,1,32,6,no,
+T0033a3db,Why not find your brains?,,,,P1,routine,routine:WHITE-HOUSE-F,1,25,5,no,
+T2e86966c,It seems to be to the west.,,,,P1,routine,routine:WHITE-HOUSE-F,1,27,7,no,west → 西
+Ta0d2c0a9,It was here just a minute ago....,,,,P1,routine,routine:WHITE-HOUSE-F,1,33,7,no,
+T7da04473,You're not at the house.,,,,P1,routine,routine:WHITE-HOUSE-F,1,24,5,no,
+Tdc6ce699,It's right here! Are you blind or something?,,,,P1,routine,routine:WHITE-HOUSE-F,1,44,8,no,
+Tef38d9be,"The house is a beautiful colonial house which is painted white.
+It is clear that the owners must have been extremely wealthy.",,,,P1,routine,routine:WHITE-HOUSE-F,1,125,22,no,
+Tea6edc12,The window is closed.,,,,P1,routine,routine:WHITE-HOUSE-F,1,21,4,no,window → 窗
+Teee9d1e7,I can't see how to get in from here.,,,,P1,routine,routine:WHITE-HOUSE-F,1,36,9,no,
+T06e1909b,You must be joking.,,,,P1,routine,routine:WHITE-HOUSE-F,1,19,4,no,
+T0f545a6a,You aren't even in the forest.,,,,P1,routine,routine:FOREST-F,1,30,6,no,Forest → 森林
+T31e9488d,You will have to specify a direction.,,,,P1,routine,routine:FOREST-F,1,37,7,no,
+T21a72ea5,You cannot see the forest for the trees.,,,,P1,routine,routine:FOREST-F,1,40,8,no,Forest → 森林
+T49d8f451,The pines and the hemlocks seem to be murmuring.,,,,P1,routine,routine:FOREST-F,1,48,9,no,
+T0d572d01,Don't you believe me? The mountains are impassable!,,,,P1,routine,routine:MOUNTAIN-RANGE-F,1,51,8,no,
+Tb26be692,There is now a puddle in the bottom of the ,,,,P1,routine,routine:WATER-F,2,42,10,yes,
+Td1655021,The water leaks out of the ,,,,P1,routine,routine:WATER-F,1,26,6,yes,water → 水; out → 出去
+T32dc3bf4, and evaporates immediately.,,,,P1,routine,routine:WATER-F,1,27,3,yes,
+T0a6ef158,The bottle is closed.,,,,P1,routine,routine:WATER-F,2,21,4,no,
+T453e433e,The bottle is now full of water.,,,,P1,routine,routine:WATER-F,1,32,7,no,water → 水
+Tb9d67675,The water slips through your fingers.,,,,P1,routine,routine:WATER-F,2,37,6,no,water → 水
+T95c6e0e7,It's in the bottle. Perhaps you should take that instead.,,,,P1,routine,routine:WATER-F,1,57,10,no,take → 拿
+T1131e968,The water spills to the floor and evaporates immediately.,,,,P1,routine,routine:WATER-F,1,57,9,no,water → 水
+T1a1a337c,The water splashes on the walls and evaporates immediately.,,,,P1,routine,routine:WATER-F,1,59,9,no,water → 水
+T3f473f56,"With great effort, you open the window far enough to allow entry.",,,,P1,routine,routine:KITCHEN-WINDOW-F,1,65,12,no,window → 窗; open → 打开
+T882d0a18,The window closes (more easily than it opened).,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,47,8,no,window → 窗

@@ -1,0 +1,108 @@
+﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
+T1c318dd7,control panel,,,,P0,object,object:CONTROL-PANEL,1,13,2,no,
+Ta2cdfeae,bird's nest,,,,P0,object,object:NEST,1,11,2,no,
+T52d82f49,Beside you on the branch is a small bird's nest.,,,,P0,object,object:NEST,1,48,10,no,
+T353d9648,jewel-encrusted egg,,,,P0,object,object:EGG,1,19,2,no,jewel → 宝石; egg → 蛋
+Tdf94ec54,"In the bird's nest is a large egg encrusted with precious jewels,
+apparently scavenged by a childless songbird. The egg is covered with
+fine gold inlay, and ornamented in lapis lazuli and mother-of-pearl.
+Unlike most eggs, this one is hinged and closed with a delicate looking
+clasp. The egg appears extremely fragile.",,,,P0,object,object:EGG,1,318,52,no,egg → 蛋
+T2ce91a18,broken jewel-encrusted egg,,,,P0,object,object:BROKEN-EGG,1,26,3,no,jewel → 宝石; egg → 蛋
+Tfab2e1ee,There is a somewhat ruined egg here.,,,,P0,object,object:BROKEN-EGG,1,36,7,no,egg → 蛋
+T75bb6442,beautiful brass bauble,,,,P0,object,object:BAUBLE,1,22,3,no,
+T355582e1,golden clockwork canary,,,,P0,object,object:CANARY,1,23,3,no,canary → 金丝雀
+T213f04c9,"There is a golden clockwork canary nestled in the egg. It has ruby
+eyes and a silver beak. Through a crystal window below its left
+wing you can see intricate machinery inside. It appears to have
+wound down.",,,,P0,object,object:CANARY,1,206,38,no,canary → 金丝雀; window → 窗; down → 下; egg → 蛋
+Ta40bb78e,broken clockwork canary,,,,P0,object,object:BROKEN-CANARY,1,23,3,no,canary → 金丝雀
+Tef3fab2d,"There is a golden clockwork canary nestled in the egg. It seems to
+have recently had a bad experience. The mountings for its jewel-like
+eyes are empty, and its silver beak is crumpled. Through a cracked
+crystal window below its left wing you can see the remains of
+intricate machinery. It is not clear what result winding it would
+have, as the mainspring seems sprung.",,,,P0,object,object:BROKEN-CANARY,1,368,65,no,canary → 金丝雀; window → 窗; jewel → 宝石; egg → 蛋
+Te69f20e9,F,,,,P0,object,object:LOCAL-GLOBALS,2,1,1,no,
+Tf3390fe2,FOOBAR,,,,P0,object,object:LOCAL-GLOBALS,1,6,1,no,
+T53b0a1b2,number,,,,P0,object,object:INTNUM,1,6,1,no,
+Teb5ca0f2,pseudo,,,,P0,object,object:PSEUDO-OBJECT,1,6,1,no,
+Tfc292810,random object,,,,P0,object,object:IT,1,13,2,no,
+Tad53ebde,such thing,,,,P0,object,object:NOT-HERE-OBJECT,1,10,2,no,
+T7cdb9aa0,blessings,,,,P0,object,object:BLESSINGS,1,9,1,no,
+T5f56addc,stairs,,,,P0,object,object:STAIRS,1,6,1,no,
+T994a4f19,sailor,,,,P0,object,object:SAILOR,1,6,1,no,
+Tcd12af96,ground,,,,P0,object,object:GROUND,1,6,1,no,
+T3c865af9,lurking grue,,,,P0,object,object:GRUE,1,12,2,no,Grue → 格鲁
+T8e33d76d,blast of air,,,,P0,object,object:LUNGS,1,12,3,no,
+T8af56de6,you,,,,P0,object,object:ME,1,3,1,no,
+T18ff8eee,cretin,,,,P0,object,object:ADVENTURER,1,6,1,no,
+Ta62731f6,passage,,,,P0,object,object:PATHOBJ,1,7,1,no,
+Ta7217a20,zorkmid,,,,P0,object,object:ZORKMID,1,7,1,no,Zorkmid → 佐克米德
+T1b189110,pair of hands,,,,P0,object,object:HANDS,1,13,3,no,
+T8f094897,"Parser global variable convention:  All parser globals will
+  begin with 'P-'.  Local variables are not restricted in any
+  way.
+",,,,P0,parser,gparser.zil:7,1,122,19,no,
+Ta4edd465,".,""",,,,P0,parser,gparser.zil:12,1,3,1,no,
+T6a1f15e8,word pointer to unknown token in P-LEXV,,,,P0,parser,gparser.zil:51,1,39,7,no,
+Tfed062d4,word pointer to sentence start in P-LEXV,,,,P0,parser,gparser.zil:52,1,40,7,no,
+T1ff84742,byte length of unparsed tokens in P-LEXV,,,,P0,parser,gparser.zil:53,1,40,7,no,
+T9a3619ea,byte pointer to first free byte in OOPS-INBUF,,,,P0,parser,gparser.zil:54,1,45,8,no,
+T1c8748a4," Grovel down the input finding the verb, prepositions, and noun clauses.
+   If the input is <direction> or <walk> <direction>, fall out immediately
+   setting PRSA to ,V?WALK and PRSO to <direction>.  Otherwise, perform
+   all required orphaning, syntax checking, and noun clause lookup.",,,,P0,parser,gparser.zil:104,1,276,41,no,down → 下; out → 出去
+T091385be,>,,,,P0,parser,gparser.zil:152; routine:YES?; routine:LOUD-ROOM-FCN,3,1,1,no,
+T9b30e29a,I beg your pardon?,,,,P0,parser,gparser.zil:155; routine:LOUD-ROOM-FCN,2,18,4,no,
+Te322444d,I can't help your clumsiness.,,,,P0,parser,gparser.zil:162,1,29,5,no,
+T73d284ee,"Sorry, you can't correct mistakes in quoted text.",,,,P0,parser,gparser.zil:169,1,49,8,no,
+Tfc10be66,Warning: only the first word after OOPS is used.,,,,P0,parser,gparser.zil:173,1,48,9,no,
+T156434c8,There was no word to replace!,,,,P0,parser,gparser.zil:186,1,29,6,no,
+T67185f7b,Beg pardon?,,,,P0,parser,gparser.zil:194,1,11,2,no,
+T2d83def5,It's difficult to repeat fragments.,,,,P0,parser,gparser.zil:197,1,35,5,no,
+Tf4a6b781,That would just repeat a mistake.,,,,P0,parser,gparser.zil:200,1,33,6,no,
+Tddcd8095,I couldn't understand that sentence.,,,,P0,parser,gparser.zil:211,1,36,5,no,
+Tfda64b33,There were too many nouns in that sentence.,,,,P0,parser,gparser.zil:332,1,43,8,no,
+T4e97708d,"Please consult your manual for the correct way to talk to other people
+or creatures.",,,,P0,parser,gparser.zil:354,1,84,15,no,
+Tbdc118f5,I don't see what you are referring to.,,,,P0,main,gmain.zil:196; routine:PERFORM,2,38,8,no,
+T8172d93c,  Default ->,,,,P0,main,gmain.zil:295,1,10,2,no,
+T6b8bdd37, -> ,,,,P0,main,gmain.zil:296,1,2,1,no,
+T915120b0,Fatal,,,,P0,main,gmain.zil:303,1,5,1,no,
+Ta785cdda,Not handled,,,,P0,main,gmain.zil:305,1,11,2,no,
+Tbee630ef,Handled,,,,P0,main,gmain.zil:306,1,7,1,no,
+Tb2801e82,Verb Functions for Game Commands,,,,P0,verb,gverbs.zil:7,1,32,5,no,
+T6543aba8,Real Verb Functions,,,,P0,verb,gverbs.zil:151,1,19,3,yes,
+T3156c04f,You should have looked before you leaped.,,,,P0,verb,gverbs.zil:846,1,41,7,no,
+T6e1222cd,"In the movies, your life would be passing before your eyes.",,,,P0,verb,gverbs.zil:847,1,59,11,no,
+Ta18951ab,Geronimo...,,,,P0,verb,gverbs.zil:848,1,11,1,no,
+T5b70066e,Very good. Now you can go to the second grade.,,,,P0,verb,gverbs.zil:1273,1,46,10,no,
+T29de2f64,Are you enjoying yourself?,,,,P0,verb,gverbs.zil:1274,1,26,4,no,
+T7f2d821c,Wheeeeeeeeee!!!!!,,,,P0,verb,gverbs.zil:1275,1,17,1,no,
+T048b86f7,Do you expect me to applaud?,,,,P0,verb,gverbs.zil:1276,1,28,6,no,
+T89cbae67,Verb-Associated Routines,,,,P0,verb,gverbs.zil:1622,1,24,2,yes,
+T72e4c870,Descriptions,,,,P0,verb,gverbs.zil:1624,1,12,1,yes,
+T26517d40,"DESCRIBE-OBJECT -- takes object and flag.  if flag is true will print a
+long description (fdesc or ldesc), otherwise will print short.",,,,P0,verb,gverbs.zil:1688,1,133,22,no,
+Tf6db2b82,ARGS,,,,P0,macro,gmacros.zil:9; gmacros.zil:52; gmacros.zil:55; gmacros.zil:58; gmacros.zil:61; gmacros.zil:88,8,4,1,no,
+T6ed729d5,AUX,,,,P0,macro,gmacros.zil:12; gmacros.zil:64; gmacros.zil:97; routine:PICK-ONE; routine:NOT-HERE-OBJECT-F; routine:QUEUE,132,3,1,no,
+T1e7cf4b3,CRLF,,,,P0,macro,gmacros.zil:18,1,4,1,no,
+T762cf707,CR,,,,P0,macro,gmacros.zil:19,1,2,1,no,
+Tb5093023,DESC,,,,P0,macro,gmacros.zil:27,1,4,1,no,
+T50c9e8d5,D,,,,P0,macro,gmacros.zil:28,1,1,1,no,
+T2f1e5004,OBJ,,,,P0,macro,gmacros.zil:29,1,3,1,no,
+T08a914cd,O,,,,P0,macro,gmacros.zil:30,1,1,1,no,
+T6dcd4ce2,  A ,,,,P0,macro,gmacros.zil:32; routine:DESCRIBE-OBJECT; routine:ROBBER-FUNCTION,3,1,1,no,
+Tbce92920,AN,,,,P0,macro,gmacros.zil:33,1,2,1,no,
+Te3e6fc76,NUM,,,,P0,macro,gmacros.zil:35,1,3,1,no,
+Tb51a6073,N,,,,P0,macro,gmacros.zil:36,1,1,1,no,
+T49279edf,CHAR,,,,P0,macro,gmacros.zil:38,1,4,1,no,
+T71fe979e,CHR,,,,P0,macro,gmacros.zil:39,1,3,1,no,
+T32096c2e,C,,,,P0,macro,gmacros.zil:40,1,1,1,no,
+T93f0c3da,V?,,,,P0,macro,gmacros.zil:78,1,2,1,no,
+Ta10c3f25,OPTIONAL,,,,P0,macro,gmacros.zil:115; routine:NULL-F; routine:INT; routine:PERFORM; gmain.zil:290; routine:DD-APPLY,32,8,1,no,
+T213c98bb,"Buzzwords, Prepositions and Directions",,,,P0,syntax,gsyntax.zil:7,1,38,4,no,
+T07ea9692,Game Commands,,,,P0,syntax,gsyntax.zil:38,1,13,2,no,
+Tfd4e7732,Real Verbs,,,,P0,syntax,gsyntax.zil:81,1,10,2,no,
+T731d607c,Objects shared by all three Zorks go here,,,,P0,dungeon,gglobals.zil:90,1,41,8,no,

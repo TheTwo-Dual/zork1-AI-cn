@@ -1,0 +1,132 @@
+import fs from 'node:fs';
+import type { AppConfig } from './config';
+import type { GameLine } from './game-session';
+import { llmTranslate, type GlossaryEntry } from './llm';
+
+export interface TranslatedLine extends GameLine {
+  original: string;
+  translated: boolean;
+}
+
+function normalize(text: string): string {
+  return text
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((line) => line.trim())
+    .join('\n')
+    .trim();
+}
+
+export class Translator {
+  private readonly bySource = new Map<string, string>();
+  private readonly byLine = new Map<string, string>();
+  private readonly enToZh = new Map<string, string>();
+
+  constructor(tmFile: string, glossary: GlossaryEntry[]) {
+    for (const entry of glossary) {
+      const key = entry.en.trim().toLowerCase();
+      if (key && !this.enToZh.has(key)) this.enToZh.set(key, entry.zh);
+    }
+    try {
+      const data = JSON.parse(fs.readFileSync(tmFile, 'utf8'));
+      for (const entry of Object.values(data.entries || {}) as any[]) {
+        const source = normalize(String(entry.source || ''));
+        const translation = String(entry.translation || '').trim();
+        if (!source || !translation) continue;
+        this.bySource.set(source, translation);
+        const sourceLines = source.split('\n');
+        const translationLines = translation.split('\n');
+        if (sourceLines.length > 1 && sourceLines.length === translationLines.length) {
+          for (let index = 0; index < sourceLines.length; index += 1) {
+            if (sourceLines[index] && translationLines[index]) {
+              this.byLine.set(sourceLines[index], translationLines[index]);
+            }
+          }
+        } else if (sourceLines.length === 1) {
+          this.byLine.set(source, translation);
+        }
+      }
+    } catch {
+      // No translation memory yet: the UI falls back to English.
+    }
+  }
+
+  get size() {
+    return this.bySource.size;
+  }
+
+  translateTerm(term: string): string {
+    const key = term.trim().toLowerCase();
+    return this.enToZh.get(key) ?? this.byLine.get(normalize(term)) ?? term;
+  }
+
+  async translateLines(lines: GameLine[], config: AppConfig, glossary: GlossaryEntry[]): Promise<TranslatedLine[]> {
+    if (config.translation.mode === 'off') {
+      return lines.map((line) => ({ ...line, original: line.text, translated: false }));
+    }
+    const output: TranslatedLine[] = [];
+    let index = 0;
+    while (index < lines.length) {
+      const line = lines[index];
+      if (line.style === 'input' || !line.text.trim() || line.text.trim() === '>') {
+        output.push({ ...line, original: line.text, translated: false });
+        index += 1;
+        continue;
+      }
+
+      let end = index;
+      while (end < lines.length && lines[end].text.trim() && lines[end].style !== 'input') end += 1;
+      const block = lines.slice(index, end);
+      const blockSource = block.map((item) => item.text.trim()).join('\n');
+      const blockTranslation = this.bySource.get(blockSource);
+      if (blockTranslation) {
+        output.push({
+          style: 'block',
+          text: blockTranslation,
+          original: blockSource,
+          translated: true,
+        });
+        index = end;
+        continue;
+      }
+
+      for (const item of block) {
+        const key = normalize(item.text);
+        const translation = this.byLine.get(key);
+        output.push({
+          ...item,
+          original: item.text,
+          translated: Boolean(translation),
+          text: translation ?? item.text,
+        });
+      }
+      index = end;
+    }
+
+    if (config.translation.mode !== 'tm+llm' || !config.llm.enabled) return output;
+
+    let attempts = 0;
+    for (const line of output) {
+      if (attempts >= 12) break;
+      if (
+        line.translated ||
+        !line.text.trim() ||
+        line.style === 'input' ||
+        line.text.trim() === '>'
+      ) {
+        continue;
+      }
+      attempts += 1;
+      try {
+        const translated = await llmTranslate(line.text, config, glossary);
+        if (translated) {
+          line.text = translated;
+          line.translated = true;
+        }
+      } catch {
+        // Keep English on translation failure.
+      }
+    }
+    return output;
+  }
+}

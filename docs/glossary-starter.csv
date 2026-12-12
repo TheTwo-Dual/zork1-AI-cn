@@ -1,9 +1,9 @@
 zh,en,type,note
-西屋外,West of House,room,起始地点
+白房子西侧,West of House,room,起始地点
 白房子,White House,room,建筑名
-北屋外,North of House,room,
-南屋外,South of House,room,
-东屋外,East of House,room,
+白房子北侧,North of House,room,
+白房子南侧,South of House,room,
+白房子东侧,East of House,room,
 厨房,Kitchen,room,
 客厅,Living Room,room,
 阁楼,Attic,room,
@@ -34,7 +34,7 @@ zh,en,type,note
 格鲁,Grue,creature,保留英文原名亦可
 佐克米德,Zorkmid,item,货币单位
 弗罗博兹,Frobozz,proper,专有名词
-小灯笼,brass lantern,item,
+黄铜灯笼,brass lantern,item,
 灯笼,lantern,item,
 剑,sword,item,
 蛋,egg,item,

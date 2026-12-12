@@ -1,0 +1,289 @@
+﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
+Tadaf70b1,"The window is slightly ajar, but not enough to allow entry.",,,,P1,routine,routine:KITCHEN-WINDOW-F,1,59,11,no,window → 窗
+T0aadf811,You can see ,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,11,3,yes,
+T4a1ff1c3,a clear area leading towards a forest.,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,38,7,yes,Forest → 森林
+T2cf6ee74,what appears to be a kitchen.,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,29,6,yes,Kitchen → 厨房
+Tee6eb58e,The spirits jeer loudly and ignore you.,,,,P1,routine,routine:GHOSTS-F,1,39,7,no,
+T48ecde66,Only the ceremony itself has any effect.,,,,P1,routine,routine:GHOSTS-F,1,40,7,no,
+T7524f2b6,How can you attack a spirit with material objects?,,,,P1,routine,routine:GHOSTS-F,1,50,9,no,attack → 攻击
+T409b56bd,You seem unable to interact with these spirits.,,,,P1,routine,routine:GHOSTS-F,1,47,8,no,
+Ta54cd2b0,The basket is raised to the top of the shaft.,,,,P1,routine,routine:BASKET-F,1,45,10,no,
+T8316cc0c,The basket is lowered to the bottom of the shaft.,,,,P1,routine,routine:BASKET-F,1,49,10,no,
+Tafaf9826,The basket is at the other end of the chain.,,,,P1,routine,routine:BASKET-F,1,44,10,no,
+Ta2bd7dfa,The cage is securely fastened to the iron chain.,,,,P1,routine,routine:BASKET-F,1,48,9,no,
+T3daa7faa,You can't reach him; he's on the ceiling.,,,,P1,routine,routine:BAT-F,1,41,8,no,
+Taf7ba213,The bat grabs you by the scruff of your neck and lifts you away....,,,,P1,routine,routine:FLY-ME,1,67,14,no,
+T7350b266,    Fweep!,,,,P1,routine,routine:FWEEP,1,6,1,yes,
+T7a5c85e6,"Ding, dong.",,,,P1,routine,routine:BELL-F,1,11,2,no,
+Tb0bd48e3,The bell is very hot and cannot be taken.,,,,P1,routine,routine:HOT-BELL-F,1,41,9,no,
+Tbf020119, burns and is consumed.,,,,P1,routine,routine:HOT-BELL-F,1,22,4,yes,
+T3f5d0b9a,The bell is too hot to touch.,,,,P1,routine,routine:HOT-BELL-F,1,29,7,no,
+T379fcf16,The heat from the bell is too intense.,,,,P1,routine,routine:HOT-BELL-F,1,38,8,no,
+T28c1a965,The water cools the bell and is evaporated.,,,,P1,routine,routine:HOT-BELL-F,1,43,8,no,water → 水
+T4d565788,The bell is too hot to reach.,,,,P1,routine,routine:HOT-BELL-F,1,29,7,no,
+Te73fd2b6,The windows are boarded and can't be opened.,,,,P1,routine,routine:BOARDED-WINDOW-FCN,1,44,8,no,
+Taf725d1b,You can't break the windows open.,,,,P1,routine,routine:BOARDED-WINDOW-FCN,1,33,6,no,open → 打开
+T1bc8ca7b,"The nails, deeply imbedded in the door, cannot be removed.",,,,P1,routine,routine:NAILS-PSEUDO,1,58,10,no,door → 门
+T2fca746c,You can't fit through the crack.,,,,P1,routine,routine:CRACK-FCN,1,32,6,no,
+Tf7316320,"You are in the kitchen of the white house. A table seems to
+have been used recently for the preparation of food. A passage
+leads to the west and a dark staircase can be seen leading
+upward. A dark chimney leads down and to the east is a small
+window which is ",,,,P1,routine,routine:KITCHEN-FCN,1,258,52,no,White House → 白房子; Kitchen → 厨房; window → 窗; food → 食物; east → 东; west → 西; down → 下
+T900d0bf6,There are no stairs leading down.,,,,P1,routine,routine:KITCHEN-FCN,1,33,6,no,down → 下
+Ta532bd26,"Inside the Barrow
+
+As you enter the barrow, the door closes inexorably behind you. Around
+you it is dark, but ahead is an enormous cavern, brightly lit. Through
+its center runs a wide stream. Spanning the stream is a small wooden
+footbridge, and beyond a path leads into a dark tunnel. Above the
+bridge, floating in the air, is a large sign. It reads:  All ye who
+stand before this bridge have completed a great and perilous adventure
+which has tested your wit and courage. You have mastered",,,,P1,routine,routine:STONE-BARROW-FCN,1,489,88,no,door → 门
+Tb627d48a,"
+the first part of the ZORK trilogy. Those who pass over this bridge must be
+prepared to undertake an even greater adventure that will severely test your
+skill and bravery!
+
+
+
+The ZORK trilogy continues with ""ZORK II: The Wizard of Frobozz"" and
+is completed in ""ZORK III: The Dungeon Master.""",,,,P1,routine,routine:STONE-BARROW-FCN,1,288,50,yes,Frobozz → 弗罗博兹
+T43e15995,"
+ZORK: The Great Underground Empire.
+",,,,P1,routine,routine:STONE-BARROW-FCN,1,35,5,yes,
+Tcd06b2ce,The door is too heavy.,,,,P1,routine,routine:BARROW-DOOR-FCN,1,22,5,no,door → 门
+Te2662d7b,The trophy case is securely fastened to the wall.,,,,P1,routine,routine:TROPHY-CASE-FCN,1,49,9,no,
+T920c7163,You are in the living room. There is a doorway to the east,,,,P1,routine,routine:LIVING-ROOM-FCN,1,58,13,no,Living Room → 客厅; east → 东
+Tedaad22c,". To the
+west is a cyclops-shaped opening in an old wooden door, above which is
+some strange gothic lettering, ",,,,P1,routine,routine:LIVING-ROOM-FCN,1,110,20,no,Cyclops → 独眼巨人; door → 门; west → 西
+Tfb9456c8,", a wooden
+door with strange gothic lettering to the west, which appears to be
+nailed shut, ",,,,P1,routine,routine:LIVING-ROOM-FCN,1,91,17,no,door → 门; west → 西
+Td09bb48c,"a trophy case, ",,,,P1,routine,routine:LIVING-ROOM-FCN,1,14,3,yes,
+T7166500e,and a rug lying beside an open trap door.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,41,9,yes,trap door → 活板门; door → 门; open → 打开; rug → 地毯
+T9a475a71,and a closed trap door at your feet.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,36,8,yes,trap door → 活板门; door → 门
+Tf9dc66d5,and an open trap door at your feet.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,35,8,yes,trap door → 活板门; door → 门; open → 打开
+T6773e616,and a large oriental rug in the center of the room.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,51,11,yes,rug → 地毯
+T12188ebd,"The door reluctantly opens to reveal a rickety staircase descending into
+darkness.",,,,P1,routine,routine:TRAP-DOOR-FCN,1,82,12,no,door → 门
+T687efbc8,The door swings shut and closes.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,32,6,no,door → 门
+Taa39b5ef,You see a rickety staircase descending into darkness.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,53,8,no,
+Tb7ab4f4d,It's closed.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,12,2,no,
+T0f59b37e,The door is locked from above.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,30,6,no,door → 门
+T55736916,The door closes and locks.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,26,5,no,door → 门
+T6e9c5fae,"You are in a dark and damp cellar with a narrow passageway leading
+north, and a crawlway to the south. On the west is the bottom of a
+steep metal ramp which is unclimbable.",,,,P1,routine,routine:CELLAR-FCN,1,172,34,no,Cellar → 地窖; north → 北; south → 南; west → 西
+T0cc0bfa9,"The trap door crashes shut, and you hear someone barring it.",,,,P1,routine,routine:CELLAR-FCN,1,60,11,no,trap door → 活板门; door → 门
+T9cf7b41f,The chimney leads ,,,,P1,routine,routine:CHIMNEY-F,1,17,3,yes,
+T5a3b8f83,"ward, and looks climbable.",,,,P1,routine,routine:CHIMNEY-F,1,26,4,yes,
+Tbb0907fc,Going up empty-handed is a bad idea.,,,,P1,routine,routine:UP-CHIMNEY-FUNCTION,1,36,7,no,
+Tf1c3d167,You can't get up there with what you're carrying.,,,,P1,routine,routine:UP-CHIMNEY-FUNCTION,1,49,9,no,
+Tcc450dd5,The trap door is closed.,,,,P1,routine,routine:TRAP-DOOR-EXIT,1,24,5,no,trap door → 活板门; door → 门
+Ta5b1f48d,The rug is too heavy to lift,,,,P1,routine,routine:RUG-FCN,1,28,7,yes,rug → 地毯
+T257130c3,", but in trying to take it you have
+noticed an irregularity beneath it.",,,,P1,routine,routine:RUG-FCN,1,71,14,no,take → 拿
+T94b89df1,"Having moved the carpet previously, you find it impossible to move
+it again.",,,,P1,routine,routine:RUG-FCN,1,76,13,no,again → 重复; move → 移动
+T31351224,"With a great effort, the rug is moved to one side of the room, revealing
+the dusty cover of a closed trap door.",,,,P1,routine,routine:RUG-FCN,1,111,23,no,trap door → 活板门; door → 门; rug → 地毯
+T4e6e094b,The rug is extremely heavy and cannot be carried.,,,,P1,routine,routine:RUG-FCN,1,49,9,no,rug → 地毯
+Tad48b88e,"Underneath the rug is a closed trap door. As you drop the corner of the
+rug, the trap door is once again concealed from view.",,,,P1,routine,routine:RUG-FCN,1,125,25,no,trap door → 活板门; again → 重复; door → 门; drop → 放下; rug → 地毯
+Tdae0b667,"As you sit, you notice an irregularity underneath it. Rather than be
+uncomfortable, you stand up again.",,,,P1,routine,routine:RUG-FCN,1,103,17,no,again → 重复
+T299d06d4,I suppose you think it's a magic carpet?,,,,P1,routine,routine:RUG-FCN,1,40,8,no,
+T3dc11444, swings it out of your reach.,,,,P1,routine,routine:WEAPON-FUNCTION,1,28,6,yes,out → 出去
+T481f4331, seems white-hot. You can't hold on to it.,,,,P1,routine,routine:WEAPON-FUNCTION,1,41,8,yes,
+T7732f2a2,The troll isn't much of a conversationalist.,,,,P1,routine,routine:TROLL-FCN,1,44,7,no,Troll → 巨魔
+Td2963cfb,"The troll, angered and humiliated, recovers his weapon. He appears to have
+an axe to grind with you.",,,,P1,routine,routine:TROLL-FCN,1,100,18,no,Troll → 巨魔
+T45905a9b,A pathetically babbling troll is here.,,,,P1,routine,routine:TROLL-FCN,1,38,6,no,Troll → 巨魔
+Tfc533bda,"The troll, disarmed, cowers in terror, pleading for his life in
+the guttural tongue of the trolls.",,,,P1,routine,routine:TROLL-FCN,1,98,17,no,Troll → 巨魔
+T5576efa4,"An unconscious troll is sprawled on the floor. All passages
+out of the room are open.",,,,P1,routine,routine:TROLL-FCN,1,85,16,no,Troll → 巨魔; open → 打开; out → 出去
+Tf0739fa0,"The troll stirs, quickly resuming a fighting stance.",,,,P1,routine,routine:TROLL-FCN,1,52,8,no,Troll → 巨魔
+Tebb777dd,A troll is here.,,,,P1,routine,routine:TROLL-FCN,1,16,4,no,Troll → 巨魔
+T470a7928,"The troll scratches his head in confusion, then takes the axe.",,,,P1,routine,routine:TROLL-FCN,1,62,11,no,Troll → 巨魔
+T7b1d69d2,You would have to get the ,,,,P1,routine,routine:TROLL-FCN,1,25,6,yes,
+Tde4771d4," first, and that seems unlikely.",,,,P1,routine,routine:TROLL-FCN,1,31,5,yes,
+Tb5ca83fb,"The troll, who is remarkably coordinated, catches the ",,,,P1,routine,routine:TROLL-FCN,1,53,8,yes,Troll → 巨魔
+T5418719d,"The troll, who is not overly proud, graciously accepts the gift",,,,P1,routine,routine:TROLL-FCN,1,63,11,no,Troll → 巨魔
+Tdbf2e592," and eats it hungrily. Poor troll, he dies from an internal hemorrhage
+and his carcass disappears in a sinister black fog.",,,,P1,routine,routine:TROLL-FCN,1,121,21,yes,Troll → 巨魔
+Tc558ec22," and, being for the moment sated, throws it back. Fortunately, the
+troll has poor control, and the ",,,,P1,routine,routine:TROLL-FCN,1,97,17,yes,Troll → 巨魔
+T98a6f3c2," falls to the floor. He does
+not look pleased.",,,,P1,routine,routine:TROLL-FCN,1,45,9,yes,
+Tacf9b89a," and not having the most discriminating tastes, gleefully eats it.",,,,P1,routine,routine:TROLL-FCN,1,65,10,yes,
+T87f521ea,"The troll spits in your face, grunting ""Better luck next time"" in a
+rather barbarous accent.",,,,P1,routine,routine:TROLL-FCN,1,92,16,no,Troll → 巨魔
+T96bb3bd3,The troll laughs at your puny gesture.,,,,P1,routine,routine:TROLL-FCN,1,38,7,no,Troll → 巨魔
+Taaf999c8,"Every so often the troll says something, probably uncomplimentary, in
+his guttural tongue.",,,,P1,routine,routine:TROLL-FCN,1,90,13,no,Troll → 巨魔
+T6833fc52,"Unfortunately, the troll can't hear you.",,,,P1,routine,routine:TROLL-FCN,1,40,6,no,Troll → 巨魔
+Ta7a198ce,"In disturbing the pile of leaves, a grating is revealed.",,,,P1,routine,routine:LEAVES-APPEAR,1,56,10,no,
+T9580e0bd,"With the leaves moved, a grating is revealed.",,,,P1,routine,routine:LEAVES-APPEAR,1,45,8,no,
+T6ae389dc,"There are 69,105 leaves here.",,,,P1,routine,routine:LEAF-PILE,1,29,5,no,
+T92e72308,The leaves burn.,,,,P1,routine,routine:LEAF-PILE,1,16,3,no,
+T6a5c204e,"The leaves burn, and so do you.",,,,P1,routine,routine:LEAF-PILE,1,31,7,no,
+Tcd2245b7,"You rustle the leaves around, making quite a mess.",,,,P1,routine,routine:LEAF-PILE,1,50,9,no,
+Td8ff6da8,"Underneath the pile of leaves is a grating. As you release the leaves,
+the grating is once again concealed from view.",,,,P1,routine,routine:LEAF-PILE,1,117,21,no,again → 重复
+Tae17c1f2,"You are in a clearing, with a forest surrounding you on all sides. A
+path leads south.",,,,P1,routine,routine:CLEARING-FCN,1,86,17,no,Clearing → 林间空地; Forest → 森林; south → 南
+T9ef41311,"There is an open grating, descending into darkness.",,,,P1,routine,routine:CLEARING-FCN,1,51,8,no,open → 打开
+Tb0b64e97,There is a grating securely fastened into the ground.,,,,P1,routine,routine:CLEARING-FCN,1,53,9,no,
+T4a8186ab,"You are in a small room near the maze. There are twisty passages
+in the immediate vicinity.",,,,P1,routine,routine:MAZE-11-FCN,1,91,17,no,
+Tba8f66e2,Above you is an open grating with sunlight pouring in.,,,,P1,routine,routine:MAZE-11-FCN,1,54,10,no,open → 打开
+T206f13fa,Above you is a grating.,,,,P1,routine,routine:MAZE-11-FCN,1,23,5,no,
+Ta8f6d97d,Above you is a grating locked with a skull-and-crossbones lock.,,,,P1,routine,routine:MAZE-11-FCN,1,63,10,no,
+T6bbd9afb,The grate is locked.,,,,P1,routine,routine:GRATE-FUNCTION,1,20,4,no,
+Tdffd828e,You can't lock it from this side.,,,,P1,routine,routine:GRATE-FUNCTION,1,33,7,no,
+Te1ff4f90,The grate is unlocked.,,,,P1,routine,routine:GRATE-FUNCTION,1,22,4,no,
+T1f01be38,You can't reach the lock from here.,,,,P1,routine,routine:GRATE-FUNCTION,1,35,7,no,
+Tb3e54732,Can you unlock a grating with a ,,,,P1,routine,routine:GRATE-FUNCTION,1,31,7,yes,
+T6689bd3e,You can't pick the lock.,,,,P1,routine,routine:GRATE-FUNCTION,1,24,5,no,
+Tfb5dd74f,The grating opens.,,,,P1,routine,routine:GRATE-FUNCTION,1,18,3,no,
+T8be767ee,The grating opens to reveal trees above you.,,,,P1,routine,routine:GRATE-FUNCTION,1,44,8,no,
+Taf9b4526,A pile of leaves falls onto your head and to the ground.,,,,P1,routine,routine:GRATE-FUNCTION,1,56,12,no,
+Tbf3bac10,The grating is locked.,,,,P1,routine,routine:GRATE-FUNCTION,1,22,4,no,
+Ta40c7f98,It won't fit through the grating.,,,,P1,routine,routine:GRATE-FUNCTION,1,33,6,no,
+Te68018ed, goes through the grating into the darkness below.,,,,P1,routine,routine:GRATE-FUNCTION,1,49,8,yes,
+T68ee6161,"You won't be able to get back up to the tunnel you are going through
+when it gets to the next room.",,,,P1,routine,routine:MAZE-DIODES,1,99,22,no,
+T194d8a37,"As you touch the rusty knife, your sword gives a single pulse of blinding
+blue light.",,,,P1,routine,routine:RUSTY-KNIFE-FCN,1,85,16,no,sword → 剑
+T5e0f26ec,"As the knife approaches its victim, your mind is submerged by an
+overmastering will. Slowly, your hand turns, until the rusty blade
+is an inch from your neck. The knife seems to sing as it savagely
+slits your throat.",,,,P1,routine,routine:RUSTY-KNIFE-FCN,1,216,39,no,
+T3098bd88,"A ghost appears in the room and is appalled at your desecration of
+the remains of a fellow adventurer. He casts a curse on your valuables
+and banishes them to the Land of the Living Dead. The ghost leaves,
+muttering obscenities.",,,,P1,routine,routine:SKELETON,1,228,41,no,
+Tcd5ba9c4,The torch is burning.,,,,P1,routine,routine:TORCH-OBJECT,1,21,4,no,
+T086adb19,The water evaporates before it gets close.,,,,P1,routine,routine:TORCH-OBJECT,1,42,7,no,water → 水; close → 关闭
+T86876eed,You nearly burn your hand trying to extinguish the flame.,,,,P1,routine,routine:TORCH-OBJECT,1,57,10,no,
+T479ceb22,"You are in a large square room with tall ceilings. On the south wall
+is an enormous mirror which fills the entire wall. There are exits
+on the other three sides of the room.",,,,P1,routine,routine:MIRROR-ROOM,1,173,34,no,mirror → 镜子; south → 南
+T449d5212,"Unfortunately, the mirror has been destroyed by your recklessness.",,,,P1,routine,routine:MIRROR-ROOM,1,66,9,no,mirror → 镜子
+T2d4e1841,You feel a faint tingling transmitted through the ,,,,P1,routine,routine:MIRROR-MIRROR,1,49,8,yes,
+T32eedd1d,There is a rumble from deep within the earth and the room shakes.,,,,P1,routine,routine:MIRROR-MIRROR,1,65,13,no,
+Taf68b847,The mirror is broken into many pieces.,,,,P1,routine,routine:MIRROR-MIRROR,1,38,7,no,mirror → 镜子
+Ta680619c,There is an ugly person staring back at you.,,,,P1,routine,routine:MIRROR-MIRROR,1,44,9,no,
+T5ee10cc6,The mirror is many times your size. Give up.,,,,P1,routine,routine:MIRROR-MIRROR,1,44,9,no,mirror → 镜子
+T90e3ad83,Haven't you done enough damage already?,,,,P1,routine,routine:MIRROR-MIRROR,1,39,6,no,
+T19c10383,"You have broken the mirror. I hope you have a seven years' supply of
+good luck handy.",,,,P1,routine,routine:MIRROR-MIRROR,1,85,17,no,mirror → 镜子
+Tbc63956e,"This is a large room with a prominent doorway leading to a down
+staircase. Above you is a large dome. Up around the edge of the
+dome (20 feet up) is a wooden railing. In the center of the room
+sits a white marble pedestal.",,,,P1,routine,routine:TORCH-ROOM-FCN,1,222,45,no,down → 下
+Td0748b83,"A piece of rope descends from the railing above, ending some
+five feet above your head.",,,,P1,routine,routine:TORCH-ROOM-FCN,1,87,16,no,
+Ted4fda36,"You are at the periphery of a large dome, which forms the ceiling
+of another room below. Protecting you from a precipitous drop is a
+wooden railing which circles the dome.",,,,P1,routine,routine:DOME-ROOM-FCN,1,171,31,no,drop → 放下
+T04917c4a,"Hanging down from the railing is a rope which ends about ten feet
+from the floor below.",,,,P1,routine,routine:DOME-ROOM-FCN,1,87,17,no,down → 下
+T092e4a39,"As you enter the dome you feel a strong pull as if from a wind
+drawing you over the railing and down.",,,,P1,routine,routine:DOME-ROOM-FCN,1,101,22,no,pull → 拉; down → 下
+T0247ab89,I'm afraid that the leap you attempted has done you in.,,,,P1,routine,routine:DOME-ROOM-FCN,1,55,11,no,
+T41383832,"You are outside a large gateway, on which is inscribed
+
+
+  Abandon every hope
+all ye who enter here!
+
+
+The gate is open; through it you can see a desolation, with a pile of
+mangled bodies in one corner. Thousands of voices, lamenting some
+hideous fate, can be heard.",,,,P1,routine,routine:LLD-ROOM,1,260,48,no,open → 打开
+T7346bbdf,"The way through the gate is barred by evil spirits, who jeer at your
+attempts to pass.",,,,P1,routine,routine:LLD-ROOM,1,86,17,no,
+T51d807f0,You must perform the ceremony.,,,,P1,routine,routine:LLD-ROOM,1,30,5,no,
+T573275db,You aren't equipped for an exorcism.,,,,P1,routine,routine:LLD-ROOM,1,36,6,no,
+T6892a44e,"The bell suddenly becomes red hot and falls to the ground. The
+wraiths, as if paralyzed, stop their jeering and slowly turn to face
+you. On their ashen faces, the expression of a long-forgotten terror
+takes shape.",,,,P1,routine,routine:LLD-ROOM,1,213,37,no,
+T1a851e96,"In your confusion, the candles drop to the ground (and they are out).",,,,P1,routine,routine:LLD-ROOM,1,69,13,no,drop → 放下; out → 出去
+T361255e6,"Each word of the prayer reverberates through the hall in a deafening
+confusion. As the last word fades, a voice, loud and commanding,
+speaks: ""Begone, fiends!"" A heart-stopping scream fills the cavern,
+and the spirits, sensing a greater power, flee through the walls.",,,,P1,routine,routine:LLD-ROOM,1,267,43,no,prayer → 祈祷文
+T5157611e,"The flames flicker wildly and appear to dance. The earth beneath
+your feet trembles, and your legs nearly buckle beneath you.
+The spirits cower at your unearthly power.",,,,P1,routine,routine:LLD-ROOM,1,168,28,no,
+Tdb8fb2be,"The tension of this ceremony is broken, and the wraiths, amused but
+shaken at your clumsy attempt, resume their hideous jeering.",,,,P1,routine,routine:I-XB,1,128,21,no,
+T6c659f9c,The bell appears to have cooled down.,,,,P1,routine,routine:I-XBH,1,37,7,no,down → 下
+T3f8d176a,"You are standing on the top of the Flood Control Dam #3, which was
+quite a tourist attraction in times far distant. There are paths to
+the north, south, and west, and a scramble down.",,,,P1,routine,routine:DAM-ROOM-FCN,1,183,35,no,Flood Control Dam #3 → 防洪坝三号; north → 北; south → 南; west → 西; down → 下; Dam → 大坝
+Tcd88dc91,"The water level behind the dam is low: The sluice gates have been
+opened. Water rushes through the dam and downstream.",,,,P1,routine,routine:DAM-ROOM-FCN,1,118,21,no,water → 水; Dam → 大坝
+T3ff92b14,"The sluice gates are open, and water rushes through the dam. The
+water level behind the dam is still high.",,,,P1,routine,routine:DAM-ROOM-FCN,1,106,20,no,water → 水; open → 打开; Dam → 大坝
+Td3898121,"The sluice gates are closed. The water level in the reservoir is
+quite low, but the level is rising quickly.",,,,P1,routine,routine:DAM-ROOM-FCN,1,108,20,no,Reservoir → 水库; water → 水
+T6d70864a,"The sluice gates on the dam are closed. Behind the dam, there can be
+seen a wide reservoir. Water is pouring over the top of the now
+abandoned dam.",,,,P1,routine,routine:DAM-ROOM-FCN,1,147,29,no,Reservoir → 水库; water → 水; Dam → 大坝
+Tb72eadd6,"There is a control panel here, on which a large metal bolt is mounted.
+Directly above the bolt is a small green plastic bubble",,,,P1,routine,routine:DAM-ROOM-FCN,1,126,24,no,
+T674b00c1," which is
+glowing serenely",,,,P1,routine,routine:DAM-ROOM-FCN,1,25,4,yes,
+T7c193b77,The sluice gates close and water starts to collect behind the dam.,,,,P1,routine,routine:BOLT-F,1,66,12,no,water → 水; close → 关闭; Dam → 大坝
+T45db3cb9,The sluice gates open and water pours through the dam.,,,,P1,routine,routine:BOLT-F,1,54,10,no,water → 水; open → 打开; Dam → 大坝
+T7f32f9be,The bolt won't turn with your best effort.,,,,P1,routine,routine:BOLT-F,1,42,8,no,
+T6d7e36e2,The bolt won't turn using the ,,,,P1,routine,routine:BOLT-F,1,29,6,yes,
+T0e267592,"Hmm. It appears the tube contained glue, not oil. Turning the bolt
+won't get any easier....",,,,P1,routine,routine:BOLT-F,1,91,16,no,
+Te2419978,It is an integral part of the control panel.,,,,P1,routine,routine:INTEGRAL-PART,1,44,9,no,
+T43de0e70,"The boat lifts gently out of the mud and is now floating on
+the reservoir.",,,,P1,routine,routine:I-RFILL,1,74,15,no,Reservoir → 水库; boat → 船; out → 出去
+Tc20c964b,"You are lifted up by the rising river! You try to swim, but the
+currents are too strong. You come closer, closer to the awesome
+structure of Flood Control Dam #3. The dam beckons to you.
+The roar of the water nearly deafens you, but you remain conscious
+as you tumble over the dam toward your certain doom among the rocks
+at its base.",,,,P1,routine,routine:I-RFILL,1,334,64,no,Flood Control Dam #3 → 防洪坝三号; water → 水; swim → 游泳; Dam → 大坝
+T1b879ce7,"A sound, like that of flowing water, starts to come from below.",,,,P1,routine,routine:I-RFILL,1,63,12,no,water → 水
+T243ede4b,"All of a sudden, an alarmingly loud roaring sound fills the room.
+Filled with fear, you scramble away.",,,,P1,routine,routine:I-RFILL,1,102,18,no,
+Tc9205416,"You notice that the water level has risen to the point that it
+is impossible to cross.",,,,P1,routine,routine:I-RFILL,1,86,17,no,water → 水
+Teb677865,"The water level has dropped to the point at which the boat can no
+longer stay afloat. It sinks into the mud.",,,,P1,routine,routine:I-REMPTY,1,108,22,no,water → 水; boat → 船
+T7fed38c0,The roar of rushing water is quieter now.,,,,P1,routine,routine:I-REMPTY,1,41,8,no,water → 水
+T7ce18e22,"The water level is now quite low here and you could easily cross over
+to the other side.",,,,P1,routine,routine:I-REMPTY,1,88,18,no,water → 水
+T32f4e87f,They're greek to you.,,,,P1,routine,routine:BUTTON-F,1,21,4,no,
+T929cd104,"There is a rumbling sound and a stream of water appears to burst
+from the east wall of the room (apparently, a leak has occurred in a
+pipe).",,,,P1,routine,routine:BUTTON-F,1,140,28,no,water → 水; east → 东
+Tde4a56fb,The blue button appears to be jammed.,,,,P1,routine,routine:BUTTON-F,1,37,7,no,button → 按钮
+Tc90cb551,The lights within the room ,,,,P1,routine,routine:BUTTON-F,1,26,5,yes,
+Tf89dab5c,shut off.,,,,P1,routine,routine:BUTTON-F,1,9,2,yes,
+Ta27a0ea0,come on.,,,,P1,routine,routine:BUTTON-F,1,8,2,yes,
+Td4043761,Click.,,,,P1,routine,routine:BUTTON-F,2,6,1,no,
+T6e697225,The chests are all empty.,,,,P1,routine,routine:TOOL-CHEST-FCN,1,25,5,no,
+T3fed309b,"The chests are so rusty and corroded that they crumble when you
+touch them.",,,,P1,routine,routine:TOOL-CHEST-FCN,1,75,14,no,
+T131611a9,The chests are already open.,,,,P1,routine,routine:TOOL-CHEST-FCN,1,28,5,no,open → 打开
+T39c442f7,The water level here is now ,,,,P1,routine,routine:I-MAINT-ROOM,1,27,6,yes,water → 水
+T1c4e1d04,The room is full of water and cannot be entered.,,,,P1,routine,routine:I-MAINT-ROOM,1,48,10,no,water → 水
+Te5f2b748,I'm afraid you have done drowned yourself.,,,,P1,routine,routine:I-MAINT-ROOM,1,42,7,no,
+Tdd0d85ce,"The rising water carries the boat over the dam, down the river, and over
+the falls. Tsk, tsk.",,,,P1,routine,routine:I-MAINT-ROOM,1,93,18,no,water → 水; boat → 船; down → 下; Dam → 大坝
+Teec08b8e,"By some miracle of Zorkian technology, you have managed to stop the
+leak in the dam.",,,,P1,routine,routine:FIX-MAINT-LEAK,1,84,16,no,Dam → 大坝
+Td71b49c5,The all-purpose gunk isn't a lubricant.,,,,P1,routine,routine:PUTTY-FCN,1,39,6,no,
+T2c77a56b,The tube refuses to accept anything.,,,,P1,routine,routine:TUBE-FUNCTION,1,36,6,no,

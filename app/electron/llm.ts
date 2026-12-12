@@ -1,0 +1,613 @@
+import fs from 'node:fs';
+import type { AppConfig } from './config';
+
+export interface GlossaryEntry {
+  zh: string;
+  en: string;
+  type: string;
+  note: string;
+}
+
+export interface CommandContext {
+  room: string;
+  score: number;
+  turns: number;
+  recent: Array<{ zh: string; en: string; result?: string }>;
+}
+
+export interface CommandResult {
+  command: string | null;
+  confidence: number;
+  clarify: string | null;
+  source: 'llm' | 'rules';
+  warning?: string;
+}
+
+const INPUT_TYPES = new Set(['noun', 'verb', 'adjective', 'preposition', 'direction', 'buzz', 'meta']);
+const OBJECT_TYPES = new Set(['item', 'creature', 'proper', 'room']);
+const SPECIAL_WORDS = new Set([
+  'all',
+  'it',
+  'again',
+  'yes',
+  'no',
+  'north',
+  'south',
+  'east',
+  'west',
+  'northeast',
+  'northwest',
+  'southeast',
+  'southwest',
+  'up',
+  'down',
+  'in',
+  'out',
+  'look',
+  'inventory',
+  'score',
+  'save',
+  'restore',
+  'wait',
+  'quit',
+  'jump',
+  'listen',
+  'swim',
+  'pray',
+  'hello',
+  'help',
+]);
+
+const META_RULES: Array<[RegExp, string]> = [
+  [/物品栏|背包|清单/, 'inventory'],
+  [/得分|分数|成绩/, 'score'],
+  [/存档|保存游戏|保存进度/, 'save'],
+  [/读档|恢复游戏|载入存档|加载存档/, 'restore'],
+  [/重复|再来一次|再来一遍|再来/, 'again'],
+  [/等待|等一会|等一下/, 'wait'],
+  [/退出|离开游戏|结束游戏/, 'quit'],
+  [/点灯|开灯|点亮/, 'turn on lamp'],
+  [/灭灯|关灯|熄灭/, 'turn off lamp'],
+  [/^(是|是的|对|好)$/, 'yes'],
+  [/^(不|否|不要)$/, 'no'],
+  [/^(看|看看|环顾|观察)$/, 'look'],
+  [/^(跳|跳起)$/, 'jump'],
+  [/^(听|听听)$/, 'listen'],
+  [/^(游泳|游)$/, 'swim'],
+  [/^(祈祷|祷告)$/, 'pray'],
+];
+
+const VERB_PATTERNS: Array<[RegExp, string]> = [
+  [/用(.+?)(?:去)?(?:砍|攻击|杀|打)(.+)/, 'attack-with'],
+  [/用(.+?)(?:开|打开|解锁)(.+)/, 'unlock-with'],
+  [/把(.+?)(?:拿|取|捡)(?:起来|起|走)?/, 'take'],
+  [/把(.+?)(?:放|扔|丢)(?:下|掉)?$/, 'drop'],
+  [/把(.+?)(?:放|塞|扔)(?:进|到|入)(.+)/, 'put-in'],
+  [/给(.+?)(?:给)?(.+)/, 'give'],
+  [/(?:打开|开启|开)(.+)/, 'open'],
+  [/(?:关闭|关上|关)(.+)/, 'close'],
+  [/(?:查看|检查|观察|看看|看一下|看)(.+)/, 'examine'],
+  [/(?:拿|取|捡|拿起)(.+)/, 'take'],
+  [/(?:放下|扔下|丢下|扔掉)(.+)/, 'drop'],
+  [/(?:阅读|读)(.+)/, 'read'],
+  [/(?:攻击|砍|杀|打)(.+)/, 'attack'],
+  [/(?:推)(.+)/, 'push'],
+  [/(?:拉)(.+)/, 'pull'],
+  [/(?:爬|攀爬)(.+)/, 'climb'],
+  [/(?:吃)(.+)/, 'eat'],
+  [/(?:喝)(.+)/, 'drink'],
+  [/(?:穿|戴)(.+)/, 'wear'],
+  [/(?:脱)(.+)/, 'take-off'],
+  [/(?:扔|投掷)(.+)/, 'throw'],
+  [/(?:触摸|摸)(.+)/, 'touch'],
+  [/(?:闻|嗅)(.+)/, 'smell'],
+  [/(?:数)(.+)/, 'count'],
+];
+
+const VERB_EN: Record<string, string> = {
+  'attack-with': 'attack',
+  'unlock-with': 'unlock',
+  take: 'take',
+  drop: 'drop',
+  'put-in': 'put',
+  give: 'give',
+  open: 'open',
+  close: 'close',
+  examine: 'examine',
+  read: 'read',
+  attack: 'attack',
+  push: 'push',
+  pull: 'pull',
+  climb: 'climb',
+  eat: 'eat',
+  drink: 'drink',
+  wear: 'wear',
+  'take-off': 'take off',
+  throw: 'throw',
+  touch: 'touch',
+  smell: 'smell',
+  count: 'count',
+};
+
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (quoted) {
+      if (char === '"') {
+        if (text[index + 1] === '"') {
+          field += '"';
+          index += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field += char;
+      }
+      continue;
+    }
+    if (char === '"') {
+      quoted = true;
+    } else if (char === ',') {
+      row.push(field);
+      field = '';
+    } else if (char === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else if (char !== '\r') {
+      field += char;
+    }
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+export function loadGlossary(file: string): GlossaryEntry[] {
+  if (!fs.existsSync(file)) return [];
+  const rows = parseCsv(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  if (rows.length < 2) return [];
+  const header = rows[0].map((value) => value.trim());
+  const index = (name: string) => header.indexOf(name);
+  const result: GlossaryEntry[] = [];
+  for (const row of rows.slice(1)) {
+    const zh = (row[index('zh')] || '').trim();
+    const en = (row[index('en')] || '').trim();
+    if (!zh || !en) continue;
+    result.push({
+      zh,
+      en,
+      type: (row[index('type')] || '').trim(),
+      note: (row[index('note')] || '').trim(),
+    });
+  }
+  result.sort((a, b) => b.zh.length - a.zh.length);
+  return result;
+}
+
+export function loadVocabulary(file: string): Set<string> {
+  const words = new Set<string>();
+  if (!fs.existsSync(file)) return words;
+  const rows = parseCsv(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  if (rows.length < 2) return words;
+  const header = rows[0].map((value) => value.trim());
+  const wordIndex = header.indexOf('word');
+  const typeIndex = header.indexOf('type');
+  for (const row of rows.slice(1)) {
+    const word = (row[wordIndex] || '').trim().toLowerCase();
+    const type = (row[typeIndex] || '').trim();
+    if (word && INPUT_TYPES.has(type)) words.add(word);
+  }
+  return words;
+}
+
+interface Match extends GlossaryEntry {
+  start: number;
+  end: number;
+}
+
+function findMatches(text: string, glossary: GlossaryEntry[]): Match[] {
+  const candidates: Match[] = [];
+  for (const entry of glossary) {
+    let index = text.indexOf(entry.zh);
+    while (index >= 0) {
+      candidates.push({ ...entry, start: index, end: index + entry.zh.length });
+      index = text.indexOf(entry.zh, index + 1);
+    }
+  }
+  candidates.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start));
+  const selected: Match[] = [];
+  let lastEnd = -1;
+  for (const candidate of candidates) {
+    if (candidate.start >= lastEnd) {
+      selected.push(candidate);
+      lastEnd = candidate.end;
+    }
+  }
+  return selected;
+}
+
+function firstObject(text: string, glossary: GlossaryEntry[]): string | null {
+  const matches = findMatches(text, glossary);
+  const object = matches.find((match) => OBJECT_TYPES.has(match.type));
+  return object ? object.en : null;
+}
+
+function directionFor(text: string, glossary: GlossaryEntry[]): string | null {
+  const candidates = [text.trim()];
+  const cleaned = text
+    .replace(/^(?:请|帮我|我要|我想|往|向|朝)+/, '')
+    .replace(/(?:一下|走|去|方向|边|面|方)+$/, '')
+    .trim();
+  if (cleaned && cleaned !== text.trim()) candidates.push(cleaned);
+  for (const candidate of candidates) {
+    const match = glossary.find(
+      (entry) => entry.type === 'direction' && entry.zh === candidate
+    );
+    if (match) return match.en;
+  }
+  return null;
+}
+
+function normalizeCommand(command: string): string {
+  return command
+    .toLowerCase()
+    .replace(/[.,!?;:]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function validateCommand(command: string, vocabulary: Set<string>): boolean {
+  if (!/^[a-z0-9#-]+(?: [a-z0-9#-]+){0,5}$/.test(command)) return false;
+  return command
+    .split(' ')
+    .filter(Boolean)
+    .every((word) => vocabulary.has(word) || SPECIAL_WORDS.has(word));
+}
+
+export function ruleBasedMap(
+  utterance: string,
+  glossary: GlossaryEntry[],
+  vocabulary: Set<string>
+): CommandResult {
+  const text = utterance
+    .trim()
+    .replace(/[，。！？、；：""''（）]/g, ' ')
+    .replace(/\s+/g, ' ');
+  if (!text) {
+    return {
+      command: null,
+      confidence: 0,
+      clarify: '请说一个动作，比如“看看邮箱”或“往北走”。',
+      source: 'rules',
+    };
+  }
+
+  if (/^[a-z0-9 #-]+$/i.test(text)) {
+    const command = normalizeCommand(text);
+    return {
+      command,
+      confidence: validateCommand(command, vocabulary) ? 0.9 : 0.5,
+      clarify: null,
+      source: 'rules',
+    };
+  }
+
+  for (const [pattern, command] of META_RULES) {
+    if (pattern.test(text)) {
+      return { command, confidence: 0.95, clarify: null, source: 'rules' };
+    }
+  }
+
+  const directDirection = directionFor(text, glossary);
+  if (directDirection && !findMatches(text, glossary).some((match) => match.type === 'verb')) {
+    return { command: directDirection, confidence: 0.95, clarify: null, source: 'rules' };
+  }
+
+  for (const [pattern, kind] of VERB_PATTERNS) {
+    const match = text.match(pattern);
+    if (!match) continue;
+    const verb = VERB_EN[kind];
+    if (!verb) continue;
+    if (kind === 'attack-with') {
+      const weapon = firstObject(match[1], glossary);
+      const target = firstObject(match[2], glossary);
+      if (weapon && target) {
+        return {
+          command: `${verb} ${target} with ${weapon}`,
+          confidence: 0.9,
+          clarify: null,
+          source: 'rules',
+        };
+      }
+    } else if (kind === 'unlock-with') {
+      const key = firstObject(match[1], glossary);
+      const target = firstObject(match[2], glossary);
+      if (key && target) {
+        return {
+          command: `unlock ${target} with ${key}`,
+          confidence: 0.9,
+          clarify: null,
+          source: 'rules',
+        };
+      }
+    } else if (kind === 'put-in') {
+      const object = firstObject(match[1], glossary);
+      const container = firstObject(match[2], glossary);
+      if (object && container) {
+        return {
+          command: `put ${object} in ${container}`,
+          confidence: 0.85,
+          clarify: null,
+          source: 'rules',
+        };
+      }
+    } else if (kind === 'give') {
+      const first = firstObject(match[1], glossary);
+      const second = firstObject(match[2], glossary);
+      if (first && second) {
+        return {
+          command: `give ${second} to ${first}`,
+          confidence: 0.8,
+          clarify: null,
+          source: 'rules',
+        };
+      }
+    } else {
+      const object = firstObject(match[1], glossary);
+      if (object) {
+        return {
+          command: `${verb} ${object}`,
+          confidence: 0.9,
+          clarify: null,
+          source: 'rules',
+        };
+      }
+    }
+  }
+
+  const matches = findMatches(text, glossary);
+  const verbMatch = matches.find((match) => match.type === 'verb');
+  const objectMatch = matches.find((match) => OBJECT_TYPES.has(match.type));
+  if (verbMatch) {
+    const verb = verbMatch.en.toLowerCase();
+    if (['look', 'examine'].includes(verb) && !objectMatch) {
+      return { command: 'look', confidence: 0.9, clarify: null, source: 'rules' };
+    }
+    if (objectMatch) {
+      return {
+        command: `${verb} ${objectMatch.en}`,
+        confidence: 0.85,
+        clarify: null,
+        source: 'rules',
+      };
+    }
+    if (['wait', 'again', 'jump', 'listen', 'swim', 'pray'].includes(verb)) {
+      return { command: verb, confidence: 0.85, clarify: null, source: 'rules' };
+    }
+  }
+
+  if (directDirection) {
+    return { command: directDirection, confidence: 0.8, clarify: null, source: 'rules' };
+  }
+
+  return {
+    command: null,
+    confidence: 0,
+    clarify: '我没理解这句话。可以换一种说法，或直接输入英文命令。',
+    source: 'rules',
+  };
+}
+
+async function chat(
+  config: AppConfig,
+  messages: Array<{ role: string; content: string }>,
+  maxTokens: number
+) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), config.llm.timeoutMs);
+  try {
+    const base = config.llm.baseUrl.replace(/\/$/, '');
+    const url = base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(config.llm.apiKey ? { Authorization: `Bearer ${config.llm.apiKey}` } : {}),
+      },
+      body: JSON.stringify({
+        model: config.llm.model,
+        messages,
+        temperature: config.llm.temperature,
+        max_tokens: maxTokens,
+        stream: false,
+      }),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error(`本地模型返回 HTTP ${response.status}`);
+    }
+    const data = (await response.json()) as any;
+    return String(data?.choices?.[0]?.message?.content ?? '');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function extractJson(text: string): any {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const raw = fenced ? fenced[1] : text;
+  const start = raw.indexOf('{');
+  const end = raw.lastIndexOf('}');
+  if (start < 0 || end < start) throw new Error('模型没有返回 JSON');
+  return JSON.parse(raw.slice(start, end + 1));
+}
+
+async function llmMap(
+  utterance: string,
+  context: CommandContext,
+  config: AppConfig,
+  glossary: GlossaryEntry[],
+  vocabulary: Set<string>
+): Promise<CommandResult> {
+  const verbs = [...vocabulary].filter((word) => word.length > 1).slice(0, 1200).join(' ');
+  const terms = glossary
+    .filter((entry) => entry.type !== 'verb')
+    .slice(0, 160)
+    .map((entry) => `${entry.zh}=${entry.en}`)
+    .join('; ');
+  const recent = context.recent
+    .slice(-3)
+    .map((item) => `玩家:${item.zh} -> 命令:${item.en}`)
+    .join('\n');
+
+  const system = `你是 Zork I（1983 Infocom 文字冒险）的中文命令前端。
+把玩家的中文意图转换成游戏解析器能接受的英文命令。只输出 JSON，不要解释：
+{"command":"take lantern","confidence":0.9,"clarify":null}
+如果意图不明确，输出：
+{"command":null,"confidence":0.3,"clarify":"用中文问一个简短的问题"}
+规则：
+- command 只能是小写英文，最多 6 个词。
+- 只能使用下面词汇表中出现的英文词；专有名词和物品名用术语表里的英文。
+- 方向用 north/south/east/west/northeast/northwest/southeast/southwest/up/down/in/out。
+- 元命令用 look/inventory/score/save/restore/again/wait/quit/yes/no。
+- 玩家说“它/那个”时，结合最近对话解析成明确名词；不确定就 clarify。
+- 不要编造游戏里没有的物品或出口。`;
+
+  const user = `可用词汇：
+${verbs}
+
+参考术语：
+${terms}
+
+当前状态：
+房间：${context.room || '未知'}
+分数：${context.score}
+步数：${context.turns}
+
+最近对话：
+${recent || '（无）'}
+
+玩家输入：${utterance}`;
+
+  const content = await chat(
+    config,
+    [
+      { role: 'system', content: system },
+      { role: 'user', content: user },
+    ],
+    320
+  );
+  const parsed = extractJson(content);
+  const command = parsed.command ? normalizeCommand(String(parsed.command)) : null;
+  const confidence = Number(parsed.confidence ?? 0.5);
+  const clarify = parsed.clarify ? String(parsed.clarify) : null;
+  if (command && !validateCommand(command, vocabulary)) {
+    return {
+      command: null,
+      confidence: Math.min(confidence, 0.4),
+      clarify: clarify || '我不确定这个词在游戏里怎么表达，可以换一种说法吗？',
+      source: 'llm',
+      warning: `模型命令未通过词表校验: ${command}`,
+    };
+  }
+  return { command, confidence, clarify, source: 'llm' };
+}
+
+let llmCooldownUntil = 0;
+
+export async function mapCommand(
+  utterance: string,
+  context: CommandContext,
+  config: AppConfig,
+  glossary: GlossaryEntry[],
+  vocabulary: Set<string>
+): Promise<CommandResult> {
+  const rule = ruleBasedMap(utterance, glossary, vocabulary);
+  if (!config.llm.enabled) return rule;
+  if (rule.command && rule.confidence >= 0.85) return rule;
+  if (Date.now() < llmCooldownUntil) {
+    return { ...rule, warning: '本地模型未连接，已使用规则映射。' };
+  }
+  try {
+    const llm = await llmMap(utterance, context, config, glossary, vocabulary);
+    if (llm.command) {
+      llmCooldownUntil = 0;
+      return llm;
+    }
+    if (rule.command) return rule;
+    return llm;
+  } catch (error) {
+    console.warn('LLM mapping failed:', (error as Error).message);
+    llmCooldownUntil = Date.now() + 15000;
+    return {
+      ...rule,
+      warning: '本地模型未连接，已使用规则映射。',
+    };
+  }
+}
+
+export async function testLlm(config: AppConfig): Promise<{ ok: boolean; message: string }> {
+  try {
+    const content = await chat(
+      config,
+      [{ role: 'user', content: '请只回复：OK' }],
+      16
+    );
+    llmCooldownUntil = 0;
+    return { ok: true, message: content.trim().slice(0, 200) || '(空响应)' };
+  } catch (error) {
+    return { ok: false, message: (error as Error).message };
+  }
+}
+
+const translationCache = new Map<string, string>();
+
+export async function llmTranslate(
+  text: string,
+  config: AppConfig,
+  glossary: GlossaryEntry[]
+): Promise<string | null> {
+  if (!config.llm.enabled) return null;
+  if (Date.now() < llmCooldownUntil) return null;
+  const cached = translationCache.get(text);
+  if (cached) return cached;
+  const terms = glossary
+    .filter((entry) => entry.type !== 'verb')
+    .slice(0, 120)
+    .map((entry) => `${entry.en}=${entry.zh}`)
+    .join('; ');
+  try {
+    const content = await chat(
+      config,
+      [
+        {
+          role: 'system',
+          content:
+            '你是《Zork I》的资深游戏本地化译者。把英文翻译成简体中文：第二人称、现在时、简洁、冷幽默；不添加解释；保留换行和数字；只输出译文。',
+        },
+        {
+          role: 'user',
+          content: `参考术语：${terms}\n\n英文：${text}\n\n中文：`,
+        },
+      ],
+      512
+    );
+    const result = content.trim();
+    if (result) {
+      translationCache.set(text, result);
+      llmCooldownUntil = 0;
+    }
+    return result || null;
+  } catch (error) {
+    llmCooldownUntil = Date.now() + 15000;
+    throw error;
+  }
+}

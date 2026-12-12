@@ -1,0 +1,284 @@
+﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
+T2bebbc88,West of House,,,,P0,room,room:WEST-OF-HOUSE,1,13,3,no,West of House → 白房子西侧; west → 西
+Tc9dcdba6,The door is boarded and you can't remove the boards.,,,,P0,room,room:WEST-OF-HOUSE,1,52,10,no,door → 门
+T009e4780,"You are standing in front of a massive barrow of stone. In the east face
+is a huge stone door which is open. You cannot see into the dark of the tomb.",,,,P0,room,room:STONE-BARROW,1,150,32,no,door → 门; open → 打开; east → 东
+T7bfdeb2b,Stone Barrow,,,,P0,room,room:STONE-BARROW,1,12,2,no,
+T32f78290,"You are facing the north side of a white house. There is no door here,
+and all the windows are boarded up. To the north a narrow path winds through
+the trees.",,,,P0,room,room:NORTH-OF-HOUSE,1,158,32,no,White House → 白房子; north → 北; door → 门
+Tbe6bbb6d,North of House,,,,P0,room,room:NORTH-OF-HOUSE,1,14,3,no,North of House → 白房子北侧; north → 北
+Te601ac0d,The windows are all boarded.,,,,P0,room,room:NORTH-OF-HOUSE; room:SOUTH-OF-HOUSE,2,28,5,no,
+Ta1a58032,"You are facing the south side of a white house. There is no door here,
+and all the windows are boarded.",,,,P0,room,room:SOUTH-OF-HOUSE,1,103,21,no,White House → 白房子; south → 南; door → 门
+Tde25116b,South of House,,,,P0,room,room:SOUTH-OF-HOUSE,1,14,3,no,South of House → 白房子南侧; south → 南
+Taf63b933,Behind House,,,,P0,room,room:EAST-OF-HOUSE,1,12,2,no,
+T6cf09c46,"This is a forest, with trees in all directions. To the east,
+there appears to be sunlight.",,,,P0,room,room:FOREST-1,1,90,17,no,Forest → 森林; east → 东
+Tf41c4e4d,Forest,,,,P0,room,room:FOREST-1; room:FOREST-2; room:MOUNTAINS; room:FOREST-3,4,6,1,no,Forest → 森林
+Te4fb6131,There is no tree here suitable for climbing.,,,,P0,room,room:FOREST-1; room:FOREST-2; room:FOREST-3; room:CLEARING,4,44,8,no,
+T509e4741,You would need a machete to go further west.,,,,P0,room,room:FOREST-1,1,44,9,no,west → 西
+Te99ff42b,"This is a dimly lit forest, with large trees all around.",,,,P0,room,room:FOREST-2; room:FOREST-3,2,56,11,no,Forest → 森林
+Te2e8aa3c,The forest becomes impenetrable to the north.,,,,P0,room,room:FOREST-2; room:GRATING-CLEARING,2,45,7,no,Forest → 森林; north → 北
+Te8351f2f,"The forest thins out, revealing impassable mountains.",,,,P0,room,room:MOUNTAINS,1,53,7,no,Forest → 森林; out → 出去
+T54becc8c,The mountains are impassable.,,,,P0,room,room:MOUNTAINS,2,29,4,no,
+T2390b1c6,The rank undergrowth prevents eastward movement.,,,,P0,room,room:FOREST-3,1,48,6,no,
+Tdf428161,Storm-tossed trees block your way.,,,,P0,room,room:FOREST-3; room:CANYON-VIEW,2,34,5,no,
+Te1bde0b8,"This is a path winding through a dimly lit forest. The path heads
+north-south here. One particularly large tree with some low branches
+stands at the edge of the path.",,,,P0,room,room:PATH,1,166,30,no,Forest → 森林; north → 北; south → 南
+T448bcc1d,Forest Path,,,,P0,room,room:PATH,1,11,2,no,Forest → 森林
+Te21713ea,Up a Tree,,,,P0,room,room:UP-A-TREE,1,9,3,no,
+T45c95294,You cannot climb any higher.,,,,P0,room,room:UP-A-TREE,1,28,5,no,climb → 爬
+T28ddcb0c,Clearing,,,,P0,room,room:GRATING-CLEARING; room:CLEARING,2,8,1,no,Clearing → 林间空地
+Tad8d354e,"You are in a small clearing in a well marked forest path that
+extends to the east and west.",,,,P0,room,room:CLEARING,1,91,19,no,Clearing → 林间空地; Forest → 森林; east → 东; west → 西
+T018618c0,Kitchen,,,,P0,room,room:KITCHEN,1,7,1,no,Kitchen → 厨房
+T0685bd32,Only Santa Claus climbs down chimneys.,,,,P0,room,room:KITCHEN,1,38,6,no,down → 下
+T3a00828b,This is the attic. The only exit is a stairway leading down.,,,,P0,room,room:ATTIC,1,60,12,no,Attic → 阁楼; down → 下
+Tfbec5750,Attic,,,,P0,room,room:ATTIC,1,5,1,no,Attic → 阁楼
+Tc7b60f3e,Living Room,,,,P0,room,room:LIVING-ROOM,1,11,2,no,Living Room → 客厅
+T990dd40c,The door is nailed shut.,,,,P0,room,room:LIVING-ROOM,1,24,5,no,door → 门
+T72591c3b,NAILS,,,,P0,room,room:LIVING-ROOM,1,5,1,no,
+T0b1b2dcf,NAIL,,,,P0,room,room:LIVING-ROOM,1,4,1,no,
+T0a0fef20,Cellar,,,,P0,room,room:CELLAR,1,6,1,no,Cellar → 地窖
+T67db573e,"You try to ascend the ramp, but it is impossible, and you slide back down.",,,,P0,room,room:CELLAR,1,74,15,no,down → 下
+T82b39004,"This is a small room with passages to the east and south and a
+forbidding hole leading west. Bloodstains and deep scratches
+(perhaps made by an axe) mar the walls.",,,,P0,room,room:TROLL-ROOM,1,163,30,no,south → 南; east → 东; west → 西
+Td61fb1f3,The Troll Room,,,,P0,room,room:TROLL-ROOM,1,14,3,no,Troll → 巨魔
+T716ba2e9,The troll fends you off with a menacing gesture.,,,,P0,room,room:TROLL-ROOM,2,48,9,no,Troll → 巨魔
+T1b0d8ede,"You are on the east edge of a chasm, the bottom of which cannot be
+seen. A narrow passage goes north, and the path you are on continues
+to the east.",,,,P0,room,room:EAST-OF-CHASM,1,148,31,no,north → 北; east → 东
+T8763ca76,East of Chasm,,,,P0,room,room:EAST-OF-CHASM,1,13,3,no,east → 东
+Tcc776b13,The chasm probably leads straight to the infernal regions.,,,,P0,room,room:EAST-OF-CHASM,1,58,9,no,
+Tf532dd2b,CHASM,,,,P0,room,room:EAST-OF-CHASM; room:RESERVOIR-SOUTH; room:CHASM-ROOM,3,5,1,no,
+Tf3bbd956,"This is an art gallery. Most of the paintings have been stolen by
+vandals with exceptional taste. The vandals left through either the
+north or west exits.",,,,P0,room,room:GALLERY,1,154,27,no,Gallery → 画廊; north → 北; west → 西
+T9c30a348,Gallery,,,,P0,room,room:GALLERY,1,7,1,no,Gallery → 画廊
+T8239b255,"This appears to have been an artist's studio. The walls and floors are
+splattered with paints of 69 different colors. Strangely enough, nothing
+of value is hanging here. At the south end of the room is an open door
+(also covered with paint). A dark and narrow chimney leads up from a
+fireplace; although you might be able to get up it, it seems unlikely
+you could get back down.",,,,P0,room,room:STUDIO,1,378,70,no,Studio → 画室; south → 南; door → 门; open → 打开; down → 下
+T5b23bd71,Studio,,,,P0,room,room:STUDIO,1,6,1,no,Studio → 画室
+T20e89da3,DOOR,,,,P0,room,room:STUDIO,1,4,1,no,door → 门
+Ted9d4036,PAINT,,,,P0,room,room:STUDIO,1,5,1,no,
+Ta205f36e,"This is part of a maze of twisty little passages, all alike.",,,,P0,room,room:MAZE-1; room:MAZE-2; room:MAZE-3; room:MAZE-4; room:MAZE-6; room:MAZE-7,14,60,12,no,
+T2202907d,Maze,,,,P0,room,room:MAZE-1; room:MAZE-2; room:MAZE-3; room:MAZE-4; room:MAZE-5; room:MAZE-6,15,4,1,no,
+T5783fbb7,Dead End,,,,P0,room,room:DEAD-END-1; room:DEAD-END-2; room:DEAD-END-3; room:DEAD-END-4; room:DEAD-END-5,5,8,2,no,
+Tbaab4504,You have come to a dead end in the maze.,,,,P0,room,room:DEAD-END-1; room:DEAD-END-2; room:DEAD-END-3; room:DEAD-END-4,4,40,10,no,
+Taa952df4,"This is part of a maze of twisty little passages, all alike.
+A skeleton, probably the remains of a luckless adventurer, lies here.",,,,P0,room,room:MAZE-5,1,130,23,no,
+Tf3d28d88,Grating Room,,,,P0,room,room:GRATING-ROOM,1,12,2,no,
+T63cd0e0b,The grating is closed.,,,,P0,room,room:GRATING-ROOM; routine:GRATE-FUNCTION,2,22,4,no,
+T86e27b38,Cyclops Room,,,,P0,room,room:CYCLOPS-ROOM,1,12,2,no,Cyclops → 独眼巨人
+T8302b484,The east wall is solid rock.,,,,P0,room,room:CYCLOPS-ROOM,1,28,6,no,east → 东
+Tc5fe41c7,The cyclops doesn't look like he'll let you past.,,,,P0,room,room:CYCLOPS-ROOM,1,49,9,no,Cyclops → 独眼巨人
+T93f977b4,"This is a long passage. To the west is one entrance. On the
+east there is an old wooden door, with a large opening in it (about
+cyclops sized).",,,,P0,room,room:STRANGE-PASSAGE,1,143,29,no,Cyclops → 独眼巨人; door → 门; east → 东; west → 西
+T2ae1acbf,Strange Passage,,,,P0,room,room:STRANGE-PASSAGE,1,15,2,no,
+T9b8f12b7,"This is a large room, whose east wall is solid granite. A number
+of discarded bags, which crumble at your touch, are scattered about
+on the floor. There is an exit down a staircase.",,,,P0,room,room:TREASURE-ROOM,1,181,34,no,east → 东; down → 下
+T5c7244d0,Treasure Room,,,,P0,room,room:TREASURE-ROOM,1,13,2,no,Treasure Room → 宝藏室
+T1e651e9a,Reservoir South,,,,P0,room,room:RESERVOIR-SOUTH,1,15,2,no,Reservoir → 水库; south → 南
+Tbdfb2cfb,You would drown.,,,,P0,room,room:RESERVOIR-SOUTH; room:RESERVOIR-NORTH,2,16,3,no,
+T927fdb85,LAKE,,,,P0,room,room:RESERVOIR-SOUTH; room:RESERVOIR-NORTH,2,4,1,no,
+Tf19a9f3c,Reservoir,,,,P0,room,room:RESERVOIR,1,9,1,no,Reservoir → 水库
+T8fb65968,The dam blocks your way.,,,,P0,room,room:RESERVOIR,1,24,5,no,Dam → 大坝
+T8b75f9ea,STREAM,,,,P0,room,room:RESERVOIR; room:STREAM-VIEW; room:IN-STREAM,3,6,1,no,
+T1bb03871,Reservoir North,,,,P0,room,room:RESERVOIR-NORTH,1,15,2,no,Reservoir → 水库; north → 北
+T239a1b3d,"You are standing on a path beside a gently flowing stream. The path
+follows the stream, which flows from west to east.",,,,P0,room,room:STREAM-VIEW,1,118,22,no,east → 东; west → 西
+T7cccdfe5,Stream View,,,,P0,room,room:STREAM-VIEW,1,11,2,no,
+T5c8e6090,The stream emerges from a spot too small for you to enter.,,,,P0,room,room:STREAM-VIEW,1,58,12,no,
+T7ffdd173,"You are on the gently flowing stream. The upstream route is too narrow
+to navigate, and the downstream route is invisible due to twisting
+walls. There is a narrow beach to land on.",,,,P0,room,room:IN-STREAM,1,180,33,no,
+Tdf063869,Stream,,,,P0,room,room:IN-STREAM,1,6,1,no,
+Td90ddb7d,The channel is too narrow.,,,,P0,room,room:IN-STREAM,2,26,5,no,
+Taba82356,Mirror Room,,,,P0,room,room:MIRROR-ROOM-1; room:MIRROR-ROOM-2,2,11,2,no,Mirror Room → 镜室; mirror → 镜子
+T4c5b617d,"This is a tiny cave with entrances west and north, and a staircase
+leading down.",,,,P0,room,room:SMALL-CAVE,1,80,15,no,north → 北; west → 西; down → 下
+T8eeb80e2,Cave,,,,P0,room,room:SMALL-CAVE; room:TINY-CAVE,2,4,1,no,
+T37aced13,"This is a tiny cave with entrances west and north, and a dark,
+forbidding staircase leading down.",,,,P0,room,room:TINY-CAVE,1,97,17,no,north → 北; west → 西; down → 下
+T5b3e1ec4,"This is a cold and damp corridor where a long east-west passageway
+turns into a southward path.",,,,P0,room,room:COLD-PASSAGE,1,95,17,no,east → 东; west → 西
+T50b1e6d4,Cold Passage,,,,P0,room,room:COLD-PASSAGE,1,12,2,no,
+Tfd06faab,"This is a long and narrow corridor where a long north-south passageway
+briefly narrows even further.",,,,P0,room,room:NARROW-PASSAGE,1,100,16,no,north → 北; south → 南
+T5e0d1627,Narrow Passage,,,,P0,room,room:NARROW-PASSAGE,1,14,2,no,
+Tfa826055,"This is a winding passage. It seems that there are only exits
+on the east and north.",,,,P0,room,room:WINDING-PASSAGE; room:TWISTING-PASSAGE,2,84,17,no,north → 北; east → 东
+T8ea67caa,Winding Passage,,,,P0,room,room:WINDING-PASSAGE,1,15,2,no,
+Td420faf7,Twisting Passage,,,,P0,room,room:TWISTING-PASSAGE,1,16,2,no,
+T61905c81,"This is an ancient room, long under water. There is an exit to
+the south and a staircase leading up.",,,,P0,room,room:ATLANTIS-ROOM,1,100,20,no,water → 水; south → 南
+Tf7ed41b2,Atlantis Room,,,,P0,room,room:ATLANTIS-ROOM,1,13,2,no,
+Tdeb238cc,"This is a narrow east-west passageway. There is a narrow stairway
+leading down at the north end of the room.",,,,P0,room,room:EW-PASSAGE,1,108,20,no,north → 北; east → 东; west → 西; down → 下
+Te900bf82,East-West Passage,,,,P0,room,room:EW-PASSAGE,1,17,2,no,east → 东; west → 西
+T30db2140,"This is a circular stone room with passages in all directions. Several
+of them have unfortunately been blocked by cave-ins.",,,,P0,room,room:ROUND-ROOM,1,123,20,no,
+T940eeab9,Round Room,,,,P0,room,room:ROUND-ROOM,1,10,2,no,Round Room → 圆形大厅
+T5719bce5,Deep Canyon,,,,P0,room,room:DEEP-CANYON,1,11,2,no,Canyon → 峡谷
+Td0a0df1e,"This cave has exits to the west and east, and narrows to a crack toward
+the south. The earth is particularly damp here.",,,,P0,room,room:DAMP-CAVE,1,119,23,no,south → 南; east → 东; west → 西
+Tf8083689,Damp Cave,,,,P0,room,room:DAMP-CAVE,1,9,2,no,
+Tcaf3d1cc,It is too narrow for most insects.,,,,P0,room,room:DAMP-CAVE,1,34,7,no,
+T8113d78c,Loud Room,,,,P0,room,room:LOUD-ROOM,1,9,2,no,
+T9d3efabf,"This is a high north-south passage, which forks to the northeast.",,,,P0,room,room:NS-PASSAGE,1,65,11,no,northeast → 东北; north → 北; south → 南
+Tdfab7981,North-South Passage,,,,P0,room,room:NS-PASSAGE,1,19,2,no,north → 北; south → 南
+T2953a3cf,"A chasm runs southwest to northeast and the path follows it. You are
+on the south side of the chasm, where a crack opens into a passage.",,,,P0,room,room:CHASM-ROOM,1,136,27,no,northeast → 东北; southwest → 西南; south → 南
+T99ab864a,Chasm,,,,P0,room,room:CHASM-ROOM,1,5,1,no,
+T4b58d872,Are you out of your mind?,,,,P0,room,room:CHASM-ROOM,1,25,6,no,out → 出去
+T3e53c320,Entrance to Hades,,,,P0,room,room:ENTRANCE-TO-HADES,1,17,3,no,
+T5e5c21f2,Some invisible force prevents you from passing through the gate.,,,,P0,room,room:ENTRANCE-TO-HADES,2,64,10,no,
+T95d2057b,GATE,,,,P0,room,room:ENTRANCE-TO-HADES,1,4,1,no,
+Tfab60cdf,GATES,,,,P0,room,room:ENTRANCE-TO-HADES,1,5,1,no,
+Tfa600f35,"You have entered the Land of the Living Dead. Thousands of lost souls
+can be heard weeping and moaning. In the corner are stacked the remains
+of dozens of previous adventurers less fortunate than yourself.
+A passage exits to the north.",,,,P0,room,room:LAND-OF-LIVING-DEAD,1,235,41,no,north → 北
+T6f084882,Land of the Dead,,,,P0,room,room:LAND-OF-LIVING-DEAD,1,16,4,no,
+T3086a91b,You have entered a low cave with passages leading northwest and east.,,,,P0,room,room:ENGRAVINGS-CAVE,1,69,12,no,northwest → 西北; east → 东
+T3a4b1070,Engravings Cave,,,,P0,room,room:ENGRAVINGS-CAVE,1,15,2,no,engravings → 壁画
+Tbb964917,"This is a room which looks like an Egyptian tomb. There is an
+ascending staircase to the west.",,,,P0,room,room:EGYPT-ROOM,1,94,18,no,west → 西
+T3e16b32c,Egyptian Room,,,,P0,room,room:EGYPT-ROOM,1,13,2,no,Egyptian Room → 埃及室
+T50014a3c,Dome Room,,,,P0,room,room:DOME-ROOM,1,9,2,no,Dome Room → 圆顶室
+T4ff2497c,You cannot go down without fracturing many bones.,,,,P0,room,room:DOME-ROOM,1,49,8,no,down → 下
+Tdb6bae2e,DOME,,,,P0,room,room:DOME-ROOM; room:TORCH-ROOM,2,4,1,no,
+Tf7dc55c1,Torch Room,,,,P0,room,room:TORCH-ROOM,1,10,2,no,
+Tbbb859b8,You cannot reach the rope.,,,,P0,room,room:TORCH-ROOM,1,26,5,no,
+Tf16797d7,"This is the north end of a large temple. On the east wall is an
+ancient inscription, probably a prayer in a long-forgotten language.
+Below the prayer is a staircase leading down. The west wall is solid
+granite. The exit to the north end of the room is through huge
+marble pillars.",,,,P0,room,room:NORTH-TEMPLE,1,280,52,no,Temple → 神庙; prayer → 祈祷文; north → 北; east → 东; west → 西; down → 下
+T5e83789b,Temple,,,,P0,room,room:NORTH-TEMPLE,1,6,1,no,Temple → 神庙
+Tf853cedc,"This is the south end of a large temple. In front of you is what
+appears to be an altar. In one corner is a small hole in the floor
+which leads into darkness. You probably could not get back up it.",,,,P0,room,room:SOUTH-TEMPLE,1,197,42,no,Temple → 神庙; Altar → 祭坛; south → 南
+T6d77294d,Altar,,,,P0,room,room:SOUTH-TEMPLE,1,5,1,no,Altar → 祭坛
+Tdf9ada21,You haven't a prayer of getting the coffin down there.,,,,P0,room,room:SOUTH-TEMPLE,1,54,10,no,prayer → 祈祷文; down → 下
+T9c69f0c5,Dam,,,,P0,room,room:DAM-ROOM,1,3,1,no,Dam → 大坝
+Tbefebfbd,"This room appears to have been the waiting room for groups touring
+the dam. There are open doorways here to the north and east marked
+""Private"", and there is a path leading south over the top of the dam.",,,,P0,room,room:DAM-LOBBY,1,203,39,no,north → 北; south → 南; open → 打开; east → 东; Dam → 大坝
+T42c34ab7,Dam Lobby,,,,P0,room,room:DAM-LOBBY,1,9,2,no,Dam → 大坝
+T212d23c2,"This is what appears to have been the maintenance room for Flood
+Control Dam #3. Apparently, this room has been ransacked recently, for
+most of the valuable equipment is gone. On the wall in front of you is a
+group of buttons colored blue, yellow, brown, and red. There are doorways to
+the west and south.",,,,P0,room,room:MAINTENANCE-ROOM,1,305,56,no,Maintenance Room → 维护室; south → 南; west → 西; Dam → 大坝
+Ta1c0fe22,Maintenance Room,,,,P0,room,room:MAINTENANCE-ROOM,1,16,2,no,Maintenance Room → 维护室
+T6583f1d2,"You are at the base of Flood Control Dam #3, which looms above you
+and to the north. The river Frigid is flowing by here. Along the
+river are the White Cliffs which seem to form giant walls stretching
+from north to south along the shores of the river as it winds its
+way downstream.",,,,P0,room,room:DAM-BASE,1,282,55,no,Flood Control Dam #3 → 防洪坝三号; north → 北; south → 南; Dam → 大坝
+Te1e20450,Dam Base,,,,P0,room,room:DAM-BASE,1,8,2,no,Dam → 大坝
+T7a42de53,"You are on the Frigid River in the vicinity of the Dam. The river
+flows quietly here. There is a landing on the west shore.",,,,P0,room,room:RIVER-1,1,123,25,no,Frigid River → 寒河; shore → 河岸; west → 西; Dam → 大坝
+T7258a5df,Frigid River,,,,P0,room,room:RIVER-1; room:RIVER-2; room:RIVER-3; room:RIVER-4; room:RIVER-5,5,12,2,no,Frigid River → 寒河
+T4cd10795,You cannot go upstream due to strong currents.,,,,P0,room,room:RIVER-1; room:RIVER-2; room:RIVER-3; room:RIVER-4; room:RIVER-5,5,46,8,no,
+T2a01eeb2,The White Cliffs prevent your landing here.,,,,P0,room,room:RIVER-1; room:RIVER-2,2,43,7,no,
+T7448276e,"The river turns a corner here making it impossible to see the
+Dam. The White Cliffs loom on the east bank and large rocks prevent
+landing on the west.",,,,P0,room,room:RIVER-2,1,150,29,no,east → 东; west → 西; Dam → 大坝
+T28238b90,There is no safe landing spot here.,,,,P0,room,room:RIVER-2,1,35,7,no,
+T248b9079,Just in time you steer away from the rocks.,,,,P0,room,room:RIVER-2,1,43,9,no,
+T2e0e566a,"The river descends here into a valley. There is a narrow beach on the
+west shore below the cliffs. In the distance a faint rumbling can be
+heard.",,,,P0,room,room:RIVER-3,1,145,28,no,shore → 河岸; west → 西
+Tbfe11ce6,"You are on a narrow strip of beach which runs along the base of the
+White Cliffs. There is a narrow path heading south along the Cliffs
+and a tight passage leading west into the cliffs themselves.",,,,P0,room,room:WHITE-CLIFFS-NORTH,1,196,37,no,south → 南; west → 西
+T23772749,White Cliffs Beach,,,,P0,room,room:WHITE-CLIFFS-NORTH; room:WHITE-CLIFFS-SOUTH,2,18,3,no,
+T7696f434,The path is too narrow.,,,,P0,room,room:WHITE-CLIFFS-NORTH; room:WHITE-CLIFFS-SOUTH,3,23,5,no,
+T830f3023,"You are on a rocky, narrow strip of beach beside the Cliffs. A
+narrow path leads north along the shore.",,,,P0,room,room:WHITE-CLIFFS-SOUTH,1,103,20,no,shore → 河岸; north → 北
+T68c01445,"The river is running faster here and the sound ahead appears to be
+that of rushing water. On the east shore is a sandy beach. A small
+area of beach can also be seen below the cliffs on the west shore.",,,,P0,room,room:RIVER-4,1,200,41,no,water → 水; shore → 河岸; east → 东; west → 西
+Tf4315300,You can land either to the east or the west.,,,,P0,room,room:RIVER-4,1,44,10,no,east → 东; west → 西
+T9a9877e7,"The sound of rushing water is nearly unbearable here. On the east
+shore is a large landing area.",,,,P0,room,room:RIVER-5,1,96,18,no,water → 水; shore → 河岸; east → 东
+T8113a0d4,"You are on the east shore of the river. The water here seems somewhat
+treacherous. A path travels from north to south here, the south end
+quickly turning around a sharp corner.",,,,P0,room,room:SHORE,1,176,32,no,water → 水; shore → 河岸; north → 北; south → 南; east → 东
+T0b7eaa70,Shore,,,,P0,room,room:SHORE,1,5,1,no,shore → 河岸
+Tb3f7d7d8,"You are on a large sandy beach on the east shore of the river, which is
+flowing quickly by. A path runs beside the river to the south here, and
+a passage is partially buried in sand to the northeast.",,,,P0,room,room:SANDY-BEACH,1,199,40,no,northeast → 东北; shore → 河岸; south → 南; east → 东
+Tac737e6d,Sandy Beach,,,,P0,room,room:SANDY-BEACH,1,11,2,no,
+Taa8c8d3b,This is a sand-filled cave whose exit is to the southwest.,,,,P0,room,room:SANDY-CAVE,1,58,11,no,southwest → 西南
+Tf8cccefb,Sandy Cave,,,,P0,room,room:SANDY-CAVE,1,10,2,no,
+T785fd892,Aragain Falls,,,,P0,room,room:ARAGAIN-FALLS,1,13,2,no,
+T07a97f74,It's a long way...,,,,P0,room,room:ARAGAIN-FALLS,1,18,4,no,
+T1edef362,"You are on top of a rainbow (I bet you never thought you would walk
+on a rainbow), with a magnificent view of the Falls. The rainbow
+travels east-west here.",,,,P0,room,room:ON-RAINBOW,1,156,30,no,rainbow → 彩虹; east → 东; west → 西
+Ta4adea10,On the Rainbow,,,,P0,room,room:ON-RAINBOW,1,14,3,no,rainbow → 彩虹
+T22673575,"You are on a small, rocky beach on the continuation of the Frigid
+River past the Falls. The beach is narrow due to the presence of the
+White Cliffs. The river canyon opens here and sunlight shines in
+from above. A rainbow crosses over the falls to the east and a narrow
+path continues to the southwest.",,,,P0,room,room:END-OF-RAINBOW,1,302,57,no,southwest → 西南; rainbow → 彩虹; Canyon → 峡谷; east → 东
+Tf9de7f8e,End of Rainbow,,,,P0,room,room:END-OF-RAINBOW,1,14,3,no,rainbow → 彩虹
+T5ec8098f,"You are beneath the walls of the river canyon which may be climbable
+here. The lesser part of the runoff of Aragain Falls flows by below.
+To the north is a narrow path.",,,,P0,room,room:CANYON-BOTTOM,1,168,33,no,Canyon → 峡谷; north → 北
+T64c930e2,Canyon Bottom,,,,P0,room,room:CANYON-BOTTOM,1,13,2,no,Canyon → 峡谷
+T58d88613,"You are on a ledge about halfway up the wall of the river canyon.
+You can see from here that the main flow from Aragain Falls twists
+along a passage which it is impossible for you to enter. Below you is the
+canyon bottom. Above you is more cliff, which appears
+climbable.",,,,P0,room,room:CLIFF-MIDDLE,1,271,52,no,Canyon → 峡谷
+Tf22f76bd,Rocky Ledge,,,,P0,room,room:CLIFF-MIDDLE,1,11,2,no,
+T6b866c37,"You are at the top of the Great Canyon on its west wall. From here
+there is a marvelous view of the canyon and parts of the Frigid River
+upstream. Across the canyon, the walls of the White Cliffs join the
+mighty ramparts of the Flathead Mountains to the east. Following the
+Canyon upstream to the north, Aragain Falls may be seen, complete with
+rainbow. The mighty Frigid River flows out from a great dark cavern. To
+the west and south can be seen an immense forest, stretching for miles
+around. A path leads northwest. It is possible to climb down into
+the canyon from here.",,,,P0,room,room:CANYON-VIEW,1,575,106,no,Great Canyon → 大峡谷; Frigid River → 寒河; northwest → 西北; rainbow → 彩虹; Forest → 森林; Canyon → 峡谷; climb → 爬; north → 北
+T2a50beb4,Canyon View,,,,P0,room,room:CANYON-VIEW,1,11,2,no,Canyon → 峡谷
+Tb765ac27,"You are standing at the entrance of what might have been a coal mine.
+The shaft enters the west wall, and there is another exit on the south
+end of the room.",,,,P0,room,room:MINE-ENTRANCE,1,157,32,no,Coal Mine → 煤矿; south → 南; west → 西
+T85ab1100,Mine Entrance,,,,P0,room,room:MINE-ENTRANCE,1,13,2,no,
+T5243a97d,"You are in a small room. Strange squeaky sounds may be heard coming
+from the passage at the north end. You may also escape to the east.",,,,P0,room,room:SQUEEKY-ROOM,1,135,27,no,north → 北; east → 东
+T5d6969af,Squeaky Room,,,,P0,room,room:SQUEEKY-ROOM,1,12,2,no,
+T4140ed32,Bat Room,,,,P0,room,room:BAT-ROOM,1,8,2,no,
+T7ddf5051,"This is a large room, in the middle of which is a small shaft
+descending through the floor into darkness below. To the west and
+the north are exits from this room. Constructed over the top of the
+shaft is a metal framework to which a heavy iron chain is attached.",,,,P0,room,room:SHAFT-ROOM,1,263,51,no,north → 北; west → 西
+Td408b9f1,Shaft Room,,,,P0,room,room:SHAFT-ROOM,1,10,2,no,
+Tb9fa9c11,You wouldn't fit and would die if you could.,,,,P0,room,room:SHAFT-ROOM,1,44,9,no,
+T9278f85f,CHAIN,,,,P0,room,room:SHAFT-ROOM; room:LOWER-SHAFT,2,5,1,no,
+Ta6bb3741,"This is a small nondescript room. However, from the direction
+of a small descending staircase a foul odor can be detected. To the
+south is a narrow tunnel.",,,,P0,room,room:SMELLY-ROOM,1,155,28,no,south → 南
+T2cf3d2fb,Smelly Room,,,,P0,room,room:SMELLY-ROOM,1,11,2,no,
+T1bdc3fae,ODOR,,,,P0,room,room:SMELLY-ROOM; room:GAS-ROOM,2,4,1,no,
+Tad4d9881,GAS,,,,P0,room,room:SMELLY-ROOM; room:GAS-ROOM,2,3,1,no,
+T7a1b0eae,"This is a small room which smells strongly of coal gas. There is a
+short climb up some stairs and a narrow tunnel leading east.",,,,P0,room,room:GAS-ROOM,1,127,25,no,climb → 爬; east → 东
+Tabfe79c1,Gas Room,,,,P0,room,room:GAS-ROOM,1,8,2,no,
+T74f4ca1a,"This is a very small room. In the corner is a rickety wooden
+ladder, leading downward. It might be safe to descend. There is
+also a staircase leading upward.",,,,P0,room,room:LADDER-TOP,1,157,29,no,
+T6f4207b8,Ladder Top,,,,P0,room,room:LADDER-TOP,1,10,2,no,

@@ -1,0 +1,214 @@
+﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
+T94224cae,You'll have to say which way...,,,,P1,routine,routine:RAINBOW-FCN,1,31,6,no,say → 说
+T00d3c5eb,Can you walk on water vapor?,,,,P1,routine,routine:RAINBOW-FCN,1,28,6,no,water → 水
+T33624783,The Frigid River flows under the rainbow.,,,,P1,routine,routine:RAINBOW-FCN,1,41,7,no,Frigid River → 寒河; rainbow → 彩虹
+Tb68e08ba,No chance. Some moron punctured it.,,,,P1,routine,routine:DBOAT-FUNCTION,1,35,6,no,
+Tcdff27c3,Well done. The boat is repaired.,,,,P1,routine,routine:FIX-BOAT,1,32,6,no,boat → 船
+Te1f07e7c,"You splash around for a while, fighting the current, then you drown.",,,,P1,routine,routine:RIVER-FUNCTION,1,68,12,no,
+T5973c214,You should get in the boat then launch it.,,,,P1,routine,routine:RIVER-FUNCTION,1,42,9,no,boat → 船
+T513e3347," floats for a moment, then sinks.",,,,P1,routine,routine:RIVER-FUNCTION,1,32,6,yes,
+Tc1251bf8, splashes into the water and is gone forever.,,,,P1,routine,routine:RIVER-FUNCTION,1,44,8,yes,water → 水
+T2d413ffd,"A look before leaping reveals that the river is wide and dangerous,
+with swift currents and large, half-hidden rocks. You decide to forgo your
+swim.",,,,P1,routine,routine:RIVER-FUNCTION,1,148,25,no,swim → 游泳
+Tc60812ab,The flow of the river carries you downstream.,,,,P1,routine,routine:I-RIVER,1,45,8,no,
+Te865f04f,"Unfortunately, the magic boat doesn't provide protection from
+the rocks and boulders one meets at the bottom of waterfalls.
+Including this one.",,,,P1,routine,routine:I-RIVER,1,143,22,no,boat → 船
+Tf0c88f40,Read the label for the boat's instructions.,,,,P1,routine,routine:RBOAT-FUNCTION,1,43,7,no,boat → 船; read → 读
+T7fa41ccf,You are on the ,,,,P1,routine,routine:RBOAT-FUNCTION,1,14,4,yes,
+T5f4fb936,reservoir,,,,P1,routine,routine:RBOAT-FUNCTION,1,9,1,yes,Reservoir → 水库
+Tc82e3d72,stream,,,,P1,routine,routine:RBOAT-FUNCTION,1,6,1,yes,
+T1615e644,", or have you forgotten?",,,,P1,routine,routine:RBOAT-FUNCTION,1,24,5,no,
+T3be2e961,You can't launch it here.,,,,P1,routine,routine:RBOAT-FUNCTION,1,25,5,no,
+T4300404b,It seems that the ,,,,P1,routine,routine:RBOAT-FUNCTION,1,17,4,yes,
+T8d2d0dde," didn't agree with the boat, as evidenced
+by the loud hissing noise issuing therefrom. With a pathetic sputter, the
+boat deflates, leaving you without.",,,,P1,routine,routine:RBOAT-FUNCTION,1,150,24,yes,boat → 船
+Td752b5b9,"Another pathetic sputter, this time from you, heralds your drowning.",,,,P1,routine,routine:RBOAT-FUNCTION,1,68,10,no,
+T026b96e3,"In other words, fighting the fierce currents of the Frigid River. You
+manage to hold your own for a bit, but then you are carried over a
+waterfall and into some nasty rocks. Ouch!",,,,P1,routine,routine:RBOAT-FUNCTION,1,179,34,no,Frigid River → 寒河; waterfall → 瀑布
+T92b5846f,You're not in the boat!,,,,P1,routine,routine:RBOAT-FUNCTION,1,23,5,no,boat → 船
+T17d976c8,"Oops! Something sharp seems to have slipped and punctured the boat.
+The boat deflates to the sounds of hissing, sputtering, and cursing.",,,,P1,routine,routine:RBOAT-FUNCTION,1,136,22,no,boat → 船
+T714acd60,Inflating it further would probably burst it.,,,,P1,routine,routine:RBOAT-FUNCTION,1,45,7,no,
+T6b69c6f3,You can't deflate the boat while you're in it.,,,,P1,routine,routine:RBOAT-FUNCTION,1,46,9,no,boat → 船
+T86a9d867,The boat must be on the ground to be deflated.,,,,P1,routine,routine:RBOAT-FUNCTION,1,46,10,no,boat → 船
+T0db135a3,The boat deflates.,,,,P1,routine,routine:RBOAT-FUNCTION,1,18,3,no,boat → 船
+T2eccaaf0,The boat must be on the ground to be inflated.,,,,P1,routine,routine:IBOAT-FUNCTION,1,46,10,no,boat → 船
+T0ba43913,The boat inflates and appears seaworthy.,,,,P1,routine,routine:IBOAT-FUNCTION,1,40,6,no,boat → 船
+T34fb3667,A tan label is lying inside the boat.,,,,P1,routine,routine:IBOAT-FUNCTION,1,37,8,no,boat → 船
+Tdc083de6,You don't have enough lung power to inflate it.,,,,P1,routine,routine:IBOAT-FUNCTION,1,47,9,no,
+T3f1462ed,? Surely you jest!,,,,P1,routine,routine:IBOAT-FUNCTION,1,18,4,no,
+T78f6447a,You notice something funny about the feel of the buoy.,,,,P1,routine,routine:RIVR4-ROOM,1,54,10,no,
+T0a266b18,"The hole collapses, smothering you.",,,,P1,routine,routine:SAND-FUNCTION,1,35,5,no,
+Te19ee89b,You can see a scarab here in the sand.,,,,P1,routine,routine:SAND-FUNCTION,1,38,9,no,
+Tfebd6084,"You are about 10 feet above the ground nestled among some large
+branches. The nearest branch above you is above your reach.",,,,P1,routine,routine:TREE-ROOM,1,123,22,no,
+Te98dbebb,On the ground below you can see:  ,,,,P1,routine,routine:TREE-ROOM,1,32,7,no,
+T793aeb4c,"The nest falls to the ground, and the egg spills out of it, seriously
+damaged.",,,,P1,routine,routine:TREE-ROOM,1,78,15,no,egg → 蛋; out → 出去
+T62ba7551,"The egg falls to the ground and springs open, seriously damaged.",,,,P1,routine,routine:TREE-ROOM,1,64,11,no,open → 打开; egg → 蛋
+T102500ab, falls to the ground.,,,,P1,routine,routine:TREE-ROOM,1,20,4,yes,
+T37ed2a4c,That was just a bit too far down.,,,,P1,routine,routine:TREE-ROOM,1,33,8,no,down → 下
+T10b35d68,The egg is already open.,,,,P1,routine,routine:EGG-OBJECT,1,24,5,no,open → 打开; egg → 蛋
+Tc9efdb97,You have neither the tools nor the expertise.,,,,P1,routine,routine:EGG-OBJECT,1,45,8,no,
+Ta9c4ddd5,I doubt you could do that without damaging it.,,,,P1,routine,routine:EGG-OBJECT,1,46,9,no,
+T83294121,"The egg is now open, but the clumsiness of your attempt has seriously
+compromised its esthetic appeal.",,,,P1,routine,routine:EGG-OBJECT,1,102,17,no,open → 打开; egg → 蛋
+Te0ae587f,Not to say that using the ,,,,P1,routine,routine:EGG-OBJECT,1,25,6,yes,say → 说
+T385dc4b6, isn't original too...,,,,P1,routine,routine:EGG-OBJECT,1,21,3,yes,
+Td2d9fbd6,The concept of using a ,,,,P1,routine,routine:EGG-OBJECT,1,22,5,yes,
+Ta199ffc7, is certainly original.,,,,P1,routine,routine:EGG-OBJECT,1,22,3,yes,
+T137bc721,"There is a noticeable crunch from beneath you, and inspection reveals
+that the egg is lying open, badly damaged.",,,,P1,routine,routine:EGG-OBJECT,1,112,19,no,open → 打开; egg → 蛋
+T87674d8c,"Your rather indelicate handling of the egg has caused it some damage,
+although you have succeeded in opening it.",,,,P1,routine,routine:EGG-OBJECT,1,112,19,no,egg → 蛋
+T2e834da7,"The canary chirps, slightly off-key, an aria from a forgotten opera.
+From out of the greenery flies a lovely songbird. It perches on a
+limb just over your head and opens its beak to sing. As it does so
+a beautiful brass bauble drops from its mouth, bounces off the top of
+your head, and lands glimmering in the grass. As the canary winds
+down, the songbird flies away.",,,,P1,routine,routine:CANARY-OBJECT,1,368,69,no,canary → 金丝雀; down → 下; key → 钥匙; out → 出去
+Tba5dab39,"The canary chirps blithely, if somewhat tinnily, for a short time.",,,,P1,routine,routine:CANARY-OBJECT,1,66,11,no,canary → 金丝雀
+T3eea254e,There is an unpleasant grinding noise from inside the canary.,,,,P1,routine,routine:CANARY-OBJECT,1,61,10,no,canary → 金丝雀
+T5bc57601,You hear in the distance the chirping of a song bird.,,,,P1,routine,routine:I-FOREST-ROOM,1,53,11,no,
+T1bfc9b51,The cliff is too steep for climbing.,,,,P1,routine,routine:WCLIF-OBJECT,1,36,7,no,
+Td4a0ebe9,That would be very unwise. Perhaps even fatal.,,,,P1,routine,routine:CLIFF-OBJECT,1,46,8,no,
+T9c60f5a9, tumbles into the river and is seen no more.,,,,P1,routine,routine:CLIFF-OBJECT,1,43,9,yes,
+T1ec8abc9,You can't tie the rope to that.,,,,P1,routine,routine:ROPE-FUNCTION,1,31,7,no,
+Tef9b7711,The rope is already tied to it.,,,,P1,routine,routine:ROPE-FUNCTION,1,31,7,no,
+T8e82dd7b,The rope drops over the side and comes within ten feet of the floor.,,,,P1,routine,routine:ROPE-FUNCTION,1,68,14,no,
+T3ff63750,Your attempt to tie up the ,,,,P1,routine,routine:ROPE-FUNCTION,1,26,6,yes,
+T1603c543, awakens him.,,,,P1,routine,routine:ROPE-FUNCTION,1,12,2,yes,
+T304d5a9f, struggles and you cannot tie him up.,,,,P1,routine,routine:ROPE-FUNCTION,1,36,7,yes,
+T8fe69484,Why would you tie up a ,,,,P1,routine,routine:ROPE-FUNCTION,1,22,6,yes,
+Ta7fbba51,The rope is now untied.,,,,P1,routine,routine:ROPE-FUNCTION,1,23,5,no,
+T0f2db4f8,It is not tied to anything.,,,,P1,routine,routine:ROPE-FUNCTION,1,27,6,no,
+Tf2d8aaab,The rope drops gently to the floor below.,,,,P1,routine,routine:ROPE-FUNCTION,1,41,8,no,
+T1bd8a278,The rope is tied to the railing.,,,,P1,routine,routine:ROPE-FUNCTION,1,32,7,no,
+T57648c1b,It's not attached to that!,,,,P1,routine,routine:UNTIE-FROM,1,26,5,no,
+T50539b95,You tumble down the slide....,,,,P1,routine,routine:SLIDE-FUNCTION,1,29,5,no,down → 下
+Te19d1f7b, falls into the slide and is gone.,,,,P1,routine,routine:SLIDER,1,33,7,yes,
+Tfcd08ded,It smells of hot peppers.,,,,P1,routine,routine:SANDWICH-BAG-FCN,1,25,5,no,
+T7b1d98de,You cannot enter in your condition.,,,,P1,routine,routine:DEAD-FUNCTION,1,35,6,no,
+T00f073f1,All such attacks are vain in your condition.,,,,P1,routine,routine:DEAD-FUNCTION,1,44,8,no,
+T0e106af7,Even such an action is beyond your capabilities.,,,,P1,routine,routine:DEAD-FUNCTION,1,48,8,no,
+Tf767cb03,Might as well. You've got an eternity.,,,,P1,routine,routine:DEAD-FUNCTION,1,38,7,no,
+Tb90dd1ae,You need no light to guide you.,,,,P1,routine,routine:DEAD-FUNCTION,1,31,7,no,
+Tdd12ac8d,You're dead! How can you think of your score?,,,,P1,routine,routine:DEAD-FUNCTION,1,45,9,no,score → 得分
+Te785cd8b,You have no possessions.,,,,P1,routine,routine:DEAD-FUNCTION,1,24,4,no,
+Tf435396d,You are dead.,,,,P1,routine,routine:DEAD-FUNCTION,1,13,3,no,
+T7f493ece,The room looks strange and unearthly,,,,P1,routine,routine:DEAD-FUNCTION,1,36,6,no,
+T79480a79, and objects appear indistinct.,,,,P1,routine,routine:DEAD-FUNCTION,1,30,4,yes,
+Tb4750af4,"Although there is no light, the room seems dimly illuminated.",,,,P1,routine,routine:DEAD-FUNCTION,1,61,10,no,
+T204ed204,"From the distance the sound of a lone trumpet is heard. The room
+becomes very bright and you feel disembodied. In a moment, the
+brightness fades and you find yourself rising as if from a long
+sleep, deep in the woods. In the distance you can faintly hear a
+songbird and the sounds of the forest.",,,,P1,routine,routine:DEAD-FUNCTION,1,295,56,no,Forest → 森林
+T44b95f58,Your prayers are not heard.,,,,P1,routine,routine:DEAD-FUNCTION,1,27,5,no,
+T0730b3f9,You can't even do that.,,,,P1,routine,routine:DEAD-FUNCTION,1,23,5,no,
+Tf6c318d8,There's not much lake left....,,,,P1,routine,routine:LAKE-PSEUDO,1,30,5,no,
+Tba8555f5,It's too wide to cross.,,,,P1,routine,routine:LAKE-PSEUDO,1,23,5,no,
+Te3e109d9,You can't swim in this lake.,,,,P1,routine,routine:LAKE-PSEUDO,1,28,6,no,swim → 游泳
+T1a949710,You can't swim in the stream.,,,,P1,routine,routine:STREAM-PSEUDO,1,29,6,no,swim → 游泳
+T19154218,The other side is a sheer rock cliff.,,,,P1,routine,routine:STREAM-PSEUDO,1,37,8,no,
+T910151b1,"You look before leaping, and realize that you would never survive.",,,,P1,routine,routine:CHASM-PSEUDO,1,66,11,no,
+Tb57c3e9e,"It's too far to jump, and there's no bridge.",,,,P1,routine,routine:CHASM-PSEUDO,1,44,9,no,jump → 跳
+Tfa363a19, drops out of sight into the chasm.,,,,P1,routine,routine:CHASM-PSEUDO,1,34,7,yes,out → 出去
+Tb8b9f136,No.,,,,P1,routine,routine:DOME-PSEUDO,1,3,1,no,
+T2d13018b,"The gate is protected by an invisible force. It makes your
+teeth ache to touch it.",,,,P1,routine,routine:GATE-PSEUDO,1,82,16,no,
+T4b4aa531,The door won't budge.,,,,P1,routine,routine:DOOR-PSEUDO,1,21,4,no,door → 门
+T405db684,"Some paint chips away, revealing more paint.",,,,P1,routine,routine:PAINT-PSEUDO,1,44,7,no,
+Ta8f2b96f,There is too much gas to blow away.,,,,P1,routine,routine:GAS-PSEUDO,1,35,8,no,
+T8dfe7b58,It smells like coal gas in here.,,,,P1,routine,routine:GAS-PSEUDO,1,32,7,no,
+T197b605a,melee actions (object functions for villains called with these,,,,P1,routine,routine:DEAD-FUNCTION,1,62,9,yes,
+Taf81cbaa,blow results,,,,P1,routine,routine:DEAD-FUNCTION,1,12,2,yes,
+Tb4fce74a,tables of melee results,,,,P1,routine,routine:DEAD-FUNCTION,1,23,4,yes,
+Tb8059dbc,useful constants,,,,P1,routine,routine:DEAD-FUNCTION,1,16,2,yes,
+T13de8fe4,I-FIGHT moved to DEMONS,,,,P1,routine,routine:DEAD-FUNCTION,1,23,4,yes,
+T3ed0b73b,"takes a remark, defender, and good-guy's weapon",,,,P1,routine,routine:DEAD-FUNCTION,1,47,7,yes,
+T33109115,"Strength of the player is a basic value (S) adjusted by his P?STRENGTH
+property, which is normally 0",,,,P1,routine,routine:DEAD-FUNCTION,1,100,18,no,
+Td585f4af,find a weapon (if any) in possession of argument,,,,P1,routine,routine:DEAD-FUNCTION,1,48,9,yes,
+Tf01e02e9, slowly regains his feet.,,,,P1,routine,routine:VILLAIN-BLOW,1,24,4,yes,
+T91687afc,"Fortunately, you still have a ",,,,P1,routine,routine:VILLAIN-BLOW,1,29,5,yes,
+Tf4f1254c,"You are still recovering from that last blow, so your attack is
+ineffective.",,,,P1,routine,routine:HERO-BLOW,1,76,13,no,attack → 攻击
+T85f727d5,"Well, you really did it that time. Is suicide painless?",,,,P1,routine,routine:HERO-BLOW,1,55,10,no,
+T7c7e461d,Attacking the ,,,,P1,routine,routine:HERO-BLOW,1,13,2,yes,
+T75eb4211, is pointless.,,,,P1,routine,routine:HERO-BLOW,1,13,2,yes,
+T56394eec,unconscious,,,,P1,routine,routine:HERO-BLOW,1,11,1,yes,
+Tb5fea1a2,unarmed,,,,P1,routine,routine:HERO-BLOW,1,7,1,yes,
+Te4019766, cannot defend himself: He dies.,,,,P1,routine,routine:HERO-BLOW,1,31,5,yes,
+Tfb42cf9d,"It appears that that last blow was too much for you. I'm afraid you
+are dead.",,,,P1,routine,routine:WINNER-RESULT,1,77,16,no,
+T6eb27057,Almost as soon as the ,,,,P1,routine,routine:VILLAIN-RESULT,1,21,5,yes,
+T7129e109," breathes his last breath, a cloud
+of sinister black fog envelops him, and when the fog lifts, the
+carcass has disappeared.",,,,P1,routine,routine:VILLAIN-RESULT,1,122,21,yes,
+Tba596fd3,Your ,,,,P1,routine,routine:DEAD-FUNCTION,3,4,1,yes,
+Tb737ec03, misses the ,,,,P1,routine,routine:DEAD-FUNCTION,1,10,2,yes,
+T0938a923, by an inch.,,,,P1,routine,routine:DEAD-FUNCTION,1,11,3,yes,
+T8315539c,"A good slash, but it misses the ",,,,P1,routine,routine:DEAD-FUNCTION,1,31,7,yes,
+T48ccc791, by a mile.,,,,P1,routine,routine:DEAD-FUNCTION,1,10,3,yes,
+Tb44f25ee,"You charge, but the ",,,,P1,routine,routine:DEAD-FUNCTION,1,19,4,yes,
+Tecbb0447, jumps nimbly aside.,,,,P1,routine,routine:DEAD-FUNCTION,1,19,3,yes,
+T31920986,Clang! Crash! The ,,,,P1,routine,routine:DEAD-FUNCTION,1,17,3,yes,
+T955adf8a, parries.,,,,P1,routine,routine:DEAD-FUNCTION,1,8,1,yes,
+Tc39aaa79,"A quick stroke, but the ",,,,P1,routine,routine:DEAD-FUNCTION,1,23,5,yes,
+Te92a44b0, is on guard.,,,,P1,routine,routine:DEAD-FUNCTION,1,12,3,yes,
+T15bbddf6,"A good stroke, but it's too slow; the ",,,,P1,routine,routine:DEAD-FUNCTION,1,37,8,yes,
+T3f127139, dodges.,,,,P1,routine,routine:DEAD-FUNCTION,1,7,1,yes,
+Tf2c3f854," crashes down, knocking the ",,,,P1,routine,routine:DEAD-FUNCTION,1,26,4,yes,down → 下
+T8fd16818, into dreamland.,,,,P1,routine,routine:DEAD-FUNCTION,1,15,2,yes,
+T89ddf4f2, is battered into unconsciousness.,,,,P1,routine,routine:DEAD-FUNCTION,1,33,4,yes,
+Te7d65f97,"A furious exchange, and the ",,,,P1,routine,routine:DEAD-FUNCTION,1,27,5,yes,
+Tb6d28e07, is knocked out!,,,,P1,routine,routine:DEAD-FUNCTION,2,15,3,yes,out → 出去
+Teac2a1a9,The haft of your ,,,,P1,routine,routine:DEAD-FUNCTION,1,16,4,yes,
+Te3099bb8, knocks out the ,,,,P1,routine,routine:DEAD-FUNCTION,1,14,3,yes,out → 出去
+Ta3ab5d0c,It's curtains for the ,,,,P1,routine,routine:DEAD-FUNCTION,1,21,4,yes,
+T3f49b5d1, as your ,,,,P1,routine,routine:DEAD-FUNCTION,1,7,2,yes,
+T66dd7414, removes his head.,,,,P1,routine,routine:DEAD-FUNCTION,1,17,3,yes,
+Te580fc91,The fatal blow strikes the ,,,,P1,routine,routine:DEAD-FUNCTION,1,26,5,yes,
+T2df4a3fa, square in the heart: He dies.,,,,P1,routine,routine:DEAD-FUNCTION,1,29,6,yes,
+Tf2c870fa, takes a fatal blow and slumps to the floor dead.,,,,P1,routine,routine:DEAD-FUNCTION,1,48,10,yes,
+T5ac21171, is struck on the arm; blood begins to trickle down.,,,,P1,routine,routine:DEAD-FUNCTION,1,51,10,yes,down → 下
+T7e293235, pinks the ,,,,P1,routine,routine:DEAD-FUNCTION,1,9,2,yes,
+T77023916," on the wrist, but it's not serious.",,,,P1,routine,routine:DEAD-FUNCTION,1,35,7,yes,
+T80de15dc,"Your stroke lands, but it was only the flat of the blade.",,,,P1,routine,routine:DEAD-FUNCTION,1,57,12,no,
+T5668459c,"The blow lands, making a shallow gash in the ",,,,P1,routine,routine:DEAD-FUNCTION,1,44,9,yes,
+T144e2ffc,'s arm!,,,,P1,routine,routine:DEAD-FUNCTION,1,7,2,no,
+Ta7c3576c, receives a deep gash in his side.,,,,P1,routine,routine:DEAD-FUNCTION,1,33,7,yes,
+T79c5f19a,A savage blow on the thigh! The ,,,,P1,routine,routine:DEAD-FUNCTION,1,31,7,yes,
+T6c9ae58a, is stunned but can still fight!,,,,P1,routine,routine:DEAD-FUNCTION,1,31,6,yes,
+T51f13c75,"Slash! Your blow lands! That one hit an artery, it could be serious!",,,,P1,routine,routine:DEAD-FUNCTION,1,68,13,no,
+Tb6150fd0,Slash! Your stroke connects! This could be serious!,,,,P1,routine,routine:DEAD-FUNCTION,1,51,8,no,
+Ta226c398," is staggered, and drops to his knees.",,,,P1,routine,routine:DEAD-FUNCTION,1,37,7,yes,
+T87fd7540, is momentarily disoriented and can't fight back.,,,,P1,routine,routine:DEAD-FUNCTION,1,48,7,yes,
+T33cfb758,The force of your blow knocks the ,,,,P1,routine,routine:DEAD-FUNCTION,1,33,7,yes,
+Ta897bb53," back, stunned.",,,,P1,routine,routine:DEAD-FUNCTION,2,14,2,yes,
+T72d1e4f6, is confused and can't fight back.,,,,P1,routine,routine:DEAD-FUNCTION,1,33,6,yes,
+Tf2152acb,The quickness of your thrust knocks the ,,,,P1,routine,routine:DEAD-FUNCTION,1,39,7,yes,
+T1754250f,"'s weapon is knocked to the floor, leaving him unarmed.",,,,P1,routine,routine:DEAD-FUNCTION,1,55,10,no,
+T49b5db7a, is disarmed by a subtle feint past his guard.,,,,P1,routine,routine:DEAD-FUNCTION,1,45,9,yes,
+T616b8270,"The Cyclops misses, but the backwash almost knocks you over.",,,,P1,routine,routine:DEAD-FUNCTION,1,60,10,no,Cyclops → 独眼巨人
+Ta020cde2,"The Cyclops rushes you, but runs into the wall.",,,,P1,routine,routine:DEAD-FUNCTION,1,47,9,no,Cyclops → 独眼巨人
+T28775244,"The Cyclops sends you crashing to the floor, unconscious.",,,,P1,routine,routine:DEAD-FUNCTION,1,57,9,no,Cyclops → 独眼巨人
+T74121672,The Cyclops breaks your neck with a massive smash.,,,,P1,routine,routine:DEAD-FUNCTION,1,50,9,no,Cyclops → 独眼巨人
+T0225cfaf,"A quick punch, but it was only a glancing blow.",,,,P1,routine,routine:DEAD-FUNCTION,1,47,10,no,
+T7b92b977,A glancing blow from the Cyclops' fist.,,,,P1,routine,routine:DEAD-FUNCTION,1,39,7,no,Cyclops → 独眼巨人
+Tee128b5e,"The monster smashes his huge fist into your chest, breaking several
+ribs.",,,,P1,routine,routine:DEAD-FUNCTION,1,73,12,no,
+T3348b5d0,The Cyclops almost knocks the wind out of you with a quick punch.,,,,P1,routine,routine:DEAD-FUNCTION,1,65,13,no,Cyclops → 独眼巨人; out → 出去
+T07d6239e,The Cyclops lands a punch that knocks the wind out of you.,,,,P1,routine,routine:DEAD-FUNCTION,1,58,12,no,Cyclops → 独眼巨人; out → 出去
+Tbc789379,"Heedless of your weapons, the Cyclops tosses you against the rock
+wall of the room.",,,,P1,routine,routine:DEAD-FUNCTION,1,83,15,no,Cyclops → 独眼巨人
+Tf62c1909,The Cyclops grabs your ,,,,P1,routine,routine:DEAD-FUNCTION,1,22,4,yes,Cyclops → 独眼巨人
+T65de1631,", tastes it, and throws it to the
+ground in disgust.",,,,P1,routine,routine:DEAD-FUNCTION,1,52,11,no,
+T87cadb79,"The monster grabs you on the wrist, squeezes, and you drop your
+",,,,P1,routine,routine:DEAD-FUNCTION,1,63,12,no,drop → 放下

@@ -1,0 +1,100 @@
+{
+  "name": "zork1-cn-desktop",
+  "version": "0.1.0",
+  "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
+  "main": "out/main/main.js",
+  "author": "zork1-AI-cn",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "test:session": "tsx scripts/test-session.ts",
+    "dist:linux": "electron-vite build && electron-builder --linux AppImage --publish never",
+    "dist:win": "electron-vite build && electron-builder --win nsis --publish never",
+    "dist:mac": "electron-vite build && electron-builder --mac dmg --publish never",
+    "test:translation": "tsx scripts/test-translation.ts",
+    "test:restart": "tsx scripts/test-restart.ts"
+  },
+  "dependencies": {
+    "glkote-term": "^0.4.0",
+    "ifvms": "^1.1.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "puppeteer-core": "^26.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.2"
+  },
+  "build": {
+    "appId": "cn.zork1.ai",
+    "productName": "Zork I 中文版",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist/zork1-v0.1.0.z3",
+        "to": "zork1-v0.1.0.z3"
+      },
+      {
+        "from": "../translation/tm.json",
+        "to": "tm.json"
+      },
+      {
+        "from": "../docs/glossary-starter.csv",
+        "to": "glossary-starter.csv"
+      },
+      {
+        "from": "../docs/vocabulary.csv",
+        "to": "vocabulary.csv"
+      },
+      {
+        "from": "resources/FONT-LICENSE.txt",
+        "to": "FONT-LICENSE.txt"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games"
+    },
+    "icon": "resources/icon.png",
+    "artifactName": "Zork-I-CN-${version}.${ext}",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://example.invalid/zork1-cn",
+        "channel": "latest"
+      }
+    ]
+  },
+  "desktopName": "zork1-cn-desktop"
+}

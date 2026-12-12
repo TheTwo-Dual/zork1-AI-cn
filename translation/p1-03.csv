@@ -1,0 +1,273 @@
+﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
+T2358e47d,The viscous material oozes into your hand.,,,,P1,routine,routine:TUBE-FUNCTION,1,42,7,no,
+Tdb5cdf54,The tube is apparently empty.,,,,P1,routine,routine:TUBE-FUNCTION,1,29,5,no,
+T5a8e0abf,The tube is closed.,,,,P1,routine,routine:TUBE-FUNCTION,1,19,4,no,
+T20e4096a,"Sounds reasonable, but this isn't how.",,,,P1,routine,routine:DAM-FUNCTION,1,38,6,no,
+T15c3929c,"Are you the little Dutch boy, then? Sorry, this is a big dam.",,,,P1,routine,routine:DAM-FUNCTION,1,61,13,no,Dam → 大坝
+T95896037,"? Do you know how big this dam is? You could only
+stop a tiny leak with that.",,,,P1,routine,routine:DAM-FUNCTION,1,77,18,no,Dam → 大坝
+T6ce36093,"You are in a long room, to the north of which was formerly a lake.
+However, with the water level lowered, there is merely a wide stream
+running through the center of the room.",,,,P1,routine,routine:RESERVOIR-SOUTH-FCN,1,175,34,no,water → 水; north → 北
+T83e93ce8,"You are in a long room. To the north is a large lake, too deep
+to cross. You notice, however, that the water level appears to be
+dropping at a rapid rate. Before long, it might be possible to cross
+to the other side from here.",,,,P1,routine,routine:RESERVOIR-SOUTH-FCN,1,226,46,no,water → 水; north → 北
+T1a79441c,"You are in a long room, to the north of which is a wide area which
+was formerly a reservoir, but now is merely a stream. You notice,
+however, that the level of the stream is rising quickly and that
+before long it will be impossible to cross here.",,,,P1,routine,routine:RESERVOIR-SOUTH-FCN,1,246,49,no,Reservoir → 水库; north → 北
+T607d9447,"You are in a long room on the south shore of a large lake, far
+too deep and wide for crossing.",,,,P1,routine,routine:RESERVOIR-SOUTH-FCN,1,94,21,no,shore → 河岸; south → 南
+T0da27da9,"There is a path along the stream to the east or west, a steep pathway
+climbing southwest along the edge of a chasm, and a path leading into a
+canyon to the southeast.",,,,P1,routine,routine:RESERVOIR-SOUTH-FCN,1,166,33,no,southeast → 东南; southwest → 西南; Canyon → 峡谷; east → 东; west → 西
+T0863c6fb,"You notice that the water level here is rising rapidly. The currents
+are also becoming stronger. Staying here seems quite perilous!",,,,P1,routine,routine:RESERVOIR-FCN,1,131,21,no,water → 水
+T191b54a8,"You are on what used to be a large lake, but which is now a large
+mud pile. There are ""shores"" to the north and south.",,,,P1,routine,routine:RESERVOIR-FCN,1,118,26,no,north → 北; south → 南
+T8af7da2c,"You are on the lake. Beaches can be seen north and south.
+Upstream a small stream enters the lake through a narrow cleft
+in the rocks. The dam can be seen downstream.",,,,P1,routine,routine:RESERVOIR-FCN,1,166,32,no,north → 北; south → 南; Dam → 大坝
+Tc9e4a25b,"You are in a large cavernous room, the south of which was formerly
+a lake. However, with the water level lowered, there is merely
+a wide stream running through there.",,,,P1,routine,routine:RESERVOIR-NORTH-FCN,1,166,30,no,water → 水; south → 南
+Tfe5a3145,"You are in a large cavernous area. To the south is a wide lake,
+whose water level appears to be falling rapidly.",,,,P1,routine,routine:RESERVOIR-NORTH-FCN,1,112,22,no,water → 水; south → 南
+Tbee5f431,"You are in a cavernous area, to the south of which is a very wide
+stream. The level of the stream is rising rapidly, and it appears
+that before long it will be impossible to cross to the other side.",,,,P1,routine,routine:RESERVOIR-NORTH-FCN,1,198,40,no,south → 南
+T2f85604f,"You are in a large cavernous room, north of a large lake.",,,,P1,routine,routine:RESERVOIR-NORTH-FCN,1,57,12,no,north → 北
+T0e1dcd6d,There is a slimy stairway leaving the room to the north.,,,,P1,routine,routine:RESERVOIR-NORTH-FCN,1,56,11,no,north → 北
+T8c35d1b3,The bottle hits the far wall and shatters.,,,,P1,routine,routine:BOTTLE-FUNCTION,1,42,8,no,
+T2b68b41a,A brilliant maneuver destroys the bottle.,,,,P1,routine,routine:BOTTLE-FUNCTION,1,41,6,no,
+T1ee316e0,The water spills to the floor and evaporates.,,,,P1,routine,routine:BOTTLE-FUNCTION,1,45,8,no,water → 水
+T96878d92,No use talking to him. He's fast asleep.,,,,P1,routine,routine:CYCLOPS-FCN,1,40,8,no,
+T7c64828f,The cyclops prefers eating to making conversation.,,,,P1,routine,routine:CYCLOPS-FCN,1,50,7,no,Cyclops → 独眼巨人
+T188c2a11,"The cyclops is sleeping like a baby, albeit a very ugly one.",,,,P1,routine,routine:CYCLOPS-FCN,1,60,12,no,Cyclops → 独眼巨人
+T872a1ed8,The cyclops yawns and stares at the thing that woke him up.,,,,P1,routine,routine:CYCLOPS-FCN,1,59,12,no,Cyclops → 独眼巨人
+T19dc772a,A hungry cyclops is standing at the foot of the stairs.,,,,P1,routine,routine:CYCLOPS-FCN,1,55,11,no,Cyclops → 独眼巨人
+T3bcb9854,"The cyclops says ""Mmm Mmm. I love hot peppers! But oh, could I use
+a drink. Perhaps I could drink the blood of that thing.""  From the
+gleam in his eye, it could be surmised that you are ""that thing"".",,,,P1,routine,routine:CYCLOPS-FCN,1,198,40,no,Cyclops → 独眼巨人
+T81492bea,"The cyclops takes the bottle, checks that it's open, and drinks the water.
+A moment later, he lets out a yawn that nearly blows you over, and then
+falls fast asleep (what did you put in that drink, anyway?).",,,,P1,routine,routine:CYCLOPS-FCN,1,207,39,no,Cyclops → 独眼巨人; water → 水; open → 打开; out → 出去
+T506da0fd,The cyclops apparently is not thirsty and refuses your generous offer.,,,,P1,routine,routine:CYCLOPS-FCN,1,70,11,no,Cyclops → 独眼巨人
+T18e7f8c9,"The cyclops may be hungry, but there is a limit.",,,,P1,routine,routine:CYCLOPS-FCN,1,48,10,no,Cyclops → 独眼巨人
+T4f7c3db6,The cyclops is not so stupid as to eat THAT!,,,,P1,routine,routine:CYCLOPS-FCN,1,44,10,no,Cyclops → 独眼巨人
+T43b17a3e,"""Do you think I'm as stupid as my father was?"", he says, dodging.",,,,P1,routine,routine:CYCLOPS-FCN,1,65,13,no,
+Tebe6ab1c,The cyclops shrugs but otherwise ignores your pitiful attempt.,,,,P1,routine,routine:CYCLOPS-FCN,1,62,9,no,Cyclops → 独眼巨人
+T7158017d,The cyclops doesn't take kindly to being grabbed.,,,,P1,routine,routine:CYCLOPS-FCN,1,49,8,no,Cyclops → 独眼巨人; take → 拿
+T1c94f1ea,"You cannot tie the cyclops, though he is fit to be tied.",,,,P1,routine,routine:CYCLOPS-FCN,1,56,12,no,Cyclops → 独眼巨人
+Tb280fa2a,You can hear his stomach rumbling.,,,,P1,routine,routine:CYCLOPS-FCN,1,34,6,no,
+Tff91e86f,"The cyclops, tired of all of your games and trickery, grabs you firmly.
+As he licks his chops, he says ""Mmm. Just like Mom used to make 'em.""
+It's nice to be appreciated.",,,,P1,routine,routine:I-CYCLOPS,1,170,33,no,Cyclops → 独眼巨人
+Tc0f1beaf,"This room has an exit on the northwest, and a staircase leading up.",,,,P1,routine,routine:CYCLOPS-ROOM-FCN,1,67,13,no,northwest → 西北
+T2ac59d2c,The cyclops is sleeping blissfully at the foot of the stairs.,,,,P1,routine,routine:CYCLOPS-ROOM-FCN,1,61,11,no,Cyclops → 独眼巨人
+T7a9cab42,"The east wall, previously solid, now has a cyclops-sized opening in it.",,,,P1,routine,routine:CYCLOPS-ROOM-FCN,1,71,12,no,Cyclops → 独眼巨人; east → 东
+Tce670417,"A cyclops, who looks prepared to eat horses (much less mere
+adventurers), blocks the staircase. From his state of health, and
+the bloodstains on the walls, you gather that he is not very
+friendly, though he likes people.",,,,P1,routine,routine:CYCLOPS-ROOM-FCN,1,220,38,no,Cyclops → 独眼巨人
+T1bfe13b9,"The cyclops is standing in the corner, eyeing you closely. I don't
+think he likes you very much. He looks extremely hungry, even for a
+cyclops.",,,,P1,routine,routine:CYCLOPS-ROOM-FCN,1,143,26,no,Cyclops → 独眼巨人
+Tc6fb7357,"The cyclops, having eaten the hot peppers, appears to be gasping.
+His enflamed tongue protrudes from his man-sized mouth.",,,,P1,routine,routine:CYCLOPS-ROOM-FCN,1,121,19,no,Cyclops → 独眼巨人
+Td3e3aa13,"This is a large room with a ceiling which cannot be detected from
+the ground. There is a narrow passage from east to west and a stone
+stairway leading upward.",,,,P1,routine,routine:LOUD-ROOM-FCN,1,158,30,no,east → 东; west → 西
+T5da651d0, The room is eerie in its quietness.,,,,P1,routine,routine:LOUD-ROOM-FCN,1,35,7,yes,
+T2909b9bc," The room is deafeningly loud with an
+undetermined rushing sound. The sound seems to reverberate from all
+of the walls, making it difficult even to think.",,,,P1,routine,routine:LOUD-ROOM-FCN,1,153,26,yes,
+Tc647a2b6,"It is unbearably loud here, with an ear-splitting roar seeming to
+come from all around you. There is a pounding in your head which won't
+stop. With a tremendous effort, you scramble out of the room.",,,,P1,routine,routine:LOUD-ROOM-FCN,1,198,36,no,out → 出去
+T5907757d,The rest of your commands have been lost in the noise.,,,,P1,routine,routine:LOUD-ROOM-FCN,1,54,11,no,
+T764a671e,That's only your opinion.,,,,P1,routine,routine:LOUD-ROOM-FCN,1,25,4,no,
+T1fc7cbd6,The acoustics of the room change subtly.,,,,P1,routine,routine:LOUD-ROOM-FCN,1,40,7,no,
+T55f319f5,"You are on the south edge of a deep canyon. Passages lead off to the
+east, northwest and southwest. A stairway leads down.",,,,P1,routine,routine:DEEP-CANYON-F,1,122,23,no,northwest → 西北; southwest → 西南; Canyon → 峡谷; south → 南; east → 东; down → 下
+Tfffea8e0," You can hear a loud roaring sound, like that of rushing water, from
+below.",,,,P1,routine,routine:DEEP-CANYON-F,1,74,14,yes,water → 水
+Tc4eaa71c, You can hear the sound of flowing water from below.,,,,P1,routine,routine:DEEP-CANYON-F,1,51,10,yes,water → 水
+Taffc40aa,"Someone carrying a large bag is casually leaning against one of the
+walls here. He does not speak, but it is clear from his aspect that
+the bag will be taken only over his dead body.",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,182,36,no,
+T7f9741f2,"You feel a light finger-touch, and turning, notice a grinning figure
+holding a large bag in one hand and a stiletto in the other.",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,129,24,no,
+Tdea95d2e,"Your opponent, determining discretion to be the better part of
+valor, decides to terminate this little contretemps. With a rueful
+nod of his head, he steps backward into the gloom and disappears.",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,195,32,no,
+Te168febe,"The holder of the large bag just left, looking disgusted.
+Fortunately, he took nothing.",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,87,14,no,
+Taa8790e5,"A seedy-looking individual with a large bag just wandered through
+the room. On the way through, he quietly abstracted some valuables from ",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,137,22,yes,
+T47a42f9a,the room,,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,8,2,yes,
+T401d4297,your possession,,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,15,2,yes,
+Tfe968367,", mumbling something about
+""Doing unto others before...""",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,56,8,no,
+T81fa92d8,"The thief just left, still carrying his large bag. You may
+not have noticed that he ",,,,P1,routine,routine:THIEF-VS-ADVENTURER,2,83,16,no,Thief → 盗贼
+T068e5eb3,robbed you blind first.,,,,P1,routine,routine:THIEF-VS-ADVENTURER,2,23,4,yes,
+T3e90b5b8,appropriated the valuables in the room.,,,,P1,routine,routine:THIEF-VS-ADVENTURER,2,39,6,yes,
+T91c83f4c,"The thief, finding nothing of value, left disgusted.",,,,P1,routine,routine:THIEF-VS-ADVENTURER,2,52,8,no,Thief → 盗贼
+Tbdba3026,"A ""lean and hungry"" gentleman just wandered through, carrying a
+large bag. Finding nothing of value, he left disgruntled.",,,,P1,routine,routine:THIEF-VS-ADVENTURER,1,121,19,no,
+T2c6c6984,The thief seems to have left you in the dark.,,,,P1,routine,routine:STOLE-LIGHT?,1,45,10,no,Thief → 盗贼
+T2e0293f4,"You hear, off in the distance, someone saying ""My, I wonder what
+this fine ",,,,P1,routine,routine:ROB-MAZE,1,74,14,no,
+Tbf3ff501," is doing here.""",,,,P1,routine,routine:ROB-MAZE,1,15,3,yes,
+T83b8b68c,"The thief is a strong, silent type.",,,,P1,routine,routine:ROBBER-FUNCTION,1,35,7,no,Thief → 盗贼
+T39958b76,"The thief, being temporarily incapacitated, is unable to acknowledge
+your greeting with his usual graciousness.",,,,P1,routine,routine:ROBBER-FUNCTION,1,111,15,no,Thief → 盗贼
+Te7955b43,"You evidently frightened the robber, though you didn't hit him. He
+flees",,,,P1,routine,routine:ROBBER-FUNCTION,1,72,12,no,
+T343910d1,", but the contents of his bag fall on the floor.",,,,P1,routine,routine:ROBBER-FUNCTION,1,48,11,no,
+Tf7207ba6,"You missed. The thief makes no attempt to take the knife, though it
+would be a fine addition to the collection in his bag. He does seem
+angered by your attempt.",,,,P1,routine,routine:ROBBER-FUNCTION,1,160,31,no,Thief → 盗贼; take → 拿
+Td646e5c5,Your proposed victim suddenly recovers consciousness.,,,,P1,routine,routine:ROBBER-FUNCTION,1,53,6,no,
+T3030219a,"The thief takes his stiletto and salutes you with a small nod of
+his head.",,,,P1,routine,routine:ROBBER-FUNCTION,1,74,15,no,Thief → 盗贼
+Tb4e3c63d,"The thief is taken aback by your unexpected generosity, but accepts
+the ",,,,P1,routine,routine:ROBBER-FUNCTION,1,71,12,yes,Thief → 盗贼
+T2ad5f4b2, and stops to admire its beauty.,,,,P1,routine,routine:ROBBER-FUNCTION,1,31,6,yes,
+T43f23aee,The thief places the ,,,,P1,routine,routine:ROBBER-FUNCTION,1,20,4,yes,Thief → 盗贼
+T9be61af8," in his bag and thanks
+you politely.",,,,P1,routine,routine:ROBBER-FUNCTION,1,35,7,yes,
+T39f7b841,"Once you got him, what would you do with him?",,,,P1,routine,routine:ROBBER-FUNCTION,1,45,10,no,
+Tb2321c11,"The thief is a slippery character with beady eyes that flit back
+and forth. He carries, along with an unmistakable arrogance, a large bag
+over his shoulder and a vicious stiletto, whose blade is aimed
+menacingly in your direction. I'd watch out if I were you.",,,,P1,routine,routine:ROBBER-FUNCTION,1,259,46,no,Thief → 盗贼; out → 出去
+T097a1ec1,"The thief says nothing, as you have not been formally introduced.",,,,P1,routine,routine:ROBBER-FUNCTION,1,65,11,no,Thief → 盗贼
+T53870b73,"The robber, somewhat surprised at this turn of events, nimbly
+retrieves his stiletto.",,,,P1,routine,routine:ROBBER-FUNCTION,1,85,13,no,
+T6d0694d0,The chalice is now safe to take.,,,,P1,routine,routine:ROBBER-FUNCTION,1,32,7,no,take → 拿
+Tcdcc872c,"As the thief dies, the power of his magic decreases, and his
+treasures reappear:",,,,P1,routine,routine:ROBBER-FUNCTION,1,80,14,no,Thief → 盗贼
+T4c6f0dc9,", with ",,,,P1,routine,routine:ROBBER-FUNCTION,1,6,2,yes,
+Tc175355d,His booty remains.,,,,P1,routine,routine:ROBBER-FUNCTION,1,18,3,no,
+T56c4fac6,"The robber revives, briefly feigning continued unconsciousness, and,
+when he sees his moment, scrambles away from you.",,,,P1,routine,routine:ROBBER-FUNCTION,1,118,17,no,
+T0c495322,"Sadly for you, the robber collapsed on top of the bag. Trying to take
+it would wake him.",,,,P1,routine,routine:LARGE-BAG-F,1,88,18,no,take → 拿
+T7cbb6bd7,The bag will be taken over his dead body.,,,,P1,routine,routine:LARGE-BAG-F,1,41,9,no,
+T6070d025,It would be a good trick.,,,,P1,routine,routine:LARGE-BAG-F,1,25,6,no,
+T26bb0b4c,Getting close enough would be a good trick.,,,,P1,routine,routine:LARGE-BAG-F,1,43,8,no,close → 关闭
+T6f240459,"The bag is underneath the thief, so one can't say what, if anything, is
+inside.",,,,P1,routine,routine:LARGE-BAG-F,1,79,15,no,Thief → 盗贼; say → 说
+T8286c20c,You'd be stabbed in the back first.,,,,P1,routine,routine:CHALICE-FCN,1,35,7,no,
+T6f61b0c9,"You can't. It's not a very good chalice, is it?",,,,P1,routine,routine:CHALICE-FCN,1,47,10,no,
+T82444852,"You hear a scream of anguish as you violate the robber's hideaway.
+Using passages unknown to you, he rushes to its defense.",,,,P1,routine,routine:TREASURE-ROOM-FCN,1,123,22,no,
+T2efdc646,"The thief gestures mysteriously, and the treasures in the room
+suddenly vanish.",,,,P1,routine,routine:THIEF-IN-TREASURE,1,79,12,no,Thief → 盗贼
+T33beaa9a,The door cannot be opened.,,,,P1,routine,routine:FRONT-DOOR-FCN,1,26,5,no,door → 门
+T10f35355,You cannot burn this door.,,,,P1,routine,routine:FRONT-DOOR-FCN,1,26,5,no,door → 门
+T80b95c91,You can't seem to damage the door.,,,,P1,routine,routine:FRONT-DOOR-FCN,1,34,7,no,door → 门
+T38bd5e08,It won't open.,,,,P1,routine,routine:FRONT-DOOR-FCN,1,14,3,no,open → 打开
+T4862707d,A force keeps you from taking the bodies.,,,,P1,routine,routine:BODY-FUNCTION,1,41,8,no,
+Tbea101dd,"The voice of the guardian of the dungeon booms out from the darkness,
+""Your disrespect costs you your life!"" and places your head on a sharp
+pole.",,,,P1,routine,routine:BODY-FUNCTION,1,146,27,no,out → 出去
+T85f374fa,The book is already open to page 569.,,,,P1,routine,routine:BLACK-BOOK,1,37,8,no,open → 打开
+Tf0701816,"As hard as you try, the book cannot be closed.",,,,P1,routine,routine:BLACK-BOOK,1,46,10,no,
+Ta911e8a3,"Beside page 569, there is only one other page with any legible printing on
+it. Most of it is unreadable, but the subject seems to be the banishment of
+evil. Apparently, certain noises, lights, and prayers are efficacious in this
+regard.",,,,P1,routine,routine:BLACK-BOOK,1,236,41,no,
+T4f6d6e19,"A booming voice says ""Wrong, cretin!"" and you notice that you have
+turned into a pile of dust. How, I can't imagine.",,,,P1,routine,routine:BLACK-BOOK,1,116,22,no,
+T2be99ce2,There is a worthless piece of canvas here.,,,,P1,routine,routine:PAINTING-FCN,1,42,8,no,
+Ta9ddef4c,"Congratulations! Unlike the other vandals, who merely stole the
+artist's masterpieces, you have destroyed one.",,,,P1,routine,routine:PAINTING-FCN,1,110,15,no,
+T8004414f,"The lamp has smashed into the floor, and the light has gone out.",,,,P1,routine,routine:LANTERN,1,64,13,no,out → 出去
+T18171562,A burned-out lamp won't light.,,,,P1,routine,routine:LANTERN,1,30,5,no,out → 出去
+T290f7b79,The lamp has already burned out.,,,,P1,routine,routine:LANTERN,1,32,6,no,out → 出去
+Ta4794613,The lamp ,,,,P1,routine,routine:LANTERN,1,8,2,yes,
+T1d5e8fc4,has burned out.,,,,P1,routine,routine:LANTERN,1,15,3,yes,out → 出去
+T9bafbd00,is on.,,,,P1,routine,routine:LANTERN,1,6,2,yes,
+T482da00e,is turned off.,,,,P1,routine,routine:LANTERN,1,14,3,yes,
+Te7a146a5,It is securely anchored.,,,,P1,routine,routine:MAILBOX-F,1,24,4,no,
+Tbfaedb52,I'm afraid that you have run out of matches.,,,,P1,routine,routine:MATCH-FUNCTION,1,44,9,no,out → 出去
+T400e9f1c,"This room is drafty, and the match goes out instantly.",,,,P1,routine,routine:MATCH-FUNCTION,1,54,10,no,match → 火柴; out → 出去
+T4271b28b,One of the matches starts to burn.,,,,P1,routine,routine:MATCH-FUNCTION,1,34,7,no,
+T4f067645,The match is out.,,,,P1,routine,routine:MATCH-FUNCTION,1,17,4,no,match → 火柴; out → 出去
+Tcdaf0cfa,It's pitch black in here!,,,,P1,routine,routine:MATCH-FUNCTION,1,25,5,no,
+T799c9f2a,You have ,,,,P1,routine,routine:MATCH-FUNCTION; routine:V-DIAGNOSE,2,8,2,yes,
+Tfd128635,no,,,,P1,routine,routine:MATCH-FUNCTION,1,2,1,yes,
+Tef5c844e, match,,,,P1,routine,routine:MATCH-FUNCTION,1,5,1,yes,match → 火柴
+Tdf566d7c,es.,,,,P1,routine,routine:MATCH-FUNCTION,1,3,1,yes,
+T681eef55,The match is burning.,,,,P1,routine,routine:MATCH-FUNCTION,1,21,4,no,match → 火柴
+T13339c97,"The matchbook isn't very interesting, except for what's written on it.",,,,P1,routine,routine:MATCH-FUNCTION,1,70,11,no,
+Tdfe20b2a,The match has gone out.,,,,P1,routine,routine:I-MATCH,1,23,5,no,match → 火柴; out → 出去
+Tc86f422e,You'd better have more light than from the ,,,,P1,routine,routine:LIGHT-INT,1,42,8,yes,
+Tc5bf0f75,"Alas, there's not much left of the candles. Certainly not enough to
+burn.",,,,P1,routine,routine:CANDLES-FCN,1,73,13,no,
+T2b968e7b,(with the match),,,,P1,routine,routine:CANDLES-FCN,1,16,3,yes,match → 火柴
+T9881f426,You should say what to light them with.,,,,P1,routine,routine:CANDLES-FCN,1,39,8,no,say → 说
+Tfc225ed7,The candles are ,,,,P1,routine,routine:CANDLES-FCN,2,15,3,yes,
+Ta14e1374,already lit.,,,,P1,routine,routine:CANDLES-FCN,1,12,2,yes,
+T7e3916fe,lit.,,,,P1,routine,routine:CANDLES-FCN,1,4,1,yes,
+T42ad6a14,"You realize, just in time, that the candles are already lighted.",,,,P1,routine,routine:CANDLES-FCN,1,64,11,no,
+T88e42d3d,The heat from the torch is so intense that the candles are vaporized.,,,,P1,routine,routine:CANDLES-FCN,1,69,13,no,
+T7a61cca5,"You have to light them with something that's burning, you know.",,,,P1,routine,routine:CANDLES-FCN,1,63,11,no,
+T634002dd,"Let's see, how many objects in a pair? Don't tell me, I'll get it.",,,,P1,routine,routine:CANDLES-FCN,1,66,14,no,
+Tb061c609,The flame is extinguished.,,,,P1,routine,routine:CANDLES-FCN,1,26,4,no,
+T54206b96, It's really dark in here....,,,,P1,routine,routine:CANDLES-FCN,1,28,5,yes,
+Te8cd9cae,The candles are not lighted.,,,,P1,routine,routine:CANDLES-FCN,1,28,5,no,
+T5529fec2,That wouldn't be smart.,,,,P1,routine,routine:CANDLES-FCN,1,23,4,no,
+T1ea9968f,burning.,,,,P1,routine,routine:CANDLES-FCN,1,8,1,yes,
+T01db1581,out.,,,,P1,routine,routine:CANDLES-FCN,1,4,1,yes,out → 出去
+Tb69f2a7e,A gust of wind blows out your candles!,,,,P1,routine,routine:CAVE2-ROOM,1,38,8,no,out → 出去
+T34faba8f,It is now completely dark.,,,,P1,routine,routine:CAVE2-ROOM,1,26,5,no,
+Tf2060e13,Your sword is glowing with a faint blue glow.,,,,P1,routine,routine:SWORD-FCN; routine:I-SWORD,2,45,9,no,sword → 剑
+T9ab8503a,Your sword is glowing very brightly.,,,,P1,routine,routine:SWORD-FCN,1,36,6,no,sword → 剑
+T9653291c,How sad for an aspiring adventurer to light a ,,,,P1,routine,routine:BOOM-ROOM,1,45,9,yes,
+T6aedc396," in a room which
+reeks of gas. Fortunately, there is justice in the world.",,,,P1,routine,routine:BOOM-ROOM,1,73,14,yes,
+T5fcc93e0,"Oh dear. It appears that the smell coming from this room was coal gas.
+I would have thought twice about carrying flaming objects in here.",,,,P1,routine,routine:BOOM-ROOM,1,137,25,no,
+T8e150e86,"
+
+      ** BOOOOOOOOOOOM **",,,,P1,routine,routine:BOOM-ROOM,1,19,3,yes,
+T915c7254,"In the corner of the room on the ceiling is a large vampire bat who
+is obviously deranged and holding his nose.",,,,P1,routine,routine:BAT-D,1,111,22,no,
+T8ae6825e,"A large vampire bat, hanging from the ceiling, swoops down at you!",,,,P1,routine,routine:BAT-D,1,66,12,no,down → 下
+T219e7dac,You are in a small room which has doors only to the east and south.,,,,P1,routine,routine:BATS-ROOM,1,67,15,no,south → 南; east → 东
+T09f23a97,"This is a large, cold room whose sole exit is to the north. In one
+corner there is a machine which is reminiscent of a clothes
+dryer. On its face is a switch which is labelled ""START"".
+The switch does not appear to be manipulable by any human hand (unless the
+fingers are about 1/16 by 1/4 inch). On the front of the machine is a large
+lid, which is ",,,,P1,routine,routine:MACHINE-ROOM-FCN,1,349,70,no,machine → 机器; switch → 开关; north → 北
+T0c2908a0,closed.,,,,P1,routine,routine:MACHINE-ROOM-FCN,1,7,1,yes,
+T7f7e4668,It is far too large to carry.,,,,P1,routine,routine:MACHINE-F,1,29,7,no,
+T02326f6a,"The lid opens, revealing ",,,,P1,routine,routine:MACHINE-F,1,24,4,yes,
+T32cd1ca9,The lid opens.,,,,P1,routine,routine:MACHINE-F,1,14,3,no,
+T27467728,The lid closes.,,,,P1,routine,routine:MACHINE-F,1,15,3,no,
+Ta9371f21,It's not clear how to turn it on with your bare hands.,,,,P1,routine,routine:MACHINE-F,1,54,12,no,
+T2382529e,The machine doesn't seem to want to do anything.,,,,P1,routine,routine:MSWITCH-FUNCTION,1,48,9,no,machine → 机器
+Te8017169,"The machine comes to life (figuratively) with a dazzling display of
+colored lights and bizarre noises. After a few moments, the
+excitement abates.",,,,P1,routine,routine:MSWITCH-FUNCTION,1,146,23,no,machine → 机器
+T833c86b8,It seems that a ,,,,P1,routine,routine:MSWITCH-FUNCTION,1,15,4,yes,
+T44eda108, won't do.,,,,P1,routine,routine:MSWITCH-FUNCTION,1,9,2,yes,
+T5a330e7f,"The slag was rather insubstantial, and crumbles into dust at your touch.",,,,P1,routine,routine:GUNK-FUNCTION,1,72,12,no,
+Tb3c0eb2b,"Suddenly, the rainbow appears to become solid and, I venture,
+walkable (I think the giveaway was the stairs and bannister).",,,,P1,routine,routine:SCEPTRE-FUNCTION,1,123,20,no,rainbow → 彩虹
+Tac2c0696,A shimmering pot of gold appears at the end of the rainbow.,,,,P1,routine,routine:SCEPTRE-FUNCTION,1,59,12,no,rainbow → 彩虹
+T40808cc7,The rainbow seems to have become somewhat run-of-the-mill.,,,,P1,routine,routine:SCEPTRE-FUNCTION,1,58,8,no,rainbow → 彩虹
+T672cdded,"The structural integrity of the rainbow is severely compromised,
+leaving you hanging in midair, supported only by water vapor. Bye.",,,,P1,routine,routine:SCEPTRE-FUNCTION,1,131,20,no,rainbow → 彩虹; water → 水
+Tb70589ec,A dazzling display of color briefly emanates from the sceptre.,,,,P1,routine,routine:SCEPTRE-FUNCTION,1,62,10,no,sceptre → 权杖
+T4d74c984,"You are at the top of Aragain Falls, an enormous waterfall with a
+drop of about 450 feet. The only path here is on the north end.",,,,P1,routine,routine:FALLS-ROOM,1,129,27,no,waterfall → 瀑布; north → 北; drop → 放下
+Tf8c1f55f,A solid rainbow spans the falls.,,,,P1,routine,routine:FALLS-ROOM,1,32,6,no,rainbow → 彩虹
+T1d364ac2,A beautiful rainbow can be seen over the falls and to the west.,,,,P1,routine,routine:FALLS-ROOM,1,63,13,no,rainbow → 彩虹; west → 西
+T1265f45b,From here?!?,,,,P1,routine,routine:RAINBOW-FCN,1,12,2,no,

@@ -1,0 +1,88 @@
+{
+  "generated": "2026-12-12T11:26:01.851559+00:00",
+  "total_rows": 1668,
+  "total_chars": 77398,
+  "total_words": 14370,
+  "batches": [
+    {
+      "file": "p0-01.csv",
+      "priority": "P0",
+      "rows": 180,
+      "chars": 11513,
+      "words": 2176,
+      "sha256": "821d1d114013b80977af75f473e34e3bdb9d5415af8e8f26ea6aa8ddd29775e9"
+    },
+    {
+      "file": "p0-02.csv",
+      "priority": "P0",
+      "rows": 180,
+      "chars": 8759,
+      "words": 1578,
+      "sha256": "c936b1f24e7d36267331d0bec166150ef684bfd3027b524d23d8ebe77fb37cb2"
+    },
+    {
+      "file": "p0-03.csv",
+      "priority": "P0",
+      "rows": 87,
+      "chars": 2893,
+      "words": 499,
+      "sha256": "0494234ce6506306f737f3cf44bf520a430397d824d2217e191bbdd0ba6250aa"
+    },
+    {
+      "file": "p1-01.csv",
+      "priority": "P1",
+      "rows": 180,
+      "chars": 6029,
+      "words": 1151,
+      "sha256": "19fc28ff2f85ba9e0de97bacc87a994ec05c12937d95de85ac72d1418b713f48"
+    },
+    {
+      "file": "p1-02.csv",
+      "priority": "P1",
+      "rows": 180,
+      "chars": 12448,
+      "words": 2319,
+      "sha256": "a63f51bf8359bf3c91ee2d4f5de70b57dedd8226a94ee1ef0b6bdaf0777dcc34"
+    },
+    {
+      "file": "p1-03.csv",
+      "priority": "P1",
+      "rows": 180,
+      "chars": 12471,
+      "words": 2316,
+      "sha256": "97384d5195fdd4e1fbd7f6149b706257d4c9fcd94b7a1cf1c17d21cdd405b901"
+    },
+    {
+      "file": "p1-04.csv",
+      "priority": "P1",
+      "rows": 180,
+      "chars": 7876,
+      "words": 1464,
+      "sha256": "0dde70016b99317765accf0b1638707e9eab7682e84399fcfd59deedf10bc4a2"
+    },
+    {
+      "file": "p1-05.csv",
+      "priority": "P1",
+      "rows": 180,
+      "chars": 7159,
+      "words": 1296,
+      "sha256": "3ce3d8052271ec47b0030dae600b439902c26669499abaeb1984e0e62c427b36"
+    },
+    {
+      "file": "p1-06.csv",
+      "priority": "P1",
+      "rows": 180,
+      "chars": 4436,
+      "words": 866,
+      "sha256": "f6029feb6b7f1a22251f5b98272cd1bccb7179705e845cd3004e6b2a97648096"
+    },
+    {
+      "file": "p1-07.csv",
+      "priority": "P1",
+      "rows": 141,
+      "chars": 3814,
+      "words": 705,
+      "sha256": "40d7b66b103e87f6a0390d778fb541ceb841530b8efcd47f02918d32bd4c98d2"
+    }
+  ]
+}

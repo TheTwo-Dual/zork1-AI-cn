@@ -1,0 +1,2269 @@
+﻿id,source,translation,priority,category,contexts
+T2bebbc88,West of House,,P0,room,room:WEST-OF-HOUSE
+Tc9dcdba6,The door is boarded and you can't remove the boards.,,P0,room,room:WEST-OF-HOUSE
+T009e4780,"You are standing in front of a massive barrow of stone. In the east face
+is a huge stone door which is open. You cannot see into the dark of the tomb.",,P0,room,room:STONE-BARROW
+T7bfdeb2b,Stone Barrow,,P0,room,room:STONE-BARROW
+T32f78290,"You are facing the north side of a white house. There is no door here,
+and all the windows are boarded up. To the north a narrow path winds through
+the trees.",,P0,room,room:NORTH-OF-HOUSE
+Tbe6bbb6d,North of House,,P0,room,room:NORTH-OF-HOUSE
+Te601ac0d,The windows are all boarded.,,P0,room,room:NORTH-OF-HOUSE; room:SOUTH-OF-HOUSE
+Ta1a58032,"You are facing the south side of a white house. There is no door here,
+and all the windows are boarded.",,P0,room,room:SOUTH-OF-HOUSE
+Tde25116b,South of House,,P0,room,room:SOUTH-OF-HOUSE
+Taf63b933,Behind House,,P0,room,room:EAST-OF-HOUSE
+T6cf09c46,"This is a forest, with trees in all directions. To the east,
+there appears to be sunlight.",,P0,room,room:FOREST-1
+Tf41c4e4d,Forest,,P0,room,room:FOREST-1; room:FOREST-2; room:MOUNTAINS; room:FOREST-3
+Te4fb6131,There is no tree here suitable for climbing.,,P0,room,room:FOREST-1; room:FOREST-2; room:FOREST-3; room:CLEARING
+T509e4741,You would need a machete to go further west.,,P0,room,room:FOREST-1
+Te99ff42b,"This is a dimly lit forest, with large trees all around.",,P0,room,room:FOREST-2; room:FOREST-3
+Te2e8aa3c,The forest becomes impenetrable to the north.,,P0,room,room:FOREST-2; room:GRATING-CLEARING
+Te8351f2f,"The forest thins out, revealing impassable mountains.",,P0,room,room:MOUNTAINS
+T54becc8c,The mountains are impassable.,,P0,room,room:MOUNTAINS
+T2390b1c6,The rank undergrowth prevents eastward movement.,,P0,room,room:FOREST-3
+Tdf428161,Storm-tossed trees block your way.,,P0,room,room:FOREST-3; room:CANYON-VIEW
+Te1bde0b8,"This is a path winding through a dimly lit forest. The path heads
+north-south here. One particularly large tree with some low branches
+stands at the edge of the path.",,P0,room,room:PATH
+T448bcc1d,Forest Path,,P0,room,room:PATH
+Te21713ea,Up a Tree,,P0,room,room:UP-A-TREE
+T45c95294,You cannot climb any higher.,,P0,room,room:UP-A-TREE
+T28ddcb0c,Clearing,,P0,room,room:GRATING-CLEARING; room:CLEARING
+Tad8d354e,"You are in a small clearing in a well marked forest path that
+extends to the east and west.",,P0,room,room:CLEARING
+T018618c0,Kitchen,,P0,room,room:KITCHEN
+T0685bd32,Only Santa Claus climbs down chimneys.,,P0,room,room:KITCHEN
+T3a00828b,This is the attic. The only exit is a stairway leading down.,,P0,room,room:ATTIC
+Tfbec5750,Attic,,P0,room,room:ATTIC
+Tc7b60f3e,Living Room,,P0,room,room:LIVING-ROOM
+T990dd40c,The door is nailed shut.,,P0,room,room:LIVING-ROOM
+T72591c3b,NAILS,,P0,room,room:LIVING-ROOM
+T0b1b2dcf,NAIL,,P0,room,room:LIVING-ROOM
+T0a0fef20,Cellar,,P0,room,room:CELLAR
+T67db573e,"You try to ascend the ramp, but it is impossible, and you slide back down.",,P0,room,room:CELLAR
+T82b39004,"This is a small room with passages to the east and south and a
+forbidding hole leading west. Bloodstains and deep scratches
+(perhaps made by an axe) mar the walls.",,P0,room,room:TROLL-ROOM
+Td61fb1f3,The Troll Room,,P0,room,room:TROLL-ROOM
+T716ba2e9,The troll fends you off with a menacing gesture.,,P0,room,room:TROLL-ROOM
+T1b0d8ede,"You are on the east edge of a chasm, the bottom of which cannot be
+seen. A narrow passage goes north, and the path you are on continues
+to the east.",,P0,room,room:EAST-OF-CHASM
+T8763ca76,East of Chasm,,P0,room,room:EAST-OF-CHASM
+Tcc776b13,The chasm probably leads straight to the infernal regions.,,P0,room,room:EAST-OF-CHASM
+Tf532dd2b,CHASM,,P0,room,room:EAST-OF-CHASM; room:RESERVOIR-SOUTH; room:CHASM-ROOM
+Tf3bbd956,"This is an art gallery. Most of the paintings have been stolen by
+vandals with exceptional taste. The vandals left through either the
+north or west exits.",,P0,room,room:GALLERY
+T9c30a348,Gallery,,P0,room,room:GALLERY
+T8239b255,"This appears to have been an artist's studio. The walls and floors are
+splattered with paints of 69 different colors. Strangely enough, nothing
+of value is hanging here. At the south end of the room is an open door
+(also covered with paint). A dark and narrow chimney leads up from a
+fireplace; although you might be able to get up it, it seems unlikely
+you could get back down.",,P0,room,room:STUDIO
+T5b23bd71,Studio,,P0,room,room:STUDIO
+T20e89da3,DOOR,,P0,room,room:STUDIO
+Ted9d4036,PAINT,,P0,room,room:STUDIO
+Ta205f36e,"This is part of a maze of twisty little passages, all alike.",,P0,room,room:MAZE-1; room:MAZE-2; room:MAZE-3; room:MAZE-4; room:MAZE-6; room:MAZE-7
+T2202907d,Maze,,P0,room,room:MAZE-1; room:MAZE-2; room:MAZE-3; room:MAZE-4; room:MAZE-5; room:MAZE-6
+T5783fbb7,Dead End,,P0,room,room:DEAD-END-1; room:DEAD-END-2; room:DEAD-END-3; room:DEAD-END-4; room:DEAD-END-5
+Tbaab4504,You have come to a dead end in the maze.,,P0,room,room:DEAD-END-1; room:DEAD-END-2; room:DEAD-END-3; room:DEAD-END-4
+Taa952df4,"This is part of a maze of twisty little passages, all alike.
+A skeleton, probably the remains of a luckless adventurer, lies here.",,P0,room,room:MAZE-5
+Tf3d28d88,Grating Room,,P0,room,room:GRATING-ROOM
+T63cd0e0b,The grating is closed.,,P0,room,room:GRATING-ROOM; routine:GRATE-FUNCTION
+T86e27b38,Cyclops Room,,P0,room,room:CYCLOPS-ROOM
+T8302b484,The east wall is solid rock.,,P0,room,room:CYCLOPS-ROOM
+Tc5fe41c7,The cyclops doesn't look like he'll let you past.,,P0,room,room:CYCLOPS-ROOM
+T93f977b4,"This is a long passage. To the west is one entrance. On the
+east there is an old wooden door, with a large opening in it (about
+cyclops sized).",,P0,room,room:STRANGE-PASSAGE
+T2ae1acbf,Strange Passage,,P0,room,room:STRANGE-PASSAGE
+T9b8f12b7,"This is a large room, whose east wall is solid granite. A number
+of discarded bags, which crumble at your touch, are scattered about
+on the floor. There is an exit down a staircase.",,P0,room,room:TREASURE-ROOM
+T5c7244d0,Treasure Room,,P0,room,room:TREASURE-ROOM
+T1e651e9a,Reservoir South,,P0,room,room:RESERVOIR-SOUTH
+Tbdfb2cfb,You would drown.,,P0,room,room:RESERVOIR-SOUTH; room:RESERVOIR-NORTH
+T927fdb85,LAKE,,P0,room,room:RESERVOIR-SOUTH; room:RESERVOIR-NORTH
+Tf19a9f3c,Reservoir,,P0,room,room:RESERVOIR
+T8fb65968,The dam blocks your way.,,P0,room,room:RESERVOIR
+T8b75f9ea,STREAM,,P0,room,room:RESERVOIR; room:STREAM-VIEW; room:IN-STREAM
+T1bb03871,Reservoir North,,P0,room,room:RESERVOIR-NORTH
+T239a1b3d,"You are standing on a path beside a gently flowing stream. The path
+follows the stream, which flows from west to east.",,P0,room,room:STREAM-VIEW
+T7cccdfe5,Stream View,,P0,room,room:STREAM-VIEW
+T5c8e6090,The stream emerges from a spot too small for you to enter.,,P0,room,room:STREAM-VIEW
+T7ffdd173,"You are on the gently flowing stream. The upstream route is too narrow
+to navigate, and the downstream route is invisible due to twisting
+walls. There is a narrow beach to land on.",,P0,room,room:IN-STREAM
+Tdf063869,Stream,,P0,room,room:IN-STREAM
+Td90ddb7d,The channel is too narrow.,,P0,room,room:IN-STREAM
+Taba82356,Mirror Room,,P0,room,room:MIRROR-ROOM-1; room:MIRROR-ROOM-2
+T4c5b617d,"This is a tiny cave with entrances west and north, and a staircase
+leading down.",,P0,room,room:SMALL-CAVE
+T8eeb80e2,Cave,,P0,room,room:SMALL-CAVE; room:TINY-CAVE
+T37aced13,"This is a tiny cave with entrances west and north, and a dark,
+forbidding staircase leading down.",,P0,room,room:TINY-CAVE
+T5b3e1ec4,"This is a cold and damp corridor where a long east-west passageway
+turns into a southward path.",,P0,room,room:COLD-PASSAGE
+T50b1e6d4,Cold Passage,,P0,room,room:COLD-PASSAGE
+Tfd06faab,"This is a long and narrow corridor where a long north-south passageway
+briefly narrows even further.",,P0,room,room:NARROW-PASSAGE
+T5e0d1627,Narrow Passage,,P0,room,room:NARROW-PASSAGE
+Tfa826055,"This is a winding passage. It seems that there are only exits
+on the east and north.",,P0,room,room:WINDING-PASSAGE; room:TWISTING-PASSAGE
+T8ea67caa,Winding Passage,,P0,room,room:WINDING-PASSAGE
+Td420faf7,Twisting Passage,,P0,room,room:TWISTING-PASSAGE
+T61905c81,"This is an ancient room, long under water. There is an exit to
+the south and a staircase leading up.",,P0,room,room:ATLANTIS-ROOM
+Tf7ed41b2,Atlantis Room,,P0,room,room:ATLANTIS-ROOM
+Tdeb238cc,"This is a narrow east-west passageway. There is a narrow stairway
+leading down at the north end of the room.",,P0,room,room:EW-PASSAGE
+Te900bf82,East-West Passage,,P0,room,room:EW-PASSAGE
+T30db2140,"This is a circular stone room with passages in all directions. Several
+of them have unfortunately been blocked by cave-ins.",,P0,room,room:ROUND-ROOM
+T940eeab9,Round Room,,P0,room,room:ROUND-ROOM
+T5719bce5,Deep Canyon,,P0,room,room:DEEP-CANYON
+Td0a0df1e,"This cave has exits to the west and east, and narrows to a crack toward
+the south. The earth is particularly damp here.",,P0,room,room:DAMP-CAVE
+Tf8083689,Damp Cave,,P0,room,room:DAMP-CAVE
+Tcaf3d1cc,It is too narrow for most insects.,,P0,room,room:DAMP-CAVE
+T8113d78c,Loud Room,,P0,room,room:LOUD-ROOM
+T9d3efabf,"This is a high north-south passage, which forks to the northeast.",,P0,room,room:NS-PASSAGE
+Tdfab7981,North-South Passage,,P0,room,room:NS-PASSAGE
+T2953a3cf,"A chasm runs southwest to northeast and the path follows it. You are
+on the south side of the chasm, where a crack opens into a passage.",,P0,room,room:CHASM-ROOM
+T99ab864a,Chasm,,P0,room,room:CHASM-ROOM
+T4b58d872,Are you out of your mind?,,P0,room,room:CHASM-ROOM
+T3e53c320,Entrance to Hades,,P0,room,room:ENTRANCE-TO-HADES
+T5e5c21f2,Some invisible force prevents you from passing through the gate.,,P0,room,room:ENTRANCE-TO-HADES
+T95d2057b,GATE,,P0,room,room:ENTRANCE-TO-HADES
+Tfab60cdf,GATES,,P0,room,room:ENTRANCE-TO-HADES
+Tfa600f35,"You have entered the Land of the Living Dead. Thousands of lost souls
+can be heard weeping and moaning. In the corner are stacked the remains
+of dozens of previous adventurers less fortunate than yourself.
+A passage exits to the north.",,P0,room,room:LAND-OF-LIVING-DEAD
+T6f084882,Land of the Dead,,P0,room,room:LAND-OF-LIVING-DEAD
+T3086a91b,You have entered a low cave with passages leading northwest and east.,,P0,room,room:ENGRAVINGS-CAVE
+T3a4b1070,Engravings Cave,,P0,room,room:ENGRAVINGS-CAVE
+Tbb964917,"This is a room which looks like an Egyptian tomb. There is an
+ascending staircase to the west.",,P0,room,room:EGYPT-ROOM
+T3e16b32c,Egyptian Room,,P0,room,room:EGYPT-ROOM
+T50014a3c,Dome Room,,P0,room,room:DOME-ROOM
+T4ff2497c,You cannot go down without fracturing many bones.,,P0,room,room:DOME-ROOM
+Tdb6bae2e,DOME,,P0,room,room:DOME-ROOM; room:TORCH-ROOM
+Tf7dc55c1,Torch Room,,P0,room,room:TORCH-ROOM
+Tbbb859b8,You cannot reach the rope.,,P0,room,room:TORCH-ROOM
+Tf16797d7,"This is the north end of a large temple. On the east wall is an
+ancient inscription, probably a prayer in a long-forgotten language.
+Below the prayer is a staircase leading down. The west wall is solid
+granite. The exit to the north end of the room is through huge
+marble pillars.",,P0,room,room:NORTH-TEMPLE
+T5e83789b,Temple,,P0,room,room:NORTH-TEMPLE
+Tf853cedc,"This is the south end of a large temple. In front of you is what
+appears to be an altar. In one corner is a small hole in the floor
+which leads into darkness. You probably could not get back up it.",,P0,room,room:SOUTH-TEMPLE
+T6d77294d,Altar,,P0,room,room:SOUTH-TEMPLE
+Tdf9ada21,You haven't a prayer of getting the coffin down there.,,P0,room,room:SOUTH-TEMPLE
+T9c69f0c5,Dam,,P0,room,room:DAM-ROOM
+Tbefebfbd,"This room appears to have been the waiting room for groups touring
+the dam. There are open doorways here to the north and east marked
+""Private"", and there is a path leading south over the top of the dam.",,P0,room,room:DAM-LOBBY
+T42c34ab7,Dam Lobby,,P0,room,room:DAM-LOBBY
+T212d23c2,"This is what appears to have been the maintenance room for Flood
+Control Dam #3. Apparently, this room has been ransacked recently, for
+most of the valuable equipment is gone. On the wall in front of you is a
+group of buttons colored blue, yellow, brown, and red. There are doorways to
+the west and south.",,P0,room,room:MAINTENANCE-ROOM
+Ta1c0fe22,Maintenance Room,,P0,room,room:MAINTENANCE-ROOM
+T6583f1d2,"You are at the base of Flood Control Dam #3, which looms above you
+and to the north. The river Frigid is flowing by here. Along the
+river are the White Cliffs which seem to form giant walls stretching
+from north to south along the shores of the river as it winds its
+way downstream.",,P0,room,room:DAM-BASE
+Te1e20450,Dam Base,,P0,room,room:DAM-BASE
+T7a42de53,"You are on the Frigid River in the vicinity of the Dam. The river
+flows quietly here. There is a landing on the west shore.",,P0,room,room:RIVER-1
+T7258a5df,Frigid River,,P0,room,room:RIVER-1; room:RIVER-2; room:RIVER-3; room:RIVER-4; room:RIVER-5
+T4cd10795,You cannot go upstream due to strong currents.,,P0,room,room:RIVER-1; room:RIVER-2; room:RIVER-3; room:RIVER-4; room:RIVER-5
+T2a01eeb2,The White Cliffs prevent your landing here.,,P0,room,room:RIVER-1; room:RIVER-2
+T7448276e,"The river turns a corner here making it impossible to see the
+Dam. The White Cliffs loom on the east bank and large rocks prevent
+landing on the west.",,P0,room,room:RIVER-2
+T28238b90,There is no safe landing spot here.,,P0,room,room:RIVER-2
+T248b9079,Just in time you steer away from the rocks.,,P0,room,room:RIVER-2
+T2e0e566a,"The river descends here into a valley. There is a narrow beach on the
+west shore below the cliffs. In the distance a faint rumbling can be
+heard.",,P0,room,room:RIVER-3
+Tbfe11ce6,"You are on a narrow strip of beach which runs along the base of the
+White Cliffs. There is a narrow path heading south along the Cliffs
+and a tight passage leading west into the cliffs themselves.",,P0,room,room:WHITE-CLIFFS-NORTH
+T23772749,White Cliffs Beach,,P0,room,room:WHITE-CLIFFS-NORTH; room:WHITE-CLIFFS-SOUTH
+T7696f434,The path is too narrow.,,P0,room,room:WHITE-CLIFFS-NORTH; room:WHITE-CLIFFS-SOUTH
+T830f3023,"You are on a rocky, narrow strip of beach beside the Cliffs. A
+narrow path leads north along the shore.",,P0,room,room:WHITE-CLIFFS-SOUTH
+T68c01445,"The river is running faster here and the sound ahead appears to be
+that of rushing water. On the east shore is a sandy beach. A small
+area of beach can also be seen below the cliffs on the west shore.",,P0,room,room:RIVER-4
+Tf4315300,You can land either to the east or the west.,,P0,room,room:RIVER-4
+T9a9877e7,"The sound of rushing water is nearly unbearable here. On the east
+shore is a large landing area.",,P0,room,room:RIVER-5
+T8113a0d4,"You are on the east shore of the river. The water here seems somewhat
+treacherous. A path travels from north to south here, the south end
+quickly turning around a sharp corner.",,P0,room,room:SHORE
+T0b7eaa70,Shore,,P0,room,room:SHORE
+Tb3f7d7d8,"You are on a large sandy beach on the east shore of the river, which is
+flowing quickly by. A path runs beside the river to the south here, and
+a passage is partially buried in sand to the northeast.",,P0,room,room:SANDY-BEACH
+Tac737e6d,Sandy Beach,,P0,room,room:SANDY-BEACH
+Taa8c8d3b,This is a sand-filled cave whose exit is to the southwest.,,P0,room,room:SANDY-CAVE
+Tf8cccefb,Sandy Cave,,P0,room,room:SANDY-CAVE
+T785fd892,Aragain Falls,,P0,room,room:ARAGAIN-FALLS
+T07a97f74,It's a long way...,,P0,room,room:ARAGAIN-FALLS
+T1edef362,"You are on top of a rainbow (I bet you never thought you would walk
+on a rainbow), with a magnificent view of the Falls. The rainbow
+travels east-west here.",,P0,room,room:ON-RAINBOW
+Ta4adea10,On the Rainbow,,P0,room,room:ON-RAINBOW
+T22673575,"You are on a small, rocky beach on the continuation of the Frigid
+River past the Falls. The beach is narrow due to the presence of the
+White Cliffs. The river canyon opens here and sunlight shines in
+from above. A rainbow crosses over the falls to the east and a narrow
+path continues to the southwest.",,P0,room,room:END-OF-RAINBOW
+Tf9de7f8e,End of Rainbow,,P0,room,room:END-OF-RAINBOW
+T5ec8098f,"You are beneath the walls of the river canyon which may be climbable
+here. The lesser part of the runoff of Aragain Falls flows by below.
+To the north is a narrow path.",,P0,room,room:CANYON-BOTTOM
+T64c930e2,Canyon Bottom,,P0,room,room:CANYON-BOTTOM
+T58d88613,"You are on a ledge about halfway up the wall of the river canyon.
+You can see from here that the main flow from Aragain Falls twists
+along a passage which it is impossible for you to enter. Below you is the
+canyon bottom. Above you is more cliff, which appears
+climbable.",,P0,room,room:CLIFF-MIDDLE
+Tf22f76bd,Rocky Ledge,,P0,room,room:CLIFF-MIDDLE
+T6b866c37,"You are at the top of the Great Canyon on its west wall. From here
+there is a marvelous view of the canyon and parts of the Frigid River
+upstream. Across the canyon, the walls of the White Cliffs join the
+mighty ramparts of the Flathead Mountains to the east. Following the
+Canyon upstream to the north, Aragain Falls may be seen, complete with
+rainbow. The mighty Frigid River flows out from a great dark cavern. To
+the west and south can be seen an immense forest, stretching for miles
+around. A path leads northwest. It is possible to climb down into
+the canyon from here.",,P0,room,room:CANYON-VIEW
+T2a50beb4,Canyon View,,P0,room,room:CANYON-VIEW
+Tb765ac27,"You are standing at the entrance of what might have been a coal mine.
+The shaft enters the west wall, and there is another exit on the south
+end of the room.",,P0,room,room:MINE-ENTRANCE
+T85ab1100,Mine Entrance,,P0,room,room:MINE-ENTRANCE
+T5243a97d,"You are in a small room. Strange squeaky sounds may be heard coming
+from the passage at the north end. You may also escape to the east.",,P0,room,room:SQUEEKY-ROOM
+T5d6969af,Squeaky Room,,P0,room,room:SQUEEKY-ROOM
+T4140ed32,Bat Room,,P0,room,room:BAT-ROOM
+T7ddf5051,"This is a large room, in the middle of which is a small shaft
+descending through the floor into darkness below. To the west and
+the north are exits from this room. Constructed over the top of the
+shaft is a metal framework to which a heavy iron chain is attached.",,P0,room,room:SHAFT-ROOM
+Td408b9f1,Shaft Room,,P0,room,room:SHAFT-ROOM
+Tb9fa9c11,You wouldn't fit and would die if you could.,,P0,room,room:SHAFT-ROOM
+T9278f85f,CHAIN,,P0,room,room:SHAFT-ROOM; room:LOWER-SHAFT
+Ta6bb3741,"This is a small nondescript room. However, from the direction
+of a small descending staircase a foul odor can be detected. To the
+south is a narrow tunnel.",,P0,room,room:SMELLY-ROOM
+T2cf3d2fb,Smelly Room,,P0,room,room:SMELLY-ROOM
+T1bdc3fae,ODOR,,P0,room,room:SMELLY-ROOM; room:GAS-ROOM
+Tad4d9881,GAS,,P0,room,room:SMELLY-ROOM; room:GAS-ROOM
+T7a1b0eae,"This is a small room which smells strongly of coal gas. There is a
+short climb up some stairs and a narrow tunnel leading east.",,P0,room,room:GAS-ROOM
+Tabfe79c1,Gas Room,,P0,room,room:GAS-ROOM
+T74f4ca1a,"This is a very small room. In the corner is a rickety wooden
+ladder, leading downward. It might be safe to descend. There is
+also a staircase leading upward.",,P0,room,room:LADDER-TOP
+T6f4207b8,Ladder Top,,P0,room,room:LADDER-TOP
+T7f019c07,"This is a rather wide room. On one side is the bottom of a
+narrow wooden ladder. To the west and the south are passages
+leaving the room.",,P0,room,room:LADDER-BOTTOM
+T43153f02,Ladder Bottom,,P0,room,room:LADDER-BOTTOM
+T6d2ed346,You have come to a dead end in the mine.,,P0,room,room:DEAD-END-5
+Tc4374bda,"This is a long and narrow passage, which is cluttered with broken
+timbers. A wide passage comes from the east and turns at the
+west end of the room into a very narrow passageway. From the west
+comes a strong draft.",,P0,room,room:TIMBER-ROOM
+T2ada9f8d,Timber Room,,P0,room,room:TIMBER-ROOM
+T42fd0175,You cannot fit through this passage with that load.,,P0,room,room:TIMBER-ROOM; room:LOWER-SHAFT
+Tb02deacf,"This is a small drafty room in which is the bottom of a long
+shaft. To the south is a passageway and to the east a very narrow
+passage. In the shaft can be seen a heavy iron chain.",,P0,room,room:LOWER-SHAFT
+Tce000a50,Drafty Room,,P0,room,room:LOWER-SHAFT
+Tfa15cb31,Machine Room,,P0,room,room:MACHINE-ROOM
+Tf064f325,This is a nondescript part of a coal mine.,,P0,room,room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4
+T3c8b0229,Coal Mine,,P0,room,room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4
+Tef425d0e,"This is a small chamber, which appears to have been part of a
+coal mine. On the south wall of the chamber the letters ""Granite
+Wall"" are etched in the rock. To the east is a long passage, and
+there is a steep metal slide twisting downward. To the north is
+a small opening.",,P0,room,room:SLIDE-ROOM
+T37fc4309,Slide Room,,P0,room,room:SLIDE-ROOM
+T9ea5e97d,board,,P0,object,object:BOARD
+Tde7c5d3f,set of teeth,,P0,object,object:TEETH
+T44a13938,surrounding wall,,P0,object,object:WALL
+T340b8362,granite wall,,P0,object,object:GRANITE-WALL
+T13f03a17,songbird,,P0,object,object:SONGBIRD
+T362deb91,white house,,P0,object,object:WHITE-HOUSE
+T0bcd9af7,forest,,P0,object,object:FOREST
+T80655da8,tree,,P0,object,object:TREE
+T137efe8a,mountain range,,P0,object,object:MOUNTAIN-RANGE
+T6d5a4592,water,,P0,object,object:GLOBAL-WATER
+T91c6cd19,quantity of water,,P0,object,object:WATER
+T6aa66157,kitchen window,,P0,object,object:KITCHEN-WINDOW
+T3cdca8b6,chimney,,P0,object,object:CHIMNEY
+Te323b9aa,number of ghosts,,P0,object,object:GHOSTS
+T7d5c98c5,crystal skull,,P0,object,object:SKULL
+T48f4a63b,"Lying in one corner of the room is a beautifully carved crystal skull.
+It appears to be grinning at you rather nastily.",,P0,object,object:SKULL
+T69fc9c47,From the chain is suspended a basket.,,P0,object,object:LOWERED-BASKET
+Tc9be014f,basket,,P0,object,object:LOWERED-BASKET; object:RAISED-BASKET
+T509c991f,At the end of the chain is a basket.,,P0,object,object:RAISED-BASKET
+T09453054,lunch,,P0,object,object:LUNCH
+Td6ba65d1,A hot pepper sandwich is here.,,P0,object,object:LUNCH
+T9b64d4ad,bat,,P0,object,object:BAT
+T08b74cc1,brass bell,,P0,object,object:BELL
+Tbe4ff19b,red hot brass bell,,P0,object,object:HOT-BELL
+T8d0fff10,On the ground is a red hot bell.,,P0,object,object:HOT-BELL
+Tfb50c89d,bloody axe,,P0,object,object:AXE
+Tcfb20987,bolt,,P0,object,object:BOLT
+Tde6c33d9,green bubble,,P0,object,object:BUBBLE
+T38d7cb8a,altar,,P0,object,object:ALTAR
+T207a820c,black book,,P0,object,object:BOOK
+T2a3b89b9,"On the altar is a large black book, open to page 569.",,P0,object,object:BOOK
+T2f7dc49e,"Commandment #12592
+
+
+
+Oh ye who go about saying unto each:  ""Hello sailor"":
+
+Dost thou know the magnitude of thy sin before the gods?
+
+Yea, verily, thou shalt be ground between two stones.
+
+Shall the angry gods cast thy body into the whirlpool?
+
+Surely, thy eye shall be put out with a sharp stick!
+
+Even unto the ends of the earth shalt thou wander and
+
+Unto the land of the dead shalt thou be sent at last.
+
+Surely thou shalt repent of thy cunning.",,P0,object,object:BOOK
+Tf24d7629,broken lantern,,P0,object,object:BROKEN-LAMP
+T6753e82a,sceptre,,P0,object,object:SCEPTRE
+Tba243d62,"An ornamented sceptre, tapering to a sharp point, is here.",,P0,object,object:SCEPTRE
+T1bc6078d,"A sceptre, possibly that of ancient Egypt itself, is in the coffin. The
+sceptre is ornamented with colored enamel, and tapers to a sharp point.",,P0,object,object:SCEPTRE
+T0775ff05,broken timber,,P0,object,object:TIMBERS
+Ta68c5d84,chute,,P0,object,object:SLIDE
+T5c5e7377,kitchen table,,P0,object,object:KITCHEN-TABLE
+Tc3ee137d,table,,P0,object,object:ATTIC-TABLE
+Tb349d822,brown sack,,P0,object,object:SANDWICH-BAG
+Td8e9c5e1,"On the table is an elongated brown sack, smelling of hot peppers.",,P0,object,object:SANDWICH-BAG
+T1ec3efb5,group of tool chests,,P0,object,object:TOOL-CHEST
+Tb35cef57,yellow button,,P0,object,object:YELLOW-BUTTON
+Tcad88f88,brown button,,P0,object,object:BROWN-BUTTON
+Tda3762cc,red button,,P0,object,object:RED-BUTTON
+T66a166c0,blue button,,P0,object,object:BLUE-BUTTON
+Te53681d3,trophy case,,P0,object,object:TROPHY-CASE
+Tbe207b77,carpet,,P0,object,object:RUG
+T6017d32b,chalice,,P0,object,object:CHALICE
+Tdccd78a2,"There is a silver chalice, intricately engraved, here.",,P0,object,object:CHALICE
+T7cf6e696,clove of garlic,,P0,object,object:GARLIC
+Tec131fb2,crystal trident,,P0,object,object:TRIDENT
+T933242c8,On the shore lies Poseidon's own crystal trident.,,P0,object,object:TRIDENT
+Te24546f5,cyclops,,P0,object,object:CYCLOPS
+T296ef201,dam,,P0,object,object:DAM
+T9c5c74b8,trap door,,P0,object,object:TRAP-DOOR
+T82367d6e,boarded window,,P0,object,object:BOARDED-WINDOW
+T2680b674,door,,P0,object,object:FRONT-DOOR
+T4ab7705e,stone door,,P0,object,object:BARROW-DOOR
+T0b4210f0,stone barrow,,P0,object,object:BARROW
+T3df8e7fe,glass bottle,,P0,object,object:BOTTLE
+T220af22a,A bottle is sitting on the table.,,P0,object,object:BOTTLE
+Te8521910,crack,,P0,object,object:CRACK
+T86671862,gold coffin,,P0,object,object:COFFIN
+Tb65edcb1,The solid-gold coffin used for the burial of Ramses II is here.,,P0,object,object:COFFIN
+T9411d880,grating,,P0,object,object:GRATE
+Tbf904c69,hand-held air pump,,P0,object,object:PUMP
+Tf93802f5,huge diamond,,P0,object,object:DIAMOND
+T322e063f,There is an enormous diamond (perfectly cut) here.,,P0,object,object:DIAMOND
+T6a3b5520,jade figurine,,P0,object,object:JADE
+T945c0483,There is an exquisite jade figurine here.,,P0,object,object:JADE
+Te5bb500c,nasty knife,,P0,object,object:KNIFE
+T51648a75,On a table is a nasty-looking knife.,,P0,object,object:KNIFE
+T260916a2,skeleton,,P0,object,object:BONES
+Tf0f814cc,burned-out lantern,,P0,object,object:BURNED-OUT-LANTERN
+T347f17a8,The deceased adventurer's useless lantern is here.,,P0,object,object:BURNED-OUT-LANTERN
+Te896b0ff,leather bag of coins,,P0,object,object:BAG-OF-COINS
+T264a7215,"An old leather bag, bulging with coins, is here.",,P0,object,object:BAG-OF-COINS
+T127cd0fe,brass lantern,,P0,object,object:LAMP
+T946d3b9c,A battery-powered brass lantern is on the trophy case.,,P0,object,object:LAMP
+Td772015b,There is a brass lantern (battery-powered) here.,,P0,object,object:LAMP
+T892621a1,large emerald,,P0,object,object:EMERALD
+T5f5555f4,leaflet,,P0,object,object:ADVERTISEMENT
+T0e98e13f,A small leaflet is on the ground.,,P0,object,object:ADVERTISEMENT
+T4cb5df4d,"""WELCOME TO ZORK!
+
+
+
+ZORK is a game of adventure, danger, and low cunning. In it you
+will explore some of the most amazing territory ever seen by mortals.
+No computer should be without one!""",,P0,object,object:ADVERTISEMENT
+T065c5c29,leak,,P0,object,object:LEAK
+T7817c52b,machine,,P0,object,object:MACHINE
+Tbcb6df28,magic boat,,P0,object,object:INFLATED-BOAT
+Te3e4a778,small mailbox,,P0,object,object:MAILBOX
+T0f0d9550,matchbook,,P0,object,object:MATCH
+T4fd970bd,"There is a matchbook whose cover says ""Visit Beautiful FCD#3"" here.",,P0,object,object:MATCH
+T8af01c5b,"
+
+(Close cover before striking)
+
+
+
+YOU too can make BIG MONEY in the exciting field of PAPER SHUFFLING!
+
+
+
+Mr. Anderson of Muddle, Mass. says: ""Before I took this course I
+was a lowly bit twiddler. Now with what I learned at GUE Tech
+I feel really important and can obfuscate and confuse with the best.""
+
+
+
+Dr. Blank had this to say: ""Ten short days ago all I could look
+forward to was a dead-end job as a doctor. Now I have a promising
+future and make really big Zorkmids.""
+
+
+
+GUE Tech can't promise these fantastic results to everyone. But when
+you earn your degree from GUE Tech, your future will be brighter.",,P0,object,object:MATCH
+Tffff80d2,mirror,,P0,object,object:MIRROR-2; object:MIRROR-1
+T36f2a10c,painting,,P0,object,object:PAINTING
+Td33988a1,"Fortunately, there is still one chance for you to be a vandal, for on
+the far wall is a painting of unparalleled beauty.",,P0,object,object:PAINTING
+T8ee6fa62,A painting by a neglected genius is here.,,P0,object,object:PAINTING
+T821e9478,pair of candles,,P0,object,object:CANDLES
+T5c63ced8,On the two ends of the altar are burning candles.,,P0,object,object:CANDLES
+T67036331,small piece of vitreous slag,,P0,object,object:GUNK
+Td7deb25e,pile of bodies,,P0,object,object:BODIES
+T246c1275,pile of leaves,,P0,object,object:LEAVES
+T509ee17d,On the ground is a pile of leaves.,,P0,object,object:LEAVES
+Tf595cde3,punctured boat,,P0,object,object:PUNCTURED-BOAT
+T22f6b8e5,pile of plastic,,P0,object,object:INFLATABLE-BOAT
+T6416af50,"There is a folded pile of plastic here which has a small valve
+attached.",,P0,object,object:INFLATABLE-BOAT
+T66d8b703,platinum bar,,P0,object,object:BAR
+Tb29712e8,On the ground is a large platinum bar.,,P0,object,object:BAR
+T2e5008fd,pot of gold,,P0,object,object:POT-OF-GOLD
+Td575f87b,At the end of the rainbow is a pot of gold.,,P0,object,object:POT-OF-GOLD
+T12df55df,prayer,,P0,object,object:PRAYER
+T3428f964,"The prayer is inscribed in an ancient script, rarely used today. It seems
+to be a philippic against small insects, absent-mindedness, and the picking
+up and dropping of small objects. The final verse consigns trespassers to
+the land of the dead. All evidence indicates that the beliefs of the ancient
+Zorkers were obscure.",,P0,object,object:PRAYER
+T303daace,wooden railing,,P0,object,object:RAILING
+Tf1eb08c4,rainbow,,P0,object,object:RAINBOW
+T08fbe5a2,river,,P0,object,object:RIVER; routine:RBOAT-FUNCTION
+T127ae390,red buoy,,P0,object,object:BUOY
+T14f0056e,There is a red buoy here (probably a warning).,,P0,object,object:BUOY
+T03976920,rope,,P0,object,object:ROPE
+T42d85f25,A large coil of rope is lying in the corner.,,P0,object,object:ROPE
+T1447be66,rusty knife,,P0,object,object:RUSTY-KNIFE
+T9d7828fd,Beside the skeleton is a rusty knife.,,P0,object,object:RUSTY-KNIFE
+T42625bfe,sand,,P0,object,object:SAND
+T63fd955f,sapphire-encrusted bracelet,,P0,object,object:BRACELET
+T1fd06c7f,screwdriver,,P0,object,object:SCREWDRIVER
+Tf14685ad,skeleton key,,P0,object,object:KEYS
+T56849199,shovel,,P0,object,object:SHOVEL
+T6e4ab6fb,small pile of coal,,P0,object,object:COAL
+T46252e51,wooden ladder,,P0,object,object:LADDER
+T65c70315,beautiful jeweled scarab,,P0,object,object:SCARAB
+T9997408d,large bag,,P0,object,object:LARGE-BAG
+T24045040,stiletto,,P0,object,object:STILETTO
+T01ba7992,switch,,P0,object,object:MACHINE-SWITCH
+T4bee7091,wooden door,,P0,object,object:WOODEN-DOOR
+T5620ffe1,"The engravings translate to ""This space intentionally left blank.""",,P0,object,object:WOODEN-DOOR
+T10b0b9bc,sword,,P0,object,object:SWORD
+T127d248b,Above the trophy case hangs an elvish sword of great antiquity.,,P0,object,object:SWORD
+T341fa671,ancient map,,P0,object,object:MAP
+Tedc85890,In the trophy case is an ancient parchment which appears to be a map.,,P0,object,object:MAP
+Te3f35c45,"The map shows a forest with three clearings. The largest clearing contains
+a house. Three paths leave the large clearing. One of these paths, leading
+southwest, is marked ""To Stone Barrow"".",,P0,object,object:MAP
+T9f429470,tan label,,P0,object,object:BOAT-LABEL
+Te59a9d1c,"  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!
+
+
+
+Hello, Sailor!
+
+
+
+Instructions for use:
+
+
+
+   To get into a body of water, say ""Launch"".
+
+   To get to shore, say ""Land"" or the direction in which you want
+to maneuver the boat.
+
+
+
+Warranty:
+
+
+
+  This boat is guaranteed against all defects for a period of 76
+milliseconds from date of purchase or until first used, whichever comes first.
+
+
+
+Warning:
+
+   This boat is made of thin plastic.
+
+   Good Luck!",,P0,object,object:BOAT-LABEL
+Tc9fdea28,thief,,P0,object,object:THIEF
+T27b1d8f1,"There is a suspicious-looking individual, holding a large bag, leaning
+against one wall. He is armed with a deadly stiletto.",,P0,object,object:THIEF
+T55cc1c51,pedestal,,P0,object,object:PEDESTAL
+Te7de9e62,torch,,P0,object,object:TORCH
+T7166e011,"Sitting on the pedestal is a flaming torch, made of ivory.",,P0,object,object:TORCH
+Ta6dc5a15,tour guidebook,,P0,object,object:GUIDE
+T8e0dba22,"Some guidebooks entitled ""Flood Control Dam #3"" are on the reception
+desk.",,P0,object,object:GUIDE
+T95399ee6,"""	Flood Control Dam #3
+
+
+
+FCD#3 was constructed in year 783 of the Great Underground Empire to
+harness the mighty Frigid River. This work was supported by a grant of
+37 million zorkmids from your omnipotent local tyrant Lord Dimwit
+Flathead the Excessive. This impressive structure is composed of
+370,000 cubic feet of concrete, is 256 feet tall at the center, and 193
+feet wide at the top. The lake created behind the dam has a volume
+of 1.7 billion cubic feet, an area of 12 million square feet, and a
+shore line of 36 thousand feet.
+
+
+
+The construction of FCD#3 took 112 days from ground breaking to
+the dedication. It required a work force of 384 slaves, 34 slave
+drivers, 12 engineers, 2 turtle doves, and a partridge in a pear
+tree. The work was managed by a command team composed of 2345
+bureaucrats, 2347 secretaries (at least two of whom could type),
+12,256 paper shufflers, 52,469 rubber stampers, 245,193 red tape
+processors, and nearly one million dead trees.
+
+
+
+We will now point out some of the more interesting features
+of FCD#3 as we conduct you on a guided tour of the facilities:
+
+
+
+        1) You start your tour here in the Dam Lobby. You will notice
+on your right that....",,P0,object,object:GUIDE
+T24b86618,troll,,P0,object,object:TROLL
+Ta5fd0dfc,"A nasty-looking troll, brandishing a bloody axe, blocks all passages
+out of the room.",,P0,object,object:TROLL; routine:TROLL-FCN
+Tf34d4a05,trunk of jewels,,P0,object,object:TRUNK
+Tb378dc8f,"Lying half buried in the mud is an old trunk, bulging with jewels.",,P0,object,object:TRUNK
+T574ef88f,"There is an old trunk here, bulging with assorted jewels.",,P0,object,object:TRUNK
+T0ae2f41c,tube,,P0,object,object:TUBE
+T4b55be33,There is an object which looks like a tube of toothpaste here.,,P0,object,object:TUBE
+T123b1a93,"---> Frobozz Magic Gunk Company <---
+
+	  All-Purpose Gunk",,P0,object,object:TUBE
+T5dd9566e,viscous material,,P0,object,object:PUTTY
+T6d5267de,wall with engravings,,P0,object,object:ENGRAVINGS
+T0e573913,There are old engravings on the walls here.,,P0,object,object:ENGRAVINGS
+Td975ab44,"The engravings were incised in the living rock of the cave wall by
+an unknown hand. They depict, in symbolic form, the beliefs of the
+ancient Zorkers. Skillfully interwoven with the bas reliefs are excerpts
+illustrating the major religious tenets of that time. Unfortunately, a
+later age seems to have considered them blasphemous and just as skillfully
+excised them.",,P0,object,object:ENGRAVINGS
+T7fade695,ZORK owner's manual,,P0,object,object:OWNERS-MANUAL
+Tca625e57,Loosely attached to a wall is a small piece of paper.,,P0,object,object:OWNERS-MANUAL
+T858b062a,"Congratulations!
+
+
+
+You are the privileged owner of ZORK I: The Great Underground Empire,
+a self-contained and self-maintaining universe. If used and maintained
+in accordance with normal operating practices for small universes, ZORK
+will provide many months of trouble-free operation.",,P0,object,object:OWNERS-MANUAL
+T5eaece5f,cliff,,P0,object,object:CLIMBABLE-CLIFF
+T62f7551e,white cliffs,,P0,object,object:WHITE-CLIFF
+T84aafb84,wrench,,P0,object,object:WRENCH
+T1c318dd7,control panel,,P0,object,object:CONTROL-PANEL
+Ta2cdfeae,bird's nest,,P0,object,object:NEST
+T52d82f49,Beside you on the branch is a small bird's nest.,,P0,object,object:NEST
+T353d9648,jewel-encrusted egg,,P0,object,object:EGG
+Tdf94ec54,"In the bird's nest is a large egg encrusted with precious jewels,
+apparently scavenged by a childless songbird. The egg is covered with
+fine gold inlay, and ornamented in lapis lazuli and mother-of-pearl.
+Unlike most eggs, this one is hinged and closed with a delicate looking
+clasp. The egg appears extremely fragile.",,P0,object,object:EGG
+T2ce91a18,broken jewel-encrusted egg,,P0,object,object:BROKEN-EGG
+Tfab2e1ee,There is a somewhat ruined egg here.,,P0,object,object:BROKEN-EGG
+T75bb6442,beautiful brass bauble,,P0,object,object:BAUBLE
+T355582e1,golden clockwork canary,,P0,object,object:CANARY
+T213f04c9,"There is a golden clockwork canary nestled in the egg. It has ruby
+eyes and a silver beak. Through a crystal window below its left
+wing you can see intricate machinery inside. It appears to have
+wound down.",,P0,object,object:CANARY
+Ta40bb78e,broken clockwork canary,,P0,object,object:BROKEN-CANARY
+Tef3fab2d,"There is a golden clockwork canary nestled in the egg. It seems to
+have recently had a bad experience. The mountings for its jewel-like
+eyes are empty, and its silver beak is crumpled. Through a cracked
+crystal window below its left wing you can see the remains of
+intricate machinery. It is not clear what result winding it would
+have, as the mainspring seems sprung.",,P0,object,object:BROKEN-CANARY
+Te69f20e9,F,,P0,object,object:LOCAL-GLOBALS
+Tf3390fe2,FOOBAR,,P0,object,object:LOCAL-GLOBALS
+T53b0a1b2,number,,P0,object,object:INTNUM
+Teb5ca0f2,pseudo,,P0,object,object:PSEUDO-OBJECT
+Tfc292810,random object,,P0,object,object:IT
+Tad53ebde,such thing,,P0,object,object:NOT-HERE-OBJECT
+T7cdb9aa0,blessings,,P0,object,object:BLESSINGS
+T5f56addc,stairs,,P0,object,object:STAIRS
+T994a4f19,sailor,,P0,object,object:SAILOR
+Tcd12af96,ground,,P0,object,object:GROUND
+T3c865af9,lurking grue,,P0,object,object:GRUE
+T8e33d76d,blast of air,,P0,object,object:LUNGS
+T8af56de6,you,,P0,object,object:ME
+T18ff8eee,cretin,,P0,object,object:ADVENTURER
+Ta62731f6,passage,,P0,object,object:PATHOBJ
+Ta7217a20,zorkmid,,P0,object,object:ZORKMID
+T1b189110,pair of hands,,P0,object,object:HANDS
+T8f094897,"Parser global variable convention:  All parser globals will
+  begin with 'P-'.  Local variables are not restricted in any
+  way.
+",,P0,parser,gparser.zil:7
+Ta4edd465,".,""",,P0,parser,gparser.zil:12
+T6a1f15e8,word pointer to unknown token in P-LEXV,,P0,parser,gparser.zil:51
+Tfed062d4,word pointer to sentence start in P-LEXV,,P0,parser,gparser.zil:52
+T1ff84742,byte length of unparsed tokens in P-LEXV,,P0,parser,gparser.zil:53
+T9a3619ea,byte pointer to first free byte in OOPS-INBUF,,P0,parser,gparser.zil:54
+T1c8748a4," Grovel down the input finding the verb, prepositions, and noun clauses.
+   If the input is <direction> or <walk> <direction>, fall out immediately
+   setting PRSA to ,V?WALK and PRSO to <direction>.  Otherwise, perform
+   all required orphaning, syntax checking, and noun clause lookup.",,P0,parser,gparser.zil:104
+T091385be,>,,P0,parser,gparser.zil:152; routine:YES?; routine:LOUD-ROOM-FCN
+T9b30e29a,I beg your pardon?,,P0,parser,gparser.zil:155; routine:LOUD-ROOM-FCN
+Te322444d,I can't help your clumsiness.,,P0,parser,gparser.zil:162
+T73d284ee,"Sorry, you can't correct mistakes in quoted text.",,P0,parser,gparser.zil:169
+Tfc10be66,Warning: only the first word after OOPS is used.,,P0,parser,gparser.zil:173
+T156434c8,There was no word to replace!,,P0,parser,gparser.zil:186
+T67185f7b,Beg pardon?,,P0,parser,gparser.zil:194
+T2d83def5,It's difficult to repeat fragments.,,P0,parser,gparser.zil:197
+Tf4a6b781,That would just repeat a mistake.,,P0,parser,gparser.zil:200
+Tddcd8095,I couldn't understand that sentence.,,P0,parser,gparser.zil:211
+Tfda64b33,There were too many nouns in that sentence.,,P0,parser,gparser.zil:332
+T4e97708d,"Please consult your manual for the correct way to talk to other people
+or creatures.",,P0,parser,gparser.zil:354
+Tbdc118f5,I don't see what you are referring to.,,P0,main,gmain.zil:196; routine:PERFORM
+T8172d93c,  Default ->,,P0,main,gmain.zil:295
+T6b8bdd37, -> ,,P0,main,gmain.zil:296
+T915120b0,Fatal,,P0,main,gmain.zil:303
+Ta785cdda,Not handled,,P0,main,gmain.zil:305
+Tbee630ef,Handled,,P0,main,gmain.zil:306
+Tb2801e82,Verb Functions for Game Commands,,P0,verb,gverbs.zil:7
+T6543aba8,Real Verb Functions,,P0,verb,gverbs.zil:151
+T3156c04f,You should have looked before you leaped.,,P0,verb,gverbs.zil:846
+T6e1222cd,"In the movies, your life would be passing before your eyes.",,P0,verb,gverbs.zil:847
+Ta18951ab,Geronimo...,,P0,verb,gverbs.zil:848
+T5b70066e,Very good. Now you can go to the second grade.,,P0,verb,gverbs.zil:1273
+T29de2f64,Are you enjoying yourself?,,P0,verb,gverbs.zil:1274
+T7f2d821c,Wheeeeeeeeee!!!!!,,P0,verb,gverbs.zil:1275
+T048b86f7,Do you expect me to applaud?,,P0,verb,gverbs.zil:1276
+T89cbae67,Verb-Associated Routines,,P0,verb,gverbs.zil:1622
+T72e4c870,Descriptions,,P0,verb,gverbs.zil:1624
+T26517d40,"DESCRIBE-OBJECT -- takes object and flag.  if flag is true will print a
+long description (fdesc or ldesc), otherwise will print short.",,P0,verb,gverbs.zil:1688
+Tf6db2b82,ARGS,,P0,macro,gmacros.zil:9; gmacros.zil:52; gmacros.zil:55; gmacros.zil:58; gmacros.zil:61; gmacros.zil:88
+T6ed729d5,AUX,,P0,macro,gmacros.zil:12; gmacros.zil:64; gmacros.zil:97; routine:PICK-ONE; routine:NOT-HERE-OBJECT-F; routine:QUEUE
+T1e7cf4b3,CRLF,,P0,macro,gmacros.zil:18
+T762cf707,CR,,P0,macro,gmacros.zil:19
+Tb5093023,DESC,,P0,macro,gmacros.zil:27
+T50c9e8d5,D,,P0,macro,gmacros.zil:28
+T2f1e5004,OBJ,,P0,macro,gmacros.zil:29
+T08a914cd,O,,P0,macro,gmacros.zil:30
+T6dcd4ce2,  A ,,P0,macro,gmacros.zil:32; routine:DESCRIBE-OBJECT; routine:ROBBER-FUNCTION
+Tbce92920,AN,,P0,macro,gmacros.zil:33
+Te3e6fc76,NUM,,P0,macro,gmacros.zil:35
+Tb51a6073,N,,P0,macro,gmacros.zil:36
+T49279edf,CHAR,,P0,macro,gmacros.zil:38
+T71fe979e,CHR,,P0,macro,gmacros.zil:39
+T32096c2e,C,,P0,macro,gmacros.zil:40
+T93f0c3da,V?,,P0,macro,gmacros.zil:78
+Ta10c3f25,OPTIONAL,,P0,macro,gmacros.zil:115; routine:NULL-F; routine:INT; routine:PERFORM; gmain.zil:290; routine:DD-APPLY
+T213c98bb,"Buzzwords, Prepositions and Directions",,P0,syntax,gsyntax.zil:7
+T07ea9692,Game Commands,,P0,syntax,gsyntax.zil:38
+Tfd4e7732,Real Verbs,,P0,syntax,gsyntax.zil:81
+T731d607c,Objects shared by all three Zorks go here,,P0,dungeon,gglobals.zil:90
+T38e99a98,up to your ankles.,,P1,action,1actions.zil:1285
+Tb6357c28,up to your shin.,,P1,action,1actions.zil:1286
+T99d305c5,up to your knees.,,P1,action,1actions.zil:1287
+Tff7bbf4d,up to your hips.,,P1,action,1actions.zil:1288
+T60c11044,up to your waist.,,P1,action,1actions.zil:1289
+T84d911a2,up to your chest.,,P1,action,1actions.zil:1290
+T6588997d,up to your neck.,,P1,action,1actions.zil:1291
+T4aea515e,over your head.,,P1,action,1actions.zil:1292
+Tf1f81cde,high in your lungs.,,P1,action,1actions.zil:1293
+T5f363933,The cyclops seems somewhat agitated.,,P1,action,1actions.zil:1646
+Ta90032d6,The cyclops appears to be getting more agitated.,,P1,action,1actions.zil:1647
+Ta6ddf5e0,"The cyclops is moving about the room, looking for something.",,P1,action,1actions.zil:1648
+T86c71012,"The cyclops was looking for salt and pepper. No doubt they are
+condiments for his upcoming snack.",,P1,action,1actions.zil:1649
+T5348246b,The cyclops is moving toward you in an unfriendly manner.,,P1,action,1actions.zil:1651
+Tbd508900,You have two choices: 1. Leave  2. Become dinner.,,P1,action,1actions.zil:1652
+T7baeff95,INTERACTION WITH ADVENTURER -- RETURNS T IF THIEF FINISHED.,,P1,action,1actions.zil:1762
+T9053fa17,SNARF STILETTO IF DROPPED IT,,P1,action,1actions.zil:1882
+T79530388,PUT HIS BOOTY IN TREASURE ROOM,,P1,action,1actions.zil:1886
+T854f88cb,TAKE ALL OF THE VALUABLES SOMEWHERE AND PUT THEM SOMEWHERE ELSE,,P1,action,1actions.zil:1911
+Tb5ff0db5,MOVED TO DEMONS,,P1,action,1actions.zil:1913
+T5b4a5054,ROB MAZE,,P1,action,1actions.zil:1915
+T0a07d014,STEAL SOME JUNK - moved to DEMONS,,P1,action,1actions.zil:1935
+T04043262,DROP SOME JUNK - moved to DEMONS,,P1,action,1actions.zil:1937
+T222cfe8d,ROBBER-FUNCTION -- more prosaic thiefly occupations,,P1,action,1actions.zil:1943
+Tdd9fefa0,"There is a suspicious-looking individual, holding a bag, leaning
+against one wall. He is armed with a vicious-looking stiletto.",,P1,action,1actions.zil:2087
+T2f9b04a1,"There is a suspicious-looking individual lying unconscious on the
+ground.",,P1,action,1actions.zil:2091
+Tcd5f4edb,The lamp appears a bit dimmer.,,P1,action,1actions.zil:2223
+T3a32b8f2,The lamp is definitely dimmer now.,,P1,action,1actions.zil:2225
+T46167642,The lamp is nearly out.,,P1,action,1actions.zil:2227
+T6e007473,The candles grow shorter.,,P1,action,1actions.zil:2409
+Tac31a52d,The candles are becoming quite short.,,P1,action,1actions.zil:2411
+T37f2d441,The candles won't last long now.,,P1,action,1actions.zil:2413
+Td4d0a068,You seem to be digging a hole here.,,P1,action,1actions.zil:2872
+T48dee8ee,"The hole is getting deeper, but that's about it.",,P1,action,1actions.zil:2873
+T7fa1eb0b,You are surrounded by a wall of sand on all sides.,,P1,action,1actions.zil:2874
+Ted0ec3f9,MORE RANDOMNESS,,P1,action,1actions.zil:3111
+Tf905610a,The grating is closed!,,P1,routine,routine:GRATING-EXIT
+T432cd91c,You can't go that way.,,P1,routine,routine:GRATING-EXIT; routine:V-CLIMB-UP; routine:V-WALK; routine:TRAP-DOOR-EXIT
+T9b5cb321,"Nice view, lousy place to jump.",,P1,routine,routine:CANYON-VIEW-F
+Te602a606,Those things aren't here!,,P1,routine,routine:NOT-HERE-OBJECT-F
+T800281ae,You can't see any ,,P1,routine,routine:NOT-HERE-OBJECT-F
+T751e9b87, here!,,P1,routine,routine:NOT-HERE-OBJECT-F
+T93ef0dd8,The ,,P1,routine,routine:NOT-HERE-OBJECT-F; routine:MAIN-LOOP-1; routine:V-ALARM; routine:PRE-BOARD; routine:V-BURN; routine:V-CLIMB-UP
+T771c6eee," seems confused. ""I don't see any ",,P1,routine,routine:NOT-HERE-OBJECT-F
+T6832ea7f," here!""",,P1,routine,routine:NOT-HERE-OBJECT-F
+Tdfbf0425,You should say whether you want to go up or down.,,P1,routine,routine:STAIRS-F
+T27c2b487,You can't talk to the sailor that way.,,P1,routine,routine:SAILOR-FCN
+T3a0d5f9d,He looks like a sailor.,,P1,routine,routine:SAILOR-FCN
+T26e8886e,There is no sailor to be seen.,,P1,routine,routine:SAILOR-FCN
+Ta2968d8a,"The seaman looks up and maneuvers the boat toward shore. He cries out ""I
+have waited three ages for someone to say those words and save me from
+sailing this endless ocean. Please accept this gift. You may find it
+useful!"" He throws something which falls near you in the sand, then sails
+off toward the west, singing a lively, but somewhat uncouth, sailor song.",,P1,routine,routine:SAILOR-FCN
+Td5f546c6,Nothing happens anymore.,,P1,routine,routine:SAILOR-FCN
+Tb184572f,Nothing happens yet.,,P1,routine,routine:SAILOR-FCN
+T8dd68135,Nothing happens here.,,P1,routine,routine:SAILOR-FCN
+Tb96aad6a,You seem to be repeating yourself.,,P1,routine,routine:SAILOR-FCN
+T00bcb8e0,I think that phrase is getting a bit worn out.,,P1,routine,routine:SAILOR-FCN
+T7ed231ab,The ground is too hard for digging here.,,P1,routine,routine:GROUND-FUNCTION
+T8229cc2d,"The grue is a sinister, lurking presence in the dark places of the
+earth. Its favorite diet is adventurers, but its insatiable
+appetite is tempered by its fear of light. No grue has ever been
+seen by the light of day, and few have survived its fearsome jaws
+to tell the tale.",,P1,routine,routine:GRUE-FUNCTION
+Ta9ff7c13,"There is no grue here, but I'm sure there is at least one lurking
+in the darkness nearby. I wouldn't let my light go out if I were
+you!",,P1,routine,routine:GRUE-FUNCTION
+T9cacb98d,It makes no sound but is always lurking in the darkness nearby.,,P1,routine,routine:GRUE-FUNCTION
+T21ccb437,Talking to yourself is said to be a sign of impending mental collapse.,,P1,routine,routine:CRETIN-FCN
+T4fc7e44a,Only you can do that.,,P1,routine,routine:CRETIN-FCN
+T4bcdcb4f,You'll have to do that on your own.,,P1,routine,routine:CRETIN-FCN
+Tdde063c8,Auto-cannibalism is not the answer.,,P1,routine,routine:CRETIN-FCN
+T12097306,"If you insist.... Poof, you're dead!",,P1,routine,routine:CRETIN-FCN
+Tdb3343c6,Suicide is not the answer.,,P1,routine,routine:CRETIN-FCN
+T8eb893ec,Why don't you just walk like normal people?,,P1,routine,routine:CRETIN-FCN
+T5683d5bb,How romantic!,,P1,routine,routine:CRETIN-FCN
+T821c9366,Your image in the mirror looks tired.,,P1,routine,routine:CRETIN-FCN
+T3fdb244c,"A good trick, as you are currently invisible.",,P1,routine,routine:CRETIN-FCN
+Tf841a03b,"What you can see looks pretty much as usual, sorry to say.",,P1,routine,routine:CRETIN-FCN
+T00f0efd7,That's difficult unless your eyes are prehensile.,,P1,routine,routine:CRETIN-FCN
+T4f77bd6b,You must specify a direction to go.,,P1,routine,routine:PATH-OBJECT
+Teb302507,I can't help you there....,,P1,routine,routine:PATH-OBJECT
+Td2e8902e,Not a chance.,,P1,routine,routine:PATH-OBJECT
+T489ef4fc,The zorkmid is the unit of currency of the Great Underground Empire.,,P1,routine,routine:ZORKMID-FUNCTION
+T1126e2aa,The best way to find zorkmids is to go out and look for them.,,P1,routine,routine:ZORKMID-FUNCTION
+T8bc396c6,Nothing happens.,,P1,routine,routine:UNKNOWN-WORD; routine:CANT-USE; routine:V-DISENCHANT; routine:V-ENCHANT; routine:V-INCANT; routine:V-SAY
+T34fd1ea0,"I don't know the word """,,P1,routine,routine:UNKNOWN-WORD
+Tf8d1786c,""".",,P1,routine,routine:UNKNOWN-WORD; routine:MANY-CHECK
+Tc071e14d,"You used the word """,,P1,routine,routine:CANT-USE
+T012c9bfe,""" in a way that I don't understand.",,P1,routine,routine:CANT-USE
+T48a0b27e,There was no verb in that sentence!,,P1,routine,routine:SYNTAX-CHECK
+Tb3eabaa6,That sentence isn't one I recognize.,,P1,routine,routine:SYNTAX-CHECK
+T36407fcf,That question can't be answered.,,P1,routine,routine:SYNTAX-CHECK
+Tde89759f,What do you want to ,,P1,routine,routine:SYNTAX-CHECK
+T47b8015d,tell,,P1,routine,routine:SYNTAX-CHECK; routine:MANY-CHECK
+T5bab61eb,?,,P1,routine,routine:SYNTAX-CHECK; routine:WHICH-PRINT; routine:V-ATTACK; routine:V-KNOCK; routine:V-PUMP; routine:PRE-READ
+Tba61ea8f,"""I don't understand! What are you referring to?""",,P1,routine,routine:CANT-ORPHAN
+T5c10b5b2,", ",,P1,routine,routine:BUFFER-PRINT; routine:WHICH-PRINT; routine:PRINT-CONTENTS
+Tbbccdf2e,the ,,P1,routine,routine:BUFFER-PRINT; routine:GWIM; routine:WHICH-PRINT
+Tbe6a563e,through,,P1,routine,routine:PREP-PRINT
+T28ed3a79,(,,P1,routine,routine:GWIM
+Tde04fa0e, of,,P1,routine,routine:GWIM
+T91158d59,your hands,,P1,routine,routine:GWIM
+Te7064f0b,),,P1,routine,routine:GWIM; routine:DESCRIBE-OBJECT
+T3dd7bd93,There seems to be a noun missing in that sentence!,,P1,routine,routine:GET-OBJECT
+T8644c064,(How about the ,,P1,routine,routine:GET-OBJECT
+T920ffb81,?),,P1,routine,routine:GET-OBJECT
+T807bd86b,It's too dark to see!,,P1,routine,routine:GET-OBJECT
+T343e8057,Which ,,P1,routine,routine:WHICH-PRINT
+Tca404201," do you mean, ",,P1,routine,routine:WHICH-PRINT
+T1758356d, or ,,P1,routine,routine:WHICH-PRINT
+Tc2884822,I don't see what you're referring to.,,P1,routine,routine:ITAKE-CHECK
+T237fbb23,You don't have that!,,P1,routine,routine:ITAKE-CHECK
+T7faa7744,You don't have the ,,P1,routine,routine:ITAKE-CHECK; routine:V-PUT
+T3a52ce78,.,,P1,routine,routine:ITAKE-CHECK; routine:V-ATTACK; routine:V-BOARD; routine:V-BURN; routine:V-CLIMB-ON; routine:V-CLOSE
+T53489c99,(Taken),,P1,routine,routine:ITAKE-CHECK
+Td68c07c0,You can't use multiple ,,P1,routine,routine:MANY-CHECK
+Taf10ef20,in,,P1,routine,routine:MANY-CHECK; routine:V-BURN
+Tc628d2e2,"direct objects with """,,P1,routine,routine:MANY-CHECK
+T04169288,It's too dark to see.,,P1,routine,routine:MAIN-LOOP-1
+T6af1b9f5,It's not clear what you're referring to.,,P1,routine,routine:MAIN-LOOP-1
+Td0941e68,other ,,P1,routine,routine:MAIN-LOOP-1
+T1615307c,object,,P1,routine,routine:MAIN-LOOP-1
+Ta0f1490a,s,,P1,routine,routine:MAIN-LOOP-1
+Tb5a4eb0e, that you mentioned ,,P1,routine,routine:MAIN-LOOP-1
+T5f9e5802,are,,P1,routine,routine:MAIN-LOOP-1
+Tb47f363e,is,,P1,routine,routine:MAIN-LOOP-1
+Ta3cff5c9,n't here.,,P1,routine,routine:MAIN-LOOP-1
+Tdcdee037,There's nothing here you can take.,,P1,routine,routine:MAIN-LOOP-1
+T05a79f06,: ,,P1,routine,routine:MAIN-LOOP-1
+T75c1556d,[Perform: ,,P1,routine,routine:PERFORM
+T42099b4a,/,,P1,routine,routine:PERFORM
+T4ff447b8,],,P1,routine,routine:PERFORM
+T1c017659,** PERFORM: PRSA = ,,P1,routine,routine:PERFORM
+T725b8a3a," 
+ PRSO = ",,P1,routine,routine:PERFORM
+Td2ab4561," 
+ PRSI = ",,P1,routine,routine:PERFORM
+T0966eaab,Not Here,,P1,routine,routine:PERFORM
+Tcbd19b5c,Actor,,P1,routine,routine:PERFORM
+Td12a7f2b,Room (M-BEG),,P1,routine,routine:PERFORM
+Tb8c77cc3,Preaction,,P1,routine,routine:PERFORM
+Te9f80e3e,PRSI,,P1,routine,routine:PERFORM
+Te6443af9,Container,,P1,routine,routine:PERFORM
+T895f207e,PRSO,,P1,routine,routine:PERFORM
+T1e5c2f36,[,,P1,routine,routine:DD-APPLY
+T791defda,=],,P1,routine,routine:DD-APPLY
+T0d7b26d5,"You are standing in an open field west of a white house, with a boarded
+front door.",,P1,routine,routine:WEST-HOUSE
+T4324e3f2, A secret path leads southwest into the forest.,,P1,routine,routine:WEST-HOUSE
+T5867ca0c,"You are behind the white house. A path leads into the forest
+to the east. In one corner of the house there is a small window
+which is ",,P1,routine,routine:EAST-HOUSE
+T309a631d,open.,,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN; routine:MACHINE-ROOM-FCN
+T1218064a,slightly ajar.,,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN
+T02419896,The boards are securely fastened.,,P1,routine,routine:BOARD-F
+T8ca1f2ac,"Well, you seem to have been brushing your teeth with some sort of
+glue. As a result, your mouth gets glued together (with your nose)
+and you die of respiratory failure.",,P1,routine,routine:TEETH-F
+Td301b84d,"Dental hygiene is highly recommended, but I'm not sure what you want
+to brush them with.",,P1,routine,routine:TEETH-F
+Ta8c3c187,"A nice idea, but with a ",,P1,routine,routine:TEETH-F
+T64ff14fc,The west wall is solid granite here.,,P1,routine,routine:GRANITE-WALL-F
+T3a42f760,It's solid granite.,,P1,routine,routine:GRANITE-WALL-F
+Tb8ed24c3,The east wall is solid granite here.,,P1,routine,routine:GRANITE-WALL-F
+Te147a9ef,"It only SAYS ""Granite Wall"".",,P1,routine,routine:GRANITE-WALL-F
+T73ae8a0c,The wall isn't granite.,,P1,routine,routine:GRANITE-WALL-F
+Ta1773ed1,There is no granite wall here.,,P1,routine,routine:GRANITE-WALL-F
+T75941301,The songbird is not here but is probably nearby.,,P1,routine,routine:SONGBIRD-F
+T74437d1c,You can't hear the songbird now.,,P1,routine,routine:SONGBIRD-F
+Tf8f40f59,It can't be followed.,,P1,routine,routine:SONGBIRD-F
+T1fac198a,You can't see any songbird here.,,P1,routine,routine:SONGBIRD-F
+T0033a3db,Why not find your brains?,,P1,routine,routine:WHITE-HOUSE-F
+T2e86966c,It seems to be to the west.,,P1,routine,routine:WHITE-HOUSE-F
+Ta0d2c0a9,It was here just a minute ago....,,P1,routine,routine:WHITE-HOUSE-F
+T7da04473,You're not at the house.,,P1,routine,routine:WHITE-HOUSE-F
+Tdc6ce699,It's right here! Are you blind or something?,,P1,routine,routine:WHITE-HOUSE-F
+Tef38d9be,"The house is a beautiful colonial house which is painted white.
+It is clear that the owners must have been extremely wealthy.",,P1,routine,routine:WHITE-HOUSE-F
+Tea6edc12,The window is closed.,,P1,routine,routine:WHITE-HOUSE-F
+Teee9d1e7,I can't see how to get in from here.,,P1,routine,routine:WHITE-HOUSE-F
+T06e1909b,You must be joking.,,P1,routine,routine:WHITE-HOUSE-F
+T0f545a6a,You aren't even in the forest.,,P1,routine,routine:FOREST-F
+T31e9488d,You will have to specify a direction.,,P1,routine,routine:FOREST-F
+T21a72ea5,You cannot see the forest for the trees.,,P1,routine,routine:FOREST-F
+T49d8f451,The pines and the hemlocks seem to be murmuring.,,P1,routine,routine:FOREST-F
+T0d572d01,Don't you believe me? The mountains are impassable!,,P1,routine,routine:MOUNTAIN-RANGE-F
+Tb26be692,There is now a puddle in the bottom of the ,,P1,routine,routine:WATER-F
+Td1655021,The water leaks out of the ,,P1,routine,routine:WATER-F
+T32dc3bf4, and evaporates immediately.,,P1,routine,routine:WATER-F
+T0a6ef158,The bottle is closed.,,P1,routine,routine:WATER-F
+T453e433e,The bottle is now full of water.,,P1,routine,routine:WATER-F
+Tb9d67675,The water slips through your fingers.,,P1,routine,routine:WATER-F
+T95c6e0e7,It's in the bottle. Perhaps you should take that instead.,,P1,routine,routine:WATER-F
+T1131e968,The water spills to the floor and evaporates immediately.,,P1,routine,routine:WATER-F
+T1a1a337c,The water splashes on the walls and evaporates immediately.,,P1,routine,routine:WATER-F
+T3f473f56,"With great effort, you open the window far enough to allow entry.",,P1,routine,routine:KITCHEN-WINDOW-F
+T882d0a18,The window closes (more easily than it opened).,,P1,routine,routine:KITCHEN-WINDOW-F
+Tadaf70b1,"The window is slightly ajar, but not enough to allow entry.",,P1,routine,routine:KITCHEN-WINDOW-F
+T0aadf811,You can see ,,P1,routine,routine:KITCHEN-WINDOW-F
+T4a1ff1c3,a clear area leading towards a forest.,,P1,routine,routine:KITCHEN-WINDOW-F
+T2cf6ee74,what appears to be a kitchen.,,P1,routine,routine:KITCHEN-WINDOW-F
+Tee6eb58e,The spirits jeer loudly and ignore you.,,P1,routine,routine:GHOSTS-F
+T48ecde66,Only the ceremony itself has any effect.,,P1,routine,routine:GHOSTS-F
+T7524f2b6,How can you attack a spirit with material objects?,,P1,routine,routine:GHOSTS-F
+T409b56bd,You seem unable to interact with these spirits.,,P1,routine,routine:GHOSTS-F
+Ta54cd2b0,The basket is raised to the top of the shaft.,,P1,routine,routine:BASKET-F
+T8316cc0c,The basket is lowered to the bottom of the shaft.,,P1,routine,routine:BASKET-F
+Tafaf9826,The basket is at the other end of the chain.,,P1,routine,routine:BASKET-F
+Ta2bd7dfa,The cage is securely fastened to the iron chain.,,P1,routine,routine:BASKET-F
+T3daa7faa,You can't reach him; he's on the ceiling.,,P1,routine,routine:BAT-F
+Taf7ba213,The bat grabs you by the scruff of your neck and lifts you away....,,P1,routine,routine:FLY-ME
+T7350b266,    Fweep!,,P1,routine,routine:FWEEP
+T7a5c85e6,"Ding, dong.",,P1,routine,routine:BELL-F
+Tb0bd48e3,The bell is very hot and cannot be taken.,,P1,routine,routine:HOT-BELL-F
+Tbf020119, burns and is consumed.,,P1,routine,routine:HOT-BELL-F
+T3f5d0b9a,The bell is too hot to touch.,,P1,routine,routine:HOT-BELL-F
+T379fcf16,The heat from the bell is too intense.,,P1,routine,routine:HOT-BELL-F
+T28c1a965,The water cools the bell and is evaporated.,,P1,routine,routine:HOT-BELL-F
+T4d565788,The bell is too hot to reach.,,P1,routine,routine:HOT-BELL-F
+Te73fd2b6,The windows are boarded and can't be opened.,,P1,routine,routine:BOARDED-WINDOW-FCN
+Taf725d1b,You can't break the windows open.,,P1,routine,routine:BOARDED-WINDOW-FCN
+T1bc8ca7b,"The nails, deeply imbedded in the door, cannot be removed.",,P1,routine,routine:NAILS-PSEUDO
+T2fca746c,You can't fit through the crack.,,P1,routine,routine:CRACK-FCN
+Tf7316320,"You are in the kitchen of the white house. A table seems to
+have been used recently for the preparation of food. A passage
+leads to the west and a dark staircase can be seen leading
+upward. A dark chimney leads down and to the east is a small
+window which is ",,P1,routine,routine:KITCHEN-FCN
+T900d0bf6,There are no stairs leading down.,,P1,routine,routine:KITCHEN-FCN
+Ta532bd26,"Inside the Barrow
+
+As you enter the barrow, the door closes inexorably behind you. Around
+you it is dark, but ahead is an enormous cavern, brightly lit. Through
+its center runs a wide stream. Spanning the stream is a small wooden
+footbridge, and beyond a path leads into a dark tunnel. Above the
+bridge, floating in the air, is a large sign. It reads:  All ye who
+stand before this bridge have completed a great and perilous adventure
+which has tested your wit and courage. You have mastered",,P1,routine,routine:STONE-BARROW-FCN
+Tb627d48a,"
+the first part of the ZORK trilogy. Those who pass over this bridge must be
+prepared to undertake an even greater adventure that will severely test your
+skill and bravery!
+
+
+
+The ZORK trilogy continues with ""ZORK II: The Wizard of Frobozz"" and
+is completed in ""ZORK III: The Dungeon Master.""",,P1,routine,routine:STONE-BARROW-FCN
+T43e15995,"
+ZORK: The Great Underground Empire.
+",,P1,routine,routine:STONE-BARROW-FCN
+Tcd06b2ce,The door is too heavy.,,P1,routine,routine:BARROW-DOOR-FCN
+Te2662d7b,The trophy case is securely fastened to the wall.,,P1,routine,routine:TROPHY-CASE-FCN
+T920c7163,You are in the living room. There is a doorway to the east,,P1,routine,routine:LIVING-ROOM-FCN
+Tedaad22c,". To the
+west is a cyclops-shaped opening in an old wooden door, above which is
+some strange gothic lettering, ",,P1,routine,routine:LIVING-ROOM-FCN
+Tfb9456c8,", a wooden
+door with strange gothic lettering to the west, which appears to be
+nailed shut, ",,P1,routine,routine:LIVING-ROOM-FCN
+Td09bb48c,"a trophy case, ",,P1,routine,routine:LIVING-ROOM-FCN
+T7166500e,and a rug lying beside an open trap door.,,P1,routine,routine:LIVING-ROOM-FCN
+T9a475a71,and a closed trap door at your feet.,,P1,routine,routine:LIVING-ROOM-FCN
+Tf9dc66d5,and an open trap door at your feet.,,P1,routine,routine:LIVING-ROOM-FCN
+T6773e616,and a large oriental rug in the center of the room.,,P1,routine,routine:LIVING-ROOM-FCN
+T12188ebd,"The door reluctantly opens to reveal a rickety staircase descending into
+darkness.",,P1,routine,routine:TRAP-DOOR-FCN
+T687efbc8,The door swings shut and closes.,,P1,routine,routine:TRAP-DOOR-FCN
+Taa39b5ef,You see a rickety staircase descending into darkness.,,P1,routine,routine:TRAP-DOOR-FCN
+Tb7ab4f4d,It's closed.,,P1,routine,routine:TRAP-DOOR-FCN
+T0f59b37e,The door is locked from above.,,P1,routine,routine:TRAP-DOOR-FCN
+T55736916,The door closes and locks.,,P1,routine,routine:TRAP-DOOR-FCN
+T6e9c5fae,"You are in a dark and damp cellar with a narrow passageway leading
+north, and a crawlway to the south. On the west is the bottom of a
+steep metal ramp which is unclimbable.",,P1,routine,routine:CELLAR-FCN
+T0cc0bfa9,"The trap door crashes shut, and you hear someone barring it.",,P1,routine,routine:CELLAR-FCN
+T9cf7b41f,The chimney leads ,,P1,routine,routine:CHIMNEY-F
+T5a3b8f83,"ward, and looks climbable.",,P1,routine,routine:CHIMNEY-F
+Tbb0907fc,Going up empty-handed is a bad idea.,,P1,routine,routine:UP-CHIMNEY-FUNCTION
+Tf1c3d167,You can't get up there with what you're carrying.,,P1,routine,routine:UP-CHIMNEY-FUNCTION
+Tcc450dd5,The trap door is closed.,,P1,routine,routine:TRAP-DOOR-EXIT
+Ta5b1f48d,The rug is too heavy to lift,,P1,routine,routine:RUG-FCN
+T257130c3,", but in trying to take it you have
+noticed an irregularity beneath it.",,P1,routine,routine:RUG-FCN
+T94b89df1,"Having moved the carpet previously, you find it impossible to move
+it again.",,P1,routine,routine:RUG-FCN
+T31351224,"With a great effort, the rug is moved to one side of the room, revealing
+the dusty cover of a closed trap door.",,P1,routine,routine:RUG-FCN
+T4e6e094b,The rug is extremely heavy and cannot be carried.,,P1,routine,routine:RUG-FCN
+Tad48b88e,"Underneath the rug is a closed trap door. As you drop the corner of the
+rug, the trap door is once again concealed from view.",,P1,routine,routine:RUG-FCN
+Tdae0b667,"As you sit, you notice an irregularity underneath it. Rather than be
+uncomfortable, you stand up again.",,P1,routine,routine:RUG-FCN
+T299d06d4,I suppose you think it's a magic carpet?,,P1,routine,routine:RUG-FCN
+T3dc11444, swings it out of your reach.,,P1,routine,routine:WEAPON-FUNCTION
+T481f4331, seems white-hot. You can't hold on to it.,,P1,routine,routine:WEAPON-FUNCTION
+T7732f2a2,The troll isn't much of a conversationalist.,,P1,routine,routine:TROLL-FCN
+Td2963cfb,"The troll, angered and humiliated, recovers his weapon. He appears to have
+an axe to grind with you.",,P1,routine,routine:TROLL-FCN
+T45905a9b,A pathetically babbling troll is here.,,P1,routine,routine:TROLL-FCN
+Tfc533bda,"The troll, disarmed, cowers in terror, pleading for his life in
+the guttural tongue of the trolls.",,P1,routine,routine:TROLL-FCN
+T5576efa4,"An unconscious troll is sprawled on the floor. All passages
+out of the room are open.",,P1,routine,routine:TROLL-FCN
+Tf0739fa0,"The troll stirs, quickly resuming a fighting stance.",,P1,routine,routine:TROLL-FCN
+Tebb777dd,A troll is here.,,P1,routine,routine:TROLL-FCN
+T470a7928,"The troll scratches his head in confusion, then takes the axe.",,P1,routine,routine:TROLL-FCN
+T7b1d69d2,You would have to get the ,,P1,routine,routine:TROLL-FCN
+Tde4771d4," first, and that seems unlikely.",,P1,routine,routine:TROLL-FCN
+Tb5ca83fb,"The troll, who is remarkably coordinated, catches the ",,P1,routine,routine:TROLL-FCN
+T5418719d,"The troll, who is not overly proud, graciously accepts the gift",,P1,routine,routine:TROLL-FCN
+Tdbf2e592," and eats it hungrily. Poor troll, he dies from an internal hemorrhage
+and his carcass disappears in a sinister black fog.",,P1,routine,routine:TROLL-FCN
+Tc558ec22," and, being for the moment sated, throws it back. Fortunately, the
+troll has poor control, and the ",,P1,routine,routine:TROLL-FCN
+T98a6f3c2," falls to the floor. He does
+not look pleased.",,P1,routine,routine:TROLL-FCN
+Tacf9b89a," and not having the most discriminating tastes, gleefully eats it.",,P1,routine,routine:TROLL-FCN
+T87f521ea,"The troll spits in your face, grunting ""Better luck next time"" in a
+rather barbarous accent.",,P1,routine,routine:TROLL-FCN
+T96bb3bd3,The troll laughs at your puny gesture.,,P1,routine,routine:TROLL-FCN
+Taaf999c8,"Every so often the troll says something, probably uncomplimentary, in
+his guttural tongue.",,P1,routine,routine:TROLL-FCN
+T6833fc52,"Unfortunately, the troll can't hear you.",,P1,routine,routine:TROLL-FCN
+Ta7a198ce,"In disturbing the pile of leaves, a grating is revealed.",,P1,routine,routine:LEAVES-APPEAR
+T9580e0bd,"With the leaves moved, a grating is revealed.",,P1,routine,routine:LEAVES-APPEAR
+T6ae389dc,"There are 69,105 leaves here.",,P1,routine,routine:LEAF-PILE
+T92e72308,The leaves burn.,,P1,routine,routine:LEAF-PILE
+T6a5c204e,"The leaves burn, and so do you.",,P1,routine,routine:LEAF-PILE
+Tcd2245b7,"You rustle the leaves around, making quite a mess.",,P1,routine,routine:LEAF-PILE
+Td8ff6da8,"Underneath the pile of leaves is a grating. As you release the leaves,
+the grating is once again concealed from view.",,P1,routine,routine:LEAF-PILE
+Tae17c1f2,"You are in a clearing, with a forest surrounding you on all sides. A
+path leads south.",,P1,routine,routine:CLEARING-FCN
+T9ef41311,"There is an open grating, descending into darkness.",,P1,routine,routine:CLEARING-FCN
+Tb0b64e97,There is a grating securely fastened into the ground.,,P1,routine,routine:CLEARING-FCN
+T4a8186ab,"You are in a small room near the maze. There are twisty passages
+in the immediate vicinity.",,P1,routine,routine:MAZE-11-FCN
+Tba8f66e2,Above you is an open grating with sunlight pouring in.,,P1,routine,routine:MAZE-11-FCN
+T206f13fa,Above you is a grating.,,P1,routine,routine:MAZE-11-FCN
+Ta8f6d97d,Above you is a grating locked with a skull-and-crossbones lock.,,P1,routine,routine:MAZE-11-FCN
+T6bbd9afb,The grate is locked.,,P1,routine,routine:GRATE-FUNCTION
+Tdffd828e,You can't lock it from this side.,,P1,routine,routine:GRATE-FUNCTION
+Te1ff4f90,The grate is unlocked.,,P1,routine,routine:GRATE-FUNCTION
+T1f01be38,You can't reach the lock from here.,,P1,routine,routine:GRATE-FUNCTION
+Tb3e54732,Can you unlock a grating with a ,,P1,routine,routine:GRATE-FUNCTION
+T6689bd3e,You can't pick the lock.,,P1,routine,routine:GRATE-FUNCTION
+Tfb5dd74f,The grating opens.,,P1,routine,routine:GRATE-FUNCTION
+T8be767ee,The grating opens to reveal trees above you.,,P1,routine,routine:GRATE-FUNCTION
+Taf9b4526,A pile of leaves falls onto your head and to the ground.,,P1,routine,routine:GRATE-FUNCTION
+Tbf3bac10,The grating is locked.,,P1,routine,routine:GRATE-FUNCTION
+Ta40c7f98,It won't fit through the grating.,,P1,routine,routine:GRATE-FUNCTION
+Te68018ed, goes through the grating into the darkness below.,,P1,routine,routine:GRATE-FUNCTION
+T68ee6161,"You won't be able to get back up to the tunnel you are going through
+when it gets to the next room.",,P1,routine,routine:MAZE-DIODES
+T194d8a37,"As you touch the rusty knife, your sword gives a single pulse of blinding
+blue light.",,P1,routine,routine:RUSTY-KNIFE-FCN
+T5e0f26ec,"As the knife approaches its victim, your mind is submerged by an
+overmastering will. Slowly, your hand turns, until the rusty blade
+is an inch from your neck. The knife seems to sing as it savagely
+slits your throat.",,P1,routine,routine:RUSTY-KNIFE-FCN
+T3098bd88,"A ghost appears in the room and is appalled at your desecration of
+the remains of a fellow adventurer. He casts a curse on your valuables
+and banishes them to the Land of the Living Dead. The ghost leaves,
+muttering obscenities.",,P1,routine,routine:SKELETON
+Tcd5ba9c4,The torch is burning.,,P1,routine,routine:TORCH-OBJECT
+T086adb19,The water evaporates before it gets close.,,P1,routine,routine:TORCH-OBJECT
+T86876eed,You nearly burn your hand trying to extinguish the flame.,,P1,routine,routine:TORCH-OBJECT
+T479ceb22,"You are in a large square room with tall ceilings. On the south wall
+is an enormous mirror which fills the entire wall. There are exits
+on the other three sides of the room.",,P1,routine,routine:MIRROR-ROOM
+T449d5212,"Unfortunately, the mirror has been destroyed by your recklessness.",,P1,routine,routine:MIRROR-ROOM
+T2d4e1841,You feel a faint tingling transmitted through the ,,P1,routine,routine:MIRROR-MIRROR
+T32eedd1d,There is a rumble from deep within the earth and the room shakes.,,P1,routine,routine:MIRROR-MIRROR
+Taf68b847,The mirror is broken into many pieces.,,P1,routine,routine:MIRROR-MIRROR
+Ta680619c,There is an ugly person staring back at you.,,P1,routine,routine:MIRROR-MIRROR
+T5ee10cc6,The mirror is many times your size. Give up.,,P1,routine,routine:MIRROR-MIRROR
+T90e3ad83,Haven't you done enough damage already?,,P1,routine,routine:MIRROR-MIRROR
+T19c10383,"You have broken the mirror. I hope you have a seven years' supply of
+good luck handy.",,P1,routine,routine:MIRROR-MIRROR
+Tbc63956e,"This is a large room with a prominent doorway leading to a down
+staircase. Above you is a large dome. Up around the edge of the
+dome (20 feet up) is a wooden railing. In the center of the room
+sits a white marble pedestal.",,P1,routine,routine:TORCH-ROOM-FCN
+Td0748b83,"A piece of rope descends from the railing above, ending some
+five feet above your head.",,P1,routine,routine:TORCH-ROOM-FCN
+Ted4fda36,"You are at the periphery of a large dome, which forms the ceiling
+of another room below. Protecting you from a precipitous drop is a
+wooden railing which circles the dome.",,P1,routine,routine:DOME-ROOM-FCN
+T04917c4a,"Hanging down from the railing is a rope which ends about ten feet
+from the floor below.",,P1,routine,routine:DOME-ROOM-FCN
+T092e4a39,"As you enter the dome you feel a strong pull as if from a wind
+drawing you over the railing and down.",,P1,routine,routine:DOME-ROOM-FCN
+T0247ab89,I'm afraid that the leap you attempted has done you in.,,P1,routine,routine:DOME-ROOM-FCN
+T41383832,"You are outside a large gateway, on which is inscribed
+
+
+  Abandon every hope
+all ye who enter here!
+
+
+The gate is open; through it you can see a desolation, with a pile of
+mangled bodies in one corner. Thousands of voices, lamenting some
+hideous fate, can be heard.",,P1,routine,routine:LLD-ROOM
+T7346bbdf,"The way through the gate is barred by evil spirits, who jeer at your
+attempts to pass.",,P1,routine,routine:LLD-ROOM
+T51d807f0,You must perform the ceremony.,,P1,routine,routine:LLD-ROOM
+T573275db,You aren't equipped for an exorcism.,,P1,routine,routine:LLD-ROOM
+T6892a44e,"The bell suddenly becomes red hot and falls to the ground. The
+wraiths, as if paralyzed, stop their jeering and slowly turn to face
+you. On their ashen faces, the expression of a long-forgotten terror
+takes shape.",,P1,routine,routine:LLD-ROOM
+T1a851e96,"In your confusion, the candles drop to the ground (and they are out).",,P1,routine,routine:LLD-ROOM
+T361255e6,"Each word of the prayer reverberates through the hall in a deafening
+confusion. As the last word fades, a voice, loud and commanding,
+speaks: ""Begone, fiends!"" A heart-stopping scream fills the cavern,
+and the spirits, sensing a greater power, flee through the walls.",,P1,routine,routine:LLD-ROOM
+T5157611e,"The flames flicker wildly and appear to dance. The earth beneath
+your feet trembles, and your legs nearly buckle beneath you.
+The spirits cower at your unearthly power.",,P1,routine,routine:LLD-ROOM
+Tdb8fb2be,"The tension of this ceremony is broken, and the wraiths, amused but
+shaken at your clumsy attempt, resume their hideous jeering.",,P1,routine,routine:I-XB
+T6c659f9c,The bell appears to have cooled down.,,P1,routine,routine:I-XBH
+T3f8d176a,"You are standing on the top of the Flood Control Dam #3, which was
+quite a tourist attraction in times far distant. There are paths to
+the north, south, and west, and a scramble down.",,P1,routine,routine:DAM-ROOM-FCN
+Tcd88dc91,"The water level behind the dam is low: The sluice gates have been
+opened. Water rushes through the dam and downstream.",,P1,routine,routine:DAM-ROOM-FCN
+T3ff92b14,"The sluice gates are open, and water rushes through the dam. The
+water level behind the dam is still high.",,P1,routine,routine:DAM-ROOM-FCN
+Td3898121,"The sluice gates are closed. The water level in the reservoir is
+quite low, but the level is rising quickly.",,P1,routine,routine:DAM-ROOM-FCN
+T6d70864a,"The sluice gates on the dam are closed. Behind the dam, there can be
+seen a wide reservoir. Water is pouring over the top of the now
+abandoned dam.",,P1,routine,routine:DAM-ROOM-FCN
+Tb72eadd6,"There is a control panel here, on which a large metal bolt is mounted.
+Directly above the bolt is a small green plastic bubble",,P1,routine,routine:DAM-ROOM-FCN
+T674b00c1," which is
+glowing serenely",,P1,routine,routine:DAM-ROOM-FCN
+T7c193b77,The sluice gates close and water starts to collect behind the dam.,,P1,routine,routine:BOLT-F
+T45db3cb9,The sluice gates open and water pours through the dam.,,P1,routine,routine:BOLT-F
+T7f32f9be,The bolt won't turn with your best effort.,,P1,routine,routine:BOLT-F
+T6d7e36e2,The bolt won't turn using the ,,P1,routine,routine:BOLT-F
+T0e267592,"Hmm. It appears the tube contained glue, not oil. Turning the bolt
+won't get any easier....",,P1,routine,routine:BOLT-F
+Te2419978,It is an integral part of the control panel.,,P1,routine,routine:INTEGRAL-PART
+T43de0e70,"The boat lifts gently out of the mud and is now floating on
+the reservoir.",,P1,routine,routine:I-RFILL
+Tc20c964b,"You are lifted up by the rising river! You try to swim, but the
+currents are too strong. You come closer, closer to the awesome
+structure of Flood Control Dam #3. The dam beckons to you.
+The roar of the water nearly deafens you, but you remain conscious
+as you tumble over the dam toward your certain doom among the rocks
+at its base.",,P1,routine,routine:I-RFILL
+T1b879ce7,"A sound, like that of flowing water, starts to come from below.",,P1,routine,routine:I-RFILL
+T243ede4b,"All of a sudden, an alarmingly loud roaring sound fills the room.
+Filled with fear, you scramble away.",,P1,routine,routine:I-RFILL
+Tc9205416,"You notice that the water level has risen to the point that it
+is impossible to cross.",,P1,routine,routine:I-RFILL
+Teb677865,"The water level has dropped to the point at which the boat can no
+longer stay afloat. It sinks into the mud.",,P1,routine,routine:I-REMPTY
+T7fed38c0,The roar of rushing water is quieter now.,,P1,routine,routine:I-REMPTY
+T7ce18e22,"The water level is now quite low here and you could easily cross over
+to the other side.",,P1,routine,routine:I-REMPTY
+T32f4e87f,They're greek to you.,,P1,routine,routine:BUTTON-F
+T929cd104,"There is a rumbling sound and a stream of water appears to burst
+from the east wall of the room (apparently, a leak has occurred in a
+pipe).",,P1,routine,routine:BUTTON-F
+Tde4a56fb,The blue button appears to be jammed.,,P1,routine,routine:BUTTON-F
+Tc90cb551,The lights within the room ,,P1,routine,routine:BUTTON-F
+Tf89dab5c,shut off.,,P1,routine,routine:BUTTON-F
+Ta27a0ea0,come on.,,P1,routine,routine:BUTTON-F
+Td4043761,Click.,,P1,routine,routine:BUTTON-F
+T6e697225,The chests are all empty.,,P1,routine,routine:TOOL-CHEST-FCN
+T3fed309b,"The chests are so rusty and corroded that they crumble when you
+touch them.",,P1,routine,routine:TOOL-CHEST-FCN
+T131611a9,The chests are already open.,,P1,routine,routine:TOOL-CHEST-FCN
+T39c442f7,The water level here is now ,,P1,routine,routine:I-MAINT-ROOM
+T1c4e1d04,The room is full of water and cannot be entered.,,P1,routine,routine:I-MAINT-ROOM
+Te5f2b748,I'm afraid you have done drowned yourself.,,P1,routine,routine:I-MAINT-ROOM
+Tdd0d85ce,"The rising water carries the boat over the dam, down the river, and over
+the falls. Tsk, tsk.",,P1,routine,routine:I-MAINT-ROOM
+Teec08b8e,"By some miracle of Zorkian technology, you have managed to stop the
+leak in the dam.",,P1,routine,routine:FIX-MAINT-LEAK
+Td71b49c5,The all-purpose gunk isn't a lubricant.,,P1,routine,routine:PUTTY-FCN
+T2c77a56b,The tube refuses to accept anything.,,P1,routine,routine:TUBE-FUNCTION
+T2358e47d,The viscous material oozes into your hand.,,P1,routine,routine:TUBE-FUNCTION
+Tdb5cdf54,The tube is apparently empty.,,P1,routine,routine:TUBE-FUNCTION
+T5a8e0abf,The tube is closed.,,P1,routine,routine:TUBE-FUNCTION
+T20e4096a,"Sounds reasonable, but this isn't how.",,P1,routine,routine:DAM-FUNCTION
+T15c3929c,"Are you the little Dutch boy, then? Sorry, this is a big dam.",,P1,routine,routine:DAM-FUNCTION
+T95896037,"? Do you know how big this dam is? You could only
+stop a tiny leak with that.",,P1,routine,routine:DAM-FUNCTION
+T6ce36093,"You are in a long room, to the north of which was formerly a lake.
+However, with the water level lowered, there is merely a wide stream
+running through the center of the room.",,P1,routine,routine:RESERVOIR-SOUTH-FCN
+T83e93ce8,"You are in a long room. To the north is a large lake, too deep
+to cross. You notice, however, that the water level appears to be
+dropping at a rapid rate. Before long, it might be possible to cross
+to the other side from here.",,P1,routine,routine:RESERVOIR-SOUTH-FCN
+T1a79441c,"You are in a long room, to the north of which is a wide area which
+was formerly a reservoir, but now is merely a stream. You notice,
+however, that the level of the stream is rising quickly and that
+before long it will be impossible to cross here.",,P1,routine,routine:RESERVOIR-SOUTH-FCN
+T607d9447,"You are in a long room on the south shore of a large lake, far
+too deep and wide for crossing.",,P1,routine,routine:RESERVOIR-SOUTH-FCN
+T0da27da9,"There is a path along the stream to the east or west, a steep pathway
+climbing southwest along the edge of a chasm, and a path leading into a
+canyon to the southeast.",,P1,routine,routine:RESERVOIR-SOUTH-FCN
+T0863c6fb,"You notice that the water level here is rising rapidly. The currents
+are also becoming stronger. Staying here seems quite perilous!",,P1,routine,routine:RESERVOIR-FCN
+T191b54a8,"You are on what used to be a large lake, but which is now a large
+mud pile. There are ""shores"" to the north and south.",,P1,routine,routine:RESERVOIR-FCN
+T8af7da2c,"You are on the lake. Beaches can be seen north and south.
+Upstream a small stream enters the lake through a narrow cleft
+in the rocks. The dam can be seen downstream.",,P1,routine,routine:RESERVOIR-FCN
+Tc9e4a25b,"You are in a large cavernous room, the south of which was formerly
+a lake. However, with the water level lowered, there is merely
+a wide stream running through there.",,P1,routine,routine:RESERVOIR-NORTH-FCN
+Tfe5a3145,"You are in a large cavernous area. To the south is a wide lake,
+whose water level appears to be falling rapidly.",,P1,routine,routine:RESERVOIR-NORTH-FCN
+Tbee5f431,"You are in a cavernous area, to the south of which is a very wide
+stream. The level of the stream is rising rapidly, and it appears
+that before long it will be impossible to cross to the other side.",,P1,routine,routine:RESERVOIR-NORTH-FCN
+T2f85604f,"You are in a large cavernous room, north of a large lake.",,P1,routine,routine:RESERVOIR-NORTH-FCN
+T0e1dcd6d,There is a slimy stairway leaving the room to the north.,,P1,routine,routine:RESERVOIR-NORTH-FCN
+T8c35d1b3,The bottle hits the far wall and shatters.,,P1,routine,routine:BOTTLE-FUNCTION
+T2b68b41a,A brilliant maneuver destroys the bottle.,,P1,routine,routine:BOTTLE-FUNCTION
+T1ee316e0,The water spills to the floor and evaporates.,,P1,routine,routine:BOTTLE-FUNCTION
+T96878d92,No use talking to him. He's fast asleep.,,P1,routine,routine:CYCLOPS-FCN
+T7c64828f,The cyclops prefers eating to making conversation.,,P1,routine,routine:CYCLOPS-FCN
+T188c2a11,"The cyclops is sleeping like a baby, albeit a very ugly one.",,P1,routine,routine:CYCLOPS-FCN
+T872a1ed8,The cyclops yawns and stares at the thing that woke him up.,,P1,routine,routine:CYCLOPS-FCN
+T19dc772a,A hungry cyclops is standing at the foot of the stairs.,,P1,routine,routine:CYCLOPS-FCN
+T3bcb9854,"The cyclops says ""Mmm Mmm. I love hot peppers! But oh, could I use
+a drink. Perhaps I could drink the blood of that thing.""  From the
+gleam in his eye, it could be surmised that you are ""that thing"".",,P1,routine,routine:CYCLOPS-FCN
+T81492bea,"The cyclops takes the bottle, checks that it's open, and drinks the water.
+A moment later, he lets out a yawn that nearly blows you over, and then
+falls fast asleep (what did you put in that drink, anyway?).",,P1,routine,routine:CYCLOPS-FCN
+T506da0fd,The cyclops apparently is not thirsty and refuses your generous offer.,,P1,routine,routine:CYCLOPS-FCN
+T18e7f8c9,"The cyclops may be hungry, but there is a limit.",,P1,routine,routine:CYCLOPS-FCN
+T4f7c3db6,The cyclops is not so stupid as to eat THAT!,,P1,routine,routine:CYCLOPS-FCN
+T43b17a3e,"""Do you think I'm as stupid as my father was?"", he says, dodging.",,P1,routine,routine:CYCLOPS-FCN
+Tebe6ab1c,The cyclops shrugs but otherwise ignores your pitiful attempt.,,P1,routine,routine:CYCLOPS-FCN
+T7158017d,The cyclops doesn't take kindly to being grabbed.,,P1,routine,routine:CYCLOPS-FCN
+T1c94f1ea,"You cannot tie the cyclops, though he is fit to be tied.",,P1,routine,routine:CYCLOPS-FCN
+Tb280fa2a,You can hear his stomach rumbling.,,P1,routine,routine:CYCLOPS-FCN
+Tff91e86f,"The cyclops, tired of all of your games and trickery, grabs you firmly.
+As he licks his chops, he says ""Mmm. Just like Mom used to make 'em.""
+It's nice to be appreciated.",,P1,routine,routine:I-CYCLOPS
+Tc0f1beaf,"This room has an exit on the northwest, and a staircase leading up.",,P1,routine,routine:CYCLOPS-ROOM-FCN
+T2ac59d2c,The cyclops is sleeping blissfully at the foot of the stairs.,,P1,routine,routine:CYCLOPS-ROOM-FCN
+T7a9cab42,"The east wall, previously solid, now has a cyclops-sized opening in it.",,P1,routine,routine:CYCLOPS-ROOM-FCN
+Tce670417,"A cyclops, who looks prepared to eat horses (much less mere
+adventurers), blocks the staircase. From his state of health, and
+the bloodstains on the walls, you gather that he is not very
+friendly, though he likes people.",,P1,routine,routine:CYCLOPS-ROOM-FCN
+T1bfe13b9,"The cyclops is standing in the corner, eyeing you closely. I don't
+think he likes you very much. He looks extremely hungry, even for a
+cyclops.",,P1,routine,routine:CYCLOPS-ROOM-FCN
+Tc6fb7357,"The cyclops, having eaten the hot peppers, appears to be gasping.
+His enflamed tongue protrudes from his man-sized mouth.",,P1,routine,routine:CYCLOPS-ROOM-FCN
+Td3e3aa13,"This is a large room with a ceiling which cannot be detected from
+the ground. There is a narrow passage from east to west and a stone
+stairway leading upward.",,P1,routine,routine:LOUD-ROOM-FCN
+T5da651d0, The room is eerie in its quietness.,,P1,routine,routine:LOUD-ROOM-FCN
+T2909b9bc," The room is deafeningly loud with an
+undetermined rushing sound. The sound seems to reverberate from all
+of the walls, making it difficult even to think.",,P1,routine,routine:LOUD-ROOM-FCN
+Tc647a2b6,"It is unbearably loud here, with an ear-splitting roar seeming to
+come from all around you. There is a pounding in your head which won't
+stop. With a tremendous effort, you scramble out of the room.",,P1,routine,routine:LOUD-ROOM-FCN
+T5907757d,The rest of your commands have been lost in the noise.,,P1,routine,routine:LOUD-ROOM-FCN
+T764a671e,That's only your opinion.,,P1,routine,routine:LOUD-ROOM-FCN
+T1fc7cbd6,The acoustics of the room change subtly.,,P1,routine,routine:LOUD-ROOM-FCN
+T55f319f5,"You are on the south edge of a deep canyon. Passages lead off to the
+east, northwest and southwest. A stairway leads down.",,P1,routine,routine:DEEP-CANYON-F
+Tfffea8e0," You can hear a loud roaring sound, like that of rushing water, from
+below.",,P1,routine,routine:DEEP-CANYON-F
+Tc4eaa71c, You can hear the sound of flowing water from below.,,P1,routine,routine:DEEP-CANYON-F
+Taffc40aa,"Someone carrying a large bag is casually leaning against one of the
+walls here. He does not speak, but it is clear from his aspect that
+the bag will be taken only over his dead body.",,P1,routine,routine:THIEF-VS-ADVENTURER
+T7f9741f2,"You feel a light finger-touch, and turning, notice a grinning figure
+holding a large bag in one hand and a stiletto in the other.",,P1,routine,routine:THIEF-VS-ADVENTURER
+Tdea95d2e,"Your opponent, determining discretion to be the better part of
+valor, decides to terminate this little contretemps. With a rueful
+nod of his head, he steps backward into the gloom and disappears.",,P1,routine,routine:THIEF-VS-ADVENTURER
+Te168febe,"The holder of the large bag just left, looking disgusted.
+Fortunately, he took nothing.",,P1,routine,routine:THIEF-VS-ADVENTURER
+Taa8790e5,"A seedy-looking individual with a large bag just wandered through
+the room. On the way through, he quietly abstracted some valuables from ",,P1,routine,routine:THIEF-VS-ADVENTURER
+T47a42f9a,the room,,P1,routine,routine:THIEF-VS-ADVENTURER
+T401d4297,your possession,,P1,routine,routine:THIEF-VS-ADVENTURER
+Tfe968367,", mumbling something about
+""Doing unto others before...""",,P1,routine,routine:THIEF-VS-ADVENTURER
+T81fa92d8,"The thief just left, still carrying his large bag. You may
+not have noticed that he ",,P1,routine,routine:THIEF-VS-ADVENTURER
+T068e5eb3,robbed you blind first.,,P1,routine,routine:THIEF-VS-ADVENTURER
+T3e90b5b8,appropriated the valuables in the room.,,P1,routine,routine:THIEF-VS-ADVENTURER
+T91c83f4c,"The thief, finding nothing of value, left disgusted.",,P1,routine,routine:THIEF-VS-ADVENTURER
+Tbdba3026,"A ""lean and hungry"" gentleman just wandered through, carrying a
+large bag. Finding nothing of value, he left disgruntled.",,P1,routine,routine:THIEF-VS-ADVENTURER
+T2c6c6984,The thief seems to have left you in the dark.,,P1,routine,routine:STOLE-LIGHT?
+T2e0293f4,"You hear, off in the distance, someone saying ""My, I wonder what
+this fine ",,P1,routine,routine:ROB-MAZE
+Tbf3ff501," is doing here.""",,P1,routine,routine:ROB-MAZE
+T83b8b68c,"The thief is a strong, silent type.",,P1,routine,routine:ROBBER-FUNCTION
+T39958b76,"The thief, being temporarily incapacitated, is unable to acknowledge
+your greeting with his usual graciousness.",,P1,routine,routine:ROBBER-FUNCTION
+Te7955b43,"You evidently frightened the robber, though you didn't hit him. He
+flees",,P1,routine,routine:ROBBER-FUNCTION
+T343910d1,", but the contents of his bag fall on the floor.",,P1,routine,routine:ROBBER-FUNCTION
+Tf7207ba6,"You missed. The thief makes no attempt to take the knife, though it
+would be a fine addition to the collection in his bag. He does seem
+angered by your attempt.",,P1,routine,routine:ROBBER-FUNCTION
+Td646e5c5,Your proposed victim suddenly recovers consciousness.,,P1,routine,routine:ROBBER-FUNCTION
+T3030219a,"The thief takes his stiletto and salutes you with a small nod of
+his head.",,P1,routine,routine:ROBBER-FUNCTION
+Tb4e3c63d,"The thief is taken aback by your unexpected generosity, but accepts
+the ",,P1,routine,routine:ROBBER-FUNCTION
+T2ad5f4b2, and stops to admire its beauty.,,P1,routine,routine:ROBBER-FUNCTION
+T43f23aee,The thief places the ,,P1,routine,routine:ROBBER-FUNCTION
+T9be61af8," in his bag and thanks
+you politely.",,P1,routine,routine:ROBBER-FUNCTION
+T39f7b841,"Once you got him, what would you do with him?",,P1,routine,routine:ROBBER-FUNCTION
+Tb2321c11,"The thief is a slippery character with beady eyes that flit back
+and forth. He carries, along with an unmistakable arrogance, a large bag
+over his shoulder and a vicious stiletto, whose blade is aimed
+menacingly in your direction. I'd watch out if I were you.",,P1,routine,routine:ROBBER-FUNCTION
+T097a1ec1,"The thief says nothing, as you have not been formally introduced.",,P1,routine,routine:ROBBER-FUNCTION
+T53870b73,"The robber, somewhat surprised at this turn of events, nimbly
+retrieves his stiletto.",,P1,routine,routine:ROBBER-FUNCTION
+T6d0694d0,The chalice is now safe to take.,,P1,routine,routine:ROBBER-FUNCTION
+Tcdcc872c,"As the thief dies, the power of his magic decreases, and his
+treasures reappear:",,P1,routine,routine:ROBBER-FUNCTION
+T4c6f0dc9,", with ",,P1,routine,routine:ROBBER-FUNCTION
+Tc175355d,His booty remains.,,P1,routine,routine:ROBBER-FUNCTION
+T56c4fac6,"The robber revives, briefly feigning continued unconsciousness, and,
+when he sees his moment, scrambles away from you.",,P1,routine,routine:ROBBER-FUNCTION
+T0c495322,"Sadly for you, the robber collapsed on top of the bag. Trying to take
+it would wake him.",,P1,routine,routine:LARGE-BAG-F
+T7cbb6bd7,The bag will be taken over his dead body.,,P1,routine,routine:LARGE-BAG-F
+T6070d025,It would be a good trick.,,P1,routine,routine:LARGE-BAG-F
+T26bb0b4c,Getting close enough would be a good trick.,,P1,routine,routine:LARGE-BAG-F
+T6f240459,"The bag is underneath the thief, so one can't say what, if anything, is
+inside.",,P1,routine,routine:LARGE-BAG-F
+T8286c20c,You'd be stabbed in the back first.,,P1,routine,routine:CHALICE-FCN
+T6f61b0c9,"You can't. It's not a very good chalice, is it?",,P1,routine,routine:CHALICE-FCN
+T82444852,"You hear a scream of anguish as you violate the robber's hideaway.
+Using passages unknown to you, he rushes to its defense.",,P1,routine,routine:TREASURE-ROOM-FCN
+T2efdc646,"The thief gestures mysteriously, and the treasures in the room
+suddenly vanish.",,P1,routine,routine:THIEF-IN-TREASURE
+T33beaa9a,The door cannot be opened.,,P1,routine,routine:FRONT-DOOR-FCN
+T10f35355,You cannot burn this door.,,P1,routine,routine:FRONT-DOOR-FCN
+T80b95c91,You can't seem to damage the door.,,P1,routine,routine:FRONT-DOOR-FCN
+T38bd5e08,It won't open.,,P1,routine,routine:FRONT-DOOR-FCN
+T4862707d,A force keeps you from taking the bodies.,,P1,routine,routine:BODY-FUNCTION
+Tbea101dd,"The voice of the guardian of the dungeon booms out from the darkness,
+""Your disrespect costs you your life!"" and places your head on a sharp
+pole.",,P1,routine,routine:BODY-FUNCTION
+T85f374fa,The book is already open to page 569.,,P1,routine,routine:BLACK-BOOK
+Tf0701816,"As hard as you try, the book cannot be closed.",,P1,routine,routine:BLACK-BOOK
+Ta911e8a3,"Beside page 569, there is only one other page with any legible printing on
+it. Most of it is unreadable, but the subject seems to be the banishment of
+evil. Apparently, certain noises, lights, and prayers are efficacious in this
+regard.",,P1,routine,routine:BLACK-BOOK
+T4f6d6e19,"A booming voice says ""Wrong, cretin!"" and you notice that you have
+turned into a pile of dust. How, I can't imagine.",,P1,routine,routine:BLACK-BOOK
+T2be99ce2,There is a worthless piece of canvas here.,,P1,routine,routine:PAINTING-FCN
+Ta9ddef4c,"Congratulations! Unlike the other vandals, who merely stole the
+artist's masterpieces, you have destroyed one.",,P1,routine,routine:PAINTING-FCN
+T8004414f,"The lamp has smashed into the floor, and the light has gone out.",,P1,routine,routine:LANTERN
+T18171562,A burned-out lamp won't light.,,P1,routine,routine:LANTERN
+T290f7b79,The lamp has already burned out.,,P1,routine,routine:LANTERN
+Ta4794613,The lamp ,,P1,routine,routine:LANTERN
+T1d5e8fc4,has burned out.,,P1,routine,routine:LANTERN
+T9bafbd00,is on.,,P1,routine,routine:LANTERN
+T482da00e,is turned off.,,P1,routine,routine:LANTERN
+Te7a146a5,It is securely anchored.,,P1,routine,routine:MAILBOX-F
+Tbfaedb52,I'm afraid that you have run out of matches.,,P1,routine,routine:MATCH-FUNCTION
+T400e9f1c,"This room is drafty, and the match goes out instantly.",,P1,routine,routine:MATCH-FUNCTION
+T4271b28b,One of the matches starts to burn.,,P1,routine,routine:MATCH-FUNCTION
+T4f067645,The match is out.,,P1,routine,routine:MATCH-FUNCTION
+Tcdaf0cfa,It's pitch black in here!,,P1,routine,routine:MATCH-FUNCTION
+T799c9f2a,You have ,,P1,routine,routine:MATCH-FUNCTION; routine:V-DIAGNOSE
+Tfd128635,no,,P1,routine,routine:MATCH-FUNCTION
+Tef5c844e, match,,P1,routine,routine:MATCH-FUNCTION
+Tdf566d7c,es.,,P1,routine,routine:MATCH-FUNCTION
+T681eef55,The match is burning.,,P1,routine,routine:MATCH-FUNCTION
+T13339c97,"The matchbook isn't very interesting, except for what's written on it.",,P1,routine,routine:MATCH-FUNCTION
+Tdfe20b2a,The match has gone out.,,P1,routine,routine:I-MATCH
+Tc86f422e,You'd better have more light than from the ,,P1,routine,routine:LIGHT-INT
+Tc5bf0f75,"Alas, there's not much left of the candles. Certainly not enough to
+burn.",,P1,routine,routine:CANDLES-FCN
+T2b968e7b,(with the match),,P1,routine,routine:CANDLES-FCN
+T9881f426,You should say what to light them with.,,P1,routine,routine:CANDLES-FCN
+Tfc225ed7,The candles are ,,P1,routine,routine:CANDLES-FCN
+Ta14e1374,already lit.,,P1,routine,routine:CANDLES-FCN
+T7e3916fe,lit.,,P1,routine,routine:CANDLES-FCN
+T42ad6a14,"You realize, just in time, that the candles are already lighted.",,P1,routine,routine:CANDLES-FCN
+T88e42d3d,The heat from the torch is so intense that the candles are vaporized.,,P1,routine,routine:CANDLES-FCN
+T7a61cca5,"You have to light them with something that's burning, you know.",,P1,routine,routine:CANDLES-FCN
+T634002dd,"Let's see, how many objects in a pair? Don't tell me, I'll get it.",,P1,routine,routine:CANDLES-FCN
+Tb061c609,The flame is extinguished.,,P1,routine,routine:CANDLES-FCN
+T54206b96, It's really dark in here....,,P1,routine,routine:CANDLES-FCN
+Te8cd9cae,The candles are not lighted.,,P1,routine,routine:CANDLES-FCN
+T5529fec2,That wouldn't be smart.,,P1,routine,routine:CANDLES-FCN
+T1ea9968f,burning.,,P1,routine,routine:CANDLES-FCN
+T01db1581,out.,,P1,routine,routine:CANDLES-FCN
+Tb69f2a7e,A gust of wind blows out your candles!,,P1,routine,routine:CAVE2-ROOM
+T34faba8f,It is now completely dark.,,P1,routine,routine:CAVE2-ROOM
+Tf2060e13,Your sword is glowing with a faint blue glow.,,P1,routine,routine:SWORD-FCN; routine:I-SWORD
+T9ab8503a,Your sword is glowing very brightly.,,P1,routine,routine:SWORD-FCN
+T9653291c,How sad for an aspiring adventurer to light a ,,P1,routine,routine:BOOM-ROOM
+T6aedc396," in a room which
+reeks of gas. Fortunately, there is justice in the world.",,P1,routine,routine:BOOM-ROOM
+T5fcc93e0,"Oh dear. It appears that the smell coming from this room was coal gas.
+I would have thought twice about carrying flaming objects in here.",,P1,routine,routine:BOOM-ROOM
+T8e150e86,"
+
+      ** BOOOOOOOOOOOM **",,P1,routine,routine:BOOM-ROOM
+T915c7254,"In the corner of the room on the ceiling is a large vampire bat who
+is obviously deranged and holding his nose.",,P1,routine,routine:BAT-D
+T8ae6825e,"A large vampire bat, hanging from the ceiling, swoops down at you!",,P1,routine,routine:BAT-D
+T219e7dac,You are in a small room which has doors only to the east and south.,,P1,routine,routine:BATS-ROOM
+T09f23a97,"This is a large, cold room whose sole exit is to the north. In one
+corner there is a machine which is reminiscent of a clothes
+dryer. On its face is a switch which is labelled ""START"".
+The switch does not appear to be manipulable by any human hand (unless the
+fingers are about 1/16 by 1/4 inch). On the front of the machine is a large
+lid, which is ",,P1,routine,routine:MACHINE-ROOM-FCN
+T0c2908a0,closed.,,P1,routine,routine:MACHINE-ROOM-FCN
+T7f7e4668,It is far too large to carry.,,P1,routine,routine:MACHINE-F
+T02326f6a,"The lid opens, revealing ",,P1,routine,routine:MACHINE-F
+T32cd1ca9,The lid opens.,,P1,routine,routine:MACHINE-F
+T27467728,The lid closes.,,P1,routine,routine:MACHINE-F
+Ta9371f21,It's not clear how to turn it on with your bare hands.,,P1,routine,routine:MACHINE-F
+T2382529e,The machine doesn't seem to want to do anything.,,P1,routine,routine:MSWITCH-FUNCTION
+Te8017169,"The machine comes to life (figuratively) with a dazzling display of
+colored lights and bizarre noises. After a few moments, the
+excitement abates.",,P1,routine,routine:MSWITCH-FUNCTION
+T833c86b8,It seems that a ,,P1,routine,routine:MSWITCH-FUNCTION
+T44eda108, won't do.,,P1,routine,routine:MSWITCH-FUNCTION
+T5a330e7f,"The slag was rather insubstantial, and crumbles into dust at your touch.",,P1,routine,routine:GUNK-FUNCTION
+Tb3c0eb2b,"Suddenly, the rainbow appears to become solid and, I venture,
+walkable (I think the giveaway was the stairs and bannister).",,P1,routine,routine:SCEPTRE-FUNCTION
+Tac2c0696,A shimmering pot of gold appears at the end of the rainbow.,,P1,routine,routine:SCEPTRE-FUNCTION
+T40808cc7,The rainbow seems to have become somewhat run-of-the-mill.,,P1,routine,routine:SCEPTRE-FUNCTION
+T672cdded,"The structural integrity of the rainbow is severely compromised,
+leaving you hanging in midair, supported only by water vapor. Bye.",,P1,routine,routine:SCEPTRE-FUNCTION
+Tb70589ec,A dazzling display of color briefly emanates from the sceptre.,,P1,routine,routine:SCEPTRE-FUNCTION
+T4d74c984,"You are at the top of Aragain Falls, an enormous waterfall with a
+drop of about 450 feet. The only path here is on the north end.",,P1,routine,routine:FALLS-ROOM
+Tf8c1f55f,A solid rainbow spans the falls.,,P1,routine,routine:FALLS-ROOM
+T1d364ac2,A beautiful rainbow can be seen over the falls and to the west.,,P1,routine,routine:FALLS-ROOM
+T1265f45b,From here?!?,,P1,routine,routine:RAINBOW-FCN
+T94224cae,You'll have to say which way...,,P1,routine,routine:RAINBOW-FCN
+T00d3c5eb,Can you walk on water vapor?,,P1,routine,routine:RAINBOW-FCN
+T33624783,The Frigid River flows under the rainbow.,,P1,routine,routine:RAINBOW-FCN
+Tb68e08ba,No chance. Some moron punctured it.,,P1,routine,routine:DBOAT-FUNCTION
+Tcdff27c3,Well done. The boat is repaired.,,P1,routine,routine:FIX-BOAT
+Te1f07e7c,"You splash around for a while, fighting the current, then you drown.",,P1,routine,routine:RIVER-FUNCTION
+T5973c214,You should get in the boat then launch it.,,P1,routine,routine:RIVER-FUNCTION
+T513e3347," floats for a moment, then sinks.",,P1,routine,routine:RIVER-FUNCTION
+Tc1251bf8, splashes into the water and is gone forever.,,P1,routine,routine:RIVER-FUNCTION
+T2d413ffd,"A look before leaping reveals that the river is wide and dangerous,
+with swift currents and large, half-hidden rocks. You decide to forgo your
+swim.",,P1,routine,routine:RIVER-FUNCTION
+Tc60812ab,The flow of the river carries you downstream.,,P1,routine,routine:I-RIVER
+Te865f04f,"Unfortunately, the magic boat doesn't provide protection from
+the rocks and boulders one meets at the bottom of waterfalls.
+Including this one.",,P1,routine,routine:I-RIVER
+Tf0c88f40,Read the label for the boat's instructions.,,P1,routine,routine:RBOAT-FUNCTION
+T7fa41ccf,You are on the ,,P1,routine,routine:RBOAT-FUNCTION
+T5f4fb936,reservoir,,P1,routine,routine:RBOAT-FUNCTION
+Tc82e3d72,stream,,P1,routine,routine:RBOAT-FUNCTION
+T1615e644,", or have you forgotten?",,P1,routine,routine:RBOAT-FUNCTION
+T3be2e961,You can't launch it here.,,P1,routine,routine:RBOAT-FUNCTION
+T4300404b,It seems that the ,,P1,routine,routine:RBOAT-FUNCTION
+T8d2d0dde," didn't agree with the boat, as evidenced
+by the loud hissing noise issuing therefrom. With a pathetic sputter, the
+boat deflates, leaving you without.",,P1,routine,routine:RBOAT-FUNCTION
+Td752b5b9,"Another pathetic sputter, this time from you, heralds your drowning.",,P1,routine,routine:RBOAT-FUNCTION
+T026b96e3,"In other words, fighting the fierce currents of the Frigid River. You
+manage to hold your own for a bit, but then you are carried over a
+waterfall and into some nasty rocks. Ouch!",,P1,routine,routine:RBOAT-FUNCTION
+T92b5846f,You're not in the boat!,,P1,routine,routine:RBOAT-FUNCTION
+T17d976c8,"Oops! Something sharp seems to have slipped and punctured the boat.
+The boat deflates to the sounds of hissing, sputtering, and cursing.",,P1,routine,routine:RBOAT-FUNCTION
+T714acd60,Inflating it further would probably burst it.,,P1,routine,routine:RBOAT-FUNCTION
+T6b69c6f3,You can't deflate the boat while you're in it.,,P1,routine,routine:RBOAT-FUNCTION
+T86a9d867,The boat must be on the ground to be deflated.,,P1,routine,routine:RBOAT-FUNCTION
+T0db135a3,The boat deflates.,,P1,routine,routine:RBOAT-FUNCTION
+T2eccaaf0,The boat must be on the ground to be inflated.,,P1,routine,routine:IBOAT-FUNCTION
+T0ba43913,The boat inflates and appears seaworthy.,,P1,routine,routine:IBOAT-FUNCTION
+T34fb3667,A tan label is lying inside the boat.,,P1,routine,routine:IBOAT-FUNCTION
+Tdc083de6,You don't have enough lung power to inflate it.,,P1,routine,routine:IBOAT-FUNCTION
+T3f1462ed,? Surely you jest!,,P1,routine,routine:IBOAT-FUNCTION
+T78f6447a,You notice something funny about the feel of the buoy.,,P1,routine,routine:RIVR4-ROOM
+T0a266b18,"The hole collapses, smothering you.",,P1,routine,routine:SAND-FUNCTION
+Te19ee89b,You can see a scarab here in the sand.,,P1,routine,routine:SAND-FUNCTION
+Tfebd6084,"You are about 10 feet above the ground nestled among some large
+branches. The nearest branch above you is above your reach.",,P1,routine,routine:TREE-ROOM
+Te98dbebb,On the ground below you can see:  ,,P1,routine,routine:TREE-ROOM
+T793aeb4c,"The nest falls to the ground, and the egg spills out of it, seriously
+damaged.",,P1,routine,routine:TREE-ROOM
+T62ba7551,"The egg falls to the ground and springs open, seriously damaged.",,P1,routine,routine:TREE-ROOM
+T102500ab, falls to the ground.,,P1,routine,routine:TREE-ROOM
+T37ed2a4c,That was just a bit too far down.,,P1,routine,routine:TREE-ROOM
+T10b35d68,The egg is already open.,,P1,routine,routine:EGG-OBJECT
+Tc9efdb97,You have neither the tools nor the expertise.,,P1,routine,routine:EGG-OBJECT
+Ta9c4ddd5,I doubt you could do that without damaging it.,,P1,routine,routine:EGG-OBJECT
+T83294121,"The egg is now open, but the clumsiness of your attempt has seriously
+compromised its esthetic appeal.",,P1,routine,routine:EGG-OBJECT
+Te0ae587f,Not to say that using the ,,P1,routine,routine:EGG-OBJECT
+T385dc4b6, isn't original too...,,P1,routine,routine:EGG-OBJECT
+Td2d9fbd6,The concept of using a ,,P1,routine,routine:EGG-OBJECT
+Ta199ffc7, is certainly original.,,P1,routine,routine:EGG-OBJECT
+T137bc721,"There is a noticeable crunch from beneath you, and inspection reveals
+that the egg is lying open, badly damaged.",,P1,routine,routine:EGG-OBJECT
+T87674d8c,"Your rather indelicate handling of the egg has caused it some damage,
+although you have succeeded in opening it.",,P1,routine,routine:EGG-OBJECT
+T2e834da7,"The canary chirps, slightly off-key, an aria from a forgotten opera.
+From out of the greenery flies a lovely songbird. It perches on a
+limb just over your head and opens its beak to sing. As it does so
+a beautiful brass bauble drops from its mouth, bounces off the top of
+your head, and lands glimmering in the grass. As the canary winds
+down, the songbird flies away.",,P1,routine,routine:CANARY-OBJECT
+Tba5dab39,"The canary chirps blithely, if somewhat tinnily, for a short time.",,P1,routine,routine:CANARY-OBJECT
+T3eea254e,There is an unpleasant grinding noise from inside the canary.,,P1,routine,routine:CANARY-OBJECT
+T5bc57601,You hear in the distance the chirping of a song bird.,,P1,routine,routine:I-FOREST-ROOM
+T1bfc9b51,The cliff is too steep for climbing.,,P1,routine,routine:WCLIF-OBJECT
+Td4a0ebe9,That would be very unwise. Perhaps even fatal.,,P1,routine,routine:CLIFF-OBJECT
+T9c60f5a9, tumbles into the river and is seen no more.,,P1,routine,routine:CLIFF-OBJECT
+T1ec8abc9,You can't tie the rope to that.,,P1,routine,routine:ROPE-FUNCTION
+Tef9b7711,The rope is already tied to it.,,P1,routine,routine:ROPE-FUNCTION
+T8e82dd7b,The rope drops over the side and comes within ten feet of the floor.,,P1,routine,routine:ROPE-FUNCTION
+T3ff63750,Your attempt to tie up the ,,P1,routine,routine:ROPE-FUNCTION
+T1603c543, awakens him.,,P1,routine,routine:ROPE-FUNCTION
+T304d5a9f, struggles and you cannot tie him up.,,P1,routine,routine:ROPE-FUNCTION
+T8fe69484,Why would you tie up a ,,P1,routine,routine:ROPE-FUNCTION
+Ta7fbba51,The rope is now untied.,,P1,routine,routine:ROPE-FUNCTION
+T0f2db4f8,It is not tied to anything.,,P1,routine,routine:ROPE-FUNCTION
+Tf2d8aaab,The rope drops gently to the floor below.,,P1,routine,routine:ROPE-FUNCTION
+T1bd8a278,The rope is tied to the railing.,,P1,routine,routine:ROPE-FUNCTION
+T57648c1b,It's not attached to that!,,P1,routine,routine:UNTIE-FROM
+T50539b95,You tumble down the slide....,,P1,routine,routine:SLIDE-FUNCTION
+Te19d1f7b, falls into the slide and is gone.,,P1,routine,routine:SLIDER
+Tfcd08ded,It smells of hot peppers.,,P1,routine,routine:SANDWICH-BAG-FCN
+T7b1d98de,You cannot enter in your condition.,,P1,routine,routine:DEAD-FUNCTION
+T00f073f1,All such attacks are vain in your condition.,,P1,routine,routine:DEAD-FUNCTION
+T0e106af7,Even such an action is beyond your capabilities.,,P1,routine,routine:DEAD-FUNCTION
+Tf767cb03,Might as well. You've got an eternity.,,P1,routine,routine:DEAD-FUNCTION
+Tb90dd1ae,You need no light to guide you.,,P1,routine,routine:DEAD-FUNCTION
+Tdd12ac8d,You're dead! How can you think of your score?,,P1,routine,routine:DEAD-FUNCTION
+Te785cd8b,You have no possessions.,,P1,routine,routine:DEAD-FUNCTION
+Tf435396d,You are dead.,,P1,routine,routine:DEAD-FUNCTION
+T7f493ece,The room looks strange and unearthly,,P1,routine,routine:DEAD-FUNCTION
+T79480a79, and objects appear indistinct.,,P1,routine,routine:DEAD-FUNCTION
+Tb4750af4,"Although there is no light, the room seems dimly illuminated.",,P1,routine,routine:DEAD-FUNCTION
+T204ed204,"From the distance the sound of a lone trumpet is heard. The room
+becomes very bright and you feel disembodied. In a moment, the
+brightness fades and you find yourself rising as if from a long
+sleep, deep in the woods. In the distance you can faintly hear a
+songbird and the sounds of the forest.",,P1,routine,routine:DEAD-FUNCTION
+T44b95f58,Your prayers are not heard.,,P1,routine,routine:DEAD-FUNCTION
+T0730b3f9,You can't even do that.,,P1,routine,routine:DEAD-FUNCTION
+Tf6c318d8,There's not much lake left....,,P1,routine,routine:LAKE-PSEUDO
+Tba8555f5,It's too wide to cross.,,P1,routine,routine:LAKE-PSEUDO
+Te3e109d9,You can't swim in this lake.,,P1,routine,routine:LAKE-PSEUDO
+T1a949710,You can't swim in the stream.,,P1,routine,routine:STREAM-PSEUDO
+T19154218,The other side is a sheer rock cliff.,,P1,routine,routine:STREAM-PSEUDO
+T910151b1,"You look before leaping, and realize that you would never survive.",,P1,routine,routine:CHASM-PSEUDO
+Tb57c3e9e,"It's too far to jump, and there's no bridge.",,P1,routine,routine:CHASM-PSEUDO
+Tfa363a19, drops out of sight into the chasm.,,P1,routine,routine:CHASM-PSEUDO
+Tb8b9f136,No.,,P1,routine,routine:DOME-PSEUDO
+T2d13018b,"The gate is protected by an invisible force. It makes your
+teeth ache to touch it.",,P1,routine,routine:GATE-PSEUDO
+T4b4aa531,The door won't budge.,,P1,routine,routine:DOOR-PSEUDO
+T405db684,"Some paint chips away, revealing more paint.",,P1,routine,routine:PAINT-PSEUDO
+Ta8f2b96f,There is too much gas to blow away.,,P1,routine,routine:GAS-PSEUDO
+T8dfe7b58,It smells like coal gas in here.,,P1,routine,routine:GAS-PSEUDO
+T197b605a,melee actions (object functions for villains called with these,,P1,routine,routine:DEAD-FUNCTION
+Taf81cbaa,blow results,,P1,routine,routine:DEAD-FUNCTION
+Tb4fce74a,tables of melee results,,P1,routine,routine:DEAD-FUNCTION
+Tb8059dbc,useful constants,,P1,routine,routine:DEAD-FUNCTION
+T13de8fe4,I-FIGHT moved to DEMONS,,P1,routine,routine:DEAD-FUNCTION
+T3ed0b73b,"takes a remark, defender, and good-guy's weapon",,P1,routine,routine:DEAD-FUNCTION
+T33109115,"Strength of the player is a basic value (S) adjusted by his P?STRENGTH
+property, which is normally 0",,P1,routine,routine:DEAD-FUNCTION
+Td585f4af,find a weapon (if any) in possession of argument,,P1,routine,routine:DEAD-FUNCTION
+Tf01e02e9, slowly regains his feet.,,P1,routine,routine:VILLAIN-BLOW
+T91687afc,"Fortunately, you still have a ",,P1,routine,routine:VILLAIN-BLOW
+Tf4f1254c,"You are still recovering from that last blow, so your attack is
+ineffective.",,P1,routine,routine:HERO-BLOW
+T85f727d5,"Well, you really did it that time. Is suicide painless?",,P1,routine,routine:HERO-BLOW
+T7c7e461d,Attacking the ,,P1,routine,routine:HERO-BLOW
+T75eb4211, is pointless.,,P1,routine,routine:HERO-BLOW
+T56394eec,unconscious,,P1,routine,routine:HERO-BLOW
+Tb5fea1a2,unarmed,,P1,routine,routine:HERO-BLOW
+Te4019766, cannot defend himself: He dies.,,P1,routine,routine:HERO-BLOW
+Tfb42cf9d,"It appears that that last blow was too much for you. I'm afraid you
+are dead.",,P1,routine,routine:WINNER-RESULT
+T6eb27057,Almost as soon as the ,,P1,routine,routine:VILLAIN-RESULT
+T7129e109," breathes his last breath, a cloud
+of sinister black fog envelops him, and when the fog lifts, the
+carcass has disappeared.",,P1,routine,routine:VILLAIN-RESULT
+Tba596fd3,Your ,,P1,routine,routine:DEAD-FUNCTION
+Tb737ec03, misses the ,,P1,routine,routine:DEAD-FUNCTION
+T0938a923, by an inch.,,P1,routine,routine:DEAD-FUNCTION
+T8315539c,"A good slash, but it misses the ",,P1,routine,routine:DEAD-FUNCTION
+T48ccc791, by a mile.,,P1,routine,routine:DEAD-FUNCTION
+Tb44f25ee,"You charge, but the ",,P1,routine,routine:DEAD-FUNCTION
+Tecbb0447, jumps nimbly aside.,,P1,routine,routine:DEAD-FUNCTION
+T31920986,Clang! Crash! The ,,P1,routine,routine:DEAD-FUNCTION
+T955adf8a, parries.,,P1,routine,routine:DEAD-FUNCTION
+Tc39aaa79,"A quick stroke, but the ",,P1,routine,routine:DEAD-FUNCTION
+Te92a44b0, is on guard.,,P1,routine,routine:DEAD-FUNCTION
+T15bbddf6,"A good stroke, but it's too slow; the ",,P1,routine,routine:DEAD-FUNCTION
+T3f127139, dodges.,,P1,routine,routine:DEAD-FUNCTION
+Tf2c3f854," crashes down, knocking the ",,P1,routine,routine:DEAD-FUNCTION
+T8fd16818, into dreamland.,,P1,routine,routine:DEAD-FUNCTION
+T89ddf4f2, is battered into unconsciousness.,,P1,routine,routine:DEAD-FUNCTION
+Te7d65f97,"A furious exchange, and the ",,P1,routine,routine:DEAD-FUNCTION
+Tb6d28e07, is knocked out!,,P1,routine,routine:DEAD-FUNCTION
+Teac2a1a9,The haft of your ,,P1,routine,routine:DEAD-FUNCTION
+Te3099bb8, knocks out the ,,P1,routine,routine:DEAD-FUNCTION
+Ta3ab5d0c,It's curtains for the ,,P1,routine,routine:DEAD-FUNCTION
+T3f49b5d1, as your ,,P1,routine,routine:DEAD-FUNCTION
+T66dd7414, removes his head.,,P1,routine,routine:DEAD-FUNCTION
+Te580fc91,The fatal blow strikes the ,,P1,routine,routine:DEAD-FUNCTION
+T2df4a3fa, square in the heart: He dies.,,P1,routine,routine:DEAD-FUNCTION
+Tf2c870fa, takes a fatal blow and slumps to the floor dead.,,P1,routine,routine:DEAD-FUNCTION
+T5ac21171, is struck on the arm; blood begins to trickle down.,,P1,routine,routine:DEAD-FUNCTION
+T7e293235, pinks the ,,P1,routine,routine:DEAD-FUNCTION
+T77023916," on the wrist, but it's not serious.",,P1,routine,routine:DEAD-FUNCTION
+T80de15dc,"Your stroke lands, but it was only the flat of the blade.",,P1,routine,routine:DEAD-FUNCTION
+T5668459c,"The blow lands, making a shallow gash in the ",,P1,routine,routine:DEAD-FUNCTION
+T144e2ffc,'s arm!,,P1,routine,routine:DEAD-FUNCTION
+Ta7c3576c, receives a deep gash in his side.,,P1,routine,routine:DEAD-FUNCTION
+T79c5f19a,A savage blow on the thigh! The ,,P1,routine,routine:DEAD-FUNCTION
+T6c9ae58a, is stunned but can still fight!,,P1,routine,routine:DEAD-FUNCTION
+T51f13c75,"Slash! Your blow lands! That one hit an artery, it could be serious!",,P1,routine,routine:DEAD-FUNCTION
+Tb6150fd0,Slash! Your stroke connects! This could be serious!,,P1,routine,routine:DEAD-FUNCTION
+Ta226c398," is staggered, and drops to his knees.",,P1,routine,routine:DEAD-FUNCTION
+T87fd7540, is momentarily disoriented and can't fight back.,,P1,routine,routine:DEAD-FUNCTION
+T33cfb758,The force of your blow knocks the ,,P1,routine,routine:DEAD-FUNCTION
+Ta897bb53," back, stunned.",,P1,routine,routine:DEAD-FUNCTION
+T72d1e4f6, is confused and can't fight back.,,P1,routine,routine:DEAD-FUNCTION
+Tf2152acb,The quickness of your thrust knocks the ,,P1,routine,routine:DEAD-FUNCTION
+T1754250f,"'s weapon is knocked to the floor, leaving him unarmed.",,P1,routine,routine:DEAD-FUNCTION
+T49b5db7a, is disarmed by a subtle feint past his guard.,,P1,routine,routine:DEAD-FUNCTION
+T616b8270,"The Cyclops misses, but the backwash almost knocks you over.",,P1,routine,routine:DEAD-FUNCTION
+Ta020cde2,"The Cyclops rushes you, but runs into the wall.",,P1,routine,routine:DEAD-FUNCTION
+T28775244,"The Cyclops sends you crashing to the floor, unconscious.",,P1,routine,routine:DEAD-FUNCTION
+T74121672,The Cyclops breaks your neck with a massive smash.,,P1,routine,routine:DEAD-FUNCTION
+T0225cfaf,"A quick punch, but it was only a glancing blow.",,P1,routine,routine:DEAD-FUNCTION
+T7b92b977,A glancing blow from the Cyclops' fist.,,P1,routine,routine:DEAD-FUNCTION
+Tee128b5e,"The monster smashes his huge fist into your chest, breaking several
+ribs.",,P1,routine,routine:DEAD-FUNCTION
+T3348b5d0,The Cyclops almost knocks the wind out of you with a quick punch.,,P1,routine,routine:DEAD-FUNCTION
+T07d6239e,The Cyclops lands a punch that knocks the wind out of you.,,P1,routine,routine:DEAD-FUNCTION
+Tbc789379,"Heedless of your weapons, the Cyclops tosses you against the rock
+wall of the room.",,P1,routine,routine:DEAD-FUNCTION
+Tf62c1909,The Cyclops grabs your ,,P1,routine,routine:DEAD-FUNCTION
+T65de1631,", tastes it, and throws it to the
+ground in disgust.",,P1,routine,routine:DEAD-FUNCTION
+T87cadb79,"The monster grabs you on the wrist, squeezes, and you drop your
+",,P1,routine,routine:DEAD-FUNCTION
+T230550d3, in pain.,,P1,routine,routine:DEAD-FUNCTION
+Tea424a43,"The Cyclops seems unable to decide whether to broil or stew his
+dinner.",,P1,routine,routine:DEAD-FUNCTION
+T1c891ddb,"The Cyclops, no sportsman, dispatches his unconscious victim.",,P1,routine,routine:DEAD-FUNCTION
+T3a5f5072,"The troll swings his axe, but it misses.",,P1,routine,routine:DEAD-FUNCTION
+Tb2666a9f,The troll's axe barely misses your ear.,,P1,routine,routine:DEAD-FUNCTION
+T36df1a96,The axe sweeps past as you jump aside.,,P1,routine,routine:DEAD-FUNCTION
+T31603e19,"The axe crashes against the rock, throwing sparks!",,P1,routine,routine:DEAD-FUNCTION
+T051bfd3c,"The flat of the troll's axe hits you delicately on the head, knocking
+you out.",,P1,routine,routine:DEAD-FUNCTION
+Tec042b99,The troll neatly removes your head.,,P1,routine,routine:DEAD-FUNCTION
+Tb02bfc75,The troll's axe stroke cleaves you from the nave to the chops.,,P1,routine,routine:DEAD-FUNCTION
+T726a1da3,The troll's axe removes your head.,,P1,routine,routine:DEAD-FUNCTION
+T5847ac23,The axe gets you right in the side. Ouch!,,P1,routine,routine:DEAD-FUNCTION
+T157715b5,The flat of the troll's axe skins across your forearm.,,P1,routine,routine:DEAD-FUNCTION
+T54ddd42b,"The troll's swing almost knocks you over as you barely parry
+in time.",,P1,routine,routine:DEAD-FUNCTION
+T91e0a3cd,"The troll swings his axe, and it nicks your arm as you dodge.",,P1,routine,routine:DEAD-FUNCTION
+Td733aac2,"The troll charges, and his axe slashes you on your ",,P1,routine,routine:DEAD-FUNCTION
+Tf0f3686d, arm.,,P1,routine,routine:DEAD-FUNCTION
+Tba6ecb2d,An axe stroke makes a deep wound in your leg.,,P1,routine,routine:DEAD-FUNCTION
+T0deea4bd,"The troll's axe swings down, gashing your shoulder.",,P1,routine,routine:DEAD-FUNCTION
+Tb824e901,"The troll hits you with a glancing blow, and you are momentarily
+stunned.",,P1,routine,routine:DEAD-FUNCTION
+Tc2b6865f,"The troll swings; the blade turns on your armor but crashes
+broadside into your head.",,P1,routine,routine:DEAD-FUNCTION
+T40137ac0,You stagger back under a hail of axe strokes.,,P1,routine,routine:DEAD-FUNCTION
+Ta3d42aa0,The troll's mighty blow drops you to your knees.,,P1,routine,routine:DEAD-FUNCTION
+T8c0e7910,The axe hits your ,,P1,routine,routine:DEAD-FUNCTION
+T3560930c, and knocks it spinning.,,P1,routine,routine:DEAD-FUNCTION
+T604b200b,"The troll swings, you parry, but the force of his blow knocks your ",,P1,routine,routine:DEAD-FUNCTION
+Tc5afec92, away.,,P1,routine,routine:DEAD-FUNCTION
+Tb0f9b80a,The axe knocks your ,,P1,routine,routine:DEAD-FUNCTION
+Tfed87cc6, out of your hand. It falls to the floor.,,P1,routine,routine:DEAD-FUNCTION
+T773f3760,"The troll hesitates, fingering his axe.",,P1,routine,routine:DEAD-FUNCTION
+T4aa80998,"The troll scratches his head ruminatively:  Might you be magically
+protected, he wonders?",,P1,routine,routine:DEAD-FUNCTION
+T7b473709,"Conquering his fears, the troll puts you to death.",,P1,routine,routine:DEAD-FUNCTION
+T6541c670,The thief stabs nonchalantly with his stiletto and misses.,,P1,routine,routine:DEAD-FUNCTION
+T8bb4230d,You dodge as the thief comes in low.,,P1,routine,routine:DEAD-FUNCTION
+Taf236a87,"You parry a lightning thrust, and the thief salutes you with
+a grim nod.",,P1,routine,routine:DEAD-FUNCTION
+T6b312773,"The thief tries to sneak past your guard, but you twist away.",,P1,routine,routine:DEAD-FUNCTION
+Tfe947da8,"Shifting in the midst of a thrust, the thief knocks you unconscious
+with the haft of his stiletto.",,P1,routine,routine:DEAD-FUNCTION
+T3b6818c1,The thief knocks you out.,,P1,routine,routine:DEAD-FUNCTION
+T9f19b13b,"Finishing you off, the thief inserts his blade into your heart.",,P1,routine,routine:DEAD-FUNCTION
+T3ce66bb5,"The thief comes in from the side, feints, and inserts the blade
+into your ribs.",,P1,routine,routine:DEAD-FUNCTION
+T66216a02,"The thief bows formally, raises his stiletto, and with a wry grin,
+ends the battle and your life.",,P1,routine,routine:DEAD-FUNCTION
+Te74cc2b5,"A quick thrust pinks your left arm, and blood starts to
+trickle down.",,P1,routine,routine:DEAD-FUNCTION
+Tfeb7f084,"The thief draws blood, raking his stiletto across your arm.",,P1,routine,routine:DEAD-FUNCTION
+T91e8b032,"The stiletto flashes faster than you can follow, and blood wells
+from your leg.",,P1,routine,routine:DEAD-FUNCTION
+Td04210d4,"The thief slowly approaches, strikes like a snake, and leaves
+you wounded.",,P1,routine,routine:DEAD-FUNCTION
+T340513ec,The thief strikes like a snake! The resulting wound is serious.,,P1,routine,routine:DEAD-FUNCTION
+T23c12aac,The thief stabs a deep cut in your upper arm.,,P1,routine,routine:DEAD-FUNCTION
+Tdd5a4143,"The stiletto touches your forehead, and the blood obscures your
+vision.",,P1,routine,routine:DEAD-FUNCTION
+T4506d7e8,"The thief strikes at your wrist, and suddenly your grip is slippery
+with blood.",,P1,routine,routine:DEAD-FUNCTION
+T506fe6ca,"The butt of his stiletto cracks you on the skull, and you stagger
+back.",,P1,routine,routine:DEAD-FUNCTION
+T02557a75,"The thief rams the haft of his blade into your stomach, leaving
+you out of breath.",,P1,routine,routine:DEAD-FUNCTION
+Tde9e37c0,"The thief attacks, and you fall back desperately.",,P1,routine,routine:DEAD-FUNCTION
+T6a4ca57d,"A long, theatrical slash. You catch it on your ",,P1,routine,routine:DEAD-FUNCTION
+Tbb4d7429,", but the
+thief twists his knife, and the ",,P1,routine,routine:DEAD-FUNCTION
+T22648f6a, goes flying.,,P1,routine,routine:DEAD-FUNCTION
+T1b38b8ed,The thief neatly flips your ,,P1,routine,routine:DEAD-FUNCTION
+Tb76e0278," out of your hands, and it drops
+to the floor.",,P1,routine,routine:DEAD-FUNCTION
+T05c22b93,"You parry a low thrust, and your ",,P1,routine,routine:DEAD-FUNCTION
+Taa2ee5c1, slips out of your hand.,,P1,routine,routine:DEAD-FUNCTION
+Tac5e269e,"The thief, a man of superior breeding, pauses for a moment to consider the propriety of finishing you off.",,P1,routine,routine:DEAD-FUNCTION
+T83bc8478,The thief amuses himself by searching your pockets.,,P1,routine,routine:DEAD-FUNCTION
+T7a52131a,The thief entertains himself by rifling your pack.,,P1,routine,routine:DEAD-FUNCTION
+Ta0ec3c26,"The thief, forgetting his essentially genteel upbringing, cuts your
+throat.",,P1,routine,routine:DEAD-FUNCTION
+Tafbded44,"The thief, a pragmatist, dispatches you as a threat to his
+livelihood.",,P1,routine,routine:DEAD-FUNCTION
+T8dfd5282,each table entry is:,,P1,routine,routine:DEAD-FUNCTION
+T72970a12,"This table must be after TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE defined!",,P1,routine,routine:DEAD-FUNCTION
+T2e75e954,DEMONS,,P1,routine,routine:DEAD-FUNCTION
+T4e57f2d1,Fighting demon,,P1,routine,routine:DEAD-FUNCTION
+T641da5ec,SWORD demon,,P1,routine,routine:DEAD-FUNCTION
+Ta284112c,Your sword has begun to glow very brightly.,,P1,routine,routine:I-SWORD
+T3a9f7b98,Your sword is no longer glowing.,,P1,routine,routine:I-SWORD
+T93b988ae,THIEF demon,,P1,routine,routine:DEAD-FUNCTION
+T5ac6c713,"The robber, rummaging through his bag, dropped a few items he found
+valueless.",,P1,routine,routine:DROP-JUNK
+T96386e76,You suddenly notice that the ,,P1,routine,routine:STEAL-JUNK
+T3488bb93, vanished.,,P1,routine,routine:STEAL-JUNK
+T9a1e96a0,You are in perfect health.,,P1,routine,routine:V-DIAGNOSE
+T574884e2,"a light wound,",,P1,routine,routine:V-DIAGNOSE
+T56a05fc4,"a serious wound,",,P1,routine,routine:V-DIAGNOSE
+T828ff36a,"several wounds,",,P1,routine,routine:V-DIAGNOSE
+T97d06fdf,"serious wounds,",,P1,routine,routine:V-DIAGNOSE
+Tadb0e31a, which will be cured after ,,P1,routine,routine:V-DIAGNOSE
+T92517aec, moves.,,P1,routine,routine:V-DIAGNOSE; routine:V-SCORE
+T26891632,You can ,,P1,routine,routine:V-DIAGNOSE
+Tf33188e7,expect death soon,,P1,routine,routine:V-DIAGNOSE
+Tcade79c0,be killed by one more light wound,,P1,routine,routine:V-DIAGNOSE
+T14b5d27c,be killed by a serious wound,,P1,routine,routine:V-DIAGNOSE
+T214983db,survive one serious wound,,P1,routine,routine:V-DIAGNOSE
+T0597c26a,survive several wounds,,P1,routine,routine:V-DIAGNOSE
+T6e2e4ca6,You have been killed ,,P1,routine,routine:V-DIAGNOSE
+T18638356,once,,P1,routine,routine:V-DIAGNOSE
+Tf99abcfa,twice,,P1,routine,routine:V-DIAGNOSE
+T864d5acd,Your score is ,,P1,routine,routine:V-SCORE
+T100855f8," (total of 350 points), in ",,P1,routine,routine:V-SCORE
+Tde509e83, move.,,P1,routine,routine:V-SCORE
+T928d3e2f,This gives you the rank of ,,P1,routine,routine:V-SCORE
+T7fa73581,Master Adventurer,,P1,routine,routine:V-SCORE
+T127a661b,Wizard,,P1,routine,routine:V-SCORE
+T78f3842f,Master,,P1,routine,routine:V-SCORE
+T27d99361,Adventurer,,P1,routine,routine:V-SCORE
+Tcb338c40,Junior Adventurer,,P1,routine,routine:V-SCORE
+T50feb253,Novice Adventurer,,P1,routine,routine:V-SCORE
+T1e98558e,Amateur Adventurer,,P1,routine,routine:V-SCORE
+T60575a6e,Beginner,,P1,routine,routine:V-SCORE
+T79fdf235,"
+
+It takes a talented person to be killed while already dead. YOU are such
+a talent. Unfortunately, it takes a talented person to deal with it.
+I am not such a talent. Sorry.",,P1,routine,routine:JIGS-UP
+T4a331242,"Bad luck, huh?",,P1,routine,routine:JIGS-UP
+Tf51a9603,"
+
+    ****  You have died  ****
+
+
+
+",,P1,routine,routine:JIGS-UP
+T70d474a8,"You clearly are a suicidal maniac.  We don't allow psychotics in the
+cave, since they may harm other adventurers.  Your remains will be
+installed in the Land of the Living Dead, where your fellow
+adventurers may gloat over them.",,P1,routine,routine:JIGS-UP
+Tddb4c951,"As you take your last breath, you feel relieved of your burdens. The
+feeling passes as you find yourself before the gates of Hell, where
+the spirits jeer at you and deny you entry.  Your senses are
+disturbed.  The objects in the dungeon appear indistinct, bleached of
+color, even unreal.",,P1,routine,routine:JIGS-UP
+Tbd5efb78,"Now, let's take a look here...
+Well, you probably deserve another chance.  I can't quite fix you
+up completely, but you can't have everything.",,P1,routine,routine:JIGS-UP
+Tc2cc5f51,coins,,P1,routine,routine:BAG-OF-COINS-F
+Tab10ac5f,jewels,,P1,routine,routine:TRUNK-F
+Tbce0f874, are safely inside; there's no need to do that.,,P1,routine,routine:STUPID-CONTAINER
+T5660f8fa,There are lots of ,,P1,routine,routine:STUPID-CONTAINER
+T44d92ae4, in there.,,P1,routine,routine:STUPID-CONTAINER
+T20411486,Don't be silly. It wouldn't be a ,,P1,routine,routine:STUPID-CONTAINER
+T1e979bb8, anymore.,,P1,routine,routine:STUPID-CONTAINER
+T0c8ee6d9,It looks pretty much like a ,,P1,routine,routine:DUMB-CONTAINER
+Tc851bbda,"What the heck! You won't make friends this way, but nobody around
+here is too friendly anyhow. Gulp!",,P1,routine,routine:GARLIC-F
+Tf70be487,The chain is secure.,,P1,routine,routine:CHAIN-PSEUDO
+Td3da8d7d,Perhaps you should do that to the basket.,,P1,routine,routine:CHAIN-PSEUDO
+Td8fb3013,The chain secures a basket within the shaft.,,P1,routine,routine:CHAIN-PSEUDO
+T58ee36d1,Maximum verbosity.,,P1,routine,routine:V-VERBOSE
+Tdba11645,Brief descriptions.,,P1,routine,routine:V-BRIEF
+T848be63e,Superbrief descriptions.,,P1,routine,routine:V-SUPER-BRIEF
+T6a0fb497,You are empty-handed.,,P1,routine,routine:V-INVENTORY
+Td8258793,"Would you like to restart the game from the beginning, restore a saved
+game position, or end this session of the game?
+
+(Type RESTART, RESTORE, or QUIT):
+
+>",,P1,routine,routine:FINISH
+T254aaf43,Failed.,,P1,routine,routine:FINISH; routine:V-RESTART; routine:V-RESTORE; routine:V-SAVE
+T0729c635,Ok.,,P1,routine,routine:FINISH; routine:V-QUIT; routine:V-RESTORE; routine:V-SAVE
+Ta90e08f2,Do you wish to leave the game? (Y is affirmative): ,,P1,routine,routine:V-QUIT
+T78012b91,Do you wish to restart? (Y is affirmative): ,,P1,routine,routine:V-RESTART
+Tda0f45d0,Restarting.,,P1,routine,routine:V-RESTART
+Td0959344,Here begins a transcript of interaction with,,P1,routine,routine:V-SCRIPT
+T7847ad75,Here ends a transcript of interaction with,,P1,routine,routine:V-UNSCRIPT
+Tfab236b0,"ZORK I: The Great Underground Empire
+
+Infocom interactive fiction - a fantasy story
+
+Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986",,P1,routine,routine:V-VERSION
+Tfddb2da7,"ZORK II: The Wizard of Frobozz
+
+Infocom interactive fiction - a fantasy story
+
+Copyright (c) 1981, 1982, 1983, 1986",,P1,routine,routine:V-VERSION
+T87650403,"ZORK III: The Dungeon Master
+
+Infocom interactive fiction - a fantasy story
+
+Copyright 1982, 1983, 1984, 1986",,P1,routine,routine:V-VERSION
+Tc101aaef," Infocom, Inc. All rights reserved.",,P1,routine,routine:V-VERSION
+T18d54470,"ZORK is a registered trademark of Infocom, Inc.
+
+Release ",,P1,routine,routine:V-VERSION
+Tb25e2b03, / Serial number ,,P1,routine,routine:V-VERSION
+T399f650e,Verifying disk...,,P1,routine,routine:V-VERIFY
+T438c4530,The disk is correct.,,P1,routine,routine:V-VERIFY
+T9bd839e9,** Disk Failure **,,P1,routine,routine:V-VERIFY
+T4a025765,Illegal call to #RND.,,P1,routine,routine:V-RANDOM
+Td4d61e96,"A hollow voice says ""Fool.""",,P1,routine,routine:V-ADVENT
+T52abc0bb, is rudely awakened.,,P1,routine,routine:V-ALARM
+Tf9c6a3e9,"He's wide awake, or haven't you noticed...",,P1,routine,routine:V-ALARM
+T5b28bb4f, isn't sleeping.,,P1,routine,routine:V-ALARM
+Tddc1093a,Nobody seems to be awaiting your answer.,,P1,routine,routine:V-ANSWER
+T4cfe968c,"I've known strange people, but fighting a ",,P1,routine,routine:V-ATTACK
+Taf126141,Trying to attack a ,,P1,routine,routine:V-ATTACK
+Te52c01e6, with your bare hands is suicidal.,,P1,routine,routine:V-ATTACK
+T88182c2f,You aren't even holding the ,,P1,routine,routine:V-ATTACK
+Tf145bdb6,Trying to attack the ,,P1,routine,routine:V-ATTACK
+Tbc2292dd, with a ,,P1,routine,routine:V-ATTACK
+Tad5795e2, is suicidal.,,P1,routine,routine:V-ATTACK
+T4c077c7b,You can't.,,P1,routine,routine:V-ATTACK
+T6b1f1201,"Sorry, my memory is poor. Please give a direction.",,P1,routine,routine:V-BACK
+Tbb360818,You can't blast anything by using words.,,P1,routine,routine:V-BLAST
+T0d20419e, must be on the ground to be boarded.,,P1,routine,routine:PRE-BOARD
+T9304cacb,You are already in the ,,P1,routine,routine:PRE-BOARD
+T0ab8318a,!,,P1,routine,routine:PRE-BOARD; routine:V-ENCHANT; routine:V-GIVE; routine:V-TELL
+T70e62545,You have a theory on how to board a ,,P1,routine,routine:PRE-BOARD
+Te794bca3,", perhaps?",,P1,routine,routine:PRE-BOARD
+T23569dc5,You are now in the ,,P1,routine,routine:V-BOARD
+T4f456334,"If you wish, but heaven only knows why.",,P1,routine,routine:V-BRUSH
+Tf9113168,"Bug? Not in a flawless program like this! (Cough, cough).",,P1,routine,routine:V-BUG
+T9206f240,You didn't say with what!,,P1,routine,routine:TELL-NO-PRSI
+T4e55c608,With a ,,P1,routine,routine:PRE-BURN; routine:DAM-FUNCTION; routine:WITH-TELL; routine:IBOAT-FUNCTION
+Tf1f3e6ed,??!?,,P1,routine,routine:PRE-BURN
+T04fbc20f," catches fire. Unfortunately, you were ",,P1,routine,routine:V-BURN
+T329bb6c3,holding,,P1,routine,routine:V-BURN
+Teb2f74a0, it at the time.,,P1,routine,routine:V-BURN
+T5d9c6dc9, catches fire and is consumed.,,P1,routine,routine:V-BURN
+T3746101f,You can't burn a ,,P1,routine,routine:V-BURN
+T1b5b7441,Preposterous!,,P1,routine,routine:V-CHOMP
+Te1164292,You can't climb onto the ,,P1,routine,routine:V-CLIMB-ON
+Teadcd9bd, do,,P1,routine,routine:V-CLIMB-UP
+T09cd68a2,es,,P1,routine,routine:V-CLIMB-UP
+T656b3b8e,n't lead ,,P1,routine,routine:V-CLIMB-UP
+T7c0a25c0,up,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
+T77346d04,down,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
+Ta16de514,ward.,,P1,routine,routine:V-CLIMB-UP
+T5469be34,Climbing the walls is to no avail.,,P1,routine,routine:V-CLIMB-UP
+T6182ffc6,There are no climbable trees here.,,P1,routine,routine:V-CLIMB-UP
+Ta9f406a5,You can't do that!,,P1,routine,routine:V-CLIMB-UP
+T1713e852,You must tell me how to do that to a ,,P1,routine,routine:V-CLOSE; routine:V-OPEN
+T731152a0,Closed.,,P1,routine,routine:V-CLOSE
+Tf5fcdf64,It is now pitch black.,,P1,routine,routine:V-CLOSE; routine:V-LAMP-OFF; routine:BASKET-F
+T5c6f3418,It is already closed.,,P1,routine,routine:V-CLOSE
+Tbb0297bd, is now closed.,,P1,routine,routine:V-CLOSE
+Tf0145a6a,You cannot close that.,,P1,routine,routine:V-CLOSE
+T3ad858b6, pays no attention.,,P1,routine,routine:V-COMMAND
+T91aabd42,You cannot talk to that!,,P1,routine,routine:V-COMMAND
+T4cdf0a50,"Well, for one, you are playing Zork...",,P1,routine,routine:V-COUNT
+T1a325294,You have lost your mind.,,P1,routine,routine:V-COUNT
+Te0f8f026,You can't cross that!,,P1,routine,routine:V-CROSS
+Tc3d5394b,Insults of this nature won't help you.,,P1,routine,routine:V-CURSES
+T6ca7a624,What a loony!,,P1,routine,routine:V-CURSES
+Tc5f61c9f,Such language in a high-class establishment like this!,,P1,routine,routine:V-CURSES
+T1f3896a9,"Not a bright idea, especially since you're in it.",,P1,routine,routine:V-CUT
+T1954d735,Your skillful ,,P1,routine,routine:V-CUT
+T7705dc98,smanship slices the ,,P1,routine,routine:V-CUT
+Tfbe5ed31, into innumerable slivers which blow away.,,P1,routine,routine:V-CUT
+T5e061f1f,"The ""cutting edge"" of a ",,P1,routine,routine:V-CUT
+T8b04d98d, is hardly adequate.,,P1,routine,routine:V-CUT
+T98048fb9,"Strange concept, cutting the ",,P1,routine,routine:V-CUT
+T79ef7f87,....,,P1,routine,routine:V-CUT
+Tb52701e1,"Come on, now!",,P1,routine,routine:V-DEFLATE
+T0e69f867,There's no reason to be digging here.,,P1,routine,routine:V-DIG
+Tf6202ba2,Digging with the ,,P1,routine,routine:V-DIG
+T49894630, is slow and tedious.,,P1,routine,routine:V-DIG
+T0e46ec77,Digging with a ,,P1,routine,routine:V-DIG
+Tbdb5140a, is silly.,,P1,routine,routine:V-DIG
+Tb4b757de,You're not in that!,,P1,routine,routine:V-DISEMBARK
+Tfd141ebb,You are on your own feet again.,,P1,routine,routine:V-DISEMBARK
+Tb2d6d104,You realize that getting out here would be fatal.,,P1,routine,routine:V-DISEMBARK
+Tc16d0b36, seems stronger now.,,P1,routine,routine:V-DISENCHANT
+T66bff362, no longer appears clumsy.,,P1,routine,routine:V-DISENCHANT
+T4d573e1a, no longer appears afraid.,,P1,routine,routine:V-DISENCHANT
+T1459aa23, moves again.,,P1,routine,routine:V-DISENCHANT
+Td3e9452d, stops swaying.,,P1,routine,routine:V-DISENCHANT
+T45077c2c, appears more peaceful.,,P1,routine,routine:V-DISENCHANT
+T81886432, sinks to the ground.,,P1,routine,routine:V-DISENCHANT
+T021f8234,The sweet smell has dispersed.,,P1,routine,routine:V-DISENCHANT
+T72350b05,How peculiar!,,P1,routine,routine:V-DRINK-FROM
+Tfb703696,Dropped.,,P1,routine,routine:V-DROP
+T74495fac,You're not holding that.,,P1,routine,routine:V-EAT
+T44e8ea1b,How can you drink that?,,P1,routine,routine:V-EAT
+Tafade98e,Thank you very much. It really hit the spot.,,P1,routine,routine:V-EAT
+Tb196c621,There isn't any water here.,,P1,routine,routine:V-EAT
+Te21edaf6,You have to be holding the ,,P1,routine,routine:V-EAT
+T49ec0838, first.,,P1,routine,routine:V-EAT
+T7b927c7b,You'll have to open the ,,P1,routine,routine:V-EAT
+Tc7fc0905,I don't think that the ,,P1,routine,routine:V-EAT
+Taee4e9b0, would agree with you.,,P1,routine,routine:V-EAT
+T8b53b48d,"Thank you very much. I was rather thirsty (from all this talking,
+probably).",,P1,routine,routine:HIT-SPOT
+T6eae3a5b,...,,P1,routine,routine:V-ECHO
+T59cd318e,echo echo ...,,P1,routine,routine:V-ECHO
+T286608ea,You must be more specific.,,P1,routine,routine:V-ENCHANT
+T07d1f32e,"The wand stops glowing, but there is no other obvious effect.",,P1,routine,routine:V-ENCHANT
+Tefa5216e,"That might have done something, but it's hard to tell with a ",,P1,routine,routine:V-ENCHANT
+T96533df6,A strong odor of chocolate permeates the room.,,P1,routine,routine:V-ENCHANT
+Ta0f8d639, begins to glow.,,P1,routine,routine:V-ENCHANT
+Tdbe807e7,Filched!,,P1,routine,routine:V-ENCHANT
+T4dc32054,You can't filch the ,,P1,routine,routine:V-ENCHANT
+Td5320cb7, floats serenely in midair.,,P1,routine,routine:V-ENCHANT
+T378a29bb, goes up in a puff of smoke.,,P1,routine,routine:V-ENCHANT
+T5515c1d9,"The wand stops glowing, but there is no other apparent effect.",,P1,routine,routine:V-ENCHANT
+T6bab8fe4,You are left in the dark...,,P1,routine,routine:REMOVE-CAREFULLY
+Tb49086a2,There's nothing special about the ,,P1,routine,routine:V-EXAMINE
+Tbd8f794f,What a bizarre concept!,,P1,routine,routine:V-EXORCISE
+T8f49c1c3,There is nothing to fill it with.,,P1,routine,routine:PRE-FILL
+Tdffbe99a,There's nothing to fill it with.,,P1,routine,routine:V-FILL
+Tb0e78aee,"You may know how to do that, but I don't.",,P1,routine,routine:V-FILL
+Tdea209d3,"Within six feet of your head, assuming you haven't left that
+somewhere.",,P1,routine,routine:V-FIND
+T8dad0b33,You're around here somewhere...,,P1,routine,routine:V-FIND
+Tbc1a4ffc,You find it.,,P1,routine,routine:V-FIND
+T63ed526c,You have it.,,P1,routine,routine:V-FIND
+Tc4581cff,It's right here.,,P1,routine,routine:V-FIND
+Te7c48d04, has it.,,P1,routine,routine:V-FIND
+T9e2a0a76,It's on the ,,P1,routine,routine:V-FIND
+T9286a869,It's in the ,,P1,routine,routine:V-FIND
+Tc2fb6871,Beats me.,,P1,routine,routine:V-FIND
+T28491ff9,You're nuts!,,P1,routine,routine:V-FOLLOW
+T1c662fef,"The FROBOZZ Corporation created, owns, and operates this dungeon.",,P1,routine,routine:V-FROBOZZ
+T8d993b40,That's easy for you to say since you don't even have the ,,P1,routine,routine:PRE-GIVE
+T92b10751,You can't give a ,,P1,routine,routine:V-GIVE
+Taecb81f0, to a ,,P1,routine,routine:V-GIVE
+Tfcdb6ccb, refuses it politely.,,P1,routine,routine:V-GIVE
+T5d828ced,Bizarre!,,P1,routine,routine:V-HATCH
+T05b309e9, bows his head to you in greeting.,,P1,routine,routine:V-HELLO
+T18b159d8,"It's a well known fact that only schizophrenics say ""Hello"" to a ",,P1,routine,routine:V-HELLO
+T3e9ff68d,The wand glows very brightly for a moment.,,P1,routine,routine:V-INCANT
+T2febf0aa,"The incantation echoes back faintly, but nothing else happens.",,P1,routine,routine:V-INCANT
+T59852f82,How can you inflate that?,,P1,routine,routine:V-INFLATE
+T68c7ce6d,Kicking the ,,P1,routine,routine:V-KICK
+T46cff3f2,I'd sooner kiss a pig.,,P1,routine,routine:V-KISS
+T9e5f0885,Nobody's home.,,P1,routine,routine:V-KNOCK
+T87f98a2b,Why knock on a ,,P1,routine,routine:V-KNOCK
+Tc71aeeb4,It is already off.,,P1,routine,routine:V-LAMP-OFF
+T0dd0ed46, is now off.,,P1,routine,routine:V-LAMP-OFF
+T2111bf7a,You can't turn that off.,,P1,routine,routine:V-LAMP-OFF
+Tdbb82900,It is already on.,,P1,routine,routine:V-LAMP-ON
+T9a1483a2, is now on.,,P1,routine,routine:V-LAMP-ON
+Tad68ce2f,If you wish to burn the ,,P1,routine,routine:V-LAMP-ON
+T9f86d7c9,", you should say so.",,P1,routine,routine:V-LAMP-ON
+T2ce2facc,You can't turn that on.,,P1,routine,routine:V-LAMP-ON
+T0b135c00,"You can't launch that by saying ""launch""!",,P1,routine,routine:V-LAUNCH
+Tf39be43a,That's pretty weird.,,P1,routine,routine:V-LAUNCH
+T56385770,Getting tired?,,P1,routine,routine:V-LEAN-ON
+T5820e1c1, is too big to jump over.,,P1,routine,routine:V-LEAP
+Tc52e0770,That would be a good trick.,,P1,routine,routine:V-LEAP
+T42730430,This was not a very safe place to try jumping.,,P1,routine,routine:V-LEAP
+T9048ec02,"In a feat of unaccustomed daring, you manage to land on your feet without
+killing yourself.",,P1,routine,routine:V-LEAP
+Tcd3f20a7, makes no sound.,,P1,routine,routine:V-LISTEN
+Ta7003411,It doesn't seem to work.,,P1,routine,routine:V-LOCK
+T0b58106d,There is nothing behind the ,,P1,routine,routine:V-LOOK-BEHIND
+T4f3fc8d8," is open, but I can't tell what's beyond it.",,P1,routine,routine:V-LOOK-INSIDE
+T45b2b871, is closed.,,P1,routine,routine:V-LOOK-INSIDE; routine:V-WALK; routine:IDROP
+T8eedefdc,There is nothing special to be seen.,,P1,routine,routine:V-LOOK-INSIDE
+T2e33f179,There is nothing on the ,,P1,routine,routine:V-LOOK-INSIDE
+Tfc7a65ba, is empty.,,P1,routine,routine:V-LOOK-INSIDE
+T588ceac8,You can't look inside a ,,P1,routine,routine:V-LOOK-INSIDE
+Ta58d762b,Look on a ,,P1,routine,routine:V-LOOK-ON
+T2d86c2a6,???,,P1,routine,routine:V-LOOK-ON
+Tfe5b1b32,There is nothing but dust there.,,P1,routine,routine:V-LOOK-UNDER
+Taef6dffc,Playing in this way with the ,,P1,routine,routine:V-LOWER
+Tda648509,You can't do that.,,P1,routine,routine:V-MAKE; routine:V-PUT; routine:V-PUT-UNDER; routine:DUMB-CONTAINER
+Te02466d7,It's not clear that a ,,P1,routine,routine:V-MELT
+T67a9dc2d, can be melted.,,P1,routine,routine:V-MELT
+T63ac860f,You aren't an accomplished enough juggler.,,P1,routine,routine:PRE-MOVE
+T2368d028,Moving the ,,P1,routine,routine:V-MOVE
+Tb82c1a24, reveals nothing.,,P1,routine,routine:V-MOVE
+T1df1d986,You can't move the ,,P1,routine,routine:V-MOVE
+Ta9a90107,You'll have to speak up if you expect me to hear you!,,P1,routine,routine:V-MUMBLE
+T4fa7fb06,Trying to destroy the ,,P1,routine,routine:PRE-MUNG
+T8fcd25a3, with ,,P1,routine,routine:PRE-MUNG
+Td114683c,your bare hands,,P1,routine,routine:PRE-MUNG
+T86f7e437,a ,,P1,routine,routine:PRE-MUNG; routine:PRINT-CONTENTS
+T64d53386, is futile.,,P1,routine,routine:PRE-MUNG
+T23aaea66,Nice try.,,P1,routine,routine:V-MUNG; routine:WATER-F
+T3c3a4486,"The cyclops, hearing the name of his father's deadly nemesis, flees the room
+by knocking down the wall on the east of the room.",,P1,routine,routine:V-ODYSSEUS
+Td15b87c1,Wasn't he a sailor?,,P1,routine,routine:V-ODYSSEUS
+Tdce29824,"You probably put spinach in your gas tank, too.",,P1,routine,routine:V-OIL
+T52e0f9c5,It is already open.,,P1,routine,routine:V-OPEN
+T82275ddf,Opened.,,P1,routine,routine:V-OPEN
+T3bf7038c, opens.,,P1,routine,routine:V-OPEN
+Tca82cab1,Opening the ,,P1,routine,routine:V-OPEN
+T243cb067, reveals ,,P1,routine,routine:V-OPEN
+Tc1426ec0,Ahoy -- ,,P1,routine,routine:V-OVERBOARD
+T01dc908d, overboard!,,P1,routine,routine:V-OVERBOARD
+Ta1d1124d,You're not in anything!,,P1,routine,routine:V-OVERBOARD
+T73fef01e,Huh?,,P1,routine,routine:V-OVERBOARD; routine:V-THROW
+T798886b8,You can't pick that.,,P1,routine,routine:V-PICK
+T7c903f08,You become so engrossed in the role of the ,,P1,routine,routine:V-PLAY
+T476f8e75," that
+you kill yourself, just as he might have done!",,P1,routine,routine:V-PLAY
+Te4830279,That's silly!,,P1,routine,routine:V-PLAY
+Tf6285255,This has no effect.,,P1,routine,routine:V-PLUG; routine:V-TURN
+T0bdbc85f, is extinguished.,,P1,routine,routine:V-POUR-ON
+T8f3147ff,The water spills over the ,,P1,routine,routine:V-POUR-ON
+T2eec6cfb,", to the floor, and evaporates.",,P1,routine,routine:V-POUR-ON
+T4cdfda15,You can't pour that.,,P1,routine,routine:V-POUR-ON
+Tb24fdbec,"If you pray enough, your prayers may be answered.",,P1,routine,routine:V-PRAY
+Tc34f7ffd,Pump it up with a ,,P1,routine,routine:V-PUMP
+T56f56075,It's really not clear how.,,P1,routine,routine:V-PUMP
+T8bf0def0,Pushing the ,,P1,routine,routine:V-PUSH
+T61fbb86d,You can't push things to that.,,P1,routine,routine:V-PUSH-TO
+Taed4cef4, isn't open.,,P1,routine,routine:V-PUT
+T4eedb054,How can you do that?,,P1,routine,routine:V-PUT
+Td2636e8b, is already in the ,,P1,routine,routine:V-PUT
+Tae5820fb,There's no room.,,P1,routine,routine:V-PUT
+Te2bcda84,Done.,,P1,routine,routine:V-PUT; routine:LEAF-PILE
+Tfb8fff6c,That hiding place is too obvious.,,P1,routine,routine:V-PUT-BEHIND
+Tc2cb6ae9,There's no good surface on the ,,P1,routine,routine:V-PUT-ON
+T2be79aec,What a (ahem!) strange idea.,,P1,routine,routine:V-RAPE
+Te2ce1e9c,It is impossible to read in the dark.,,P1,routine,routine:PRE-READ
+T89a9b63a,How does one look through a ,,P1,routine,routine:PRE-READ
+Tbfcbe118,How does one read a ,,P1,routine,routine:V-READ
+T25b9daea,It could very well be too late!,,P1,routine,routine:V-REPENT
+Td7691fae,It is hardly likely that the ,,P1,routine,routine:V-REPLY
+T05cf6551, is interested.,,P1,routine,routine:V-REPLY
+T98389093,"How, exactly, can you ring that?",,P1,routine,routine:V-RING
+T2896b161,Fiddling with the ,,P1,routine,routine:V-RUB
+Tb1fb506d,Say what?,,P1,routine,routine:V-SAY
+T5ec24715,You must address the ,,P1,routine,routine:V-SAY
+T72a595a1, directly.,,P1,routine,routine:V-SAY
+T3cf5897f,Talking to yourself is a sign of impending mental collapse.,,P1,routine,routine:V-SAY
+T884246bf,You find nothing unusual.,,P1,routine,routine:V-SEARCH
+T59e9d3aa,Why would you send for the ,,P1,routine,routine:V-SEND
+Tddf788d8,That doesn't make sends.,,P1,routine,routine:V-SEND
+T52d5b977,Foo!,,P1,routine,routine:V-SGIVE
+Tdb35354c,This seems to have no effect.,,P1,routine,routine:V-SHAKE
+T5884a006,"You can't take it; thus, you can't shake it!",,P1,routine,routine:V-SHAKE
+T9bfbf1e7,The contents of the ,,P1,routine,routine:V-SHAKE
+Tc97bf254, spill ,,P1,routine,routine:V-SHAKE
+T7cb642b7,out and disappears,,P1,routine,routine:V-SHAKE
+Tb99b7cde,to the ground,,P1,routine,routine:V-SHAKE
+T009f7fb4,Shaken.,,P1,routine,routine:V-SHAKE
+T08d3a465,It sounds like there is something inside the ,,P1,routine,routine:V-SHAKE
+Tdfe9c7d9, sounds empty.,,P1,routine,routine:V-SHAKE
+T2e6640e7,It smells like a ,,P1,routine,routine:V-SMELL
+T17ce76e1,You can't spin that!,,P1,routine,routine:V-SPIN
+Tc6b23891, does not understand this.,,P1,routine,routine:V-SQUEEZE
+T46fa8a20,How singularly useless.,,P1,routine,routine:V-SQUEEZE
+Tad6a362b,No doubt you propose to stab the ,,P1,routine,routine:V-STAB
+Tfce5dd8a, with your pinky?,,P1,routine,routine:V-STAB
+T2cb191a8,"You are already standing, I think.",,P1,routine,routine:V-STAND
+Tb6f7f002,You will be lost without me!,,P1,routine,routine:V-STAY
+T8b9f764d,"Since you aren't versed in hand-to-hand combat, you'd better attack the ",,P1,routine,routine:V-STRIKE
+T345c421a, with a weapon.,,P1,routine,routine:V-STRIKE
+T524887a2,Swimming isn't usually allowed in the ,,P1,routine,routine:V-SWIM
+T65f5d7fe,dungeon.,,P1,routine,routine:V-SWIM
+Td5ea7dbd,What do you think you're doing?,,P1,routine,routine:V-SWIM
+Tf179ed4e,"Between the rocks and waves, you wouldn't last a minute!",,P1,routine,routine:V-SWIM
+T35268577,Go jump in a lake!,,P1,routine,routine:V-SWIM
+Tffaf448f,Whoosh!,,P1,routine,routine:V-SWING
+Ta63f8eda,You are already wearing it.,,P1,routine,routine:PRE-TAKE
+T2094fa76,You already have that!,,P1,routine,routine:PRE-TAKE
+Tabbd3324,You can't reach something that's inside a closed container.,,P1,routine,routine:PRE-TAKE
+T6ab955c6, isn't in the ,,P1,routine,routine:PRE-TAKE
+T49133644,You're inside of it!,,P1,routine,routine:PRE-TAKE
+Tf19f58a9,You are now wearing the ,,P1,routine,routine:V-TAKE
+T89c687fc,Taken.,,P1,routine,routine:V-TAKE
+T58cc5a76," pauses for a moment, perhaps thinking that you should reread
+the manual.",,P1,routine,routine:V-TELL
+T108129a4,You can't talk to the ,,P1,routine,routine:V-TELL
+T07712035,You can't go more than part way through the curtain.,,P1,routine,routine:V-THROUGH
+T7dd8c23c,You hit your head against the ,,P1,routine,routine:V-THROUGH
+Tbfb2dff6, as you attempt this feat.,,P1,routine,routine:V-THROUGH
+Td0f80ce5,That would involve quite a contortion!,,P1,routine,routine:V-THROUGH
+T6ffb6482,A terrific throw! The ,,P1,routine,routine:V-THROW
+T3ac7d4e1," hits you squarely in the head. Normally,
+this wouldn't do much damage, but by incredible mischance, you fall over
+backwards trying to duck, and break your neck, justice being swift and
+merciful in the Great Underground Empire.",,P1,routine,routine:V-THROW
+T5cbfd748, ducks as the ,,P1,routine,routine:V-THROW
+Td60b4136, flies by and crashes to the ground.,,P1,routine,routine:V-THROW
+T9d5c6210,Thrown.,,P1,routine,routine:V-THROW
+T00669816,You can't throw anything off of that!,,P1,routine,routine:V-THROW-OFF
+Ta4883e00,You can't tie anything to yourself.,,P1,routine,routine:V-TIE
+Tdeccad59,You can't tie the ,,P1,routine,routine:V-TIE
+T9b26b27a, to that.,,P1,routine,routine:V-TIE
+T9bf2208d,You could certainly never tie it with that!,,P1,routine,routine:V-TIE-UP
+T6d445d93,You should turn the ,,P1,routine,routine:PRE-TURN
+T67e4a386, to something.,,P1,routine,routine:PRE-TURN
+Te7de49eb,Your bare hands don't appear to be enough.,,P1,routine,routine:PRE-TURN
+T88cc8941,You can't turn that!,,P1,routine,routine:PRE-TURN
+T1c5776a8,"This cannot be tied, so it cannot be untied!",,P1,routine,routine:V-UNTIE
+T6db20ff0,Time passes...,,P1,routine,routine:V-WAIT
+T4c12ce5b,"There are odd noises in the darkness, and there is no exit in that
+direction.",,P1,routine,routine:V-WALK
+T46e24133,"Oh, no! You have walked into a den of hungry grues and it's dinner time!",,P1,routine,routine:V-WALK
+T9c41aa78,"Oh, no! You have walked into the slavering fangs of a lurking grue!",,P1,routine,routine:V-WALK
+T2b05a1ea,Use compass directions for movement.,,P1,routine,routine:V-WALK-AROUND
+Tcc9ffec5,It's here!,,P1,routine,routine:V-WALK-TO
+T5f0c312c,You should supply a direction!,,P1,routine,routine:V-WALK-TO
+T445d1313,Waving the ,,P1,routine,routine:V-WAVE
+Tfc0457c9,You can't wear the ,,P1,routine,routine:V-WEAR
+T9c54523e,Naturally!,,P1,routine,routine:V-WIN
+T5975d280,You cannot wind up a ,,P1,routine,routine:V-WIND
+Tafd7d3d8,"With luck, your wish will come true.",,P1,routine,routine:V-WISH
+T45345067,Aaaarrrrgggghhhh!,,P1,routine,routine:V-YELL
+Td80c6f83,At your service!,,P1,routine,routine:V-ZORK
+T24cbd8e7,It is pitch black.,,P1,routine,routine:DESCRIBE-ROOM
+Tb43bb802, You are likely to be eaten by a grue.,,P1,routine,routine:DESCRIBE-ROOM
+Ta5159802,"The ground continues to slope upwards away from the lake. You can barely
+detect a dim light from the east.",,P1,routine,routine:DESCRIBE-ROOM
+Tb487bedb,", in the ",,P1,routine,routine:DESCRIBE-ROOM
+T79d5f146,(You are in the ,,P1,routine,routine:DESCRIBE-ROOM
+Td3e80f80,.),,P1,routine,routine:DESCRIBE-ROOM
+Tfd7452c0,Only bats can see in the dark. And you're not one.,,P1,routine,routine:DESCRIBE-OBJECTS
+T4cd3bef8,There is a ,,P1,routine,routine:DESCRIBE-OBJECT; routine:PRINT-CONT
+T0154c0da, here,,P1,routine,routine:DESCRIBE-OBJECT
+Taa1faa17, (providing light),,P1,routine,routine:DESCRIBE-OBJECT
+T487acd4c, (being worn),,P1,routine,routine:DESCRIBE-OBJECT
+Td2a693df, (floating in midair),,P1,routine,routine:DESCRIBE-OBJECT
+T6684ff89, (outside the ,,P1,routine,routine:DESCRIBE-OBJECT
+Tcffa50a3,and ,,P1,routine,routine:PRINT-CONTENTS
+Tf4cbbcf7, here.,,P1,routine,routine:PRINT-CONT
+T4a3245f7,Your collection of treasures consists of:,,P1,routine,routine:FIRSTER
+Tddd341d1,You are carrying:,,P1,routine,routine:FIRSTER
+Tbb757b01,Sitting on the ,,P1,routine,routine:FIRSTER
+T39214006, is: ,,P1,routine,routine:FIRSTER
+T88acc6bd, is holding: ,,P1,routine,routine:FIRSTER
+Taa636b1c, contains:,,P1,routine,routine:FIRSTER
+Ta6e081bd,Scoring,,P1,routine,routine:PRINT-CONT
+T88e1c13f,"An almost inaudible voice whispers in your ear, ""Look to your treasures
+for the final secret.""",,P1,routine,routine:SCORE-UPD
+Td8c7d877,Death,,P1,routine,routine:PRINT-CONT
+T31ba1a60,Object Manipulation,,P1,routine,routine:PRINT-CONT
+T937e60fe,Your hand passes through its object.,,P1,routine,routine:ITAKE; routine:DEAD-FUNCTION
+T42a0e584,You can't reach that. It's floating above your head.,,P1,routine,routine:ITAKE
+Tee5369b8,It seems rooted to the spot.,,P1,routine,routine:ITAKE
+Te361329e,Your load is too heavy,,P1,routine,routine:ITAKE
+Td55470ac,", especially in light of your condition.",,P1,routine,routine:ITAKE
+Tabae6374,You're holding too many things already!,,P1,routine,routine:ITAKE
+T1e1f3818,When you touch the ,,P1,routine,routine:ITAKE
+T9ae44650, it immediately disappears!,,P1,routine,routine:ITAKE
+T39409671,You're not carrying the ,,P1,routine,routine:IDROP
+T5f2cbd10,Miscellaneous,,P1,routine,routine:PRINT-CONT
+Ta78cc110, isn't here!,,P1,routine,routine:HACK-HACK
+Tfb1db484, doesn't seem to work.,,P1,routine,routine:PRINT-CONT
+Te415e8ba, isn't notably helpful.,,P1,routine,routine:PRINT-CONT
+T1bcf987b, has no effect.,,P1,routine,routine:PRINT-CONT
+T9d4fef63,You can't go there in a ,,P1,routine,routine:NO-GO-TELL
+Te6b61603,You can't go there without a vehicle.,,P1,routine,routine:NO-GO-TELL
+Tdf9aa2d8, comes to a rest on the shore.,,P1,routine,routine:GOTO
+T7e86ad24,The balloon lands.,,P1,routine,routine:GOTO
+T336cbe57, comes to a stop.,,P1,routine,routine:GOTO
+T51677f40,There are sinister gurgling noises in the darkness all around you!,,P1,routine,routine:GOTO
+Tebbb0140,"Oh, no! Dozen of lurking grues attack and devour you! You must have
+stumbled into an authentic grue lair!",,P1,routine,routine:GOTO
+T47d489a9,"Oh, no! A lurking grue slithered into the ",,P1,routine,routine:GOTO
+T27a5a05c,room,,P1,routine,routine:GOTO
+T0a3f7395, and devoured you!,,P1,routine,routine:GOTO
+T4f95db34,You have moved into a dark place.,,P1,routine,routine:GOTO
+T3832a0b7, leaves the room.,,P1,routine,routine:GOTO
+Tfc668dac,You can't swim in the dungeon.,,P1,routine,routine:PRINT-CONT
+T9b56d519,Hello.,,P1,routine,routine:PRINT-CONT
+Ted76289a,Good day.,,P1,routine,routine:PRINT-CONT
+T92a31749,Nice weather we've been having lately.,,P1,routine,routine:PRINT-CONT
+T619bc388,Goodbye.,,P1,routine,routine:PRINT-CONT
+T3499857a,A valiant attempt.,,P1,routine,routine:PRINT-CONT
+Te8e14e1f,You can't be serious.,,P1,routine,routine:PRINT-CONT
+T8a721f1b,An interesting idea...,,P1,routine,routine:PRINT-CONT
+Tc953915d,What a concept!,,P1,routine,routine:PRINT-CONT
+T7f292212,Look around.,,P1,routine,routine:PRINT-CONT
+T6d4d4050,Too late for that.,,P1,routine,routine:PRINT-CONT
+Td779e3eb,Have your eyes checked.,,P1,routine,routine:PRINT-CONT

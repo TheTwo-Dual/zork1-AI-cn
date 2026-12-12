@@ -56,9 +56,23 @@ VERSION=0.1.0 RELEASE=1 SERIAL=261212 ./build.sh
 
 首个可游玩版本为 v0.1.0（游戏内显示 Release 1 / Serial 261212），其逐条命令输出已与仓库内 Infocom 原始 `COMPILED/zork1.z3` 对比一致。
 
+__桌面版（中文，离线）__
+
+`app/` 提供 Electron 桌面应用：中文自然语言输入、本地模型（可选）、翻译记忆、内置中文字体。
+
+```sh
+cd app
+npm install
+npm run dev          # 开发
+npm run dist:linux   # 生成 release/Zork-I-CN-0.1.0.AppImage
+```
+
+详见 [app/README.md](app/README.md)。
+
 __汉化与 AI UI 方案（中文）__
 
 * 待翻译文本清单：[docs/translation-inventory.md](docs/translation-inventory.md)
+* 翻译工作清单（10 批 CSV，直接填写 `translation` 列）：[translation/README.md](translation/README.md)
 * 汉化技术方案（含 AI 自然语言前端与 UI 架构）：[docs/localization-plan.md](docs/localization-plan.md)
 * 术语表初始版：[docs/glossary-starter.csv](docs/glossary-starter.csv)
 * 解析器词汇表：[docs/vocabulary.csv](docs/vocabulary.csv)

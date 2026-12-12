@@ -1,0 +1,616 @@
+import { useEffect, useRef, useState } from 'react';
+import type {
+  AppConfig,
+  CommandResponse,
+  GameLine,
+  GameSnapshot,
+  StartResponse,
+} from './types';
+
+const DEFAULT_CONFIG: AppConfig = {
+  llm: {
+    enabled: true,
+    baseUrl: 'http://127.0.0.1:11434/v1',
+    model: 'qwen2.5:7b-instruct',
+    apiKey: '',
+    temperature: 0.2,
+    timeoutMs: 60000,
+  },
+  translation: {
+    mode: 'tm',
+    showOriginal: false,
+  },
+  ui: {
+    fontSize: 16,
+  },
+};
+
+type Role = 'user' | 'game' | 'system';
+
+interface Message {
+  id: number;
+  role: Role;
+  text: string;
+  original?: string;
+  translated?: boolean;
+  style?: string;
+}
+
+const HIDDEN_PREFIXES = [
+  'ZORK I: The Great Underground Empire',
+  'Infocom interactive fiction',
+  'Copyright (c) 1981',
+  'ZORK is a registered trademark',
+  'Release 1 / Serial number',
+];
+
+const QUICK_ACTIONS = [
+  '看',
+  '物品栏',
+  '得分',
+  '北',
+  '南',
+  '东',
+  '西',
+  '上',
+  '下',
+  '点灯',
+  '存档',
+  '读档',
+  '拿…',
+  '放…',
+  '开…',
+  '关…',
+];
+
+export default function App() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [status, setStatus] = useState({ room: '', score: 0, turns: 0 });
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [draft, setDraft] = useState<AppConfig>(DEFAULT_CONFIG);
+  const [testResult, setTestResult] = useState<string | null>(null);
+  const [startInfo, setStartInfo] = useState<StartResponse | null>(null);
+  const [exited, setExited] = useState(false);
+  const [debug, setDebug] = useState<{
+    command?: string;
+    source?: string;
+    confidence?: number;
+    warning?: string;
+  }>({});
+  const messageId = useRef(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const specialNotice = useRef(false);
+  const exitedRef = useRef(false);
+  const lastWarning = useRef('');
+
+  const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
+    setMessages((previous) => [
+      ...previous,
+      { id: messageId.current++, role, text, ...extra },
+    ]);
+  };
+
+  const showWarning = (warning?: string) => {
+    if (!warning || warning === lastWarning.current) return;
+    lastWarning.current = warning;
+    append('system', warning);
+  };
+
+  const handleSnapshot = (snapshot: GameSnapshot) => {
+    const next: Message[] = [];
+    let lastBlank = false;
+    for (const line of snapshot.lines as GameLine[]) {
+      if (line.style === 'input') continue;
+      const text = line.text ?? '';
+      if (text.trim() === '>') continue;
+      if (HIDDEN_PREFIXES.some((prefix) => text.startsWith(prefix))) continue;
+      if (!text.trim()) {
+        if (!lastBlank) {
+          next.push({ id: messageId.current++, role: 'game', text: '' });
+          lastBlank = true;
+        }
+        continue;
+      }
+      lastBlank = false;
+      next.push({
+        id: messageId.current++,
+        role: 'game',
+        text,
+        original: line.original,
+        translated: line.translated,
+        style: line.style,
+      });
+    }
+
+    if (snapshot.reset) {
+      setMessages(next);
+      setExited(false);
+    } else if (next.length) {
+      setMessages((previous) => [...previous, ...next]);
+    }
+
+    setStatus({
+      room: snapshot.room,
+      score: snapshot.score,
+      turns: snapshot.turns,
+    });
+
+    if (snapshot.exited && !exitedRef.current) {
+      exitedRef.current = true;
+      setExited(true);
+      append('system', '游戏结束。点击“新游戏”重新开始。');
+    }
+
+    if (snapshot.special && !specialNotice.current) {
+      specialNotice.current = true;
+      append('system', '请在系统窗口中选择存档文件。');
+    }
+    if (!snapshot.special) specialNotice.current = false;
+  };
+
+  useEffect(() => {
+    window.api.onSnapshot(handleSnapshot);
+    window.api.onError((message) => append('system', `游戏错误：${message}`));
+    window.api
+      .getConfig()
+      .then((loaded) => {
+        setConfig(loaded);
+        setDraft(loaded);
+      })
+      .catch(() => undefined);
+    window.api
+      .startGame()
+      .then((info) => {
+        setStartInfo(info);
+        if (info.tmSize === 0) {
+          append(
+            'system',
+            '翻译记忆为空：当前会显示英文原文。请先翻译 translation/ 下的 CSV，生成 tm.json 后重新启动。'
+          );
+        }
+      })
+      .catch((error) => append('system', `启动失败：${(error as Error).message}`));
+
+    return () => {
+      window.api.offSnapshot();
+      window.api.offError();
+    };
+  }, []);
+
+  useEffect(() => {
+    const element = scrollRef.current;
+    if (element) {
+      element.scrollTop = element.scrollHeight;
+    }
+  }, [messages, busy]);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--game-font-size', `${config.ui.fontSize}px`);
+  }, [config.ui.fontSize]);
+
+  useEffect(() => {
+    if (settingsOpen) {
+      setDraft(config);
+      setTestResult(null);
+    }
+  }, [settingsOpen, config]);
+
+  const send = async (text: string) => {
+    const utterance = text.trim();
+    if (!utterance || busy || exited) return;
+    append('user', utterance);
+    setInput('');
+    setBusy(true);
+    try {
+      const response: CommandResponse = await window.api.sendCommand(utterance);
+      if (response.ok) {
+        setDebug({
+          command: response.command,
+          source: response.source,
+          confidence: response.confidence,
+          warning: response.warning,
+        });
+        if (response.source === 'llm') lastWarning.current = '';
+        showWarning(response.warning);
+      } else {
+        setDebug({
+          source: response.source,
+          warning: response.warning,
+        });
+        append('system', response.clarify || '我没理解这句话，可以换一种说法。');
+        showWarning(response.warning);
+      }
+    } catch (error) {
+      append('system', `命令失败：${(error as Error).message}`);
+    } finally {
+      setBusy(false);
+      inputRef.current?.focus();
+    }
+  };
+
+  const quick = (action: string) => {
+    if (action.endsWith('…')) {
+      setInput(action.replace('…', ' '));
+      inputRef.current?.focus();
+      return;
+    }
+    void send(action);
+  };
+
+  const newGame = async () => {
+    if (exitedRef.current) {
+      await window.api.relaunchApp();
+      return;
+    }
+    try {
+      const result = await window.api.restartGame();
+      if (!result.ok) {
+        append('system', result.error || '现在不能重新开始。');
+        return;
+      }
+      setDebug({});
+      exitedRef.current = false;
+      setExited(false);
+      append('system', '正在重新开始…');
+    } catch (error) {
+      append('system', `重新开始失败：${(error as Error).message}`);
+    }
+  };
+
+  const saveSettings = async () => {
+    try {
+      const saved = await window.api.setConfig(draft);
+      setConfig(saved);
+      setSettingsOpen(false);
+    } catch (error) {
+      setTestResult(`保存失败：${(error as Error).message}`);
+    }
+  };
+
+  const testConnection = async () => {
+    setTestResult('测试中…');
+    try {
+      await window.api.setConfig(draft);
+      setConfig(draft);
+      const result = await window.api.testLlm();
+      setTestResult(result.ok ? `连接成功：${result.message}` : `连接失败：${result.message}`);
+    } catch (error) {
+      setTestResult(`连接失败：${(error as Error).message}`);
+    }
+  };
+
+  const tmLabel = startInfo ? `${startInfo.tmSize} 条` : '—';
+  const modeLabel =
+    config.translation.mode === 'tm'
+      ? '翻译记忆'
+      : config.translation.mode === 'tm+llm'
+        ? '翻译记忆 + 本地模型'
+        : '仅英文';
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <div className="brand">
+          ZORK I <span>中文版</span>
+        </div>
+        <div className="statusbar">
+          <span className="room">{status.room || '等待游戏开始…'}</span>
+          <span>分数 {status.score}</span>
+          <span>步数 {status.turns}</span>
+        </div>
+        <div className="top-actions">
+          <button onClick={() => void newGame()}>新游戏</button>
+          <button onClick={() => setSettingsOpen(true)}>设置</button>
+        </div>
+      </header>
+
+      <main className="main">
+        <section className="game-panel">
+          <div className="transcript" ref={scrollRef}>
+            {messages.map((message) => {
+              if (message.role === 'user') {
+                return (
+                  <div key={message.id} className="user-row">
+                    <div className="user-bubble">{message.text}</div>
+                  </div>
+                );
+              }
+              if (message.role === 'system') {
+                return (
+                  <div key={message.id} className="system-row">
+                    {message.text}
+                  </div>
+                );
+              }
+              if (!message.text.trim()) {
+                return <div key={message.id} className="blank-line" />;
+              }
+              const untranslated =
+                config.translation.mode !== 'off' &&
+                !message.translated &&
+                /[A-Za-z]/.test(message.text) &&
+                message.style !== 'input';
+              return (
+                <div key={message.id} className={`game-line style-${message.style || 'normal'}`}>
+                  <span className="game-text">{message.text}</span>
+                  {untranslated && <span className="badge">未翻译</span>}
+                  {config.translation.showOriginal &&
+                    message.original &&
+                    message.original !== message.text && (
+                      <span className="original">{message.original}</span>
+                    )}
+                </div>
+              );
+            })}
+            {busy && (
+              <div className="system-row thinking">
+                <span className="dot" /> 正在理解…
+              </div>
+            )}
+          </div>
+
+          <form
+            className="composer"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void send(input);
+            }}
+          >
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼"
+              disabled={busy || exited}
+              autoFocus
+            />
+            <button type="submit" disabled={busy || exited || !input.trim()}>
+              {busy ? '理解中…' : '发送'}
+            </button>
+          </form>
+          <div className="composer-hint">
+            Enter 发送 · 中文自然语言 · 原版 Zork I 解析器保持不动
+          </div>
+        </section>
+
+        <aside className="sidebar">
+          <section className="card">
+            <h3>状态</h3>
+            <dl className="facts">
+              <div>
+                <dt>位置</dt>
+                <dd>{status.room || '—'}</dd>
+              </div>
+              <div>
+                <dt>分数</dt>
+                <dd>{status.score}</dd>
+              </div>
+              <div>
+                <dt>步数</dt>
+                <dd>{status.turns}</dd>
+              </div>
+              <div>
+                <dt>翻译记忆</dt>
+                <dd>{tmLabel}</dd>
+              </div>
+              <div>
+                <dt>翻译模式</dt>
+                <dd>{modeLabel}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className="card">
+            <h3>快捷动作</h3>
+            <div className="quick-grid">
+              {QUICK_ACTIONS.map((action) => (
+                <button key={action} onClick={() => quick(action)} disabled={busy || exited}>
+                  {action}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="card">
+            <h3>调试</h3>
+            <dl className="facts">
+              <div>
+                <dt>英文命令</dt>
+                <dd className="mono">{debug.command || '—'}</dd>
+              </div>
+              <div>
+                <dt>来源</dt>
+                <dd>{debug.source === 'llm' ? '本地模型' : debug.source === 'rules' ? '规则映射' : '—'}</dd>
+              </div>
+              <div>
+                <dt>置信度</dt>
+                <dd>{debug.confidence != null ? debug.confidence.toFixed(2) : '—'}</dd>
+              </div>
+            </dl>
+            {debug.warning && <p className="warning">{debug.warning}</p>}
+          </section>
+
+          <section className="card hints">
+            <h3>提示</h3>
+            <p>“看看邮箱” → open mailbox</p>
+            <p>“往北走” → north</p>
+            <p>“用剑砍巨魔” → attack troll with sword</p>
+            <p>模型不可用时会自动退回规则映射，游戏不会卡住。</p>
+          </section>
+        </aside>
+      </main>
+
+      {settingsOpen && (
+        <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
+          <div className="modal" onClick={(event) => event.stopPropagation()}>
+            <div className="modal-body">
+              <h2>设置</h2>
+
+            <fieldset>
+              <legend>本地模型（离线）</legend>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.llm.enabled}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      llm: { ...draft.llm, enabled: event.target.checked },
+                    })
+                  }
+                />
+                启用本地模型命令映射
+              </label>
+              <label>
+                OpenAI 兼容地址
+                <input
+                  value={draft.llm.baseUrl}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      llm: { ...draft.llm, baseUrl: event.target.value },
+                    })
+                  }
+                  placeholder="http://127.0.0.1:11434/v1"
+                />
+              </label>
+              <label>
+                模型名
+                <input
+                  value={draft.llm.model}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      llm: { ...draft.llm, model: event.target.value },
+                    })
+                  }
+                  placeholder="qwen2.5:7b-instruct"
+                />
+              </label>
+              <label>
+                API Key（本地通常留空）
+                <input
+                  type="password"
+                  value={draft.llm.apiKey}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      llm: { ...draft.llm, apiKey: event.target.value },
+                    })
+                  }
+                />
+              </label>
+              <div className="row">
+                <label>
+                  温度
+                  <input
+                    type="number"
+                    min={0}
+                    max={2}
+                    step={0.1}
+                    value={draft.llm.temperature}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        llm: { ...draft.llm, temperature: Number(event.target.value) },
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  超时（毫秒）
+                  <input
+                    type="number"
+                    min={1000}
+                    step={1000}
+                    value={draft.llm.timeoutMs}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        llm: { ...draft.llm, timeoutMs: Number(event.target.value) },
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <p className="modal-note">
+                支持 Ollama、llama.cpp server、LM Studio 等 OpenAI 兼容本地服务。
+                未启动时自动退回规则映射。
+              </p>
+            </fieldset>
+
+            <fieldset>
+              <legend>翻译</legend>
+              <label>
+                模式
+                <select
+                  value={draft.translation.mode}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      translation: {
+                        ...draft.translation,
+                        mode: event.target.value as AppConfig['translation']['mode'],
+                      },
+                    })
+                  }
+                >
+                  <option value="tm">仅翻译记忆（推荐）</option>
+                  <option value="tm+llm">翻译记忆 + 本地模型兜底</option>
+                  <option value="off">仅英文</option>
+                </select>
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.translation.showOriginal}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      translation: {
+                        ...draft.translation,
+                        showOriginal: event.target.checked,
+                      },
+                    })
+                  }
+                />
+                同时显示英文原文
+              </label>
+              <label>
+                字号：{draft.ui.fontSize}px
+                <input
+                  type="range"
+                  min={13}
+                  max={24}
+                  value={draft.ui.fontSize}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      ui: { ...draft.ui, fontSize: Number(event.target.value) },
+                    })
+                  }
+                />
+              </label>
+            </fieldset>
+
+              {testResult && <p className="test-result">{testResult}</p>}
+            </div>
+
+            <div className="modal-actions">
+              <button onClick={() => void testConnection()}>测试连接</button>
+              <span className="spacer" />
+              <button onClick={() => setSettingsOpen(false)}>取消</button>
+              <button className="primary" onClick={() => void saveSettings()}>
+                保存
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
