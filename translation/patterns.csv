@@ -141,3 +141,6 @@ P0139,"Oh, no! A lurking grue slithered into the {obj} and devoured you!",哦，
 P0140,The {actor} leaves the room.,{actor}离开了房间。,动态组合文本
 P0141,There is now a puddle in the bottom of the {obj}.,现在{obj}底部有一摊水。,动态组合文本
 P0142,The water leaks out of the {obj} and evaporates immediately.,水从{obj}里漏出来，立刻蒸发了。,动态组合文本
+P0143,You can't see any {obj} here!,你在这里看不到{obj}！,动态组合文本
+P0144,You can't see any {obj} here.,你在这里看不到{obj}。,动态组合文本
+P0145,A {obj},{obj},库存物品名去冠词

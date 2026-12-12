@@ -2897,6 +2897,9 @@ R0052,The tree doesn't lead upward.,树并不通向上面。,RUNTIME,runtime,run
 R0053,The tree doesn't lead downward.,树并不通向下面。,RUNTIME,runtime,runtime:generated
 R0054,The chimney doesn't lead upward.,烟囱并不通向上面。,RUNTIME,runtime,runtime:generated
 R0055,The chimney doesn't lead downward.,烟囱并不通向下面。,RUNTIME,runtime,runtime:generated
+R0056,A leaflet,一张传单,RUNTIME,runtime,runtime:generated
+R0057,You can't see any lamp here!,你在这里看不到灯！,RUNTIME,runtime,runtime:generated
+R0058,You can't see any lantern here!,你在这里看不到灯笼！,RUNTIME,runtime,runtime:generated
 P0001,"Your score is {score} (total of 350 points), in {moves} move.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
 P0002,"Your score is {score} (total of 350 points), in {moves} moves.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
 P0003,This gives you the rank of {rank}.,这使你获得称号：{rank}。,PATTERN,pattern,runtime:pattern
@@ -3039,3 +3042,6 @@ P0139,"Oh, no! A lurking grue slithered into the {obj} and devoured you!",哦，
 P0140,The {actor} leaves the room.,{actor}离开了房间。,PATTERN,pattern,runtime:pattern
 P0141,There is now a puddle in the bottom of the {obj}.,现在{obj}底部有一摊水。,PATTERN,pattern,runtime:pattern
 P0142,The water leaks out of the {obj} and evaporates immediately.,水从{obj}里漏出来，立刻蒸发了。,PATTERN,pattern,runtime:pattern
+P0143,You can't see any {obj} here!,你在这里看不到{obj}！,PATTERN,pattern,runtime:pattern
+P0144,You can't see any {obj} here.,你在这里看不到{obj}。,PATTERN,pattern,runtime:pattern
+P0145,A {obj},{obj},PATTERN,pattern,runtime:pattern

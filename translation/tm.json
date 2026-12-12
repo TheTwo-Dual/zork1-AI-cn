@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T13:31:23.393640+00:00",
+  "generated": "2026-12-12T14:48:48.836794+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -13219,6 +13219,30 @@
       "category": "runtime",
       "contexts": "runtime:generated"
     },
+    "R0056": {
+      "id": "R0056",
+      "source": "A leaflet",
+      "translation": "一张传单",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0057": {
+      "id": "R0057",
+      "source": "You can't see any lamp here!",
+      "translation": "你在这里看不到灯！",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0058": {
+      "id": "R0058",
+      "source": "You can't see any lantern here!",
+      "translation": "你在这里看不到灯笼！",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
     "P0001": {
       "id": "P0001",
       "source": "Your score is {score} (total of 350 points), in {moves} move.",
@@ -14351,6 +14375,30 @@
       "id": "P0142",
       "source": "The water leaks out of the {obj} and evaporates immediately.",
       "translation": "水从{obj}里漏出来，立刻蒸发了。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0143": {
+      "id": "P0143",
+      "source": "You can't see any {obj} here!",
+      "translation": "你在这里看不到{obj}！",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0144": {
+      "id": "P0144",
+      "source": "You can't see any {obj} here.",
+      "translation": "你在这里看不到{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0145": {
+      "id": "P0145",
+      "source": "A {obj}",
+      "translation": "{obj}",
       "priority": "PATTERN",
       "category": "pattern",
       "contexts": "runtime:pattern"

@@ -52,6 +52,7 @@ export class Translator {
   private readonly bySource = new Map<string, string>();
   private readonly byLine = new Map<string, string>();
   private readonly bySingle = new Map<string, string>();
+  private readonly byParagraph = new Map<string, string>();
   private readonly enToZh = new Map<string, string>();
   private readonly patterns: Array<{ regex: RegExp; names: string[]; template: string }> = [];
 
@@ -82,6 +83,22 @@ export class Translator {
           }
         } else if (sourceLines.length === 1) {
           this.byLine.set(source, translation);
+        }
+        const sourceParagraphs = source
+          .split(/\n\s*\n+/)
+          .map((paragraph) => normalizeKey(paragraph))
+          .filter(Boolean);
+        const translationParagraphs = translation
+          .split(/\n\s*\n+/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean);
+        if (
+          sourceParagraphs.length > 1 &&
+          sourceParagraphs.length === translationParagraphs.length
+        ) {
+          for (let index = 0; index < sourceParagraphs.length; index += 1) {
+            this.byParagraph.set(sourceParagraphs[index], translationParagraphs[index]);
+          }
         }
       }
     } catch {
@@ -141,6 +158,17 @@ export class Translator {
         output.push({
           style: 'block',
           text: blockTranslation,
+          original: blockSource,
+          translated: true,
+        });
+        index = end;
+        continue;
+      }
+      const paragraphTranslation = this.byParagraph.get(normalizeKey(blockSource));
+      if (paragraphTranslation) {
+        output.push({
+          style: 'block',
+          text: paragraphTranslation,
           original: blockSource,
           translated: true,
         });

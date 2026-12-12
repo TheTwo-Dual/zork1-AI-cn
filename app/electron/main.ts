@@ -175,6 +175,12 @@ function reloadTranslator() {
   nlu = new NluService(config.nlu, glossary, vocabulary);
 }
 
+function localizedRoom(): string {
+  const room = lastSnapshot?.room ?? '';
+  if (!room || !translator || config.translation.mode === 'off') return room;
+  return translator.translateTerm(room);
+}
+
 function registerIpc() {
   ipcMain.handle('config:get', () => config);
   ipcMain.handle('config:set', (_event, next: AppConfig) => {
@@ -212,7 +218,7 @@ function registerIpc() {
     if (!session) return { ok: false, clarify: '游戏还没有开始。' };
     const snapshot = lastSnapshot;
     const context: CommandContext = {
-      room: snapshot?.room ?? '',
+      room: localizedRoom(),
       score: snapshot?.score ?? 0,
       turns: snapshot?.turns ?? 0,
       recent,
@@ -256,7 +262,7 @@ function registerIpc() {
     ) => {
       const snapshot = lastSnapshot;
       const context: CommandContext = {
-        room: snapshot?.room ?? '',
+        room: localizedRoom(),
         score: snapshot?.score ?? 0,
         turns: snapshot?.turns ?? 0,
         recent,

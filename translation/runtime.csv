@@ -52,3 +52,6 @@ R0052,The tree doesn't lead upward.,树并不通向上面。,V-CLIMB-UP 组合�
 R0053,The tree doesn't lead downward.,树并不通向下面。,V-CLIMB-UP 组合描述
 R0054,The chimney doesn't lead upward.,烟囱并不通向上面。,V-CLIMB-UP 组合描述
 R0055,The chimney doesn't lead downward.,烟囱并不通向下面。,V-CLIMB-UP 组合描述
+R0056,A leaflet,一张传单,库存物品名
+R0057,You can't see any lamp here!,你在这里看不到灯！,NOT-HERE-OBJECT 组合描述
+R0058,You can't see any lantern here!,你在这里看不到灯笼！,NOT-HERE-OBJECT 组合描述
