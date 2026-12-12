@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T12:49:42.347304+00:00",
+  "generated": "2026-12-12T12:56:07.874905+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -3227,6 +3227,894 @@
       "category": "verb",
       "contexts": "gverbs.zil:1276"
     },
+    "T38e99a98": {
+      "id": "T38e99a98",
+      "source": "up to your ankles.",
+      "translation": "到脚踝。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1285"
+    },
+    "Tb6357c28": {
+      "id": "Tb6357c28",
+      "source": "up to your shin.",
+      "translation": "到小腿。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1286"
+    },
+    "T99d305c5": {
+      "id": "T99d305c5",
+      "source": "up to your knees.",
+      "translation": "到膝盖。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1287"
+    },
+    "Tff7bbf4d": {
+      "id": "Tff7bbf4d",
+      "source": "up to your hips.",
+      "translation": "到臀部。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1288"
+    },
+    "T60c11044": {
+      "id": "T60c11044",
+      "source": "up to your waist.",
+      "translation": "到腰部。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1289"
+    },
+    "T84d911a2": {
+      "id": "T84d911a2",
+      "source": "up to your chest.",
+      "translation": "到胸部。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1290"
+    },
+    "T6588997d": {
+      "id": "T6588997d",
+      "source": "up to your neck.",
+      "translation": "到脖子。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1291"
+    },
+    "T4aea515e": {
+      "id": "T4aea515e",
+      "source": "over your head.",
+      "translation": "没过头顶。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1292"
+    },
+    "Tf1f81cde": {
+      "id": "Tf1f81cde",
+      "source": "high in your lungs.",
+      "translation": "淹到肺里。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1293"
+    },
+    "T5f363933": {
+      "id": "T5f363933",
+      "source": "The cyclops seems somewhat agitated.",
+      "translation": "独眼巨人似乎有些焦躁。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1646"
+    },
+    "Ta90032d6": {
+      "id": "Ta90032d6",
+      "source": "The cyclops appears to be getting more agitated.",
+      "translation": "独眼巨人似乎越来越焦躁。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1647"
+    },
+    "Ta6ddf5e0": {
+      "id": "Ta6ddf5e0",
+      "source": "The cyclops is moving about the room, looking for something.",
+      "translation": "独眼巨人在房间里走来走去，像是在找什么东西。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1648"
+    },
+    "T86c71012": {
+      "id": "T86c71012",
+      "source": "The cyclops was looking for salt and pepper. No doubt they are\ncondiments for his upcoming snack.",
+      "translation": "独眼巨人刚才在找盐和胡椒。毫无疑问，它们是\n为他即将到来的点心准备的调料。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1649"
+    },
+    "T5348246b": {
+      "id": "T5348246b",
+      "source": "The cyclops is moving toward you in an unfriendly manner.",
+      "translation": "独眼巨人正不怀好意地朝你走来。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1651"
+    },
+    "Tbd508900": {
+      "id": "Tbd508900",
+      "source": "You have two choices: 1. Leave  2. Become dinner.",
+      "translation": "你有两个选择：1. 离开  2. 成为晚餐。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:1652"
+    },
+    "Tdd9fefa0": {
+      "id": "Tdd9fefa0",
+      "source": "There is a suspicious-looking individual, holding a bag, leaning\nagainst one wall. He is armed with a vicious-looking stiletto.",
+      "translation": "有一个形迹可疑的人，提着袋子，\n靠在墙边。他带着一把凶恶的短剑。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2087"
+    },
+    "T2f9b04a1": {
+      "id": "T2f9b04a1",
+      "source": "There is a suspicious-looking individual lying unconscious on the\nground.",
+      "translation": "地上躺着一个形迹可疑的人，\n已经失去知觉。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2091"
+    },
+    "Tcd5f4edb": {
+      "id": "Tcd5f4edb",
+      "source": "The lamp appears a bit dimmer.",
+      "translation": "灯似乎暗了一点。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2223"
+    },
+    "T3a32b8f2": {
+      "id": "T3a32b8f2",
+      "source": "The lamp is definitely dimmer now.",
+      "translation": "灯现在明显更暗了。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2225"
+    },
+    "T46167642": {
+      "id": "T46167642",
+      "source": "The lamp is nearly out.",
+      "translation": "灯快灭了。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2227"
+    },
+    "T6e007473": {
+      "id": "T6e007473",
+      "source": "The candles grow shorter.",
+      "translation": "蜡烛变短了。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2409"
+    },
+    "Tac31a52d": {
+      "id": "Tac31a52d",
+      "source": "The candles are becoming quite short.",
+      "translation": "蜡烛变得相当短了。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2411"
+    },
+    "T37f2d441": {
+      "id": "T37f2d441",
+      "source": "The candles won't last long now.",
+      "translation": "蜡烛撑不了多久了。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2413"
+    },
+    "Td4d0a068": {
+      "id": "Td4d0a068",
+      "source": "You seem to be digging a hole here.",
+      "translation": "你似乎在这里挖了一个洞。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2872"
+    },
+    "T48dee8ee": {
+      "id": "T48dee8ee",
+      "source": "The hole is getting deeper, but that's about it.",
+      "translation": "洞越来越深，不过也就这样了。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2873"
+    },
+    "T7fa1eb0b": {
+      "id": "T7fa1eb0b",
+      "source": "You are surrounded by a wall of sand on all sides.",
+      "translation": "你四周都是沙墙。",
+      "priority": "P1",
+      "category": "action",
+      "contexts": "1actions.zil:2874"
+    },
+    "Tf905610a": {
+      "id": "Tf905610a",
+      "source": "The grating is closed!",
+      "translation": "格栅是关着的！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATING-EXIT"
+    },
+    "T432cd91c": {
+      "id": "T432cd91c",
+      "source": "You can't go that way.",
+      "translation": "你不能往那边走。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATING-EXIT; routine:V-CLIMB-UP; routine:V-WALK; routine:TRAP-DOOR-EXIT"
+    },
+    "T9b5cb321": {
+      "id": "T9b5cb321",
+      "source": "Nice view, lousy place to jump.",
+      "translation": "风景不错，但不是个跳下去的好地方。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANYON-VIEW-F"
+    },
+    "Te602a606": {
+      "id": "Te602a606",
+      "source": "Those things aren't here!",
+      "translation": "那些东西不在这里！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NOT-HERE-OBJECT-F"
+    },
+    "T800281ae": {
+      "id": "T800281ae",
+      "source": "You can't see any ",
+      "translation": "你看不到任何",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NOT-HERE-OBJECT-F"
+    },
+    "T751e9b87": {
+      "id": "T751e9b87",
+      "source": " here!",
+      "translation": "！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NOT-HERE-OBJECT-F"
+    },
+    "T93ef0dd8": {
+      "id": "T93ef0dd8",
+      "source": "The ",
+      "translation": "那个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NOT-HERE-OBJECT-F; routine:MAIN-LOOP-1; routine:V-ALARM; routine:PRE-BOARD; routine:V-BURN; routine:V-CLIMB-UP"
+    },
+    "T771c6eee": {
+      "id": "T771c6eee",
+      "source": " seems confused. \"I don't see any ",
+      "translation": "似乎很困惑。“我没看到任何",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NOT-HERE-OBJECT-F"
+    },
+    "T6832ea7f": {
+      "id": "T6832ea7f",
+      "source": " here!\"",
+      "translation": "！”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NOT-HERE-OBJECT-F"
+    },
+    "Tdfbf0425": {
+      "id": "Tdfbf0425",
+      "source": "You should say whether you want to go up or down.",
+      "translation": "你应该说明想上去还是下去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STAIRS-F"
+    },
+    "T27c2b487": {
+      "id": "T27c2b487",
+      "source": "You can't talk to the sailor that way.",
+      "translation": "你不能这样和水手说话。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "T3a0d5f9d": {
+      "id": "T3a0d5f9d",
+      "source": "He looks like a sailor.",
+      "translation": "他看起来像个水手。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "T26e8886e": {
+      "id": "T26e8886e",
+      "source": "There is no sailor to be seen.",
+      "translation": "这里看不到水手。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "Ta2968d8a": {
+      "id": "Ta2968d8a",
+      "source": "The seaman looks up and maneuvers the boat toward shore. He cries out \"I\nhave waited three ages for someone to say those words and save me from\nsailing this endless ocean. Please accept this gift. You may find it\nuseful!\" He throws something which falls near you in the sand, then sails\noff toward the west, singing a lively, but somewhat uncouth, sailor song.",
+      "translation": "水手抬起头，把船驶向岸边。他喊道：“我\n等了三个时代，终于有人说出那些话，把我从\n这无尽的大海中救出来。请收下这份礼物。你也许会觉得\n它有用！”他扔出一样东西，落在你附近的沙地上，然后\n向西驶去，唱着一首活泼但有些粗俗的水手歌。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "Td5f546c6": {
+      "id": "Td5f546c6",
+      "source": "Nothing happens anymore.",
+      "translation": "什么也没再发生。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "Tb184572f": {
+      "id": "Tb184572f",
+      "source": "Nothing happens yet.",
+      "translation": "还什么也没发生。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "T8dd68135": {
+      "id": "T8dd68135",
+      "source": "Nothing happens here.",
+      "translation": "这里什么也没发生。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "Tb96aad6a": {
+      "id": "Tb96aad6a",
+      "source": "You seem to be repeating yourself.",
+      "translation": "你似乎在重复自己。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "T00bcb8e0": {
+      "id": "T00bcb8e0",
+      "source": "I think that phrase is getting a bit worn out.",
+      "translation": "我觉得那句话有点说腻了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SAILOR-FCN"
+    },
+    "T7ed231ab": {
+      "id": "T7ed231ab",
+      "source": "The ground is too hard for digging here.",
+      "translation": "这里的地面太硬，挖不动。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GROUND-FUNCTION"
+    },
+    "T8229cc2d": {
+      "id": "T8229cc2d",
+      "source": "The grue is a sinister, lurking presence in the dark places of the\nearth. Its favorite diet is adventurers, but its insatiable\nappetite is tempered by its fear of light. No grue has ever been\nseen by the light of day, and few have survived its fearsome jaws\nto tell the tale.",
+      "translation": "格鲁是潜藏在大地黑暗之处的一种邪恶存在。\n它最喜欢的食物是冒险者，但它那永不满足的\n胃口会被对光的恐惧所抑制。从来没有格鲁在\n白天的光线下被看见过，也很少有人能从它可怕的\n下颚中逃生并讲述这个故事。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRUE-FUNCTION"
+    },
+    "Ta9ff7c13": {
+      "id": "Ta9ff7c13",
+      "source": "There is no grue here, but I'm sure there is at least one lurking\nin the darkness nearby. I wouldn't let my light go out if I were\nyou!",
+      "translation": "这里没有格鲁，但我敢肯定附近的黑暗中\n至少潜伏着一只。如果我是你，\n我可不会让灯熄灭！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRUE-FUNCTION"
+    },
+    "T9cacb98d": {
+      "id": "T9cacb98d",
+      "source": "It makes no sound but is always lurking in the darkness nearby.",
+      "translation": "它不发出任何声音，却总是潜伏在附近的黑暗中。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRUE-FUNCTION"
+    },
+    "T21ccb437": {
+      "id": "T21ccb437",
+      "source": "Talking to yourself is said to be a sign of impending mental collapse.",
+      "translation": "据说自言自语是精神即将崩溃的征兆。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T4fc7e44a": {
+      "id": "T4fc7e44a",
+      "source": "Only you can do that.",
+      "translation": "只有你能那么做。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T4bcdcb4f": {
+      "id": "T4bcdcb4f",
+      "source": "You'll have to do that on your own.",
+      "translation": "那件事你得自己做。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "Tdde063c8": {
+      "id": "Tdde063c8",
+      "source": "Auto-cannibalism is not the answer.",
+      "translation": "自食其肉不是答案。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T12097306": {
+      "id": "T12097306",
+      "source": "If you insist.... Poof, you're dead!",
+      "translation": "如果你坚持……噗，你死了！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "Tdb3343c6": {
+      "id": "Tdb3343c6",
+      "source": "Suicide is not the answer.",
+      "translation": "自杀不是答案。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T8eb893ec": {
+      "id": "T8eb893ec",
+      "source": "Why don't you just walk like normal people?",
+      "translation": "你为什么不干脆像正常人那样走路呢？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T5683d5bb": {
+      "id": "T5683d5bb",
+      "source": "How romantic!",
+      "translation": "真浪漫！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T821c9366": {
+      "id": "T821c9366",
+      "source": "Your image in the mirror looks tired.",
+      "translation": "镜子里你的影像看起来很疲惫。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T3fdb244c": {
+      "id": "T3fdb244c",
+      "source": "A good trick, as you are currently invisible.",
+      "translation": "好把戏，毕竟你现在是隐形的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "Tf841a03b": {
+      "id": "Tf841a03b",
+      "source": "What you can see looks pretty much as usual, sorry to say.",
+      "translation": "很遗憾，你能看到的东西看起来和平时差不多。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T00f0efd7": {
+      "id": "T00f0efd7",
+      "source": "That's difficult unless your eyes are prehensile.",
+      "translation": "除非你的眼睛能卷起来抓东西，否则这很难。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRETIN-FCN"
+    },
+    "T4f77bd6b": {
+      "id": "T4f77bd6b",
+      "source": "You must specify a direction to go.",
+      "translation": "你必须指定一个方向。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PATH-OBJECT"
+    },
+    "Teb302507": {
+      "id": "Teb302507",
+      "source": "I can't help you there....",
+      "translation": "那我可帮不了你……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PATH-OBJECT"
+    },
+    "Td2e8902e": {
+      "id": "Td2e8902e",
+      "source": "Not a chance.",
+      "translation": "没门。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PATH-OBJECT"
+    },
+    "T489ef4fc": {
+      "id": "T489ef4fc",
+      "source": "The zorkmid is the unit of currency of the Great Underground Empire.",
+      "translation": "佐克米德是地下大帝国的货币单位。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ZORKMID-FUNCTION"
+    },
+    "T1126e2aa": {
+      "id": "T1126e2aa",
+      "source": "The best way to find zorkmids is to go out and look for them.",
+      "translation": "找到佐克米德的最好办法就是出去找。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ZORKMID-FUNCTION"
+    },
+    "T8bc396c6": {
+      "id": "T8bc396c6",
+      "source": "Nothing happens.",
+      "translation": "什么也没发生。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:UNKNOWN-WORD; routine:CANT-USE; routine:V-DISENCHANT; routine:V-ENCHANT; routine:V-INCANT; routine:V-SAY"
+    },
+    "T34fd1ea0": {
+      "id": "T34fd1ea0",
+      "source": "I don't know the word \"",
+      "translation": "我不认识这个词：“",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:UNKNOWN-WORD"
+    },
+    "Tf8d1786c": {
+      "id": "Tf8d1786c",
+      "source": "\".",
+      "translation": "”。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:UNKNOWN-WORD; routine:MANY-CHECK"
+    },
+    "Tc071e14d": {
+      "id": "Tc071e14d",
+      "source": "You used the word \"",
+      "translation": "你把这个词“",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANT-USE"
+    },
+    "T012c9bfe": {
+      "id": "T012c9bfe",
+      "source": "\" in a way that I don't understand.",
+      "translation": "”用在了我不明白的方式里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANT-USE"
+    },
+    "T48a0b27e": {
+      "id": "T48a0b27e",
+      "source": "There was no verb in that sentence!",
+      "translation": "那句话里没有动词！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SYNTAX-CHECK"
+    },
+    "Tb3eabaa6": {
+      "id": "Tb3eabaa6",
+      "source": "That sentence isn't one I recognize.",
+      "translation": "我不认识那种句子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SYNTAX-CHECK"
+    },
+    "T36407fcf": {
+      "id": "T36407fcf",
+      "source": "That question can't be answered.",
+      "translation": "那个问题无法回答。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SYNTAX-CHECK"
+    },
+    "Tde89759f": {
+      "id": "Tde89759f",
+      "source": "What do you want to ",
+      "translation": "你想",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SYNTAX-CHECK"
+    },
+    "T47b8015d": {
+      "id": "T47b8015d",
+      "source": "tell",
+      "translation": "告诉",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SYNTAX-CHECK; routine:MANY-CHECK"
+    },
+    "T5bab61eb": {
+      "id": "T5bab61eb",
+      "source": "?",
+      "translation": "？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SYNTAX-CHECK; routine:WHICH-PRINT; routine:V-ATTACK; routine:V-KNOCK; routine:V-PUMP; routine:PRE-READ"
+    },
+    "Tba61ea8f": {
+      "id": "Tba61ea8f",
+      "source": "\"I don't understand! What are you referring to?\"",
+      "translation": "“我不明白！你指的是什么？”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANT-ORPHAN"
+    },
+    "T5c10b5b2": {
+      "id": "T5c10b5b2",
+      "source": ", ",
+      "translation": "，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUFFER-PRINT; routine:WHICH-PRINT; routine:PRINT-CONTENTS"
+    },
+    "Tbbccdf2e": {
+      "id": "Tbbccdf2e",
+      "source": "the ",
+      "translation": "那个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUFFER-PRINT; routine:GWIM; routine:WHICH-PRINT"
+    },
+    "Tbe6a563e": {
+      "id": "Tbe6a563e",
+      "source": "through",
+      "translation": "穿过",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PREP-PRINT"
+    },
+    "T28ed3a79": {
+      "id": "T28ed3a79",
+      "source": "(",
+      "translation": "（",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GWIM"
+    },
+    "Tde04fa0e": {
+      "id": "Tde04fa0e",
+      "source": " of",
+      "translation": "的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GWIM"
+    },
+    "T91158d59": {
+      "id": "T91158d59",
+      "source": "your hands",
+      "translation": "你的双手",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GWIM"
+    },
+    "Te7064f0b": {
+      "id": "Te7064f0b",
+      "source": ")",
+      "translation": "）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GWIM; routine:DESCRIBE-OBJECT"
+    },
+    "T3dd7bd93": {
+      "id": "T3dd7bd93",
+      "source": "There seems to be a noun missing in that sentence!",
+      "translation": "那句话里似乎少了一个名词！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GET-OBJECT"
+    },
+    "T8644c064": {
+      "id": "T8644c064",
+      "source": "(How about the ",
+      "translation": "（那",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GET-OBJECT"
+    },
+    "T920ffb81": {
+      "id": "T920ffb81",
+      "source": "?)",
+      "translation": "呢？）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GET-OBJECT"
+    },
+    "T807bd86b": {
+      "id": "T807bd86b",
+      "source": "It's too dark to see!",
+      "translation": "太黑了，看不见！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GET-OBJECT"
+    },
+    "T343e8057": {
+      "id": "T343e8057",
+      "source": "Which ",
+      "translation": "哪个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHICH-PRINT"
+    },
+    "Tca404201": {
+      "id": "Tca404201",
+      "source": " do you mean, ",
+      "translation": "，你指的是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHICH-PRINT"
+    },
+    "T1758356d": {
+      "id": "T1758356d",
+      "source": " or ",
+      "translation": "还是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHICH-PRINT"
+    },
+    "Tc2884822": {
+      "id": "Tc2884822",
+      "source": "I don't see what you're referring to.",
+      "translation": "我不明白你指的是什么。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE-CHECK"
+    },
+    "T237fbb23": {
+      "id": "T237fbb23",
+      "source": "You don't have that!",
+      "translation": "你没有那个东西！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE-CHECK"
+    },
+    "T7faa7744": {
+      "id": "T7faa7744",
+      "source": "You don't have the ",
+      "translation": "你没有那个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE-CHECK; routine:V-PUT"
+    },
+    "T3a52ce78": {
+      "id": "T3a52ce78",
+      "source": ".",
+      "translation": "。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE-CHECK; routine:V-ATTACK; routine:V-BOARD; routine:V-BURN; routine:V-CLIMB-ON; routine:V-CLOSE"
+    },
+    "T53489c99": {
+      "id": "T53489c99",
+      "source": "(Taken)",
+      "translation": "（拿走了）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE-CHECK"
+    },
+    "Td68c07c0": {
+      "id": "Td68c07c0",
+      "source": "You can't use multiple ",
+      "translation": "你不能同时使用多个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MANY-CHECK"
+    },
+    "Taf10ef20": {
+      "id": "Taf10ef20",
+      "source": "in",
+      "translation": "在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MANY-CHECK; routine:V-BURN"
+    },
+    "Tc628d2e2": {
+      "id": "Tc628d2e2",
+      "source": "direct objects with \"",
+      "translation": "直接宾语和“",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MANY-CHECK"
+    },
+    "T04169288": {
+      "id": "T04169288",
+      "source": "It's too dark to see.",
+      "translation": "太黑了，看不见。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "T6af1b9f5": {
+      "id": "T6af1b9f5",
+      "source": "It's not clear what you're referring to.",
+      "translation": "不清楚你指的是什么。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "Td0941e68": {
+      "id": "Td0941e68",
+      "source": "other ",
+      "translation": "其他",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "T1615307c": {
+      "id": "T1615307c",
+      "source": "object",
+      "translation": "物品",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "Ta0f1490a": {
+      "id": "Ta0f1490a",
+      "source": "s",
+      "translation": "们",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "Tb5a4eb0e": {
+      "id": "Tb5a4eb0e",
+      "source": " that you mentioned ",
+      "translation": "，你提到的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "T5f9e5802": {
+      "id": "T5f9e5802",
+      "source": "are",
+      "translation": "都",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "Tb47f363e": {
+      "id": "Tb47f363e",
+      "source": "is",
+      "translation": "都",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "Ta3cff5c9": {
+      "id": "Ta3cff5c9",
+      "source": "n't here.",
+      "translation": "不在这里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "Tdcdee037": {
+      "id": "Tdcdee037",
+      "source": "There's nothing here you can take.",
+      "translation": "这里没有你能拿走的东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
+    "T05a79f06": {
+      "id": "T05a79f06",
+      "source": ": ",
+      "translation": "：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAIN-LOOP-1"
+    },
     "T0d7b26d5": {
       "id": "T0d7b26d5",
       "source": "You are standing in an open field west of a white house, with a boarded\nfront door.",
@@ -3242,6 +4130,318 @@
       "priority": "P1",
       "category": "routine",
       "contexts": "routine:WEST-HOUSE"
+    },
+    "T5867ca0c": {
+      "id": "T5867ca0c",
+      "source": "You are behind the white house. A path leads into the forest\nto the east. In one corner of the house there is a small window\nwhich is ",
+      "translation": "你站在白房子后面。一条小径向东\n通往森林。房子的一角有一扇小窗，\n窗户是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EAST-HOUSE"
+    },
+    "T309a631d": {
+      "id": "T309a631d",
+      "source": "open.",
+      "translation": "开着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EAST-HOUSE; routine:KITCHEN-FCN; routine:MACHINE-ROOM-FCN"
+    },
+    "T1218064a": {
+      "id": "T1218064a",
+      "source": "slightly ajar.",
+      "translation": "微微开着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:EAST-HOUSE; routine:KITCHEN-FCN"
+    },
+    "T02419896": {
+      "id": "T02419896",
+      "source": "The boards are securely fastened.",
+      "translation": "木板钉得很牢。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOARD-F"
+    },
+    "T8ca1f2ac": {
+      "id": "T8ca1f2ac",
+      "source": "Well, you seem to have been brushing your teeth with some sort of\nglue. As a result, your mouth gets glued together (with your nose)\nand you die of respiratory failure.",
+      "translation": "看来你一直在用某种胶水刷牙。结果，\n你的嘴（连同鼻子）被粘在了一起，\n你因呼吸衰竭而死。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TEETH-F"
+    },
+    "Td301b84d": {
+      "id": "Td301b84d",
+      "source": "Dental hygiene is highly recommended, but I'm not sure what you want\nto brush them with.",
+      "translation": "强烈建议保持口腔卫生，但我不确定你想\n用什么来刷牙。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TEETH-F"
+    },
+    "Ta8c3c187": {
+      "id": "Ta8c3c187",
+      "source": "A nice idea, but with a ",
+      "translation": "好主意，但用",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TEETH-F"
+    },
+    "T64ff14fc": {
+      "id": "T64ff14fc",
+      "source": "The west wall is solid granite here.",
+      "translation": "这里的西墙是实心花岗岩。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRANITE-WALL-F"
+    },
+    "T3a42f760": {
+      "id": "T3a42f760",
+      "source": "It's solid granite.",
+      "translation": "那是实心花岗岩。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRANITE-WALL-F"
+    },
+    "Tb8ed24c3": {
+      "id": "Tb8ed24c3",
+      "source": "The east wall is solid granite here.",
+      "translation": "这里的东墙是实心花岗岩。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRANITE-WALL-F"
+    },
+    "Te147a9ef": {
+      "id": "Te147a9ef",
+      "source": "It only SAYS \"Granite Wall\".",
+      "translation": "它只是“写着”花岗岩墙而已。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRANITE-WALL-F"
+    },
+    "T73ae8a0c": {
+      "id": "T73ae8a0c",
+      "source": "The wall isn't granite.",
+      "translation": "这堵墙不是花岗岩。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRANITE-WALL-F"
+    },
+    "Ta1773ed1": {
+      "id": "Ta1773ed1",
+      "source": "There is no granite wall here.",
+      "translation": "这里没有花岗岩墙。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRANITE-WALL-F"
+    },
+    "T75941301": {
+      "id": "T75941301",
+      "source": "The songbird is not here but is probably nearby.",
+      "translation": "鸣鸟不在这里，但可能就在附近。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SONGBIRD-F"
+    },
+    "T74437d1c": {
+      "id": "T74437d1c",
+      "source": "You can't hear the songbird now.",
+      "translation": "你现在听不到鸣鸟的叫声。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SONGBIRD-F"
+    },
+    "Tf8f40f59": {
+      "id": "Tf8f40f59",
+      "source": "It can't be followed.",
+      "translation": "它没法被跟踪。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SONGBIRD-F"
+    },
+    "T1fac198a": {
+      "id": "T1fac198a",
+      "source": "You can't see any songbird here.",
+      "translation": "你在这里看不到鸣鸟。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SONGBIRD-F"
+    },
+    "T0033a3db": {
+      "id": "T0033a3db",
+      "source": "Why not find your brains?",
+      "translation": "何不去找找你的脑子？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "T2e86966c": {
+      "id": "T2e86966c",
+      "source": "It seems to be to the west.",
+      "translation": "它似乎在西边。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "Ta0d2c0a9": {
+      "id": "Ta0d2c0a9",
+      "source": "It was here just a minute ago....",
+      "translation": "它刚才还在这里……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "T7da04473": {
+      "id": "T7da04473",
+      "source": "You're not at the house.",
+      "translation": "你不在房子那里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "Tdc6ce699": {
+      "id": "Tdc6ce699",
+      "source": "It's right here! Are you blind or something?",
+      "translation": "它就在这儿！你是瞎了还是怎么的？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "Tef38d9be": {
+      "id": "Tef38d9be",
+      "source": "The house is a beautiful colonial house which is painted white.\nIt is clear that the owners must have been extremely wealthy.",
+      "translation": "这是一座漂亮的殖民地风格房子，漆成白色。\n显然，它的主人一定非常富有。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "Tea6edc12": {
+      "id": "Tea6edc12",
+      "source": "The window is closed.",
+      "translation": "窗户是关着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "Teee9d1e7": {
+      "id": "Teee9d1e7",
+      "source": "I can't see how to get in from here.",
+      "translation": "我看不出从这里怎么进去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "T06e1909b": {
+      "id": "T06e1909b",
+      "source": "You must be joking.",
+      "translation": "你一定是在开玩笑。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WHITE-HOUSE-F"
+    },
+    "T0f545a6a": {
+      "id": "T0f545a6a",
+      "source": "You aren't even in the forest.",
+      "translation": "你根本不在森林里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FOREST-F"
+    },
+    "T31e9488d": {
+      "id": "T31e9488d",
+      "source": "You will have to specify a direction.",
+      "translation": "你得指定一个方向。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FOREST-F"
+    },
+    "T21a72ea5": {
+      "id": "T21a72ea5",
+      "source": "You cannot see the forest for the trees.",
+      "translation": "你只见树木，不见森林。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FOREST-F"
+    },
+    "T49d8f451": {
+      "id": "T49d8f451",
+      "source": "The pines and the hemlocks seem to be murmuring.",
+      "translation": "松树和铁杉似乎在低语。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FOREST-F"
+    },
+    "T0d572d01": {
+      "id": "T0d572d01",
+      "source": "Don't you believe me? The mountains are impassable!",
+      "translation": "你不信我吗？那些山根本过不去！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MOUNTAIN-RANGE-F"
+    },
+    "T0a6ef158": {
+      "id": "T0a6ef158",
+      "source": "The bottle is closed.",
+      "translation": "瓶子是关着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "T453e433e": {
+      "id": "T453e433e",
+      "source": "The bottle is now full of water.",
+      "translation": "瓶子现在装满了水。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "Tb9d67675": {
+      "id": "Tb9d67675",
+      "source": "The water slips through your fingers.",
+      "translation": "水从你的指缝间流走了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "T95c6e0e7": {
+      "id": "T95c6e0e7",
+      "source": "It's in the bottle. Perhaps you should take that instead.",
+      "translation": "它在瓶子里。也许你该拿那个。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "T1131e968": {
+      "id": "T1131e968",
+      "source": "The water spills to the floor and evaporates immediately.",
+      "translation": "水洒到地板上，立刻蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "T1a1a337c": {
+      "id": "T1a1a337c",
+      "source": "The water splashes on the walls and evaporates immediately.",
+      "translation": "水溅到墙上，立刻蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WATER-F"
+    },
+    "T3f473f56": {
+      "id": "T3f473f56",
+      "source": "With great effort, you open the window far enough to allow entry.",
+      "translation": "你费了好大劲，才把窗户开到足以钻进去的程度。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-WINDOW-F"
+    },
+    "T882d0a18": {
+      "id": "T882d0a18",
+      "source": "The window closes (more easily than it opened).",
+      "translation": "窗户关上了（比打开时容易多了）。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-WINDOW-F"
     },
     "R0001": {
       "id": "R0001",
@@ -3279,6 +4479,94 @@
       "id": "R0005",
       "source": "Opening the small mailbox reveals a leaflet.",
       "translation": "打开小邮箱，里面有一张传单。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0006": {
+      "id": "R0006",
+      "source": "You are behind the white house. A path leads into the forest to the east. In one corner of the house there is a small window which is open.",
+      "translation": "你站在白房子后面。一条小径向东通往森林。房子的一角有一扇小窗，窗户是开着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0007": {
+      "id": "R0007",
+      "source": "You are behind the white house. A path leads into the forest to the east. In one corner of the house there is a small window which is slightly ajar.",
+      "translation": "你站在白房子后面。一条小径向东通往森林。房子的一角有一扇小窗，窗户是微微开着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0008": {
+      "id": "R0008",
+      "source": "The water level here is now up to your ankles.",
+      "translation": "这里的水位现在到你的脚踝。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0009": {
+      "id": "R0009",
+      "source": "The water level here is now up to your shin.",
+      "translation": "这里的水位现在到你的小腿。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0010": {
+      "id": "R0010",
+      "source": "The water level here is now up to your knees.",
+      "translation": "这里的水位现在到你的膝盖。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0011": {
+      "id": "R0011",
+      "source": "The water level here is now up to your hips.",
+      "translation": "这里的水位现在到你的臀部。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0012": {
+      "id": "R0012",
+      "source": "The water level here is now up to your waist.",
+      "translation": "这里的水位现在到你的腰部。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0013": {
+      "id": "R0013",
+      "source": "The water level here is now up to your chest.",
+      "translation": "这里的水位现在到你的胸部。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0014": {
+      "id": "R0014",
+      "source": "The water level here is now up to your neck.",
+      "translation": "这里的水位现在到你的脖子。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0015": {
+      "id": "R0015",
+      "source": "The water level here is now over your head.",
+      "translation": "这里的水位现在没过了你的头顶。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0016": {
+      "id": "R0016",
+      "source": "The water level here is now high in your lungs.",
+      "translation": "这里的水位现在淹到你的肺里。",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"

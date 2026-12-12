@@ -981,22 +981,23 @@ T213c98bb,"Buzzwords, Prepositions and Directions",,P0,syntax,gsyntax.zil:7
 T07ea9692,Game Commands,,P0,syntax,gsyntax.zil:38
 Tfd4e7732,Real Verbs,,P0,syntax,gsyntax.zil:81
 T731d607c,Objects shared by all three Zorks go here,,P0,dungeon,gglobals.zil:90
-T38e99a98,up to your ankles.,,P1,action,1actions.zil:1285
-Tb6357c28,up to your shin.,,P1,action,1actions.zil:1286
-T99d305c5,up to your knees.,,P1,action,1actions.zil:1287
-Tff7bbf4d,up to your hips.,,P1,action,1actions.zil:1288
-T60c11044,up to your waist.,,P1,action,1actions.zil:1289
-T84d911a2,up to your chest.,,P1,action,1actions.zil:1290
-T6588997d,up to your neck.,,P1,action,1actions.zil:1291
-T4aea515e,over your head.,,P1,action,1actions.zil:1292
-Tf1f81cde,high in your lungs.,,P1,action,1actions.zil:1293
-T5f363933,The cyclops seems somewhat agitated.,,P1,action,1actions.zil:1646
-Ta90032d6,The cyclops appears to be getting more agitated.,,P1,action,1actions.zil:1647
-Ta6ddf5e0,"The cyclops is moving about the room, looking for something.",,P1,action,1actions.zil:1648
+T38e99a98,up to your ankles.,到脚踝。,P1,action,1actions.zil:1285
+Tb6357c28,up to your shin.,到小腿。,P1,action,1actions.zil:1286
+T99d305c5,up to your knees.,到膝盖。,P1,action,1actions.zil:1287
+Tff7bbf4d,up to your hips.,到臀部。,P1,action,1actions.zil:1288
+T60c11044,up to your waist.,到腰部。,P1,action,1actions.zil:1289
+T84d911a2,up to your chest.,到胸部。,P1,action,1actions.zil:1290
+T6588997d,up to your neck.,到脖子。,P1,action,1actions.zil:1291
+T4aea515e,over your head.,没过头顶。,P1,action,1actions.zil:1292
+Tf1f81cde,high in your lungs.,淹到肺里。,P1,action,1actions.zil:1293
+T5f363933,The cyclops seems somewhat agitated.,独眼巨人似乎有些焦躁。,P1,action,1actions.zil:1646
+Ta90032d6,The cyclops appears to be getting more agitated.,独眼巨人似乎越来越焦躁。,P1,action,1actions.zil:1647
+Ta6ddf5e0,"The cyclops is moving about the room, looking for something.",独眼巨人在房间里走来走去，像是在找什么东西。,P1,action,1actions.zil:1648
 T86c71012,"The cyclops was looking for salt and pepper. No doubt they are
-condiments for his upcoming snack.",,P1,action,1actions.zil:1649
-T5348246b,The cyclops is moving toward you in an unfriendly manner.,,P1,action,1actions.zil:1651
-Tbd508900,You have two choices: 1. Leave  2. Become dinner.,,P1,action,1actions.zil:1652
+condiments for his upcoming snack.","独眼巨人刚才在找盐和胡椒。毫无疑问，它们是
+为他即将到来的点心准备的调料。",P1,action,1actions.zil:1649
+T5348246b,The cyclops is moving toward you in an unfriendly manner.,独眼巨人正不怀好意地朝你走来。,P1,action,1actions.zil:1651
+Tbd508900,You have two choices: 1. Leave  2. Become dinner.,你有两个选择：1. 离开  2. 成为晚餐。,P1,action,1actions.zil:1652
 T7baeff95,INTERACTION WITH ADVENTURER -- RETURNS T IF THIEF FINISHED.,,P1,action,1actions.zil:1762
 T9053fa17,SNARF STILETTO IF DROPPED IT,,P1,action,1actions.zil:1882
 T79530388,PUT HIS BOOTY IN TREASURE ROOM,,P1,action,1actions.zil:1886
@@ -1007,114 +1008,126 @@ T0a07d014,STEAL SOME JUNK - moved to DEMONS,,P1,action,1actions.zil:1935
 T04043262,DROP SOME JUNK - moved to DEMONS,,P1,action,1actions.zil:1937
 T222cfe8d,ROBBER-FUNCTION -- more prosaic thiefly occupations,,P1,action,1actions.zil:1943
 Tdd9fefa0,"There is a suspicious-looking individual, holding a bag, leaning
-against one wall. He is armed with a vicious-looking stiletto.",,P1,action,1actions.zil:2087
+against one wall. He is armed with a vicious-looking stiletto.","有一个形迹可疑的人，提着袋子，
+靠在墙边。他带着一把凶恶的短剑。",P1,action,1actions.zil:2087
 T2f9b04a1,"There is a suspicious-looking individual lying unconscious on the
-ground.",,P1,action,1actions.zil:2091
-Tcd5f4edb,The lamp appears a bit dimmer.,,P1,action,1actions.zil:2223
-T3a32b8f2,The lamp is definitely dimmer now.,,P1,action,1actions.zil:2225
-T46167642,The lamp is nearly out.,,P1,action,1actions.zil:2227
-T6e007473,The candles grow shorter.,,P1,action,1actions.zil:2409
-Tac31a52d,The candles are becoming quite short.,,P1,action,1actions.zil:2411
-T37f2d441,The candles won't last long now.,,P1,action,1actions.zil:2413
-Td4d0a068,You seem to be digging a hole here.,,P1,action,1actions.zil:2872
-T48dee8ee,"The hole is getting deeper, but that's about it.",,P1,action,1actions.zil:2873
-T7fa1eb0b,You are surrounded by a wall of sand on all sides.,,P1,action,1actions.zil:2874
+ground.","地上躺着一个形迹可疑的人，
+已经失去知觉。",P1,action,1actions.zil:2091
+Tcd5f4edb,The lamp appears a bit dimmer.,灯似乎暗了一点。,P1,action,1actions.zil:2223
+T3a32b8f2,The lamp is definitely dimmer now.,灯现在明显更暗了。,P1,action,1actions.zil:2225
+T46167642,The lamp is nearly out.,灯快灭了。,P1,action,1actions.zil:2227
+T6e007473,The candles grow shorter.,蜡烛变短了。,P1,action,1actions.zil:2409
+Tac31a52d,The candles are becoming quite short.,蜡烛变得相当短了。,P1,action,1actions.zil:2411
+T37f2d441,The candles won't last long now.,蜡烛撑不了多久了。,P1,action,1actions.zil:2413
+Td4d0a068,You seem to be digging a hole here.,你似乎在这里挖了一个洞。,P1,action,1actions.zil:2872
+T48dee8ee,"The hole is getting deeper, but that's about it.",洞越来越深，不过也就这样了。,P1,action,1actions.zil:2873
+T7fa1eb0b,You are surrounded by a wall of sand on all sides.,你四周都是沙墙。,P1,action,1actions.zil:2874
 Ted0ec3f9,MORE RANDOMNESS,,P1,action,1actions.zil:3111
-Tf905610a,The grating is closed!,,P1,routine,routine:GRATING-EXIT
-T432cd91c,You can't go that way.,,P1,routine,routine:GRATING-EXIT; routine:V-CLIMB-UP; routine:V-WALK; routine:TRAP-DOOR-EXIT
-T9b5cb321,"Nice view, lousy place to jump.",,P1,routine,routine:CANYON-VIEW-F
-Te602a606,Those things aren't here!,,P1,routine,routine:NOT-HERE-OBJECT-F
-T800281ae,You can't see any ,,P1,routine,routine:NOT-HERE-OBJECT-F
-T751e9b87, here!,,P1,routine,routine:NOT-HERE-OBJECT-F
-T93ef0dd8,The ,,P1,routine,routine:NOT-HERE-OBJECT-F; routine:MAIN-LOOP-1; routine:V-ALARM; routine:PRE-BOARD; routine:V-BURN; routine:V-CLIMB-UP
-T771c6eee," seems confused. ""I don't see any ",,P1,routine,routine:NOT-HERE-OBJECT-F
-T6832ea7f," here!""",,P1,routine,routine:NOT-HERE-OBJECT-F
-Tdfbf0425,You should say whether you want to go up or down.,,P1,routine,routine:STAIRS-F
-T27c2b487,You can't talk to the sailor that way.,,P1,routine,routine:SAILOR-FCN
-T3a0d5f9d,He looks like a sailor.,,P1,routine,routine:SAILOR-FCN
-T26e8886e,There is no sailor to be seen.,,P1,routine,routine:SAILOR-FCN
+Tf905610a,The grating is closed!,格栅是关着的！,P1,routine,routine:GRATING-EXIT
+T432cd91c,You can't go that way.,你不能往那边走。,P1,routine,routine:GRATING-EXIT; routine:V-CLIMB-UP; routine:V-WALK; routine:TRAP-DOOR-EXIT
+T9b5cb321,"Nice view, lousy place to jump.",风景不错，但不是个跳下去的好地方。,P1,routine,routine:CANYON-VIEW-F
+Te602a606,Those things aren't here!,那些东西不在这里！,P1,routine,routine:NOT-HERE-OBJECT-F
+T800281ae,You can't see any ,你看不到任何,P1,routine,routine:NOT-HERE-OBJECT-F
+T751e9b87, here!,！,P1,routine,routine:NOT-HERE-OBJECT-F
+T93ef0dd8,The ,那个,P1,routine,routine:NOT-HERE-OBJECT-F; routine:MAIN-LOOP-1; routine:V-ALARM; routine:PRE-BOARD; routine:V-BURN; routine:V-CLIMB-UP
+T771c6eee," seems confused. ""I don't see any ",似乎很困惑。“我没看到任何,P1,routine,routine:NOT-HERE-OBJECT-F
+T6832ea7f," here!""",！”,P1,routine,routine:NOT-HERE-OBJECT-F
+Tdfbf0425,You should say whether you want to go up or down.,你应该说明想上去还是下去。,P1,routine,routine:STAIRS-F
+T27c2b487,You can't talk to the sailor that way.,你不能这样和水手说话。,P1,routine,routine:SAILOR-FCN
+T3a0d5f9d,He looks like a sailor.,他看起来像个水手。,P1,routine,routine:SAILOR-FCN
+T26e8886e,There is no sailor to be seen.,这里看不到水手。,P1,routine,routine:SAILOR-FCN
 Ta2968d8a,"The seaman looks up and maneuvers the boat toward shore. He cries out ""I
 have waited three ages for someone to say those words and save me from
 sailing this endless ocean. Please accept this gift. You may find it
 useful!"" He throws something which falls near you in the sand, then sails
-off toward the west, singing a lively, but somewhat uncouth, sailor song.",,P1,routine,routine:SAILOR-FCN
-Td5f546c6,Nothing happens anymore.,,P1,routine,routine:SAILOR-FCN
-Tb184572f,Nothing happens yet.,,P1,routine,routine:SAILOR-FCN
-T8dd68135,Nothing happens here.,,P1,routine,routine:SAILOR-FCN
-Tb96aad6a,You seem to be repeating yourself.,,P1,routine,routine:SAILOR-FCN
-T00bcb8e0,I think that phrase is getting a bit worn out.,,P1,routine,routine:SAILOR-FCN
-T7ed231ab,The ground is too hard for digging here.,,P1,routine,routine:GROUND-FUNCTION
+off toward the west, singing a lively, but somewhat uncouth, sailor song.","水手抬起头，把船驶向岸边。他喊道：“我
+等了三个时代，终于有人说出那些话，把我从
+这无尽的大海中救出来。请收下这份礼物。你也许会觉得
+它有用！”他扔出一样东西，落在你附近的沙地上，然后
+向西驶去，唱着一首活泼但有些粗俗的水手歌。",P1,routine,routine:SAILOR-FCN
+Td5f546c6,Nothing happens anymore.,什么也没再发生。,P1,routine,routine:SAILOR-FCN
+Tb184572f,Nothing happens yet.,还什么也没发生。,P1,routine,routine:SAILOR-FCN
+T8dd68135,Nothing happens here.,这里什么也没发生。,P1,routine,routine:SAILOR-FCN
+Tb96aad6a,You seem to be repeating yourself.,你似乎在重复自己。,P1,routine,routine:SAILOR-FCN
+T00bcb8e0,I think that phrase is getting a bit worn out.,我觉得那句话有点说腻了。,P1,routine,routine:SAILOR-FCN
+T7ed231ab,The ground is too hard for digging here.,这里的地面太硬，挖不动。,P1,routine,routine:GROUND-FUNCTION
 T8229cc2d,"The grue is a sinister, lurking presence in the dark places of the
 earth. Its favorite diet is adventurers, but its insatiable
 appetite is tempered by its fear of light. No grue has ever been
 seen by the light of day, and few have survived its fearsome jaws
-to tell the tale.",,P1,routine,routine:GRUE-FUNCTION
+to tell the tale.","格鲁是潜藏在大地黑暗之处的一种邪恶存在。
+它最喜欢的食物是冒险者，但它那永不满足的
+胃口会被对光的恐惧所抑制。从来没有格鲁在
+白天的光线下被看见过，也很少有人能从它可怕的
+下颚中逃生并讲述这个故事。",P1,routine,routine:GRUE-FUNCTION
 Ta9ff7c13,"There is no grue here, but I'm sure there is at least one lurking
 in the darkness nearby. I wouldn't let my light go out if I were
-you!",,P1,routine,routine:GRUE-FUNCTION
-T9cacb98d,It makes no sound but is always lurking in the darkness nearby.,,P1,routine,routine:GRUE-FUNCTION
-T21ccb437,Talking to yourself is said to be a sign of impending mental collapse.,,P1,routine,routine:CRETIN-FCN
-T4fc7e44a,Only you can do that.,,P1,routine,routine:CRETIN-FCN
-T4bcdcb4f,You'll have to do that on your own.,,P1,routine,routine:CRETIN-FCN
-Tdde063c8,Auto-cannibalism is not the answer.,,P1,routine,routine:CRETIN-FCN
-T12097306,"If you insist.... Poof, you're dead!",,P1,routine,routine:CRETIN-FCN
-Tdb3343c6,Suicide is not the answer.,,P1,routine,routine:CRETIN-FCN
-T8eb893ec,Why don't you just walk like normal people?,,P1,routine,routine:CRETIN-FCN
-T5683d5bb,How romantic!,,P1,routine,routine:CRETIN-FCN
-T821c9366,Your image in the mirror looks tired.,,P1,routine,routine:CRETIN-FCN
-T3fdb244c,"A good trick, as you are currently invisible.",,P1,routine,routine:CRETIN-FCN
-Tf841a03b,"What you can see looks pretty much as usual, sorry to say.",,P1,routine,routine:CRETIN-FCN
-T00f0efd7,That's difficult unless your eyes are prehensile.,,P1,routine,routine:CRETIN-FCN
-T4f77bd6b,You must specify a direction to go.,,P1,routine,routine:PATH-OBJECT
-Teb302507,I can't help you there....,,P1,routine,routine:PATH-OBJECT
-Td2e8902e,Not a chance.,,P1,routine,routine:PATH-OBJECT
-T489ef4fc,The zorkmid is the unit of currency of the Great Underground Empire.,,P1,routine,routine:ZORKMID-FUNCTION
-T1126e2aa,The best way to find zorkmids is to go out and look for them.,,P1,routine,routine:ZORKMID-FUNCTION
-T8bc396c6,Nothing happens.,,P1,routine,routine:UNKNOWN-WORD; routine:CANT-USE; routine:V-DISENCHANT; routine:V-ENCHANT; routine:V-INCANT; routine:V-SAY
-T34fd1ea0,"I don't know the word """,,P1,routine,routine:UNKNOWN-WORD
-Tf8d1786c,""".",,P1,routine,routine:UNKNOWN-WORD; routine:MANY-CHECK
-Tc071e14d,"You used the word """,,P1,routine,routine:CANT-USE
-T012c9bfe,""" in a way that I don't understand.",,P1,routine,routine:CANT-USE
-T48a0b27e,There was no verb in that sentence!,,P1,routine,routine:SYNTAX-CHECK
-Tb3eabaa6,That sentence isn't one I recognize.,,P1,routine,routine:SYNTAX-CHECK
-T36407fcf,That question can't be answered.,,P1,routine,routine:SYNTAX-CHECK
-Tde89759f,What do you want to ,,P1,routine,routine:SYNTAX-CHECK
-T47b8015d,tell,,P1,routine,routine:SYNTAX-CHECK; routine:MANY-CHECK
-T5bab61eb,?,,P1,routine,routine:SYNTAX-CHECK; routine:WHICH-PRINT; routine:V-ATTACK; routine:V-KNOCK; routine:V-PUMP; routine:PRE-READ
-Tba61ea8f,"""I don't understand! What are you referring to?""",,P1,routine,routine:CANT-ORPHAN
-T5c10b5b2,", ",,P1,routine,routine:BUFFER-PRINT; routine:WHICH-PRINT; routine:PRINT-CONTENTS
-Tbbccdf2e,the ,,P1,routine,routine:BUFFER-PRINT; routine:GWIM; routine:WHICH-PRINT
-Tbe6a563e,through,,P1,routine,routine:PREP-PRINT
-T28ed3a79,(,,P1,routine,routine:GWIM
-Tde04fa0e, of,,P1,routine,routine:GWIM
-T91158d59,your hands,,P1,routine,routine:GWIM
-Te7064f0b,),,P1,routine,routine:GWIM; routine:DESCRIBE-OBJECT
-T3dd7bd93,There seems to be a noun missing in that sentence!,,P1,routine,routine:GET-OBJECT
-T8644c064,(How about the ,,P1,routine,routine:GET-OBJECT
-T920ffb81,?),,P1,routine,routine:GET-OBJECT
-T807bd86b,It's too dark to see!,,P1,routine,routine:GET-OBJECT
-T343e8057,Which ,,P1,routine,routine:WHICH-PRINT
-Tca404201," do you mean, ",,P1,routine,routine:WHICH-PRINT
-T1758356d, or ,,P1,routine,routine:WHICH-PRINT
-Tc2884822,I don't see what you're referring to.,,P1,routine,routine:ITAKE-CHECK
-T237fbb23,You don't have that!,,P1,routine,routine:ITAKE-CHECK
-T7faa7744,You don't have the ,,P1,routine,routine:ITAKE-CHECK; routine:V-PUT
-T3a52ce78,.,,P1,routine,routine:ITAKE-CHECK; routine:V-ATTACK; routine:V-BOARD; routine:V-BURN; routine:V-CLIMB-ON; routine:V-CLOSE
-T53489c99,(Taken),,P1,routine,routine:ITAKE-CHECK
-Td68c07c0,You can't use multiple ,,P1,routine,routine:MANY-CHECK
-Taf10ef20,in,,P1,routine,routine:MANY-CHECK; routine:V-BURN
-Tc628d2e2,"direct objects with """,,P1,routine,routine:MANY-CHECK
-T04169288,It's too dark to see.,,P1,routine,routine:MAIN-LOOP-1
-T6af1b9f5,It's not clear what you're referring to.,,P1,routine,routine:MAIN-LOOP-1
-Td0941e68,other ,,P1,routine,routine:MAIN-LOOP-1
-T1615307c,object,,P1,routine,routine:MAIN-LOOP-1
-Ta0f1490a,s,,P1,routine,routine:MAIN-LOOP-1
-Tb5a4eb0e, that you mentioned ,,P1,routine,routine:MAIN-LOOP-1
-T5f9e5802,are,,P1,routine,routine:MAIN-LOOP-1
-Tb47f363e,is,,P1,routine,routine:MAIN-LOOP-1
-Ta3cff5c9,n't here.,,P1,routine,routine:MAIN-LOOP-1
-Tdcdee037,There's nothing here you can take.,,P1,routine,routine:MAIN-LOOP-1
-T05a79f06,: ,,P1,routine,routine:MAIN-LOOP-1
+you!","这里没有格鲁，但我敢肯定附近的黑暗中
+至少潜伏着一只。如果我是你，
+我可不会让灯熄灭！",P1,routine,routine:GRUE-FUNCTION
+T9cacb98d,It makes no sound but is always lurking in the darkness nearby.,它不发出任何声音，却总是潜伏在附近的黑暗中。,P1,routine,routine:GRUE-FUNCTION
+T21ccb437,Talking to yourself is said to be a sign of impending mental collapse.,据说自言自语是精神即将崩溃的征兆。,P1,routine,routine:CRETIN-FCN
+T4fc7e44a,Only you can do that.,只有你能那么做。,P1,routine,routine:CRETIN-FCN
+T4bcdcb4f,You'll have to do that on your own.,那件事你得自己做。,P1,routine,routine:CRETIN-FCN
+Tdde063c8,Auto-cannibalism is not the answer.,自食其肉不是答案。,P1,routine,routine:CRETIN-FCN
+T12097306,"If you insist.... Poof, you're dead!",如果你坚持……噗，你死了！,P1,routine,routine:CRETIN-FCN
+Tdb3343c6,Suicide is not the answer.,自杀不是答案。,P1,routine,routine:CRETIN-FCN
+T8eb893ec,Why don't you just walk like normal people?,你为什么不干脆像正常人那样走路呢？,P1,routine,routine:CRETIN-FCN
+T5683d5bb,How romantic!,真浪漫！,P1,routine,routine:CRETIN-FCN
+T821c9366,Your image in the mirror looks tired.,镜子里你的影像看起来很疲惫。,P1,routine,routine:CRETIN-FCN
+T3fdb244c,"A good trick, as you are currently invisible.",好把戏，毕竟你现在是隐形的。,P1,routine,routine:CRETIN-FCN
+Tf841a03b,"What you can see looks pretty much as usual, sorry to say.",很遗憾，你能看到的东西看起来和平时差不多。,P1,routine,routine:CRETIN-FCN
+T00f0efd7,That's difficult unless your eyes are prehensile.,除非你的眼睛能卷起来抓东西，否则这很难。,P1,routine,routine:CRETIN-FCN
+T4f77bd6b,You must specify a direction to go.,你必须指定一个方向。,P1,routine,routine:PATH-OBJECT
+Teb302507,I can't help you there....,那我可帮不了你……,P1,routine,routine:PATH-OBJECT
+Td2e8902e,Not a chance.,没门。,P1,routine,routine:PATH-OBJECT
+T489ef4fc,The zorkmid is the unit of currency of the Great Underground Empire.,佐克米德是地下大帝国的货币单位。,P1,routine,routine:ZORKMID-FUNCTION
+T1126e2aa,The best way to find zorkmids is to go out and look for them.,找到佐克米德的最好办法就是出去找。,P1,routine,routine:ZORKMID-FUNCTION
+T8bc396c6,Nothing happens.,什么也没发生。,P1,routine,routine:UNKNOWN-WORD; routine:CANT-USE; routine:V-DISENCHANT; routine:V-ENCHANT; routine:V-INCANT; routine:V-SAY
+T34fd1ea0,"I don't know the word """,我不认识这个词：“,P1,routine,routine:UNKNOWN-WORD
+Tf8d1786c,""".",”。,P1,routine,routine:UNKNOWN-WORD; routine:MANY-CHECK
+Tc071e14d,"You used the word """,你把这个词“,P1,routine,routine:CANT-USE
+T012c9bfe,""" in a way that I don't understand.",”用在了我不明白的方式里。,P1,routine,routine:CANT-USE
+T48a0b27e,There was no verb in that sentence!,那句话里没有动词！,P1,routine,routine:SYNTAX-CHECK
+Tb3eabaa6,That sentence isn't one I recognize.,我不认识那种句子。,P1,routine,routine:SYNTAX-CHECK
+T36407fcf,That question can't be answered.,那个问题无法回答。,P1,routine,routine:SYNTAX-CHECK
+Tde89759f,What do you want to ,你想,P1,routine,routine:SYNTAX-CHECK
+T47b8015d,tell,告诉,P1,routine,routine:SYNTAX-CHECK; routine:MANY-CHECK
+T5bab61eb,?,？,P1,routine,routine:SYNTAX-CHECK; routine:WHICH-PRINT; routine:V-ATTACK; routine:V-KNOCK; routine:V-PUMP; routine:PRE-READ
+Tba61ea8f,"""I don't understand! What are you referring to?""",“我不明白！你指的是什么？”,P1,routine,routine:CANT-ORPHAN
+T5c10b5b2,", ",，,P1,routine,routine:BUFFER-PRINT; routine:WHICH-PRINT; routine:PRINT-CONTENTS
+Tbbccdf2e,the ,那个,P1,routine,routine:BUFFER-PRINT; routine:GWIM; routine:WHICH-PRINT
+Tbe6a563e,through,穿过,P1,routine,routine:PREP-PRINT
+T28ed3a79,(,（,P1,routine,routine:GWIM
+Tde04fa0e, of,的,P1,routine,routine:GWIM
+T91158d59,your hands,你的双手,P1,routine,routine:GWIM
+Te7064f0b,),）,P1,routine,routine:GWIM; routine:DESCRIBE-OBJECT
+T3dd7bd93,There seems to be a noun missing in that sentence!,那句话里似乎少了一个名词！,P1,routine,routine:GET-OBJECT
+T8644c064,(How about the ,（那,P1,routine,routine:GET-OBJECT
+T920ffb81,?),呢？）,P1,routine,routine:GET-OBJECT
+T807bd86b,It's too dark to see!,太黑了，看不见！,P1,routine,routine:GET-OBJECT
+T343e8057,Which ,哪个,P1,routine,routine:WHICH-PRINT
+Tca404201," do you mean, ",，你指的是,P1,routine,routine:WHICH-PRINT
+T1758356d, or ,还是,P1,routine,routine:WHICH-PRINT
+Tc2884822,I don't see what you're referring to.,我不明白你指的是什么。,P1,routine,routine:ITAKE-CHECK
+T237fbb23,You don't have that!,你没有那个东西！,P1,routine,routine:ITAKE-CHECK
+T7faa7744,You don't have the ,你没有那个,P1,routine,routine:ITAKE-CHECK; routine:V-PUT
+T3a52ce78,.,。,P1,routine,routine:ITAKE-CHECK; routine:V-ATTACK; routine:V-BOARD; routine:V-BURN; routine:V-CLIMB-ON; routine:V-CLOSE
+T53489c99,(Taken),（拿走了）,P1,routine,routine:ITAKE-CHECK
+Td68c07c0,You can't use multiple ,你不能同时使用多个,P1,routine,routine:MANY-CHECK
+Taf10ef20,in,在,P1,routine,routine:MANY-CHECK; routine:V-BURN
+Tc628d2e2,"direct objects with """,直接宾语和“,P1,routine,routine:MANY-CHECK
+T04169288,It's too dark to see.,太黑了，看不见。,P1,routine,routine:MAIN-LOOP-1
+T6af1b9f5,It's not clear what you're referring to.,不清楚你指的是什么。,P1,routine,routine:MAIN-LOOP-1
+Td0941e68,other ,其他,P1,routine,routine:MAIN-LOOP-1
+T1615307c,object,物品,P1,routine,routine:MAIN-LOOP-1
+Ta0f1490a,s,们,P1,routine,routine:MAIN-LOOP-1
+Tb5a4eb0e, that you mentioned ,，你提到的,P1,routine,routine:MAIN-LOOP-1
+T5f9e5802,are,都,P1,routine,routine:MAIN-LOOP-1
+Tb47f363e,is,都,P1,routine,routine:MAIN-LOOP-1
+Ta3cff5c9,n't here.,不在这里。,P1,routine,routine:MAIN-LOOP-1
+Tdcdee037,There's nothing here you can take.,这里没有你能拿走的东西。,P1,routine,routine:MAIN-LOOP-1
+T05a79f06,: ,：,P1,routine,routine:MAIN-LOOP-1
 T75c1556d,[Perform: ,,P1,routine,routine:PERFORM
 T42099b4a,/,,P1,routine,routine:PERFORM
 T4ff447b8,],,P1,routine,routine:PERFORM
@@ -1138,52 +1151,58 @@ front door.","你站在白房子西侧的一片空地上，
 T4324e3f2, A secret path leads southwest into the forest.,一条隐秘的小径向西南通往森林。,P1,routine,routine:WEST-HOUSE
 T5867ca0c,"You are behind the white house. A path leads into the forest
 to the east. In one corner of the house there is a small window
-which is ",,P1,routine,routine:EAST-HOUSE
-T309a631d,open.,,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN; routine:MACHINE-ROOM-FCN
-T1218064a,slightly ajar.,,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN
-T02419896,The boards are securely fastened.,,P1,routine,routine:BOARD-F
+which is ","你站在白房子后面。一条小径向东
+通往森林。房子的一角有一扇小窗，
+窗户是",P1,routine,routine:EAST-HOUSE
+T309a631d,open.,开着的。,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN; routine:MACHINE-ROOM-FCN
+T1218064a,slightly ajar.,微微开着的。,P1,routine,routine:EAST-HOUSE; routine:KITCHEN-FCN
+T02419896,The boards are securely fastened.,木板钉得很牢。,P1,routine,routine:BOARD-F
 T8ca1f2ac,"Well, you seem to have been brushing your teeth with some sort of
 glue. As a result, your mouth gets glued together (with your nose)
-and you die of respiratory failure.",,P1,routine,routine:TEETH-F
+and you die of respiratory failure.","看来你一直在用某种胶水刷牙。结果，
+你的嘴（连同鼻子）被粘在了一起，
+你因呼吸衰竭而死。",P1,routine,routine:TEETH-F
 Td301b84d,"Dental hygiene is highly recommended, but I'm not sure what you want
-to brush them with.",,P1,routine,routine:TEETH-F
-Ta8c3c187,"A nice idea, but with a ",,P1,routine,routine:TEETH-F
-T64ff14fc,The west wall is solid granite here.,,P1,routine,routine:GRANITE-WALL-F
-T3a42f760,It's solid granite.,,P1,routine,routine:GRANITE-WALL-F
-Tb8ed24c3,The east wall is solid granite here.,,P1,routine,routine:GRANITE-WALL-F
-Te147a9ef,"It only SAYS ""Granite Wall"".",,P1,routine,routine:GRANITE-WALL-F
-T73ae8a0c,The wall isn't granite.,,P1,routine,routine:GRANITE-WALL-F
-Ta1773ed1,There is no granite wall here.,,P1,routine,routine:GRANITE-WALL-F
-T75941301,The songbird is not here but is probably nearby.,,P1,routine,routine:SONGBIRD-F
-T74437d1c,You can't hear the songbird now.,,P1,routine,routine:SONGBIRD-F
-Tf8f40f59,It can't be followed.,,P1,routine,routine:SONGBIRD-F
-T1fac198a,You can't see any songbird here.,,P1,routine,routine:SONGBIRD-F
-T0033a3db,Why not find your brains?,,P1,routine,routine:WHITE-HOUSE-F
-T2e86966c,It seems to be to the west.,,P1,routine,routine:WHITE-HOUSE-F
-Ta0d2c0a9,It was here just a minute ago....,,P1,routine,routine:WHITE-HOUSE-F
-T7da04473,You're not at the house.,,P1,routine,routine:WHITE-HOUSE-F
-Tdc6ce699,It's right here! Are you blind or something?,,P1,routine,routine:WHITE-HOUSE-F
+to brush them with.","强烈建议保持口腔卫生，但我不确定你想
+用什么来刷牙。",P1,routine,routine:TEETH-F
+Ta8c3c187,"A nice idea, but with a ",好主意，但用,P1,routine,routine:TEETH-F
+T64ff14fc,The west wall is solid granite here.,这里的西墙是实心花岗岩。,P1,routine,routine:GRANITE-WALL-F
+T3a42f760,It's solid granite.,那是实心花岗岩。,P1,routine,routine:GRANITE-WALL-F
+Tb8ed24c3,The east wall is solid granite here.,这里的东墙是实心花岗岩。,P1,routine,routine:GRANITE-WALL-F
+Te147a9ef,"It only SAYS ""Granite Wall"".",它只是“写着”花岗岩墙而已。,P1,routine,routine:GRANITE-WALL-F
+T73ae8a0c,The wall isn't granite.,这堵墙不是花岗岩。,P1,routine,routine:GRANITE-WALL-F
+Ta1773ed1,There is no granite wall here.,这里没有花岗岩墙。,P1,routine,routine:GRANITE-WALL-F
+T75941301,The songbird is not here but is probably nearby.,鸣鸟不在这里，但可能就在附近。,P1,routine,routine:SONGBIRD-F
+T74437d1c,You can't hear the songbird now.,你现在听不到鸣鸟的叫声。,P1,routine,routine:SONGBIRD-F
+Tf8f40f59,It can't be followed.,它没法被跟踪。,P1,routine,routine:SONGBIRD-F
+T1fac198a,You can't see any songbird here.,你在这里看不到鸣鸟。,P1,routine,routine:SONGBIRD-F
+T0033a3db,Why not find your brains?,何不去找找你的脑子？,P1,routine,routine:WHITE-HOUSE-F
+T2e86966c,It seems to be to the west.,它似乎在西边。,P1,routine,routine:WHITE-HOUSE-F
+Ta0d2c0a9,It was here just a minute ago....,它刚才还在这里……,P1,routine,routine:WHITE-HOUSE-F
+T7da04473,You're not at the house.,你不在房子那里。,P1,routine,routine:WHITE-HOUSE-F
+Tdc6ce699,It's right here! Are you blind or something?,它就在这儿！你是瞎了还是怎么的？,P1,routine,routine:WHITE-HOUSE-F
 Tef38d9be,"The house is a beautiful colonial house which is painted white.
-It is clear that the owners must have been extremely wealthy.",,P1,routine,routine:WHITE-HOUSE-F
-Tea6edc12,The window is closed.,,P1,routine,routine:WHITE-HOUSE-F
-Teee9d1e7,I can't see how to get in from here.,,P1,routine,routine:WHITE-HOUSE-F
-T06e1909b,You must be joking.,,P1,routine,routine:WHITE-HOUSE-F
-T0f545a6a,You aren't even in the forest.,,P1,routine,routine:FOREST-F
-T31e9488d,You will have to specify a direction.,,P1,routine,routine:FOREST-F
-T21a72ea5,You cannot see the forest for the trees.,,P1,routine,routine:FOREST-F
-T49d8f451,The pines and the hemlocks seem to be murmuring.,,P1,routine,routine:FOREST-F
-T0d572d01,Don't you believe me? The mountains are impassable!,,P1,routine,routine:MOUNTAIN-RANGE-F
+It is clear that the owners must have been extremely wealthy.","这是一座漂亮的殖民地风格房子，漆成白色。
+显然，它的主人一定非常富有。",P1,routine,routine:WHITE-HOUSE-F
+Tea6edc12,The window is closed.,窗户是关着的。,P1,routine,routine:WHITE-HOUSE-F
+Teee9d1e7,I can't see how to get in from here.,我看不出从这里怎么进去。,P1,routine,routine:WHITE-HOUSE-F
+T06e1909b,You must be joking.,你一定是在开玩笑。,P1,routine,routine:WHITE-HOUSE-F
+T0f545a6a,You aren't even in the forest.,你根本不在森林里。,P1,routine,routine:FOREST-F
+T31e9488d,You will have to specify a direction.,你得指定一个方向。,P1,routine,routine:FOREST-F
+T21a72ea5,You cannot see the forest for the trees.,你只见树木，不见森林。,P1,routine,routine:FOREST-F
+T49d8f451,The pines and the hemlocks seem to be murmuring.,松树和铁杉似乎在低语。,P1,routine,routine:FOREST-F
+T0d572d01,Don't you believe me? The mountains are impassable!,你不信我吗？那些山根本过不去！,P1,routine,routine:MOUNTAIN-RANGE-F
 Tb26be692,There is now a puddle in the bottom of the ,,P1,routine,routine:WATER-F
 Td1655021,The water leaks out of the ,,P1,routine,routine:WATER-F
 T32dc3bf4, and evaporates immediately.,,P1,routine,routine:WATER-F
-T0a6ef158,The bottle is closed.,,P1,routine,routine:WATER-F
-T453e433e,The bottle is now full of water.,,P1,routine,routine:WATER-F
-Tb9d67675,The water slips through your fingers.,,P1,routine,routine:WATER-F
-T95c6e0e7,It's in the bottle. Perhaps you should take that instead.,,P1,routine,routine:WATER-F
-T1131e968,The water spills to the floor and evaporates immediately.,,P1,routine,routine:WATER-F
-T1a1a337c,The water splashes on the walls and evaporates immediately.,,P1,routine,routine:WATER-F
-T3f473f56,"With great effort, you open the window far enough to allow entry.",,P1,routine,routine:KITCHEN-WINDOW-F
-T882d0a18,The window closes (more easily than it opened).,,P1,routine,routine:KITCHEN-WINDOW-F
+T0a6ef158,The bottle is closed.,瓶子是关着的。,P1,routine,routine:WATER-F
+T453e433e,The bottle is now full of water.,瓶子现在装满了水。,P1,routine,routine:WATER-F
+Tb9d67675,The water slips through your fingers.,水从你的指缝间流走了。,P1,routine,routine:WATER-F
+T95c6e0e7,It's in the bottle. Perhaps you should take that instead.,它在瓶子里。也许你该拿那个。,P1,routine,routine:WATER-F
+T1131e968,The water spills to the floor and evaporates immediately.,水洒到地板上，立刻蒸发了。,P1,routine,routine:WATER-F
+T1a1a337c,The water splashes on the walls and evaporates immediately.,水溅到墙上，立刻蒸发了。,P1,routine,routine:WATER-F
+T3f473f56,"With great effort, you open the window far enough to allow entry.",你费了好大劲，才把窗户开到足以钻进去的程度。,P1,routine,routine:KITCHEN-WINDOW-F
+T882d0a18,The window closes (more easily than it opened).,窗户关上了（比打开时容易多了）。,P1,routine,routine:KITCHEN-WINDOW-F
 Tadaf70b1,"The window is slightly ajar, but not enough to allow entry.",,P1,routine,routine:KITCHEN-WINDOW-F
 T0aadf811,You can see ,,P1,routine,routine:KITCHEN-WINDOW-F
 T4a1ff1c3,a clear area leading towards a forest.,,P1,routine,routine:KITCHEN-WINDOW-F
@@ -2537,3 +2556,14 @@ R0002,The small mailbox is closed.,小邮箱是关着的。,RUNTIME,runtime,runt
 R0003,The small mailbox is open.,小邮箱是开着的。,RUNTIME,runtime,runtime:generated
 R0004,The small mailbox is empty.,小邮箱是空的。,RUNTIME,runtime,runtime:generated
 R0005,Opening the small mailbox reveals a leaflet.,打开小邮箱，里面有一张传单。,RUNTIME,runtime,runtime:generated
+R0006,You are behind the white house. A path leads into the forest to the east. In one corner of the house there is a small window which is open.,你站在白房子后面。一条小径向东通往森林。房子的一角有一扇小窗，窗户是开着的。,RUNTIME,runtime,runtime:generated
+R0007,You are behind the white house. A path leads into the forest to the east. In one corner of the house there is a small window which is slightly ajar.,你站在白房子后面。一条小径向东通往森林。房子的一角有一扇小窗，窗户是微微开着的。,RUNTIME,runtime,runtime:generated
+R0008,The water level here is now up to your ankles.,这里的水位现在到你的脚踝。,RUNTIME,runtime,runtime:generated
+R0009,The water level here is now up to your shin.,这里的水位现在到你的小腿。,RUNTIME,runtime,runtime:generated
+R0010,The water level here is now up to your knees.,这里的水位现在到你的膝盖。,RUNTIME,runtime,runtime:generated
+R0011,The water level here is now up to your hips.,这里的水位现在到你的臀部。,RUNTIME,runtime,runtime:generated
+R0012,The water level here is now up to your waist.,这里的水位现在到你的腰部。,RUNTIME,runtime,runtime:generated
+R0013,The water level here is now up to your chest.,这里的水位现在到你的胸部。,RUNTIME,runtime,runtime:generated
+R0014,The water level here is now up to your neck.,这里的水位现在到你的脖子。,RUNTIME,runtime,runtime:generated
+R0015,The water level here is now over your head.,这里的水位现在没过了你的头顶。,RUNTIME,runtime,runtime:generated
+R0016,The water level here is now high in your lungs.,这里的水位现在淹到你的肺里。,RUNTIME,runtime,runtime:generated
