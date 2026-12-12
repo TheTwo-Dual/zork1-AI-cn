@@ -151,8 +151,9 @@ T895f207e,PRSO,,,,P1,routine,routine:PERFORM,1,4,1,yes,
 T1e5c2f36,[,,,,P1,routine,routine:DD-APPLY,1,1,1,yes,
 T791defda,=],,,,P1,routine,routine:DD-APPLY,1,2,1,yes,
 T0d7b26d5,"You are standing in an open field west of a white house, with a boarded
-front door.",,,,P1,routine,routine:WEST-HOUSE,1,83,17,no,White House → 白房子; door → 门; open → 打开; west → 西
-T4324e3f2, A secret path leads southwest into the forest.,,,,P1,routine,routine:WEST-HOUSE,1,46,8,yes,southwest → 西南; Forest → 森林
+front door.","你站在白房子西侧的一片空地上，
+前门钉着木板。",,,P1,routine,routine:WEST-HOUSE,1,83,17,no,White House → 白房子; door → 门; open → 打开; west → 西
+T4324e3f2, A secret path leads southwest into the forest.,一条隐秘的小径向西南通往森林。,,,P1,routine,routine:WEST-HOUSE,1,46,8,yes,southwest → 西南; Forest → 森林
 T5867ca0c,"You are behind the white house. A path leads into the forest
 to the east. In one corner of the house there is a small window
 which is ",,,,P1,routine,routine:EAST-HOUSE,1,133,28,no,White House → 白房子; Forest → 森林; window → 窗; east → 东

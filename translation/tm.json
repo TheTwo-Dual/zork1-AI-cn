@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T12:31:24.922846+00:00",
+  "generated": "2026-12-12T12:44:09.329419+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -1442,6 +1442,62 @@
       "priority": "P0",
       "category": "room",
       "contexts": "room:LADDER-TOP"
+    },
+    "T0d7b26d5": {
+      "id": "T0d7b26d5",
+      "source": "You are standing in an open field west of a white house, with a boarded\nfront door.",
+      "translation": "你站在白房子西侧的一片空地上，\n前门钉着木板。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WEST-HOUSE"
+    },
+    "T4324e3f2": {
+      "id": "T4324e3f2",
+      "source": " A secret path leads southwest into the forest.",
+      "translation": "一条隐秘的小径向西南通往森林。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WEST-HOUSE"
+    },
+    "R0001": {
+      "id": "R0001",
+      "source": "There is a small mailbox here.",
+      "translation": "这里有一个小邮箱。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0002": {
+      "id": "R0002",
+      "source": "The small mailbox is closed.",
+      "translation": "小邮箱是关着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0003": {
+      "id": "R0003",
+      "source": "The small mailbox is open.",
+      "translation": "小邮箱是开着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0004": {
+      "id": "R0004",
+      "source": "The small mailbox is empty.",
+      "translation": "小邮箱是空的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0005": {
+      "id": "R0005",
+      "source": "Opening the small mailbox reveals a leaflet.",
+      "translation": "打开小邮箱，里面有一张传单。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
     }
   }
 }

@@ -7,6 +7,7 @@ Usage:
 Reads:
     translation/manifest.json
     translation/*.csv
+    translation/runtime.csv (optional, for engine-generated text)
     docs/glossary-starter.csv
 
 Writes:
@@ -169,15 +170,42 @@ def main():
                 }
             )
 
+    runtime_entries = []
+    runtime_path = translation_dir / "runtime.csv"
+    if runtime_path.exists():
+        for row in csv.DictReader(runtime_path.open(encoding="utf-8-sig")):
+            row_id = (row.get("id") or "").strip()
+            source = (row.get("source") or "").strip()
+            translation = (row.get("translation") or "").strip()
+            if not row_id or not source:
+                errors.append(f"{runtime_path.name}: row without id or source")
+                continue
+            if row_id in seen_ids:
+                errors.append(f"{row_id}: duplicate id")
+                continue
+            seen_ids.add(row_id)
+            check_row(row, glossary, warnings, errors, True)
+            runtime_entries.append(
+                {
+                    "id": row_id,
+                    "source": source,
+                    "translation": translation,
+                    "priority": "RUNTIME",
+                    "category": "runtime",
+                    "contexts": "runtime:generated",
+                }
+            )
+
     if args.strict:
         errors.extend(warnings)
         warnings = []
 
+    all_entries = entries + runtime_entries
     tm = {
         "version": 1,
         "generated": datetime.now(timezone.utc).isoformat(),
         "source_manifest": manifest.get("generated"),
-        "entries": {entry["id"]: entry for entry in entries if entry["translation"]},
+        "entries": {entry["id"]: entry for entry in all_entries if entry["translation"]},
     }
     (translation_dir / "tm.json").write_text(
         json.dumps(tm, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -190,11 +218,13 @@ def main():
             lineterminator="\n",
         )
         writer.writeheader()
-        writer.writerows(entries)
+        writer.writerows(all_entries)
 
     total = len(entries)
     done = sum(1 for entry in entries if entry["translation"])
     print(f"Rows: {total}, translated: {done}, missing: {total - done}")
+    if runtime_entries:
+        print(f"Runtime entries: {len(runtime_entries)}")
     for priority in sorted(by_priority):
         item = by_priority[priority]
         print(f"  {priority}: {item['done']}/{item['total']}")

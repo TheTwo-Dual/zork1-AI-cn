@@ -1,0 +1,6 @@
+id,source,translation,notes
+R0001,There is a small mailbox here.,这里有一个小邮箱。,引擎根据 MAILBOX 的 DESC 自动生成，不在 ZIL 字符串清单中
+R0002,The small mailbox is closed.,小邮箱是关着的。,引擎自动生成
+R0003,The small mailbox is open.,小邮箱是开着的。,引擎自动生成
+R0004,The small mailbox is empty.,小邮箱是空的。,引擎自动生成
+R0005,Opening the small mailbox reveals a leaflet.,打开小邮箱，里面有一张传单。,引擎自动生成

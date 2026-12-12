@@ -17,9 +17,21 @@ function normalize(text: string): string {
     .trim();
 }
 
+function normalizeKey(text: string): string {
+  return normalize(text).replace(/\s+/g, ' ').trim();
+}
+
+function flattenTranslation(text: string): string {
+  return normalizeKey(text).replace(
+    /(?<=[\u4e00-\u9fff，。！？；：、])\s+(?=[\u4e00-\u9fff，。！？；：、])/g,
+    ''
+  );
+}
+
 export class Translator {
   private readonly bySource = new Map<string, string>();
   private readonly byLine = new Map<string, string>();
+  private readonly bySingle = new Map<string, string>();
   private readonly enToZh = new Map<string, string>();
 
   constructor(tmFile: string, glossary: GlossaryEntry[]) {
@@ -34,6 +46,7 @@ export class Translator {
         const translation = String(entry.translation || '').trim();
         if (!source || !translation) continue;
         this.bySource.set(source, translation);
+        this.bySingle.set(normalizeKey(source), flattenTranslation(translation));
         const sourceLines = source.split('\n');
         const translationLines = translation.split('\n');
         if (sourceLines.length > 1 && sourceLines.length === translationLines.length) {
@@ -57,7 +70,12 @@ export class Translator {
 
   translateTerm(term: string): string {
     const key = term.trim().toLowerCase();
-    return this.enToZh.get(key) ?? this.byLine.get(normalize(term)) ?? term;
+    return (
+      this.enToZh.get(key) ??
+      this.bySingle.get(normalizeKey(term)) ??
+      this.byLine.get(normalize(term)) ??
+      term
+    );
   }
 
   async translateLines(lines: GameLine[], config: AppConfig, glossary: GlossaryEntry[]): Promise<TranslatedLine[]> {
@@ -92,7 +110,7 @@ export class Translator {
 
       for (const item of block) {
         const key = normalize(item.text);
-        const translation = this.byLine.get(key);
+        const translation = this.bySingle.get(normalizeKey(item.text)) ?? this.byLine.get(key);
         output.push({
           ...item,
           original: item.text,

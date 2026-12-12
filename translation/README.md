@@ -61,6 +61,14 @@
 | `p1-06.csv` | P1 | 180 | 4,436 | 866 |
 | `p1-07.csv` | P1 | 141 | 3,814 | 705 |
 
+## 引擎生成文本
+
+`runtime.csv` 放**不在 ZIL 字符串清单里、由游戏引擎自动生成**的文本，例如
+“There is a small mailbox here.”。它不参与 1668 条的统计，但会被校验工具合并进
+`tm.json`，桌面版可以正常显示中文。
+
+格式：`id,source,translation,notes`，`id` 以 `R` 开头，不能与批次 ID 重复。
+
 ## 校验与生成翻译记忆
 
 翻译完成后，把整个 `translation/` 目录交回，然后运行：
