@@ -2496,192 +2496,197 @@ Te1164292,You can't climb onto the ,你不能爬上,P1,routine,routine:V-CLIMB-O
 Teadcd9bd, do,并不,P1,routine,routine:V-CLIMB-UP
 T09cd68a2,es,能,P1,routine,routine:V-CLIMB-UP
 T656b3b8e,n't lead ,通向,P1,routine,routine:V-CLIMB-UP
-T7c0a25c0,up,上面。,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
-T77346d04,down,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
-Ta16de514,ward.,,P1,routine,routine:V-CLIMB-UP
-T5469be34,Climbing the walls is to no avail.,,P1,routine,routine:V-CLIMB-UP
-T6182ffc6,There are no climbable trees here.,,P1,routine,routine:V-CLIMB-UP
-Ta9f406a5,You can't do that!,,P1,routine,routine:V-CLIMB-UP
-T1713e852,You must tell me how to do that to a ,,P1,routine,routine:V-CLOSE; routine:V-OPEN
-T731152a0,Closed.,,P1,routine,routine:V-CLOSE
-Tf5fcdf64,It is now pitch black.,,P1,routine,routine:V-CLOSE; routine:V-LAMP-OFF; routine:BASKET-F
-T5c6f3418,It is already closed.,,P1,routine,routine:V-CLOSE
-Tbb0297bd, is now closed.,,P1,routine,routine:V-CLOSE
-Tf0145a6a,You cannot close that.,,P1,routine,routine:V-CLOSE
-T3ad858b6, pays no attention.,,P1,routine,routine:V-COMMAND
-T91aabd42,You cannot talk to that!,,P1,routine,routine:V-COMMAND
-T4cdf0a50,"Well, for one, you are playing Zork...",,P1,routine,routine:V-COUNT
-T1a325294,You have lost your mind.,,P1,routine,routine:V-COUNT
-Te0f8f026,You can't cross that!,,P1,routine,routine:V-CROSS
-Tc3d5394b,Insults of this nature won't help you.,,P1,routine,routine:V-CURSES
-T6ca7a624,What a loony!,,P1,routine,routine:V-CURSES
-Tc5f61c9f,Such language in a high-class establishment like this!,,P1,routine,routine:V-CURSES
-T1f3896a9,"Not a bright idea, especially since you're in it.",,P1,routine,routine:V-CUT
-T1954d735,Your skillful ,,P1,routine,routine:V-CUT
-T7705dc98,smanship slices the ,,P1,routine,routine:V-CUT
-Tfbe5ed31, into innumerable slivers which blow away.,,P1,routine,routine:V-CUT
-T5e061f1f,"The ""cutting edge"" of a ",,P1,routine,routine:V-CUT
-T8b04d98d, is hardly adequate.,,P1,routine,routine:V-CUT
-T98048fb9,"Strange concept, cutting the ",,P1,routine,routine:V-CUT
-T79ef7f87,....,,P1,routine,routine:V-CUT
-Tb52701e1,"Come on, now!",,P1,routine,routine:V-DEFLATE
-T0e69f867,There's no reason to be digging here.,,P1,routine,routine:V-DIG
-Tf6202ba2,Digging with the ,,P1,routine,routine:V-DIG
-T49894630, is slow and tedious.,,P1,routine,routine:V-DIG
-T0e46ec77,Digging with a ,,P1,routine,routine:V-DIG
-Tbdb5140a, is silly.,,P1,routine,routine:V-DIG
-Tb4b757de,You're not in that!,,P1,routine,routine:V-DISEMBARK
-Tfd141ebb,You are on your own feet again.,,P1,routine,routine:V-DISEMBARK
-Tb2d6d104,You realize that getting out here would be fatal.,,P1,routine,routine:V-DISEMBARK
-Tc16d0b36, seems stronger now.,,P1,routine,routine:V-DISENCHANT
-T66bff362, no longer appears clumsy.,,P1,routine,routine:V-DISENCHANT
-T4d573e1a, no longer appears afraid.,,P1,routine,routine:V-DISENCHANT
-T1459aa23, moves again.,,P1,routine,routine:V-DISENCHANT
-Td3e9452d, stops swaying.,,P1,routine,routine:V-DISENCHANT
-T45077c2c, appears more peaceful.,,P1,routine,routine:V-DISENCHANT
-T81886432, sinks to the ground.,,P1,routine,routine:V-DISENCHANT
-T021f8234,The sweet smell has dispersed.,,P1,routine,routine:V-DISENCHANT
-T72350b05,How peculiar!,,P1,routine,routine:V-DRINK-FROM
-Tfb703696,Dropped.,,P1,routine,routine:V-DROP
-T74495fac,You're not holding that.,,P1,routine,routine:V-EAT
-T44e8ea1b,How can you drink that?,,P1,routine,routine:V-EAT
-Tafade98e,Thank you very much. It really hit the spot.,,P1,routine,routine:V-EAT
-Tb196c621,There isn't any water here.,,P1,routine,routine:V-EAT
-Te21edaf6,You have to be holding the ,,P1,routine,routine:V-EAT
-T49ec0838, first.,,P1,routine,routine:V-EAT
-T7b927c7b,You'll have to open the ,,P1,routine,routine:V-EAT
-Tc7fc0905,I don't think that the ,,P1,routine,routine:V-EAT
-Taee4e9b0, would agree with you.,,P1,routine,routine:V-EAT
+T7c0a25c0,up,上,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
+T77346d04,down,下,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
+Ta16de514,ward.,面。,P1,routine,routine:V-CLIMB-UP
+T5469be34,Climbing the walls is to no avail.,爬墙是没用的。,P1,routine,routine:V-CLIMB-UP
+T6182ffc6,There are no climbable trees here.,这里没有可爬的树。,P1,routine,routine:V-CLIMB-UP
+Ta9f406a5,You can't do that!,你不能那么做！,P1,routine,routine:V-CLIMB-UP
+T1713e852,You must tell me how to do that to a ,你必须告诉我怎么对,P1,routine,routine:V-CLOSE; routine:V-OPEN
+T731152a0,Closed.,关上了。,P1,routine,routine:V-CLOSE
+Tf5fcdf64,It is now pitch black.,现在一片漆黑。,P1,routine,routine:V-CLOSE; routine:V-LAMP-OFF; routine:BASKET-F
+T5c6f3418,It is already closed.,它已经关上了。,P1,routine,routine:V-CLOSE
+Tbb0297bd, is now closed.,现在关上了。,P1,routine,routine:V-CLOSE
+Tf0145a6a,You cannot close that.,你不能关上那个。,P1,routine,routine:V-CLOSE
+T3ad858b6, pays no attention.,没有理会。,P1,routine,routine:V-COMMAND
+T91aabd42,You cannot talk to that!,你不能和那个说话！,P1,routine,routine:V-COMMAND
+T4cdf0a50,"Well, for one, you are playing Zork...",嗯，首先，你正在玩 Zork……,P1,routine,routine:V-COUNT
+T1a325294,You have lost your mind.,你疯了。,P1,routine,routine:V-COUNT
+Te0f8f026,You can't cross that!,你不能穿过那个！,P1,routine,routine:V-CROSS
+Tc3d5394b,Insults of this nature won't help you.,这种辱骂帮不了你。,P1,routine,routine:V-CURSES
+T6ca7a624,What a loony!,真是个疯子！,P1,routine,routine:V-CURSES
+Tc5f61c9f,Such language in a high-class establishment like this!,在这种高档场所怎么能说这种话！,P1,routine,routine:V-CURSES
+T1f3896a9,"Not a bright idea, especially since you're in it.",这可不是什么好主意，尤其你还在里面。,P1,routine,routine:V-CUT
+T1954d735,Your skillful ,你娴熟的,P1,routine,routine:V-CUT
+T7705dc98,smanship slices the ,功夫把,P1,routine,routine:V-CUT
+Tfbe5ed31, into innumerable slivers which blow away.,切成无数碎片，随风飘散。,P1,routine,routine:V-CUT
+T5e061f1f,"The ""cutting edge"" of a ",用,P1,routine,routine:V-CUT
+T8b04d98d, is hardly adequate.,来切，可不够锋利。,P1,routine,routine:V-CUT
+T98048fb9,"Strange concept, cutting the ",切,P1,routine,routine:V-CUT
+T79ef7f87,....,……这想法真奇怪。,P1,routine,routine:V-CUT
+Tb52701e1,"Come on, now!",得了吧！,P1,routine,routine:V-DEFLATE
+T0e69f867,There's no reason to be digging here.,这里没理由挖。,P1,routine,routine:V-DIG
+Tf6202ba2,Digging with the ,用,P1,routine,routine:V-DIG
+T49894630, is slow and tedious.,挖很慢，也很乏味。,P1,routine,routine:V-DIG
+T0e46ec77,Digging with a ,用,P1,routine,routine:V-DIG
+Tbdb5140a, is silly.,挖很傻。,P1,routine,routine:V-DIG
+Tb4b757de,You're not in that!,你不在那里面！,P1,routine,routine:V-DISEMBARK
+Tfd141ebb,You are on your own feet again.,你又站回自己的脚上了。,P1,routine,routine:V-DISEMBARK
+Tb2d6d104,You realize that getting out here would be fatal.,你意识到在这里下去会没命。,P1,routine,routine:V-DISEMBARK
+Tc16d0b36, seems stronger now.,现在似乎更强壮了。,P1,routine,routine:V-DISENCHANT
+T66bff362, no longer appears clumsy.,看起来不再笨拙了。,P1,routine,routine:V-DISENCHANT
+T4d573e1a, no longer appears afraid.,看起来不再害怕了。,P1,routine,routine:V-DISENCHANT
+T1459aa23, moves again.,又能动了。,P1,routine,routine:V-DISENCHANT
+Td3e9452d, stops swaying.,不再摇晃了。,P1,routine,routine:V-DISENCHANT
+T45077c2c, appears more peaceful.,看起来平静多了。,P1,routine,routine:V-DISENCHANT
+T81886432, sinks to the ground.,沉到了地上。,P1,routine,routine:V-DISENCHANT
+T021f8234,The sweet smell has dispersed.,甜香已经散去了。,P1,routine,routine:V-DISENCHANT
+T72350b05,How peculiar!,真奇怪！,P1,routine,routine:V-DRINK-FROM
+Tfb703696,Dropped.,放下了。,P1,routine,routine:V-DROP
+T74495fac,You're not holding that.,你手里没有那个。,P1,routine,routine:V-EAT
+T44e8ea1b,How can you drink that?,你怎么能喝那个？,P1,routine,routine:V-EAT
+Tafade98e,Thank you very much. It really hit the spot.,非常感谢。真解渴。,P1,routine,routine:V-EAT
+Tb196c621,There isn't any water here.,这里没有水。,P1,routine,routine:V-EAT
+Te21edaf6,You have to be holding the ,你得先拿着,P1,routine,routine:V-EAT
+T49ec0838, first.,。,P1,routine,routine:V-EAT
+T7b927c7b,You'll have to open the ,你得先打开,P1,routine,routine:V-EAT
+Tc7fc0905,I don't think that the ,我觉得,P1,routine,routine:V-EAT
+Taee4e9b0, would agree with you.,不会同意你。,P1,routine,routine:V-EAT
 T8b53b48d,"Thank you very much. I was rather thirsty (from all this talking,
-probably).",,P1,routine,routine:HIT-SPOT
-T6eae3a5b,...,,P1,routine,routine:V-ECHO
-T59cd318e,echo echo ...,,P1,routine,routine:V-ECHO
-T286608ea,You must be more specific.,,P1,routine,routine:V-ENCHANT
-T07d1f32e,"The wand stops glowing, but there is no other obvious effect.",,P1,routine,routine:V-ENCHANT
-Tefa5216e,"That might have done something, but it's hard to tell with a ",,P1,routine,routine:V-ENCHANT
-T96533df6,A strong odor of chocolate permeates the room.,,P1,routine,routine:V-ENCHANT
-Ta0f8d639, begins to glow.,,P1,routine,routine:V-ENCHANT
-Tdbe807e7,Filched!,,P1,routine,routine:V-ENCHANT
-T4dc32054,You can't filch the ,,P1,routine,routine:V-ENCHANT
-Td5320cb7, floats serenely in midair.,,P1,routine,routine:V-ENCHANT
-T378a29bb, goes up in a puff of smoke.,,P1,routine,routine:V-ENCHANT
-T5515c1d9,"The wand stops glowing, but there is no other apparent effect.",,P1,routine,routine:V-ENCHANT
-T6bab8fe4,You are left in the dark...,,P1,routine,routine:REMOVE-CAREFULLY
-Tb49086a2,There's nothing special about the ,,P1,routine,routine:V-EXAMINE
-Tbd8f794f,What a bizarre concept!,,P1,routine,routine:V-EXORCISE
-T8f49c1c3,There is nothing to fill it with.,,P1,routine,routine:PRE-FILL
-Tdffbe99a,There's nothing to fill it with.,,P1,routine,routine:V-FILL
-Tb0e78aee,"You may know how to do that, but I don't.",,P1,routine,routine:V-FILL
+probably).","非常感谢。我确实挺渴的（大概是因为
+说了这么多话）。",P1,routine,routine:HIT-SPOT
+T6eae3a5b,...,……,P1,routine,routine:V-ECHO
+T59cd318e,echo echo ...,回声回声……,P1,routine,routine:V-ECHO
+T286608ea,You must be more specific.,你得说得更具体些。,P1,routine,routine:V-ENCHANT
+T07d1f32e,"The wand stops glowing, but there is no other obvious effect.",魔杖停止发光，但没有其他明显效果。,P1,routine,routine:V-ENCHANT
+Tefa5216e,"That might have done something, but it's hard to tell with a ",那也许起了作用，但对着,P1,routine,routine:V-ENCHANT
+T96533df6,A strong odor of chocolate permeates the room.,一股浓烈的巧克力味弥漫在房间里。,P1,routine,routine:V-ENCHANT
+Ta0f8d639, begins to glow.,开始发光。,P1,routine,routine:V-ENCHANT
+Tdbe807e7,Filched!,偷到了！,P1,routine,routine:V-ENCHANT
+T4dc32054,You can't filch the ,你不能偷,P1,routine,routine:V-ENCHANT
+Td5320cb7, floats serenely in midair.,静静地浮在半空中。,P1,routine,routine:V-ENCHANT
+T378a29bb, goes up in a puff of smoke.,在一阵烟雾中消失了。,P1,routine,routine:V-ENCHANT
+T5515c1d9,"The wand stops glowing, but there is no other apparent effect.",魔杖停止发光，但没有其他可见效果。,P1,routine,routine:V-ENCHANT
+T6bab8fe4,You are left in the dark...,你被留在黑暗里……,P1,routine,routine:REMOVE-CAREFULLY
+Tb49086a2,There's nothing special about the ,这,P1,routine,routine:V-EXAMINE
+Tbd8f794f,What a bizarre concept!,多么离奇的想法！,P1,routine,routine:V-EXORCISE
+T8f49c1c3,There is nothing to fill it with.,没有东西可以装进去。,P1,routine,routine:PRE-FILL
+Tdffbe99a,There's nothing to fill it with.,没有东西可以装进去。,P1,routine,routine:V-FILL
+Tb0e78aee,"You may know how to do that, but I don't.",你可能知道怎么做，但我不知道。,P1,routine,routine:V-FILL
 Tdea209d3,"Within six feet of your head, assuming you haven't left that
-somewhere.",,P1,routine,routine:V-FIND
-T8dad0b33,You're around here somewhere...,,P1,routine,routine:V-FIND
-Tbc1a4ffc,You find it.,,P1,routine,routine:V-FIND
-T63ed526c,You have it.,,P1,routine,routine:V-FIND
-Tc4581cff,It's right here.,,P1,routine,routine:V-FIND
-Te7c48d04, has it.,,P1,routine,routine:V-FIND
-T9e2a0a76,It's on the ,,P1,routine,routine:V-FIND
-T9286a869,It's in the ,,P1,routine,routine:V-FIND
-Tc2fb6871,Beats me.,,P1,routine,routine:V-FIND
-T28491ff9,You're nuts!,,P1,routine,routine:V-FOLLOW
-T1c662fef,"The FROBOZZ Corporation created, owns, and operates this dungeon.",,P1,routine,routine:V-FROBOZZ
-T8d993b40,That's easy for you to say since you don't even have the ,,P1,routine,routine:PRE-GIVE
-T92b10751,You can't give a ,,P1,routine,routine:V-GIVE
-Taecb81f0, to a ,,P1,routine,routine:V-GIVE
-Tfcdb6ccb, refuses it politely.,,P1,routine,routine:V-GIVE
-T5d828ced,Bizarre!,,P1,routine,routine:V-HATCH
-T05b309e9, bows his head to you in greeting.,,P1,routine,routine:V-HELLO
-T18b159d8,"It's a well known fact that only schizophrenics say ""Hello"" to a ",,P1,routine,routine:V-HELLO
-T3e9ff68d,The wand glows very brightly for a moment.,,P1,routine,routine:V-INCANT
-T2febf0aa,"The incantation echoes back faintly, but nothing else happens.",,P1,routine,routine:V-INCANT
-T59852f82,How can you inflate that?,,P1,routine,routine:V-INFLATE
-T68c7ce6d,Kicking the ,,P1,routine,routine:V-KICK
-T46cff3f2,I'd sooner kiss a pig.,,P1,routine,routine:V-KISS
-T9e5f0885,Nobody's home.,,P1,routine,routine:V-KNOCK
-T87f98a2b,Why knock on a ,,P1,routine,routine:V-KNOCK
-Tc71aeeb4,It is already off.,,P1,routine,routine:V-LAMP-OFF
-T0dd0ed46, is now off.,,P1,routine,routine:V-LAMP-OFF
-T2111bf7a,You can't turn that off.,,P1,routine,routine:V-LAMP-OFF
-Tdbb82900,It is already on.,,P1,routine,routine:V-LAMP-ON
-T9a1483a2, is now on.,,P1,routine,routine:V-LAMP-ON
-Tad68ce2f,If you wish to burn the ,,P1,routine,routine:V-LAMP-ON
-T9f86d7c9,", you should say so.",,P1,routine,routine:V-LAMP-ON
-T2ce2facc,You can't turn that on.,,P1,routine,routine:V-LAMP-ON
-T0b135c00,"You can't launch that by saying ""launch""!",,P1,routine,routine:V-LAUNCH
-Tf39be43a,That's pretty weird.,,P1,routine,routine:V-LAUNCH
-T56385770,Getting tired?,,P1,routine,routine:V-LEAN-ON
-T5820e1c1, is too big to jump over.,,P1,routine,routine:V-LEAP
-Tc52e0770,That would be a good trick.,,P1,routine,routine:V-LEAP
-T42730430,This was not a very safe place to try jumping.,,P1,routine,routine:V-LEAP
+somewhere.","就在你脑袋六英尺范围内，前提是你没把它
+落在别处。",P1,routine,routine:V-FIND
+T8dad0b33,You're around here somewhere...,你就在这附近某处……,P1,routine,routine:V-FIND
+Tbc1a4ffc,You find it.,你找到了它。,P1,routine,routine:V-FIND
+T63ed526c,You have it.,你拿着它。,P1,routine,routine:V-FIND
+Tc4581cff,It's right here.,就在这儿。,P1,routine,routine:V-FIND
+Te7c48d04, has it.,拿着它。,P1,routine,routine:V-FIND
+T9e2a0a76,It's on the ,它在,P1,routine,routine:V-FIND
+T9286a869,It's in the ,它在,P1,routine,routine:V-FIND
+Tc2fb6871,Beats me.,我不知道。,P1,routine,routine:V-FIND
+T28491ff9,You're nuts!,你疯了！,P1,routine,routine:V-FOLLOW
+T1c662fef,"The FROBOZZ Corporation created, owns, and operates this dungeon.",FROBOZZ 公司创建、拥有并经营着这座地牢。,P1,routine,routine:V-FROBOZZ
+T8d993b40,That's easy for you to say since you don't even have the ,你说得倒轻巧，你连,P1,routine,routine:PRE-GIVE
+T92b10751,You can't give a ,你不能把,P1,routine,routine:V-GIVE
+Taecb81f0, to a ,给,P1,routine,routine:V-GIVE
+Tfcdb6ccb, refuses it politely.,礼貌地拒绝了。,P1,routine,routine:V-GIVE
+T5d828ced,Bizarre!,真诡异！,P1,routine,routine:V-HATCH
+T05b309e9, bows his head to you in greeting.,低头向你致意。,P1,routine,routine:V-HELLO
+T18b159d8,"It's a well known fact that only schizophrenics say ""Hello"" to a ",众所周知，只有精神分裂症患者才会对,P1,routine,routine:V-HELLO
+T3e9ff68d,The wand glows very brightly for a moment.,魔杖非常明亮地闪了一下。,P1,routine,routine:V-INCANT
+T2febf0aa,"The incantation echoes back faintly, but nothing else happens.",咒语微弱地回响，但没有别的动静。,P1,routine,routine:V-INCANT
+T59852f82,How can you inflate that?,你怎么能给那个充气？,P1,routine,routine:V-INFLATE
+T68c7ce6d,Kicking the ,踢,P1,routine,routine:V-KICK
+T46cff3f2,I'd sooner kiss a pig.,我宁愿去亲一头猪。,P1,routine,routine:V-KISS
+T9e5f0885,Nobody's home.,没人在家。,P1,routine,routine:V-KNOCK
+T87f98a2b,Why knock on a ,为什么要敲,P1,routine,routine:V-KNOCK
+Tc71aeeb4,It is already off.,它已经关了。,P1,routine,routine:V-LAMP-OFF
+T0dd0ed46, is now off.,现在关了。,P1,routine,routine:V-LAMP-OFF
+T2111bf7a,You can't turn that off.,你不能关掉那个。,P1,routine,routine:V-LAMP-OFF
+Tdbb82900,It is already on.,它已经开了。,P1,routine,routine:V-LAMP-ON
+T9a1483a2, is now on.,现在开了。,P1,routine,routine:V-LAMP-ON
+Tad68ce2f,If you wish to burn the ,如果你想烧,P1,routine,routine:V-LAMP-ON
+T9f86d7c9,", you should say so.",，就该直说。,P1,routine,routine:V-LAMP-ON
+T2ce2facc,You can't turn that on.,你不能打开那个。,P1,routine,routine:V-LAMP-ON
+T0b135c00,"You can't launch that by saying ""launch""!",你不能光说“发射”就把那个发射出去！,P1,routine,routine:V-LAUNCH
+Tf39be43a,That's pretty weird.,那可真怪。,P1,routine,routine:V-LAUNCH
+T56385770,Getting tired?,累了？,P1,routine,routine:V-LEAN-ON
+T5820e1c1, is too big to jump over.,太大了，跳不过去。,P1,routine,routine:V-LEAP
+Tc52e0770,That would be a good trick.,那倒是个好把戏。,P1,routine,routine:V-LEAP
+T42730430,This was not a very safe place to try jumping.,这里可不是试跳的好地方。,P1,routine,routine:V-LEAP
 T9048ec02,"In a feat of unaccustomed daring, you manage to land on your feet without
-killing yourself.",,P1,routine,routine:V-LEAP
-Tcd3f20a7, makes no sound.,,P1,routine,routine:V-LISTEN
-Ta7003411,It doesn't seem to work.,,P1,routine,routine:V-LOCK
-T0b58106d,There is nothing behind the ,,P1,routine,routine:V-LOOK-BEHIND
-T4f3fc8d8," is open, but I can't tell what's beyond it.",,P1,routine,routine:V-LOOK-INSIDE
-T45b2b871, is closed.,,P1,routine,routine:V-LOOK-INSIDE; routine:V-WALK; routine:IDROP
-T8eedefdc,There is nothing special to be seen.,,P1,routine,routine:V-LOOK-INSIDE
-T2e33f179,There is nothing on the ,,P1,routine,routine:V-LOOK-INSIDE
-Tfc7a65ba, is empty.,,P1,routine,routine:V-LOOK-INSIDE
-T588ceac8,You can't look inside a ,,P1,routine,routine:V-LOOK-INSIDE
-Ta58d762b,Look on a ,,P1,routine,routine:V-LOOK-ON
-T2d86c2a6,???,,P1,routine,routine:V-LOOK-ON
-Tfe5b1b32,There is nothing but dust there.,,P1,routine,routine:V-LOOK-UNDER
-Taef6dffc,Playing in this way with the ,,P1,routine,routine:V-LOWER
-Tda648509,You can't do that.,,P1,routine,routine:V-MAKE; routine:V-PUT; routine:V-PUT-UNDER; routine:DUMB-CONTAINER
-Te02466d7,It's not clear that a ,,P1,routine,routine:V-MELT
-T67a9dc2d, can be melted.,,P1,routine,routine:V-MELT
-T63ac860f,You aren't an accomplished enough juggler.,,P1,routine,routine:PRE-MOVE
-T2368d028,Moving the ,,P1,routine,routine:V-MOVE
-Tb82c1a24, reveals nothing.,,P1,routine,routine:V-MOVE
-T1df1d986,You can't move the ,,P1,routine,routine:V-MOVE
-Ta9a90107,You'll have to speak up if you expect me to hear you!,,P1,routine,routine:V-MUMBLE
-T4fa7fb06,Trying to destroy the ,,P1,routine,routine:PRE-MUNG
-T8fcd25a3, with ,,P1,routine,routine:PRE-MUNG
-Td114683c,your bare hands,,P1,routine,routine:PRE-MUNG
-T86f7e437,a ,,P1,routine,routine:PRE-MUNG; routine:PRINT-CONTENTS
-T64d53386, is futile.,,P1,routine,routine:PRE-MUNG
-T23aaea66,Nice try.,,P1,routine,routine:V-MUNG; routine:WATER-F
+killing yourself.","你以少有的胆量纵身一跳，居然双脚落地，
+没有摔死。",P1,routine,routine:V-LEAP
+Tcd3f20a7, makes no sound.,没有发出声音。,P1,routine,routine:V-LISTEN
+Ta7003411,It doesn't seem to work.,好像不管用。,P1,routine,routine:V-LOCK
+T0b58106d,There is nothing behind the ,这,P1,routine,routine:V-LOOK-BEHIND
+T4f3fc8d8," is open, but I can't tell what's beyond it.",是开着的，但我看不清外面是什么。,P1,routine,routine:V-LOOK-INSIDE
+T45b2b871, is closed.,是关着的。,P1,routine,routine:V-LOOK-INSIDE; routine:V-WALK; routine:IDROP
+T8eedefdc,There is nothing special to be seen.,没什么特别的东西可看。,P1,routine,routine:V-LOOK-INSIDE
+T2e33f179,There is nothing on the ,这,P1,routine,routine:V-LOOK-INSIDE
+Tfc7a65ba, is empty.,是空的。,P1,routine,routine:V-LOOK-INSIDE
+T588ceac8,You can't look inside a ,你不能往,P1,routine,routine:V-LOOK-INSIDE
+Ta58d762b,Look on a ,看,P1,routine,routine:V-LOOK-ON
+T2d86c2a6,???,？？？,P1,routine,routine:V-LOOK-ON
+Tfe5b1b32,There is nothing but dust there.,那里只有灰尘。,P1,routine,routine:V-LOOK-UNDER
+Taef6dffc,Playing in this way with the ,这样摆弄,P1,routine,routine:V-LOWER
+Tda648509,You can't do that.,你不能那么做。,P1,routine,routine:V-MAKE; routine:V-PUT; routine:V-PUT-UNDER; routine:DUMB-CONTAINER
+Te02466d7,It's not clear that a ,不清楚,P1,routine,routine:V-MELT
+T67a9dc2d, can be melted.,能不能熔化。,P1,routine,routine:V-MELT
+T63ac860f,You aren't an accomplished enough juggler.,你的杂耍水平还不够。,P1,routine,routine:PRE-MOVE
+T2368d028,Moving the ,移动,P1,routine,routine:V-MOVE
+Tb82c1a24, reveals nothing.,什么也没发现。,P1,routine,routine:V-MOVE
+T1df1d986,You can't move the ,你不能移动,P1,routine,routine:V-MOVE
+Ta9a90107,You'll have to speak up if you expect me to hear you!,想让我听见，你就得大声点！,P1,routine,routine:V-MUMBLE
+T4fa7fb06,Trying to destroy the ,试图摧毁,P1,routine,routine:PRE-MUNG
+T8fcd25a3, with ,，用的,P1,routine,routine:PRE-MUNG
+Td114683c,your bare hands,徒手,P1,routine,routine:PRE-MUNG
+T86f7e437,a ,一,P1,routine,routine:PRE-MUNG; routine:PRINT-CONTENTS
+T64d53386, is futile.,，这是徒劳的。,P1,routine,routine:PRE-MUNG
+T23aaea66,Nice try.,想得美。,P1,routine,routine:V-MUNG; routine:WATER-F
 T3c3a4486,"The cyclops, hearing the name of his father's deadly nemesis, flees the room
-by knocking down the wall on the east of the room.",,P1,routine,routine:V-ODYSSEUS
-Td15b87c1,Wasn't he a sailor?,,P1,routine,routine:V-ODYSSEUS
-Tdce29824,"You probably put spinach in your gas tank, too.",,P1,routine,routine:V-OIL
-T52e0f9c5,It is already open.,,P1,routine,routine:V-OPEN
-T82275ddf,Opened.,,P1,routine,routine:V-OPEN
-T3bf7038c, opens.,,P1,routine,routine:V-OPEN
-Tca82cab1,Opening the ,,P1,routine,routine:V-OPEN
-T243cb067, reveals ,,P1,routine,routine:V-OPEN
-Tc1426ec0,Ahoy -- ,,P1,routine,routine:V-OVERBOARD
-T01dc908d, overboard!,,P1,routine,routine:V-OVERBOARD
-Ta1d1124d,You're not in anything!,,P1,routine,routine:V-OVERBOARD
-T73fef01e,Huh?,,P1,routine,routine:V-OVERBOARD; routine:V-THROW
-T798886b8,You can't pick that.,,P1,routine,routine:V-PICK
-T7c903f08,You become so engrossed in the role of the ,,P1,routine,routine:V-PLAY
+by knocking down the wall on the east of the room.","独眼巨人听到他父亲死敌的名字，撞倒房间东边的墙，
+逃出了房间。",P1,routine,routine:V-ODYSSEUS
+Td15b87c1,Wasn't he a sailor?,他不是个水手吗？,P1,routine,routine:V-ODYSSEUS
+Tdce29824,"You probably put spinach in your gas tank, too.",你大概还往油箱里加了菠菜。,P1,routine,routine:V-OIL
+T52e0f9c5,It is already open.,它已经打开了。,P1,routine,routine:V-OPEN
+T82275ddf,Opened.,打开了。,P1,routine,routine:V-OPEN
+T3bf7038c, opens.,打开了。,P1,routine,routine:V-OPEN
+Tca82cab1,Opening the ,打开,P1,routine,routine:V-OPEN
+T243cb067, reveals ,后，里面是,P1,routine,routine:V-OPEN
+Tc1426ec0,Ahoy -- ,喂——,P1,routine,routine:V-OVERBOARD
+T01dc908d, overboard!,掉下船了！,P1,routine,routine:V-OVERBOARD
+Ta1d1124d,You're not in anything!,你不在任何东西里！,P1,routine,routine:V-OVERBOARD
+T73fef01e,Huh?,嗯？,P1,routine,routine:V-OVERBOARD; routine:V-THROW
+T798886b8,You can't pick that.,你不能撬那个。,P1,routine,routine:V-PICK
+T7c903f08,You become so engrossed in the role of the ,你太入戏地扮演,P1,routine,routine:V-PLAY
 T476f8e75," that
-you kill yourself, just as he might have done!",,P1,routine,routine:V-PLAY
-Te4830279,That's silly!,,P1,routine,routine:V-PLAY
-Tf6285255,This has no effect.,,P1,routine,routine:V-PLUG; routine:V-TURN
-T0bdbc85f, is extinguished.,,P1,routine,routine:V-POUR-ON
-T8f3147ff,The water spills over the ,,P1,routine,routine:V-POUR-ON
-T2eec6cfb,", to the floor, and evaporates.",,P1,routine,routine:V-POUR-ON
-T4cdfda15,You can't pour that.,,P1,routine,routine:V-POUR-ON
-Tb24fdbec,"If you pray enough, your prayers may be answered.",,P1,routine,routine:V-PRAY
-Tc34f7ffd,Pump it up with a ,,P1,routine,routine:V-PUMP
-T56f56075,It's really not clear how.,,P1,routine,routine:V-PUMP
-T8bf0def0,Pushing the ,,P1,routine,routine:V-PUSH
-T61fbb86d,You can't push things to that.,,P1,routine,routine:V-PUSH-TO
-Taed4cef4, isn't open.,,P1,routine,routine:V-PUT
-T4eedb054,How can you do that?,,P1,routine,routine:V-PUT
-Td2636e8b, is already in the ,,P1,routine,routine:V-PUT
-Tae5820fb,There's no room.,,P1,routine,routine:V-PUT
-Te2bcda84,Done.,,P1,routine,routine:V-PUT; routine:LEAF-PILE
-Tfb8fff6c,That hiding place is too obvious.,,P1,routine,routine:V-PUT-BEHIND
-Tc2cb6ae9,There's no good surface on the ,,P1,routine,routine:V-PUT-ON
-T2be79aec,What a (ahem!) strange idea.,,P1,routine,routine:V-RAPE
-Te2ce1e9c,It is impossible to read in the dark.,,P1,routine,routine:PRE-READ
-T89a9b63a,How does one look through a ,,P1,routine,routine:PRE-READ
-Tbfcbe118,How does one read a ,,P1,routine,routine:V-READ
-T25b9daea,It could very well be too late!,,P1,routine,routine:V-REPENT
-Td7691fae,It is hardly likely that the ,,P1,routine,routine:V-REPLY
+you kill yourself, just as he might have done!","，结果
+你自杀了，就像他可能做的那样！",P1,routine,routine:V-PLAY
+Te4830279,That's silly!,真傻！,P1,routine,routine:V-PLAY
+Tf6285255,This has no effect.,这没有效果。,P1,routine,routine:V-PLUG; routine:V-TURN
+T0bdbc85f, is extinguished.,熄灭了。,P1,routine,routine:V-POUR-ON
+T8f3147ff,The water spills over the ,水洒在,P1,routine,routine:V-POUR-ON
+T2eec6cfb,", to the floor, and evaporates.",上，流到地板上，然后蒸发了。,P1,routine,routine:V-POUR-ON
+T4cdfda15,You can't pour that.,你不能倒那个。,P1,routine,routine:V-POUR-ON
+Tb24fdbec,"If you pray enough, your prayers may be answered.",如果你祈祷得够多，你的祈祷也许会被听见。,P1,routine,routine:V-PRAY
+Tc34f7ffd,Pump it up with a ,用,P1,routine,routine:V-PUMP
+T56f56075,It's really not clear how.,真不清楚该怎么弄。,P1,routine,routine:V-PUMP
+T8bf0def0,Pushing the ,推,P1,routine,routine:V-PUSH
+T61fbb86d,You can't push things to that.,你不能把东西推到那上面。,P1,routine,routine:V-PUSH-TO
+Taed4cef4, isn't open.,没有打开。,P1,routine,routine:V-PUT
+T4eedb054,How can you do that?,你怎么能那么做？,P1,routine,routine:V-PUT
+Td2636e8b, is already in the ,已经在,P1,routine,routine:V-PUT
+Tae5820fb,There's no room.,没地方了。,P1,routine,routine:V-PUT
+Te2bcda84,Done.,完成了。,P1,routine,routine:V-PUT; routine:LEAF-PILE
+Tfb8fff6c,That hiding place is too obvious.,那个藏东西的地方太显眼了。,P1,routine,routine:V-PUT-BEHIND
+Tc2cb6ae9,There's no good surface on the ,这,P1,routine,routine:V-PUT-ON
+T2be79aec,What a (ahem!) strange idea.,多么（咳咳！）奇怪的主意。,P1,routine,routine:V-RAPE
+Te2ce1e9c,It is impossible to read in the dark.,在黑暗里没法阅读。,P1,routine,routine:PRE-READ
+T89a9b63a,How does one look through a ,怎么透过,P1,routine,routine:PRE-READ
+Tbfcbe118,How does one read a ,怎么读,P1,routine,routine:V-READ
+T25b9daea,It could very well be too late!,很可能已经太迟了！,P1,routine,routine:V-REPENT
+Td7691fae,It is hardly likely that the ,这,P1,routine,routine:V-REPLY
 T05cf6551, is interested.,,P1,routine,routine:V-REPLY
 T98389093,"How, exactly, can you ring that?",,P1,routine,routine:V-RING
 T2896b161,Fiddling with the ,,P1,routine,routine:V-RUB
@@ -2921,3 +2926,68 @@ P0032,Sitting on the {obj} is:,{obj}上放着：,PATTERN,pattern,runtime:pattern
 P0033,The {obj} is holding:,{obj}正拿着：,PATTERN,pattern,runtime:pattern
 P0034,You have {n} matches.,你有 {n} 根火柴。,PATTERN,pattern,runtime:pattern
 P0035,You have {n} match.,你有 {n} 根火柴。,PATTERN,pattern,runtime:pattern
+P0036,You must tell me how to do that to a {obj}.,你必须告诉我怎么对{obj}做那个。,PATTERN,pattern,runtime:pattern
+P0037,The {obj} is now closed.,{obj}现在关上了。,PATTERN,pattern,runtime:pattern
+P0038,The {actor} pays no attention.,{actor}没有理会。,PATTERN,pattern,runtime:pattern
+P0039,Your skillful {weapon}smanship slices the {obj} into innumerable slivers which blow away.,你娴熟的{weapon}术把{obj}切成无数碎片，随风飘散。,PATTERN,pattern,runtime:pattern
+P0040,"The ""cutting edge"" of a {obj} is hardly adequate.",用{obj}来切，可不够锋利。,PATTERN,pattern,runtime:pattern
+P0041,"Strange concept, cutting the {obj}....",切{obj}……这想法真奇怪。,PATTERN,pattern,runtime:pattern
+P0042,Digging with the {obj} is slow and tedious.,用{obj}挖很慢，也很乏味。,PATTERN,pattern,runtime:pattern
+P0043,Digging with a {obj} is silly.,用{obj}挖很傻。,PATTERN,pattern,runtime:pattern
+P0044,{actor} seems stronger now.,{actor}现在似乎更强壮了。,PATTERN,pattern,runtime:pattern
+P0045,{actor} no longer appears clumsy.,{actor}看起来不再笨拙了。,PATTERN,pattern,runtime:pattern
+P0046,{actor} no longer appears afraid.,{actor}看起来不再害怕了。,PATTERN,pattern,runtime:pattern
+P0047,{actor} moves again.,{actor}又能动了。,PATTERN,pattern,runtime:pattern
+P0048,{actor} stops swaying.,{actor}不再摇晃了。,PATTERN,pattern,runtime:pattern
+P0049,{actor} appears more peaceful.,{actor}看起来平静多了。,PATTERN,pattern,runtime:pattern
+P0050,{actor} sinks to the ground.,{actor}沉到了地上。,PATTERN,pattern,runtime:pattern
+P0051,You have to be holding the {obj} first.,你得先拿着{obj}。,PATTERN,pattern,runtime:pattern
+P0052,You'll have to open the {obj}.,你得先打开{obj}。,PATTERN,pattern,runtime:pattern
+P0053,I don't think that the {obj} would agree with you.,我觉得{obj}不会同意你。,PATTERN,pattern,runtime:pattern
+P0054,"That might have done something, but it's hard to tell with a {obj}.",那也许起了作用，但对着{obj}很难说。,PATTERN,pattern,runtime:pattern
+P0055,{obj} begins to glow.,{obj}开始发光。,PATTERN,pattern,runtime:pattern
+P0056,You can't filch the {obj}.,你不能偷{obj}。,PATTERN,pattern,runtime:pattern
+P0057,{obj} floats serenely in midair.,{obj}静静地浮在半空中。,PATTERN,pattern,runtime:pattern
+P0058,{obj} goes up in a puff of smoke.,{obj}在一阵烟雾中消失了。,PATTERN,pattern,runtime:pattern
+P0059,There's nothing special about the {obj}.,这{obj}没什么特别的。,PATTERN,pattern,runtime:pattern
+P0060,{actor} has it.,{actor}拿着它。,PATTERN,pattern,runtime:pattern
+P0061,It's on the {obj}.,它在{obj}上。,PATTERN,pattern,runtime:pattern
+P0062,It's in the {obj}.,它在{obj}里面。,PATTERN,pattern,runtime:pattern
+P0063,That's easy for you to say since you don't even have the {obj}.,你说得倒轻巧，你连{obj}都没有。,PATTERN,pattern,runtime:pattern
+P0064,You can't give a {obj} to a {actor}!,你不能把{obj}给{actor}！,PATTERN,pattern,runtime:pattern
+P0065,The {actor} refuses it politely.,{actor}礼貌地拒绝了。,PATTERN,pattern,runtime:pattern
+P0066,The {actor} bows his head to you in greeting.,{actor}低头向你致意。,PATTERN,pattern,runtime:pattern
+P0067,"It's a well known fact that only schizophrenics say ""Hello"" to a {obj}.",众所周知，只有精神分裂症患者才会对{obj}说“你好”。,PATTERN,pattern,runtime:pattern
+P0068,Kicking the {obj}.,踢{obj}。,PATTERN,pattern,runtime:pattern
+P0069,Why knock on a {obj}?,为什么要敲{obj}？,PATTERN,pattern,runtime:pattern
+P0070,"If you wish to burn the {obj}, you should say so.",如果你想烧{obj}，就该直说。,PATTERN,pattern,runtime:pattern
+P0071,{obj} is too big to jump over.,{obj}太大了，跳不过去。,PATTERN,pattern,runtime:pattern
+P0072,{obj} makes no sound.,{obj}没有发出声音。,PATTERN,pattern,runtime:pattern
+P0073,There is nothing behind the {obj}.,这{obj}后面什么也没有。,PATTERN,pattern,runtime:pattern
+P0074,"{obj} is open, but I can't tell what's beyond it.",{obj}是开着的，但我看不清外面是什么。,PATTERN,pattern,runtime:pattern
+P0075,{obj} is closed.,{obj}是关着的。,PATTERN,pattern,runtime:pattern
+P0076,There is nothing on the {obj}.,这{obj}上面什么也没有。,PATTERN,pattern,runtime:pattern
+P0077,{obj} is empty.,{obj}是空的。,PATTERN,pattern,runtime:pattern
+P0078,You can't look inside a {obj}.,你不能往{obj}里面看。,PATTERN,pattern,runtime:pattern
+P0079,Look on a {obj}?,看{obj}？,PATTERN,pattern,runtime:pattern
+P0080,Playing in this way with the {obj}?,这样摆弄{obj}？,PATTERN,pattern,runtime:pattern
+P0081,It's not clear that a {obj} can be melted.,不清楚{obj}能不能熔化。,PATTERN,pattern,runtime:pattern
+P0082,Moving the {obj} reveals nothing.,移动{obj}，什么也没发现。,PATTERN,pattern,runtime:pattern
+P0083,You can't move the {obj}.,你不能移动{obj}。,PATTERN,pattern,runtime:pattern
+P0084,Trying to destroy the {obj} with your bare hands is futile.,试图徒手摧毁{obj}是徒劳的。,PATTERN,pattern,runtime:pattern
+P0085,Trying to destroy the {obj} with a {weapon} is futile.,试图用{weapon}摧毁{obj}是徒劳的。,PATTERN,pattern,runtime:pattern
+P0086,"You become so engrossed in the role of the {actor} that you kill yourself, just as he might have done!",你太入戏地扮演{actor}，结果你自杀了，就像他可能做的那样！,PATTERN,pattern,runtime:pattern
+P0087,The {obj} opens.,{obj}打开了。,PATTERN,pattern,runtime:pattern
+P0088,Opening the {obj} reveals {result}.,打开{obj}后，里面是{result}。,PATTERN,pattern,runtime:pattern
+P0089,The {obj} is extinguished.,{obj}熄灭了。,PATTERN,pattern,runtime:pattern
+P0090,"The water spills over the {obj}, to the floor, and evaporates.",水洒在{obj}上，流到地板上，然后蒸发了。,PATTERN,pattern,runtime:pattern
+P0091,Pump it up with a {obj}.,用{obj}把它打气。,PATTERN,pattern,runtime:pattern
+P0092,Pushing the {obj}.,推{obj}。,PATTERN,pattern,runtime:pattern
+P0093,The {obj} isn't open.,{obj}没有打开。,PATTERN,pattern,runtime:pattern
+P0094,The {obj} is already in the {container}.,{obj}已经在{container}里了。,PATTERN,pattern,runtime:pattern
+P0095,There's no good surface on the {obj}.,这{obj}上没有合适的平面。,PATTERN,pattern,runtime:pattern
+P0096,How does one look through a {obj}?,怎么透过{obj}看？,PATTERN,pattern,runtime:pattern
+P0097,How does one read a {obj}?,怎么读{obj}？,PATTERN,pattern,runtime:pattern
+P0098,It is hardly likely that the {obj} is interested.,{obj}恐怕不太可能感兴趣。,PATTERN,pattern,runtime:pattern
+P0099,The {obj} is now off.,{obj}现在关了。,PATTERN,pattern,runtime:pattern
+P0100,The {obj} is now on.,{obj}现在开了。,PATTERN,pattern,runtime:pattern

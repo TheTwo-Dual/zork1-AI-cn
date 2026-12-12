@@ -34,3 +34,68 @@ P0032,Sitting on the {obj} is:,{obj}上放着：,动态组合文本
 P0033,The {obj} is holding:,{obj}正拿着：,动态组合文本
 P0034,You have {n} matches.,你有 {n} 根火柴。,动态组合文本
 P0035,You have {n} match.,你有 {n} 根火柴。,动态组合文本
+P0036,You must tell me how to do that to a {obj}.,你必须告诉我怎么对{obj}做那个。,动态组合文本
+P0037,The {obj} is now closed.,{obj}现在关上了。,动态组合文本
+P0038,The {actor} pays no attention.,{actor}没有理会。,动态组合文本
+P0039,Your skillful {weapon}smanship slices the {obj} into innumerable slivers which blow away.,你娴熟的{weapon}术把{obj}切成无数碎片，随风飘散。,动态组合文本
+P0040,"The ""cutting edge"" of a {obj} is hardly adequate.",用{obj}来切，可不够锋利。,动态组合文本
+P0041,"Strange concept, cutting the {obj}....",切{obj}……这想法真奇怪。,动态组合文本
+P0042,Digging with the {obj} is slow and tedious.,用{obj}挖很慢，也很乏味。,动态组合文本
+P0043,Digging with a {obj} is silly.,用{obj}挖很傻。,动态组合文本
+P0044,{actor} seems stronger now.,{actor}现在似乎更强壮了。,动态组合文本
+P0045,{actor} no longer appears clumsy.,{actor}看起来不再笨拙了。,动态组合文本
+P0046,{actor} no longer appears afraid.,{actor}看起来不再害怕了。,动态组合文本
+P0047,{actor} moves again.,{actor}又能动了。,动态组合文本
+P0048,{actor} stops swaying.,{actor}不再摇晃了。,动态组合文本
+P0049,{actor} appears more peaceful.,{actor}看起来平静多了。,动态组合文本
+P0050,{actor} sinks to the ground.,{actor}沉到了地上。,动态组合文本
+P0051,You have to be holding the {obj} first.,你得先拿着{obj}。,动态组合文本
+P0052,You'll have to open the {obj}.,你得先打开{obj}。,动态组合文本
+P0053,I don't think that the {obj} would agree with you.,我觉得{obj}不会同意你。,动态组合文本
+P0054,"That might have done something, but it's hard to tell with a {obj}.",那也许起了作用，但对着{obj}很难说。,动态组合文本
+P0055,{obj} begins to glow.,{obj}开始发光。,动态组合文本
+P0056,You can't filch the {obj}.,你不能偷{obj}。,动态组合文本
+P0057,{obj} floats serenely in midair.,{obj}静静地浮在半空中。,动态组合文本
+P0058,{obj} goes up in a puff of smoke.,{obj}在一阵烟雾中消失了。,动态组合文本
+P0059,There's nothing special about the {obj}.,这{obj}没什么特别的。,动态组合文本
+P0060,{actor} has it.,{actor}拿着它。,动态组合文本
+P0061,It's on the {obj}.,它在{obj}上。,动态组合文本
+P0062,It's in the {obj}.,它在{obj}里面。,动态组合文本
+P0063,That's easy for you to say since you don't even have the {obj}.,你说得倒轻巧，你连{obj}都没有。,动态组合文本
+P0064,You can't give a {obj} to a {actor}!,你不能把{obj}给{actor}！,动态组合文本
+P0065,The {actor} refuses it politely.,{actor}礼貌地拒绝了。,动态组合文本
+P0066,The {actor} bows his head to you in greeting.,{actor}低头向你致意。,动态组合文本
+P0067,"It's a well known fact that only schizophrenics say ""Hello"" to a {obj}.",众所周知，只有精神分裂症患者才会对{obj}说“你好”。,动态组合文本
+P0068,Kicking the {obj}.,踢{obj}。,动态组合文本
+P0069,Why knock on a {obj}?,为什么要敲{obj}？,动态组合文本
+P0070,"If you wish to burn the {obj}, you should say so.",如果你想烧{obj}，就该直说。,动态组合文本
+P0071,{obj} is too big to jump over.,{obj}太大了，跳不过去。,动态组合文本
+P0072,{obj} makes no sound.,{obj}没有发出声音。,动态组合文本
+P0073,There is nothing behind the {obj}.,这{obj}后面什么也没有。,动态组合文本
+P0074,"{obj} is open, but I can't tell what's beyond it.",{obj}是开着的，但我看不清外面是什么。,动态组合文本
+P0075,{obj} is closed.,{obj}是关着的。,动态组合文本
+P0076,There is nothing on the {obj}.,这{obj}上面什么也没有。,动态组合文本
+P0077,{obj} is empty.,{obj}是空的。,动态组合文本
+P0078,You can't look inside a {obj}.,你不能往{obj}里面看。,动态组合文本
+P0079,Look on a {obj}?,看{obj}？,动态组合文本
+P0080,Playing in this way with the {obj}?,这样摆弄{obj}？,动态组合文本
+P0081,It's not clear that a {obj} can be melted.,不清楚{obj}能不能熔化。,动态组合文本
+P0082,Moving the {obj} reveals nothing.,移动{obj}，什么也没发现。,动态组合文本
+P0083,You can't move the {obj}.,你不能移动{obj}。,动态组合文本
+P0084,Trying to destroy the {obj} with your bare hands is futile.,试图徒手摧毁{obj}是徒劳的。,动态组合文本
+P0085,Trying to destroy the {obj} with a {weapon} is futile.,试图用{weapon}摧毁{obj}是徒劳的。,动态组合文本
+P0086,"You become so engrossed in the role of the {actor} that you kill yourself, just as he might have done!",你太入戏地扮演{actor}，结果你自杀了，就像他可能做的那样！,动态组合文本
+P0087,The {obj} opens.,{obj}打开了。,动态组合文本
+P0088,Opening the {obj} reveals {result}.,打开{obj}后，里面是{result}。,动态组合文本
+P0089,The {obj} is extinguished.,{obj}熄灭了。,动态组合文本
+P0090,"The water spills over the {obj}, to the floor, and evaporates.",水洒在{obj}上，流到地板上，然后蒸发了。,动态组合文本
+P0091,Pump it up with a {obj}.,用{obj}把它打气。,动态组合文本
+P0092,Pushing the {obj}.,推{obj}。,动态组合文本
+P0093,The {obj} isn't open.,{obj}没有打开。,动态组合文本
+P0094,The {obj} is already in the {container}.,{obj}已经在{container}里了。,动态组合文本
+P0095,There's no good surface on the {obj}.,这{obj}上没有合适的平面。,动态组合文本
+P0096,How does one look through a {obj}?,怎么透过{obj}看？,动态组合文本
+P0097,How does one read a {obj}?,怎么读{obj}？,动态组合文本
+P0098,It is hardly likely that the {obj} is interested.,{obj}恐怕不太可能感兴趣。,动态组合文本
+P0099,The {obj} is now off.,{obj}现在关了。,动态组合文本
+P0100,The {obj} is now on.,{obj}现在开了。,动态组合文本

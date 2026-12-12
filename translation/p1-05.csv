@@ -300,4 +300,4 @@ Te1164292,You can't climb onto the ,你不能爬上,,,P1,routine,routine:V-CLIMB
 Teadcd9bd, do,并不,,,P1,routine,routine:V-CLIMB-UP,1,2,1,yes,
 T09cd68a2,es,能,,,P1,routine,routine:V-CLIMB-UP,1,2,1,yes,
 T656b3b8e,n't lead ,通向,,,P1,routine,routine:V-CLIMB-UP,1,8,2,yes,
-T7c0a25c0,up,上面。,,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F,2,2,1,yes,
+T7c0a25c0,up,上,,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F,2,2,1,yes,
