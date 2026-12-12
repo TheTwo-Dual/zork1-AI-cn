@@ -40,3 +40,17 @@ R0038,The candles are out.,蜡烛熄灭了。,CANDLES-FCN 组合描述
 R0039,"You are on the reservoir, or have you forgotten?",你正处在水库，还是你已经忘了？,RBOAT-FUNCTION 组合描述
 R0040,"You are on the stream, or have you forgotten?",你正处在溪流，还是你已经忘了？,RBOAT-FUNCTION 组合描述
 R0041,"You are on the river, or have you forgotten?",你正处在河上，还是你已经忘了？,RBOAT-FUNCTION 组合描述
+R0042,"The troll charges, and his axe slashes you on your left arm.",巨魔冲上来，他的斧头划伤了你左手臂。,巨魔战斗组合描述
+R0043,"The troll charges, and his axe slashes you on your right arm.",巨魔冲上来，他的斧头划伤了你右手臂。,巨魔战斗组合描述
+R0044,"I've known strange people, but fighting a troll?",我见过不少怪人，但和巨魔打架还是头一回。,V-ATTACK 组合描述
+R0045,"I've known strange people, but fighting a thief?",我见过不少怪人，但和盗贼打架还是头一回。,V-ATTACK 组合描述
+R0046,"I've known strange people, but fighting a cyclops?",我见过不少怪人，但和独眼巨人打架还是头一回。,V-ATTACK 组合描述
+R0047,Trying to attack a troll with your bare hands is suicidal.,试图徒手攻击巨魔是自杀。,V-ATTACK 组合描述
+R0048,Trying to attack a thief with your bare hands is suicidal.,试图徒手攻击盗贼是自杀。,V-ATTACK 组合描述
+R0049,Trying to attack a cyclops with your bare hands is suicidal.,试图徒手攻击独眼巨人是自杀。,V-ATTACK 组合描述
+R0050,The stairs don't lead upward.,楼梯并不通向上面。,V-CLIMB-UP 组合描述
+R0051,The stairs don't lead downward.,楼梯并不通向下面。,V-CLIMB-UP 组合描述
+R0052,The tree doesn't lead upward.,树并不通向上面。,V-CLIMB-UP 组合描述
+R0053,The tree doesn't lead downward.,树并不通向下面。,V-CLIMB-UP 组合描述
+R0054,The chimney doesn't lead upward.,烟囱并不通向上面。,V-CLIMB-UP 组合描述
+R0055,The chimney doesn't lead downward.,烟囱并不通向下面。,V-CLIMB-UP 组合描述

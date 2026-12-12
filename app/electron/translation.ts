@@ -28,11 +28,32 @@ function flattenTranslation(text: string): string {
   );
 }
 
+function escapeRegex(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function compilePattern(source: string, template: string) {
+  const names: string[] = [];
+  let regex = '^';
+  let last = 0;
+  const placeholder = /\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g;
+  let match: RegExpExecArray | null;
+  while ((match = placeholder.exec(source))) {
+    regex += escapeRegex(source.slice(last, match.index));
+    names.push(match[1]);
+    regex += '(.+?)';
+    last = match.index + match[0].length;
+  }
+  regex += escapeRegex(source.slice(last)) + '$';
+  return { regex: new RegExp(regex), names, template };
+}
+
 export class Translator {
   private readonly bySource = new Map<string, string>();
   private readonly byLine = new Map<string, string>();
   private readonly bySingle = new Map<string, string>();
   private readonly enToZh = new Map<string, string>();
+  private readonly patterns: Array<{ regex: RegExp; names: string[]; template: string }> = [];
 
   constructor(tmFile: string, glossary: GlossaryEntry[]) {
     for (const entry of glossary) {
@@ -45,6 +66,10 @@ export class Translator {
         const source = normalize(String(entry.source || ''));
         const translation = String(entry.translation || '').trim();
         if (!source || !translation) continue;
+        if (entry.category === 'pattern') {
+          this.patterns.push(compilePattern(source, translation));
+          continue;
+        }
         this.bySource.set(source, translation);
         this.bySingle.set(normalizeKey(source), flattenTranslation(translation));
         const sourceLines = source.split('\n');
@@ -76,6 +101,21 @@ export class Translator {
       this.byLine.get(normalize(term)) ??
       term
     );
+  }
+
+  private translatePattern(text: string): string | undefined {
+    const key = normalizeKey(text);
+    for (const pattern of this.patterns) {
+      const match = key.match(pattern.regex);
+      if (!match) continue;
+      let output = pattern.template;
+      pattern.names.forEach((name, index) => {
+        const value = this.translateTerm(match[index + 1] ?? '');
+        output = output.split(`{${name}}`).join(value);
+      });
+      return output;
+    }
+    return undefined;
   }
 
   async translateLines(lines: GameLine[], config: AppConfig, glossary: GlossaryEntry[]): Promise<TranslatedLine[]> {
@@ -110,7 +150,10 @@ export class Translator {
 
       for (const item of block) {
         const key = normalize(item.text);
-        const translation = this.bySingle.get(normalizeKey(item.text)) ?? this.byLine.get(key);
+        const translation =
+          this.bySingle.get(normalizeKey(item.text)) ??
+          this.byLine.get(key) ??
+          this.translatePattern(item.text);
         output.push({
           ...item,
           original: item.text,

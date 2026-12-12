@@ -2203,247 +2203,300 @@ ground in disgust.","，尝了尝，然后厌恶地
 扔到地上。",P1,routine,routine:DEAD-FUNCTION
 T87cadb79,"The monster grabs you on the wrist, squeezes, and you drop your
 ",怪物抓住你的手腕，用力一捏，你的,P1,routine,routine:DEAD-FUNCTION
-T230550d3, in pain.,,P1,routine,routine:DEAD-FUNCTION
+T230550d3, in pain.,，痛苦不堪。,P1,routine,routine:DEAD-FUNCTION
 Tea424a43,"The Cyclops seems unable to decide whether to broil or stew his
-dinner.",,P1,routine,routine:DEAD-FUNCTION
-T1c891ddb,"The Cyclops, no sportsman, dispatches his unconscious victim.",,P1,routine,routine:DEAD-FUNCTION
-T3a5f5072,"The troll swings his axe, but it misses.",,P1,routine,routine:DEAD-FUNCTION
-Tb2666a9f,The troll's axe barely misses your ear.,,P1,routine,routine:DEAD-FUNCTION
-T36df1a96,The axe sweeps past as you jump aside.,,P1,routine,routine:DEAD-FUNCTION
-T31603e19,"The axe crashes against the rock, throwing sparks!",,P1,routine,routine:DEAD-FUNCTION
+dinner.","独眼巨人似乎拿不定主意，是把晚餐
+烤了还是炖了。",P1,routine,routine:DEAD-FUNCTION
+T1c891ddb,"The Cyclops, no sportsman, dispatches his unconscious victim.",独眼巨人可不是什么运动家，他解决了昏迷的猎物。,P1,routine,routine:DEAD-FUNCTION
+T3a5f5072,"The troll swings his axe, but it misses.",巨魔挥起斧头，但没砍中。,P1,routine,routine:DEAD-FUNCTION
+Tb2666a9f,The troll's axe barely misses your ear.,巨魔的斧头差一点削到你的耳朵。,P1,routine,routine:DEAD-FUNCTION
+T36df1a96,The axe sweeps past as you jump aside.,你跳到一边，斧头从你身旁掠过。,P1,routine,routine:DEAD-FUNCTION
+T31603e19,"The axe crashes against the rock, throwing sparks!",斧头砸在岩石上，迸出火花！,P1,routine,routine:DEAD-FUNCTION
 T051bfd3c,"The flat of the troll's axe hits you delicately on the head, knocking
-you out.",,P1,routine,routine:DEAD-FUNCTION
-Tec042b99,The troll neatly removes your head.,,P1,routine,routine:DEAD-FUNCTION
-Tb02bfc75,The troll's axe stroke cleaves you from the nave to the chops.,,P1,routine,routine:DEAD-FUNCTION
-T726a1da3,The troll's axe removes your head.,,P1,routine,routine:DEAD-FUNCTION
-T5847ac23,The axe gets you right in the side. Ouch!,,P1,routine,routine:DEAD-FUNCTION
-T157715b5,The flat of the troll's axe skins across your forearm.,,P1,routine,routine:DEAD-FUNCTION
+you out.","巨魔用斧背轻轻拍中你的头，
+把你打晕了。",P1,routine,routine:DEAD-FUNCTION
+Tec042b99,The troll neatly removes your head.,巨魔干净利落地砍掉了你的头。,P1,routine,routine:DEAD-FUNCTION
+Tb02bfc75,The troll's axe stroke cleaves you from the nave to the chops.,巨魔一斧从你的肚脐一直劈到下巴。,P1,routine,routine:DEAD-FUNCTION
+T726a1da3,The troll's axe removes your head.,巨魔的斧头砍掉了你的头。,P1,routine,routine:DEAD-FUNCTION
+T5847ac23,The axe gets you right in the side. Ouch!,斧头正中你的侧身。哎哟！,P1,routine,routine:DEAD-FUNCTION
+T157715b5,The flat of the troll's axe skins across your forearm.,巨魔的斧背擦过你的前臂。,P1,routine,routine:DEAD-FUNCTION
 T54ddd42b,"The troll's swing almost knocks you over as you barely parry
-in time.",,P1,routine,routine:DEAD-FUNCTION
-T91e0a3cd,"The troll swings his axe, and it nicks your arm as you dodge.",,P1,routine,routine:DEAD-FUNCTION
-Td733aac2,"The troll charges, and his axe slashes you on your ",,P1,routine,routine:DEAD-FUNCTION
-Tf0f3686d, arm.,,P1,routine,routine:DEAD-FUNCTION
-Tba6ecb2d,An axe stroke makes a deep wound in your leg.,,P1,routine,routine:DEAD-FUNCTION
-T0deea4bd,"The troll's axe swings down, gashing your shoulder.",,P1,routine,routine:DEAD-FUNCTION
+in time.","巨魔一挥几乎把你打倒，你勉强
+及时招架住。",P1,routine,routine:DEAD-FUNCTION
+T91e0a3cd,"The troll swings his axe, and it nicks your arm as you dodge.",巨魔挥斧，你闪避时被擦伤了手臂。,P1,routine,routine:DEAD-FUNCTION
+Td733aac2,"The troll charges, and his axe slashes you on your ",巨魔冲上来，他的斧头划伤了你的,P1,routine,routine:DEAD-FUNCTION
+Tf0f3686d, arm.,手臂。,P1,routine,routine:DEAD-FUNCTION
+Tba6ecb2d,An axe stroke makes a deep wound in your leg.,一斧在你腿上留下深深的伤口。,P1,routine,routine:DEAD-FUNCTION
+T0deea4bd,"The troll's axe swings down, gashing your shoulder.",巨魔的斧头劈下，划伤了你的肩膀。,P1,routine,routine:DEAD-FUNCTION
 Tb824e901,"The troll hits you with a glancing blow, and you are momentarily
-stunned.",,P1,routine,routine:DEAD-FUNCTION
+stunned.","巨魔一记擦击打中你，你一时
+被打懵了。",P1,routine,routine:DEAD-FUNCTION
 Tc2b6865f,"The troll swings; the blade turns on your armor but crashes
-broadside into your head.",,P1,routine,routine:DEAD-FUNCTION
-T40137ac0,You stagger back under a hail of axe strokes.,,P1,routine,routine:DEAD-FUNCTION
-Ta3d42aa0,The troll's mighty blow drops you to your knees.,,P1,routine,routine:DEAD-FUNCTION
-T8c0e7910,The axe hits your ,,P1,routine,routine:DEAD-FUNCTION
-T3560930c, and knocks it spinning.,,P1,routine,routine:DEAD-FUNCTION
-T604b200b,"The troll swings, you parry, but the force of his blow knocks your ",,P1,routine,routine:DEAD-FUNCTION
-Tc5afec92, away.,,P1,routine,routine:DEAD-FUNCTION
-Tb0f9b80a,The axe knocks your ,,P1,routine,routine:DEAD-FUNCTION
-Tfed87cc6, out of your hand. It falls to the floor.,,P1,routine,routine:DEAD-FUNCTION
-T773f3760,"The troll hesitates, fingering his axe.",,P1,routine,routine:DEAD-FUNCTION
+broadside into your head.","巨魔挥斧；斧刃被你的护甲弹开，
+斧面却重重砸在你头上。",P1,routine,routine:DEAD-FUNCTION
+T40137ac0,You stagger back under a hail of axe strokes.,你在如雨般的斧击中踉跄后退。,P1,routine,routine:DEAD-FUNCTION
+Ta3d42aa0,The troll's mighty blow drops you to your knees.,巨魔势大力沉的一击把你打跪在地。,P1,routine,routine:DEAD-FUNCTION
+T8c0e7910,The axe hits your ,斧头击中了你的,P1,routine,routine:DEAD-FUNCTION
+T3560930c, and knocks it spinning.,，把它打得旋转飞出去。,P1,routine,routine:DEAD-FUNCTION
+T604b200b,"The troll swings, you parry, but the force of his blow knocks your ",巨魔挥斧，你招架住了，但他的力量把你的,P1,routine,routine:DEAD-FUNCTION
+Tc5afec92, away.,打飞了。,P1,routine,routine:DEAD-FUNCTION
+Tb0f9b80a,The axe knocks your ,斧头把你的,P1,routine,routine:DEAD-FUNCTION
+Tfed87cc6, out of your hand. It falls to the floor.,从手中打落。它掉到了地板上。,P1,routine,routine:DEAD-FUNCTION
+T773f3760,"The troll hesitates, fingering his axe.",巨魔犹豫着，手指摸着斧头。,P1,routine,routine:DEAD-FUNCTION
 T4aa80998,"The troll scratches his head ruminatively:  Might you be magically
-protected, he wonders?",,P1,routine,routine:DEAD-FUNCTION
-T7b473709,"Conquering his fears, the troll puts you to death.",,P1,routine,routine:DEAD-FUNCTION
-T6541c670,The thief stabs nonchalantly with his stiletto and misses.,,P1,routine,routine:DEAD-FUNCTION
-T8bb4230d,You dodge as the thief comes in low.,,P1,routine,routine:DEAD-FUNCTION
+protected, he wonders?","巨魔若有所思地挠了挠头：他心想，
+你该不会受到魔法保护吧？",P1,routine,routine:DEAD-FUNCTION
+T7b473709,"Conquering his fears, the troll puts you to death.",巨魔克服了恐惧，把你处死。,P1,routine,routine:DEAD-FUNCTION
+T6541c670,The thief stabs nonchalantly with his stiletto and misses.,盗贼漫不经心地刺出短剑，没刺中。,P1,routine,routine:DEAD-FUNCTION
+T8bb4230d,You dodge as the thief comes in low.,盗贼低身攻来时，你闪开了。,P1,routine,routine:DEAD-FUNCTION
 Taf236a87,"You parry a lightning thrust, and the thief salutes you with
-a grim nod.",,P1,routine,routine:DEAD-FUNCTION
-T6b312773,"The thief tries to sneak past your guard, but you twist away.",,P1,routine,routine:DEAD-FUNCTION
+a grim nod.","你招架住一道闪电般的刺击，盗贼阴沉地
+点头向你致意。",P1,routine,routine:DEAD-FUNCTION
+T6b312773,"The thief tries to sneak past your guard, but you twist away.",盗贼想溜过你的防御，但你扭身避开了。,P1,routine,routine:DEAD-FUNCTION
 Tfe947da8,"Shifting in the midst of a thrust, the thief knocks you unconscious
-with the haft of his stiletto.",,P1,routine,routine:DEAD-FUNCTION
-T3b6818c1,The thief knocks you out.,,P1,routine,routine:DEAD-FUNCTION
-T9f19b13b,"Finishing you off, the thief inserts his blade into your heart.",,P1,routine,routine:DEAD-FUNCTION
+with the haft of his stiletto.","盗贼在刺击途中变招，用短剑的柄
+把你打晕了。",P1,routine,routine:DEAD-FUNCTION
+T3b6818c1,The thief knocks you out.,盗贼把你打晕了。,P1,routine,routine:DEAD-FUNCTION
+T9f19b13b,"Finishing you off, the thief inserts his blade into your heart.",盗贼结果了你，把刀刃刺进你的心脏。,P1,routine,routine:DEAD-FUNCTION
 T3ce66bb5,"The thief comes in from the side, feints, and inserts the blade
-into your ribs.",,P1,routine,routine:DEAD-FUNCTION
+into your ribs.","盗贼从侧面攻来，做了个虚招，把刀刃
+刺进你的肋骨。",P1,routine,routine:DEAD-FUNCTION
 T66216a02,"The thief bows formally, raises his stiletto, and with a wry grin,
-ends the battle and your life.",,P1,routine,routine:DEAD-FUNCTION
+ends the battle and your life.","盗贼正式地鞠了一躬，举起短剑，咧嘴一笑，
+结束了战斗和你的生命。",P1,routine,routine:DEAD-FUNCTION
 Te74cc2b5,"A quick thrust pinks your left arm, and blood starts to
-trickle down.",,P1,routine,routine:DEAD-FUNCTION
-Tfeb7f084,"The thief draws blood, raking his stiletto across your arm.",,P1,routine,routine:DEAD-FUNCTION
+trickle down.","一记快刺划伤你的左臂，血开始
+往下流。",P1,routine,routine:DEAD-FUNCTION
+Tfeb7f084,"The thief draws blood, raking his stiletto across your arm.",盗贼划伤了你，短剑掠过你的手臂。,P1,routine,routine:DEAD-FUNCTION
 T91e8b032,"The stiletto flashes faster than you can follow, and blood wells
-from your leg.",,P1,routine,routine:DEAD-FUNCTION
+from your leg.","短剑闪得比你反应还快，血从你的
+腿上涌出。",P1,routine,routine:DEAD-FUNCTION
 Td04210d4,"The thief slowly approaches, strikes like a snake, and leaves
-you wounded.",,P1,routine,routine:DEAD-FUNCTION
-T340513ec,The thief strikes like a snake! The resulting wound is serious.,,P1,routine,routine:DEAD-FUNCTION
-T23c12aac,The thief stabs a deep cut in your upper arm.,,P1,routine,routine:DEAD-FUNCTION
+you wounded.","盗贼慢慢逼近，像蛇一样出击，
+让你受了伤。",P1,routine,routine:DEAD-FUNCTION
+T340513ec,The thief strikes like a snake! The resulting wound is serious.,盗贼像蛇一样出击！造成的伤口很严重。,P1,routine,routine:DEAD-FUNCTION
+T23c12aac,The thief stabs a deep cut in your upper arm.,盗贼在你上臂刺出一道深口子。,P1,routine,routine:DEAD-FUNCTION
 Tdd5a4143,"The stiletto touches your forehead, and the blood obscures your
-vision.",,P1,routine,routine:DEAD-FUNCTION
+vision.","短剑碰到你的额头，鲜血模糊了你的
+视线。",P1,routine,routine:DEAD-FUNCTION
 T4506d7e8,"The thief strikes at your wrist, and suddenly your grip is slippery
-with blood.",,P1,routine,routine:DEAD-FUNCTION
+with blood.","盗贼刺向你的手腕，你的手突然
+被血弄得滑腻。",P1,routine,routine:DEAD-FUNCTION
 T506fe6ca,"The butt of his stiletto cracks you on the skull, and you stagger
-back.",,P1,routine,routine:DEAD-FUNCTION
+back.","短剑的柄砸在你的头骨上，你踉跄
+后退。",P1,routine,routine:DEAD-FUNCTION
 T02557a75,"The thief rams the haft of his blade into your stomach, leaving
-you out of breath.",,P1,routine,routine:DEAD-FUNCTION
-Tde9e37c0,"The thief attacks, and you fall back desperately.",,P1,routine,routine:DEAD-FUNCTION
-T6a4ca57d,"A long, theatrical slash. You catch it on your ",,P1,routine,routine:DEAD-FUNCTION
+you out of breath.","盗贼把刀柄狠狠顶进你的肚子，
+让你喘不过气。",P1,routine,routine:DEAD-FUNCTION
+Tde9e37c0,"The thief attacks, and you fall back desperately.",盗贼发起攻击，你拼命后退。,P1,routine,routine:DEAD-FUNCTION
+T6a4ca57d,"A long, theatrical slash. You catch it on your ",一记夸张的长劈。你用你的,P1,routine,routine:DEAD-FUNCTION
 Tbb4d7429,", but the
-thief twists his knife, and the ",,P1,routine,routine:DEAD-FUNCTION
-T22648f6a, goes flying.,,P1,routine,routine:DEAD-FUNCTION
-T1b38b8ed,The thief neatly flips your ,,P1,routine,routine:DEAD-FUNCTION
+thief twists his knife, and the ","接住了，但
+盗贼一拧刀，",P1,routine,routine:DEAD-FUNCTION
+T22648f6a, goes flying.,飞了出去。,P1,routine,routine:DEAD-FUNCTION
+T1b38b8ed,The thief neatly flips your ,盗贼轻巧地一挑，把你的,P1,routine,routine:DEAD-FUNCTION
 Tb76e0278," out of your hands, and it drops
-to the floor.",,P1,routine,routine:DEAD-FUNCTION
-T05c22b93,"You parry a low thrust, and your ",,P1,routine,routine:DEAD-FUNCTION
-Taa2ee5c1, slips out of your hand.,,P1,routine,routine:DEAD-FUNCTION
-Tac5e269e,"The thief, a man of superior breeding, pauses for a moment to consider the propriety of finishing you off.",,P1,routine,routine:DEAD-FUNCTION
-T83bc8478,The thief amuses himself by searching your pockets.,,P1,routine,routine:DEAD-FUNCTION
-T7a52131a,The thief entertains himself by rifling your pack.,,P1,routine,routine:DEAD-FUNCTION
+to the floor.","从手中挑飞，
+它掉到了地板上。",P1,routine,routine:DEAD-FUNCTION
+T05c22b93,"You parry a low thrust, and your ",你招架住一记低刺，你的,P1,routine,routine:DEAD-FUNCTION
+Taa2ee5c1, slips out of your hand.,却从手中滑了出去。,P1,routine,routine:DEAD-FUNCTION
+Tac5e269e,"The thief, a man of superior breeding, pauses for a moment to consider the propriety of finishing you off.",盗贼是个有教养的人，他停下来考虑了一下就此结果你是否合乎礼数。,P1,routine,routine:DEAD-FUNCTION
+T83bc8478,The thief amuses himself by searching your pockets.,盗贼搜你的口袋来消遣。,P1,routine,routine:DEAD-FUNCTION
+T7a52131a,The thief entertains himself by rifling your pack.,盗贼翻你的背包来消遣。,P1,routine,routine:DEAD-FUNCTION
 Ta0ec3c26,"The thief, forgetting his essentially genteel upbringing, cuts your
-throat.",,P1,routine,routine:DEAD-FUNCTION
+throat.","盗贼忘了自己本质上是个有教养的人，
+割开了你的喉咙。",P1,routine,routine:DEAD-FUNCTION
 Tafbded44,"The thief, a pragmatist, dispatches you as a threat to his
-livelihood.",,P1,routine,routine:DEAD-FUNCTION
-T8dfd5282,each table entry is:,,P1,routine,routine:DEAD-FUNCTION
-T72970a12,"This table must be after TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE defined!",,P1,routine,routine:DEAD-FUNCTION
-T2e75e954,DEMONS,,P1,routine,routine:DEAD-FUNCTION
-T4e57f2d1,Fighting demon,,P1,routine,routine:DEAD-FUNCTION
-T641da5ec,SWORD demon,,P1,routine,routine:DEAD-FUNCTION
-Ta284112c,Your sword has begun to glow very brightly.,,P1,routine,routine:I-SWORD
-T3a9f7b98,Your sword is no longer glowing.,,P1,routine,routine:I-SWORD
-T93b988ae,THIEF demon,,P1,routine,routine:DEAD-FUNCTION
+livelihood.","盗贼是个实用主义者，把你当作对他生计的威胁
+处理掉了。",P1,routine,routine:DEAD-FUNCTION
+T8dfd5282,each table entry is:,每个表项是：,P1,routine,routine:DEAD-FUNCTION
+T72970a12,"This table must be after TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE defined!",这张表必须放在 TROLL-MELEE、THIEF-MELEE、CYCLOPS-MELEE 定义之后！,P1,routine,routine:DEAD-FUNCTION
+T2e75e954,DEMONS,DEMONS,P1,routine,routine:DEAD-FUNCTION
+T4e57f2d1,Fighting demon,战斗恶魔,P1,routine,routine:DEAD-FUNCTION
+T641da5ec,SWORD demon,SWORD 恶魔,P1,routine,routine:DEAD-FUNCTION
+Ta284112c,Your sword has begun to glow very brightly.,你的剑开始发出非常明亮的光。,P1,routine,routine:I-SWORD
+T3a9f7b98,Your sword is no longer glowing.,你的剑不再发光了。,P1,routine,routine:I-SWORD
+T93b988ae,THIEF demon,THIEF 恶魔,P1,routine,routine:DEAD-FUNCTION
 T5ac6c713,"The robber, rummaging through his bag, dropped a few items he found
-valueless.",,P1,routine,routine:DROP-JUNK
-T96386e76,You suddenly notice that the ,,P1,routine,routine:STEAL-JUNK
-T3488bb93, vanished.,,P1,routine,routine:STEAL-JUNK
-T9a1e96a0,You are in perfect health.,,P1,routine,routine:V-DIAGNOSE
-T574884e2,"a light wound,",,P1,routine,routine:V-DIAGNOSE
-T56a05fc4,"a serious wound,",,P1,routine,routine:V-DIAGNOSE
-T828ff36a,"several wounds,",,P1,routine,routine:V-DIAGNOSE
-T97d06fdf,"serious wounds,",,P1,routine,routine:V-DIAGNOSE
-Tadb0e31a, which will be cured after ,,P1,routine,routine:V-DIAGNOSE
-T92517aec, moves.,,P1,routine,routine:V-DIAGNOSE; routine:V-SCORE
-T26891632,You can ,,P1,routine,routine:V-DIAGNOSE
-Tf33188e7,expect death soon,,P1,routine,routine:V-DIAGNOSE
-Tcade79c0,be killed by one more light wound,,P1,routine,routine:V-DIAGNOSE
-T14b5d27c,be killed by a serious wound,,P1,routine,routine:V-DIAGNOSE
-T214983db,survive one serious wound,,P1,routine,routine:V-DIAGNOSE
-T0597c26a,survive several wounds,,P1,routine,routine:V-DIAGNOSE
-T6e2e4ca6,You have been killed ,,P1,routine,routine:V-DIAGNOSE
-T18638356,once,,P1,routine,routine:V-DIAGNOSE
-Tf99abcfa,twice,,P1,routine,routine:V-DIAGNOSE
-T864d5acd,Your score is ,,P1,routine,routine:V-SCORE
-T100855f8," (total of 350 points), in ",,P1,routine,routine:V-SCORE
-Tde509e83, move.,,P1,routine,routine:V-SCORE
-T928d3e2f,This gives you the rank of ,,P1,routine,routine:V-SCORE
-T7fa73581,Master Adventurer,,P1,routine,routine:V-SCORE
-T127a661b,Wizard,,P1,routine,routine:V-SCORE
-T78f3842f,Master,,P1,routine,routine:V-SCORE
-T27d99361,Adventurer,,P1,routine,routine:V-SCORE
-Tcb338c40,Junior Adventurer,,P1,routine,routine:V-SCORE
-T50feb253,Novice Adventurer,,P1,routine,routine:V-SCORE
-T1e98558e,Amateur Adventurer,,P1,routine,routine:V-SCORE
-T60575a6e,Beginner,,P1,routine,routine:V-SCORE
+valueless.","强盗翻找袋子，丢出了几件他认为
+不值钱的东西。",P1,routine,routine:DROP-JUNK
+T96386e76,You suddenly notice that the ,你突然注意到,P1,routine,routine:STEAL-JUNK
+T3488bb93, vanished.,消失了。,P1,routine,routine:STEAL-JUNK
+T9a1e96a0,You are in perfect health.,你身体完全健康。,P1,routine,routine:V-DIAGNOSE
+T574884e2,"a light wound,",一处轻伤，,P1,routine,routine:V-DIAGNOSE
+T56a05fc4,"a serious wound,",一处重伤，,P1,routine,routine:V-DIAGNOSE
+T828ff36a,"several wounds,",几处伤，,P1,routine,routine:V-DIAGNOSE
+T97d06fdf,"serious wounds,",几处重伤，,P1,routine,routine:V-DIAGNOSE
+Tadb0e31a, which will be cured after ,将在,P1,routine,routine:V-DIAGNOSE
+T92517aec, moves.,回合后痊愈。,P1,routine,routine:V-DIAGNOSE; routine:V-SCORE
+T26891632,You can ,你,P1,routine,routine:V-DIAGNOSE
+Tf33188e7,expect death soon,预计很快就会死,P1,routine,routine:V-DIAGNOSE
+Tcade79c0,be killed by one more light wound,再受一处轻伤就会死,P1,routine,routine:V-DIAGNOSE
+T14b5d27c,be killed by a serious wound,受一处重伤就会死,P1,routine,routine:V-DIAGNOSE
+T214983db,survive one serious wound,还能承受一处重伤,P1,routine,routine:V-DIAGNOSE
+T0597c26a,survive several wounds,还能承受几处伤,P1,routine,routine:V-DIAGNOSE
+T6e2e4ca6,You have been killed ,你已经被杀过,P1,routine,routine:V-DIAGNOSE
+T18638356,once,一次,P1,routine,routine:V-DIAGNOSE
+Tf99abcfa,twice,两次,P1,routine,routine:V-DIAGNOSE
+T864d5acd,Your score is ,你的分数是,P1,routine,routine:V-SCORE
+T100855f8," (total of 350 points), in ",（总分 350 分），用了,P1,routine,routine:V-SCORE
+Tde509e83, move.,回合。,P1,routine,routine:V-SCORE
+T928d3e2f,This gives you the rank of ,这使你获得称号：,P1,routine,routine:V-SCORE
+T7fa73581,Master Adventurer,大师级冒险者,P1,routine,routine:V-SCORE
+T127a661b,Wizard,巫师,P1,routine,routine:V-SCORE
+T78f3842f,Master,大师,P1,routine,routine:V-SCORE
+T27d99361,Adventurer,冒险者,P1,routine,routine:V-SCORE
+Tcb338c40,Junior Adventurer,初级冒险者,P1,routine,routine:V-SCORE
+T50feb253,Novice Adventurer,新手冒险者,P1,routine,routine:V-SCORE
+T1e98558e,Amateur Adventurer,业余冒险者,P1,routine,routine:V-SCORE
+T60575a6e,Beginner,初学者,P1,routine,routine:V-SCORE
 T79fdf235,"
 
 It takes a talented person to be killed while already dead. YOU are such
 a talent. Unfortunately, it takes a talented person to deal with it.
-I am not such a talent. Sorry.",,P1,routine,routine:JIGS-UP
-T4a331242,"Bad luck, huh?",,P1,routine,routine:JIGS-UP
+I am not such a talent. Sorry.","能在已经死了之后还被杀死，真是种天赋。你就有这种
+天赋。不幸的是，处理这种事也需要天赋。
+我没有这种天赋。抱歉。",P1,routine,routine:JIGS-UP
+T4a331242,"Bad luck, huh?",运气真差，是吧？,P1,routine,routine:JIGS-UP
 Tf51a9603,"
 
     ****  You have died  ****
 
 
 
-",,P1,routine,routine:JIGS-UP
+",****  你死了  ****,P1,routine,routine:JIGS-UP
 T70d474a8,"You clearly are a suicidal maniac.  We don't allow psychotics in the
 cave, since they may harm other adventurers.  Your remains will be
 installed in the Land of the Living Dead, where your fellow
-adventurers may gloat over them.",,P1,routine,routine:JIGS-UP
+adventurers may gloat over them.","你显然是个自杀狂。我们不允许精神病
+进入洞穴，因为他们可能伤害其他冒险者。你的遗骸将被
+安放在活死人之地，供其他
+冒险者幸灾乐祸。",P1,routine,routine:JIGS-UP
 Tddb4c951,"As you take your last breath, you feel relieved of your burdens. The
 feeling passes as you find yourself before the gates of Hell, where
 the spirits jeer at you and deny you entry.  Your senses are
 disturbed.  The objects in the dungeon appear indistinct, bleached of
-color, even unreal.",,P1,routine,routine:JIGS-UP
+color, even unreal.","当你咽下最后一口气时，你感到负担尽释。这种
+感觉很快消失，你发现自己来到地狱门前，那里的
+鬼魂嘲笑你，拒绝让你进去。你的感官
+受到干扰。地牢里的物体显得模糊不清，褪去了
+颜色，甚至不真实。",P1,routine,routine:JIGS-UP
 Tbd5efb78,"Now, let's take a look here...
 Well, you probably deserve another chance.  I can't quite fix you
-up completely, but you can't have everything.",,P1,routine,routine:JIGS-UP
-Tc2cc5f51,coins,,P1,routine,routine:BAG-OF-COINS-F
-Tab10ac5f,jewels,,P1,routine,routine:TRUNK-F
-Tbce0f874, are safely inside; there's no need to do that.,,P1,routine,routine:STUPID-CONTAINER
-T5660f8fa,There are lots of ,,P1,routine,routine:STUPID-CONTAINER
-T44d92ae4, in there.,,P1,routine,routine:STUPID-CONTAINER
-T20411486,Don't be silly. It wouldn't be a ,,P1,routine,routine:STUPID-CONTAINER
-T1e979bb8, anymore.,,P1,routine,routine:STUPID-CONTAINER
-T0c8ee6d9,It looks pretty much like a ,,P1,routine,routine:DUMB-CONTAINER
+up completely, but you can't have everything.","现在，让我们看看……
+好吧，你大概该再有一次机会。我没法把你
+完全修好，但你不能什么都要。",P1,routine,routine:JIGS-UP
+Tc2cc5f51,coins,金币,P1,routine,routine:BAG-OF-COINS-F
+Tab10ac5f,jewels,珠宝,P1,routine,routine:TRUNK-F
+Tbce0f874, are safely inside; there's no need to do that.,都安全地在里面；没必要那么做。,P1,routine,routine:STUPID-CONTAINER
+T5660f8fa,There are lots of ,里面有很多,P1,routine,routine:STUPID-CONTAINER
+T44d92ae4, in there.,。,P1,routine,routine:STUPID-CONTAINER
+T20411486,Don't be silly. It wouldn't be a ,别傻了。那就不是,P1,routine,routine:STUPID-CONTAINER
+T1e979bb8, anymore.,了。,P1,routine,routine:STUPID-CONTAINER
+T0c8ee6d9,It looks pretty much like a ,它看起来很像,P1,routine,routine:DUMB-CONTAINER
 Tc851bbda,"What the heck! You won't make friends this way, but nobody around
-here is too friendly anyhow. Gulp!",,P1,routine,routine:GARLIC-F
-Tf70be487,The chain is secure.,,P1,routine,routine:CHAIN-PSEUDO
-Td3da8d7d,Perhaps you should do that to the basket.,,P1,routine,routine:CHAIN-PSEUDO
-Td8fb3013,The chain secures a basket within the shaft.,,P1,routine,routine:CHAIN-PSEUDO
-T58ee36d1,Maximum verbosity.,,P1,routine,routine:V-VERBOSE
-Tdba11645,Brief descriptions.,,P1,routine,routine:V-BRIEF
-T848be63e,Superbrief descriptions.,,P1,routine,routine:V-SUPER-BRIEF
-T6a0fb497,You are empty-handed.,,P1,routine,routine:V-INVENTORY
+here is too friendly anyhow. Gulp!","管他呢！这样交不到朋友，但这里
+本来也没谁太友好。咕咚！",P1,routine,routine:GARLIC-F
+Tf70be487,The chain is secure.,链条很牢固。,P1,routine,routine:CHAIN-PSEUDO
+Td3da8d7d,Perhaps you should do that to the basket.,也许你该对篮子那么做。,P1,routine,routine:CHAIN-PSEUDO
+Td8fb3013,The chain secures a basket within the shaft.,链条把井道里的篮子固定住了。,P1,routine,routine:CHAIN-PSEUDO
+T58ee36d1,Maximum verbosity.,最详细的描述。,P1,routine,routine:V-VERBOSE
+Tdba11645,Brief descriptions.,简短的描述。,P1,routine,routine:V-BRIEF
+T848be63e,Superbrief descriptions.,极简描述。,P1,routine,routine:V-SUPER-BRIEF
+T6a0fb497,You are empty-handed.,你两手空空。,P1,routine,routine:V-INVENTORY
 Td8258793,"Would you like to restart the game from the beginning, restore a saved
 game position, or end this session of the game?
 
 (Type RESTART, RESTORE, or QUIT):
 
->",,P1,routine,routine:FINISH
-T254aaf43,Failed.,,P1,routine,routine:FINISH; routine:V-RESTART; routine:V-RESTORE; routine:V-SAVE
-T0729c635,Ok.,,P1,routine,routine:FINISH; routine:V-QUIT; routine:V-RESTORE; routine:V-SAVE
-Ta90e08f2,Do you wish to leave the game? (Y is affirmative): ,,P1,routine,routine:V-QUIT
-T78012b91,Do you wish to restart? (Y is affirmative): ,,P1,routine,routine:V-RESTART
-Tda0f45d0,Restarting.,,P1,routine,routine:V-RESTART
-Td0959344,Here begins a transcript of interaction with,,P1,routine,routine:V-SCRIPT
-T7847ad75,Here ends a transcript of interaction with,,P1,routine,routine:V-UNSCRIPT
+>","你想从开头重新开始游戏、恢复已保存的
+游戏进度，还是结束本次游戏？
+
+（输入 RESTART、RESTORE 或 QUIT）：
+
+>",P1,routine,routine:FINISH
+T254aaf43,Failed.,失败。,P1,routine,routine:FINISH; routine:V-RESTART; routine:V-RESTORE; routine:V-SAVE
+T0729c635,Ok.,好的。,P1,routine,routine:FINISH; routine:V-QUIT; routine:V-RESTORE; routine:V-SAVE
+Ta90e08f2,Do you wish to leave the game? (Y is affirmative): ,你想离开游戏吗？（输入 Y 表示同意）：,P1,routine,routine:V-QUIT
+T78012b91,Do you wish to restart? (Y is affirmative): ,你想重新开始吗？（输入 Y 表示同意）：,P1,routine,routine:V-RESTART
+Tda0f45d0,Restarting.,正在重新开始。,P1,routine,routine:V-RESTART
+Td0959344,Here begins a transcript of interaction with,这里开始记录与以下对象的交互记录：,P1,routine,routine:V-SCRIPT
+T7847ad75,Here ends a transcript of interaction with,与以下对象的交互记录到此结束：,P1,routine,routine:V-UNSCRIPT
 Tfab236b0,"ZORK I: The Great Underground Empire
 
 Infocom interactive fiction - a fantasy story
 
-Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986",,P1,routine,routine:V-VERSION
+Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986","ZORK I：伟大的地下帝国
+
+Infocom 互动小说——一个奇幻故事
+
+版权所有 (c) 1981, 1982, 1983, 1984, 1985, 1986",P1,routine,routine:V-VERSION
 Tfddb2da7,"ZORK II: The Wizard of Frobozz
 
 Infocom interactive fiction - a fantasy story
 
-Copyright (c) 1981, 1982, 1983, 1986",,P1,routine,routine:V-VERSION
+Copyright (c) 1981, 1982, 1983, 1986","ZORK II：弗罗博兹的巫师
+
+Infocom 互动小说——一个奇幻故事
+
+版权所有 (c) 1981, 1982, 1983, 1986",P1,routine,routine:V-VERSION
 T87650403,"ZORK III: The Dungeon Master
 
 Infocom interactive fiction - a fantasy story
 
-Copyright 1982, 1983, 1984, 1986",,P1,routine,routine:V-VERSION
-Tc101aaef," Infocom, Inc. All rights reserved.",,P1,routine,routine:V-VERSION
+Copyright 1982, 1983, 1984, 1986","ZORK III：地牢大师
+
+Infocom 互动小说——一个奇幻故事
+
+版权所有 1982, 1983, 1984, 1986",P1,routine,routine:V-VERSION
+Tc101aaef," Infocom, Inc. All rights reserved.","Infocom, Inc. 保留所有权利。",P1,routine,routine:V-VERSION
 T18d54470,"ZORK is a registered trademark of Infocom, Inc.
 
-Release ",,P1,routine,routine:V-VERSION
-Tb25e2b03, / Serial number ,,P1,routine,routine:V-VERSION
-T399f650e,Verifying disk...,,P1,routine,routine:V-VERIFY
-T438c4530,The disk is correct.,,P1,routine,routine:V-VERIFY
-T9bd839e9,** Disk Failure **,,P1,routine,routine:V-VERIFY
-T4a025765,Illegal call to #RND.,,P1,routine,routine:V-RANDOM
-Td4d61e96,"A hollow voice says ""Fool.""",,P1,routine,routine:V-ADVENT
-T52abc0bb, is rudely awakened.,,P1,routine,routine:V-ALARM
-Tf9c6a3e9,"He's wide awake, or haven't you noticed...",,P1,routine,routine:V-ALARM
-T5b28bb4f, isn't sleeping.,,P1,routine,routine:V-ALARM
-Tddc1093a,Nobody seems to be awaiting your answer.,,P1,routine,routine:V-ANSWER
-T4cfe968c,"I've known strange people, but fighting a ",,P1,routine,routine:V-ATTACK
-Taf126141,Trying to attack a ,,P1,routine,routine:V-ATTACK
-Te52c01e6, with your bare hands is suicidal.,,P1,routine,routine:V-ATTACK
-T88182c2f,You aren't even holding the ,,P1,routine,routine:V-ATTACK
-Tf145bdb6,Trying to attack the ,,P1,routine,routine:V-ATTACK
-Tbc2292dd, with a ,,P1,routine,routine:V-ATTACK
-Tad5795e2, is suicidal.,,P1,routine,routine:V-ATTACK
-T4c077c7b,You can't.,,P1,routine,routine:V-ATTACK
-T6b1f1201,"Sorry, my memory is poor. Please give a direction.",,P1,routine,routine:V-BACK
-Tbb360818,You can't blast anything by using words.,,P1,routine,routine:V-BLAST
-T0d20419e, must be on the ground to be boarded.,,P1,routine,routine:PRE-BOARD
-T9304cacb,You are already in the ,,P1,routine,routine:PRE-BOARD
-T0ab8318a,!,,P1,routine,routine:PRE-BOARD; routine:V-ENCHANT; routine:V-GIVE; routine:V-TELL
-T70e62545,You have a theory on how to board a ,,P1,routine,routine:PRE-BOARD
-Te794bca3,", perhaps?",,P1,routine,routine:PRE-BOARD
-T23569dc5,You are now in the ,,P1,routine,routine:V-BOARD
-T4f456334,"If you wish, but heaven only knows why.",,P1,routine,routine:V-BRUSH
-Tf9113168,"Bug? Not in a flawless program like this! (Cough, cough).",,P1,routine,routine:V-BUG
-T9206f240,You didn't say with what!,,P1,routine,routine:TELL-NO-PRSI
-T4e55c608,With a ,,P1,routine,routine:PRE-BURN; routine:DAM-FUNCTION; routine:WITH-TELL; routine:IBOAT-FUNCTION
-Tf1f3e6ed,??!?,,P1,routine,routine:PRE-BURN
-T04fbc20f," catches fire. Unfortunately, you were ",,P1,routine,routine:V-BURN
-T329bb6c3,holding,,P1,routine,routine:V-BURN
-Teb2f74a0, it at the time.,,P1,routine,routine:V-BURN
-T5d9c6dc9, catches fire and is consumed.,,P1,routine,routine:V-BURN
-T3746101f,You can't burn a ,,P1,routine,routine:V-BURN
-T1b5b7441,Preposterous!,,P1,routine,routine:V-CHOMP
-Te1164292,You can't climb onto the ,,P1,routine,routine:V-CLIMB-ON
-Teadcd9bd, do,,P1,routine,routine:V-CLIMB-UP
-T09cd68a2,es,,P1,routine,routine:V-CLIMB-UP
-T656b3b8e,n't lead ,,P1,routine,routine:V-CLIMB-UP
-T7c0a25c0,up,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
+Release ","ZORK 是 Infocom, Inc. 的注册商标。
+
+版本",P1,routine,routine:V-VERSION
+Tb25e2b03, / Serial number ,/ 序列号,P1,routine,routine:V-VERSION
+T399f650e,Verifying disk...,正在校验磁盘……,P1,routine,routine:V-VERIFY
+T438c4530,The disk is correct.,磁盘正确。,P1,routine,routine:V-VERIFY
+T9bd839e9,** Disk Failure **,** 磁盘故障 **,P1,routine,routine:V-VERIFY
+T4a025765,Illegal call to #RND.,非法调用 #RND。,P1,routine,routine:V-RANDOM
+Td4d61e96,"A hollow voice says ""Fool.""",一个空洞的声音说：“傻瓜。”,P1,routine,routine:V-ADVENT
+T52abc0bb, is rudely awakened.,被粗暴地吵醒了。,P1,routine,routine:V-ALARM
+Tf9c6a3e9,"He's wide awake, or haven't you noticed...",他醒得很彻底，你还没注意到吗……,P1,routine,routine:V-ALARM
+T5b28bb4f, isn't sleeping.,没有在睡觉。,P1,routine,routine:V-ALARM
+Tddc1093a,Nobody seems to be awaiting your answer.,似乎没人在等你的回答。,P1,routine,routine:V-ANSWER
+T4cfe968c,"I've known strange people, but fighting a ",我见过不少怪人，但和,P1,routine,routine:V-ATTACK
+Taf126141,Trying to attack a ,试图徒手攻击,P1,routine,routine:V-ATTACK
+Te52c01e6, with your bare hands is suicidal.,是自杀。,P1,routine,routine:V-ATTACK
+T88182c2f,You aren't even holding the ,你甚至没有拿着,P1,routine,routine:V-ATTACK
+Tf145bdb6,Trying to attack the ,试图攻击,P1,routine,routine:V-ATTACK
+Tbc2292dd, with a ,，用的是一把,P1,routine,routine:V-ATTACK
+Tad5795e2, is suicidal.,，这是自杀。,P1,routine,routine:V-ATTACK
+T4c077c7b,You can't.,你不能。,P1,routine,routine:V-ATTACK
+T6b1f1201,"Sorry, my memory is poor. Please give a direction.",抱歉，我记性不好。请给出一个方向。,P1,routine,routine:V-BACK
+Tbb360818,You can't blast anything by using words.,你不能光靠说话就炸开东西。,P1,routine,routine:V-BLAST
+T0d20419e, must be on the ground to be boarded.,必须在地上才能登上去。,P1,routine,routine:PRE-BOARD
+T9304cacb,You are already in the ,你已经在,P1,routine,routine:PRE-BOARD
+T0ab8318a,!,！,P1,routine,routine:PRE-BOARD; routine:V-ENCHANT; routine:V-GIVE; routine:V-TELL
+T70e62545,You have a theory on how to board a ,你对怎么登上,P1,routine,routine:PRE-BOARD
+Te794bca3,", perhaps?",有个理论，也许？,P1,routine,routine:PRE-BOARD
+T23569dc5,You are now in the ,你现在在,P1,routine,routine:V-BOARD
+T4f456334,"If you wish, but heaven only knows why.",随你便，但天知道为什么。,P1,routine,routine:V-BRUSH
+Tf9113168,"Bug? Not in a flawless program like this! (Cough, cough).",虫子？这么完美的程序里怎么会有虫子！（咳咳。）,P1,routine,routine:V-BUG
+T9206f240,You didn't say with what!,你没说用什么！,P1,routine,routine:TELL-NO-PRSI
+T4e55c608,With a ,用,P1,routine,routine:PRE-BURN; routine:DAM-FUNCTION; routine:WITH-TELL; routine:IBOAT-FUNCTION
+Tf1f3e6ed,??!?,？？！？,P1,routine,routine:PRE-BURN
+T04fbc20f," catches fire. Unfortunately, you were ",着火了。不幸的是，你当时,P1,routine,routine:V-BURN
+T329bb6c3,holding,拿着,P1,routine,routine:V-BURN
+Teb2f74a0, it at the time.,它。,P1,routine,routine:V-BURN
+T5d9c6dc9, catches fire and is consumed.,着火并被烧毁了。,P1,routine,routine:V-BURN
+T3746101f,You can't burn a ,你不能烧,P1,routine,routine:V-BURN
+T1b5b7441,Preposterous!,荒谬！,P1,routine,routine:V-CHOMP
+Te1164292,You can't climb onto the ,你不能爬上,P1,routine,routine:V-CLIMB-ON
+Teadcd9bd, do,并不,P1,routine,routine:V-CLIMB-UP
+T09cd68a2,es,能,P1,routine,routine:V-CLIMB-UP
+T656b3b8e,n't lead ,通向,P1,routine,routine:V-CLIMB-UP
+T7c0a25c0,up,上面。,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
 T77346d04,down,,P1,routine,routine:V-CLIMB-UP; routine:CHIMNEY-F
 Ta16de514,ward.,,P1,routine,routine:V-CLIMB-UP
 T5469be34,Climbing the walls is to no avail.,,P1,routine,routine:V-CLIMB-UP
@@ -2819,3 +2872,52 @@ R0038,The candles are out.,蜡烛熄灭了。,RUNTIME,runtime,runtime:generated
 R0039,"You are on the reservoir, or have you forgotten?",你正处在水库，还是你已经忘了？,RUNTIME,runtime,runtime:generated
 R0040,"You are on the stream, or have you forgotten?",你正处在溪流，还是你已经忘了？,RUNTIME,runtime,runtime:generated
 R0041,"You are on the river, or have you forgotten?",你正处在河上，还是你已经忘了？,RUNTIME,runtime,runtime:generated
+R0042,"The troll charges, and his axe slashes you on your left arm.",巨魔冲上来，他的斧头划伤了你左手臂。,RUNTIME,runtime,runtime:generated
+R0043,"The troll charges, and his axe slashes you on your right arm.",巨魔冲上来，他的斧头划伤了你右手臂。,RUNTIME,runtime,runtime:generated
+R0044,"I've known strange people, but fighting a troll?",我见过不少怪人，但和巨魔打架还是头一回。,RUNTIME,runtime,runtime:generated
+R0045,"I've known strange people, but fighting a thief?",我见过不少怪人，但和盗贼打架还是头一回。,RUNTIME,runtime,runtime:generated
+R0046,"I've known strange people, but fighting a cyclops?",我见过不少怪人，但和独眼巨人打架还是头一回。,RUNTIME,runtime,runtime:generated
+R0047,Trying to attack a troll with your bare hands is suicidal.,试图徒手攻击巨魔是自杀。,RUNTIME,runtime,runtime:generated
+R0048,Trying to attack a thief with your bare hands is suicidal.,试图徒手攻击盗贼是自杀。,RUNTIME,runtime,runtime:generated
+R0049,Trying to attack a cyclops with your bare hands is suicidal.,试图徒手攻击独眼巨人是自杀。,RUNTIME,runtime,runtime:generated
+R0050,The stairs don't lead upward.,楼梯并不通向上面。,RUNTIME,runtime,runtime:generated
+R0051,The stairs don't lead downward.,楼梯并不通向下面。,RUNTIME,runtime,runtime:generated
+R0052,The tree doesn't lead upward.,树并不通向上面。,RUNTIME,runtime,runtime:generated
+R0053,The tree doesn't lead downward.,树并不通向下面。,RUNTIME,runtime,runtime:generated
+R0054,The chimney doesn't lead upward.,烟囱并不通向上面。,RUNTIME,runtime,runtime:generated
+R0055,The chimney doesn't lead downward.,烟囱并不通向下面。,RUNTIME,runtime,runtime:generated
+P0001,"Your score is {score} (total of 350 points), in {moves} move.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
+P0002,"Your score is {score} (total of 350 points), in {moves} moves.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
+P0003,This gives you the rank of {rank}.,这使你获得称号：{rank}。,PATTERN,pattern,runtime:pattern
+P0004,"You have a light wound, which will be cured after {n} moves.",你有一处轻伤，将在 {n} 回合后痊愈。,PATTERN,pattern,runtime:pattern
+P0005,"You have a serious wound, which will be cured after {n} moves.",你有一处重伤，将在 {n} 回合后痊愈。,PATTERN,pattern,runtime:pattern
+P0006,"You have several wounds, which will be cured after {n} moves.",你有几处伤，将在 {n} 回合后痊愈。,PATTERN,pattern,runtime:pattern
+P0007,"You have serious wounds, which will be cured after {n} moves.",你有几处重伤，将在 {n} 回合后痊愈。,PATTERN,pattern,runtime:pattern
+P0008,You can expect death soon.,你预计很快就会死。,PATTERN,pattern,runtime:pattern
+P0009,You can be killed by one more light wound.,你再受一处轻伤就会死。,PATTERN,pattern,runtime:pattern
+P0010,You can be killed by a serious wound.,你受一处重伤就会死。,PATTERN,pattern,runtime:pattern
+P0011,You can survive one serious wound.,你还能承受一处重伤。,PATTERN,pattern,runtime:pattern
+P0012,You can survive several wounds.,你还能承受几处伤。,PATTERN,pattern,runtime:pattern
+P0013,You have been killed once.,你已经被杀过一次。,PATTERN,pattern,runtime:pattern
+P0014,You have been killed twice.,你已经被杀过两次。,PATTERN,pattern,runtime:pattern
+P0015,Trying to attack the {actor} with a {weapon} is suicidal.,试图用{weapon}攻击{actor}是自杀。,PATTERN,pattern,runtime:pattern
+P0016,You aren't even holding the {obj}.,你甚至没有拿着{obj}。,PATTERN,pattern,runtime:pattern
+P0017,The {obj} must be on the ground to be boarded.,{obj}必须在地上才能登上去。,PATTERN,pattern,runtime:pattern
+P0018,You are already in the {obj}!,你已经在{obj}！,PATTERN,pattern,runtime:pattern
+P0019,"You have a theory on how to board a {obj}, perhaps?",你对怎么登上{obj}有个理论，也许？,PATTERN,pattern,runtime:pattern
+P0020,You are now in the {obj}.,你现在在{obj}。,PATTERN,pattern,runtime:pattern
+P0021,You can't burn a {obj}.,你不能烧{obj}。,PATTERN,pattern,runtime:pattern
+P0022,You can't climb onto the {obj}.,你不能爬上{obj}。,PATTERN,pattern,runtime:pattern
+P0023,With a {obj}??!?,用{obj}？？！？,PATTERN,pattern,runtime:pattern
+P0024,"The {obj} catches fire. Unfortunately, you were holding it at the time.",{obj}着火了。不幸的是，你当时拿着它。,PATTERN,pattern,runtime:pattern
+P0025,The {obj} catches fire and is consumed.,{obj}着火并被烧毁了。,PATTERN,pattern,runtime:pattern
+P0026,The {obj} don't lead upward.,{obj}并不通向上面。,PATTERN,pattern,runtime:pattern
+P0027,The {obj} doesn't lead upward.,{obj}并不通向上面。,PATTERN,pattern,runtime:pattern
+P0028,The {obj} don't lead downward.,{obj}并不通向下面。,PATTERN,pattern,runtime:pattern
+P0029,The {obj} doesn't lead downward.,{obj}并不通向下面。,PATTERN,pattern,runtime:pattern
+P0030,"You are on the {place}, or have you forgotten?",你正处在{place}，还是你已经忘了？,PATTERN,pattern,runtime:pattern
+P0031,The {obj} contains:,{obj}里装着：,PATTERN,pattern,runtime:pattern
+P0032,Sitting on the {obj} is:,{obj}上放着：,PATTERN,pattern,runtime:pattern
+P0033,The {obj} is holding:,{obj}正拿着：,PATTERN,pattern,runtime:pattern
+P0034,You have {n} matches.,你有 {n} 根火柴。,PATTERN,pattern,runtime:pattern
+P0035,You have {n} match.,你有 {n} 根火柴。,PATTERN,pattern,runtime:pattern

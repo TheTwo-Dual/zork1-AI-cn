@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T13:10:33.373390+00:00",
+  "generated": "2026-12-12T13:16:21.857260+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -8763,6 +8763,1446 @@
       "category": "routine",
       "contexts": "routine:DEAD-FUNCTION"
     },
+    "T230550d3": {
+      "id": "T230550d3",
+      "source": " in pain.",
+      "translation": "，痛苦不堪。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tea424a43": {
+      "id": "Tea424a43",
+      "source": "The Cyclops seems unable to decide whether to broil or stew his\ndinner.",
+      "translation": "独眼巨人似乎拿不定主意，是把晚餐\n烤了还是炖了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T1c891ddb": {
+      "id": "T1c891ddb",
+      "source": "The Cyclops, no sportsman, dispatches his unconscious victim.",
+      "translation": "独眼巨人可不是什么运动家，他解决了昏迷的猎物。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3a5f5072": {
+      "id": "T3a5f5072",
+      "source": "The troll swings his axe, but it misses.",
+      "translation": "巨魔挥起斧头，但没砍中。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb2666a9f": {
+      "id": "Tb2666a9f",
+      "source": "The troll's axe barely misses your ear.",
+      "translation": "巨魔的斧头差一点削到你的耳朵。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T36df1a96": {
+      "id": "T36df1a96",
+      "source": "The axe sweeps past as you jump aside.",
+      "translation": "你跳到一边，斧头从你身旁掠过。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T31603e19": {
+      "id": "T31603e19",
+      "source": "The axe crashes against the rock, throwing sparks!",
+      "translation": "斧头砸在岩石上，迸出火花！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T051bfd3c": {
+      "id": "T051bfd3c",
+      "source": "The flat of the troll's axe hits you delicately on the head, knocking\nyou out.",
+      "translation": "巨魔用斧背轻轻拍中你的头，\n把你打晕了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tec042b99": {
+      "id": "Tec042b99",
+      "source": "The troll neatly removes your head.",
+      "translation": "巨魔干净利落地砍掉了你的头。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb02bfc75": {
+      "id": "Tb02bfc75",
+      "source": "The troll's axe stroke cleaves you from the nave to the chops.",
+      "translation": "巨魔一斧从你的肚脐一直劈到下巴。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T726a1da3": {
+      "id": "T726a1da3",
+      "source": "The troll's axe removes your head.",
+      "translation": "巨魔的斧头砍掉了你的头。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T5847ac23": {
+      "id": "T5847ac23",
+      "source": "The axe gets you right in the side. Ouch!",
+      "translation": "斧头正中你的侧身。哎哟！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T157715b5": {
+      "id": "T157715b5",
+      "source": "The flat of the troll's axe skins across your forearm.",
+      "translation": "巨魔的斧背擦过你的前臂。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T54ddd42b": {
+      "id": "T54ddd42b",
+      "source": "The troll's swing almost knocks you over as you barely parry\nin time.",
+      "translation": "巨魔一挥几乎把你打倒，你勉强\n及时招架住。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T91e0a3cd": {
+      "id": "T91e0a3cd",
+      "source": "The troll swings his axe, and it nicks your arm as you dodge.",
+      "translation": "巨魔挥斧，你闪避时被擦伤了手臂。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Td733aac2": {
+      "id": "Td733aac2",
+      "source": "The troll charges, and his axe slashes you on your ",
+      "translation": "巨魔冲上来，他的斧头划伤了你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tf0f3686d": {
+      "id": "Tf0f3686d",
+      "source": " arm.",
+      "translation": "手臂。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tba6ecb2d": {
+      "id": "Tba6ecb2d",
+      "source": "An axe stroke makes a deep wound in your leg.",
+      "translation": "一斧在你腿上留下深深的伤口。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T0deea4bd": {
+      "id": "T0deea4bd",
+      "source": "The troll's axe swings down, gashing your shoulder.",
+      "translation": "巨魔的斧头劈下，划伤了你的肩膀。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb824e901": {
+      "id": "Tb824e901",
+      "source": "The troll hits you with a glancing blow, and you are momentarily\nstunned.",
+      "translation": "巨魔一记擦击打中你，你一时\n被打懵了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tc2b6865f": {
+      "id": "Tc2b6865f",
+      "source": "The troll swings; the blade turns on your armor but crashes\nbroadside into your head.",
+      "translation": "巨魔挥斧；斧刃被你的护甲弹开，\n斧面却重重砸在你头上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T40137ac0": {
+      "id": "T40137ac0",
+      "source": "You stagger back under a hail of axe strokes.",
+      "translation": "你在如雨般的斧击中踉跄后退。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta3d42aa0": {
+      "id": "Ta3d42aa0",
+      "source": "The troll's mighty blow drops you to your knees.",
+      "translation": "巨魔势大力沉的一击把你打跪在地。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T8c0e7910": {
+      "id": "T8c0e7910",
+      "source": "The axe hits your ",
+      "translation": "斧头击中了你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3560930c": {
+      "id": "T3560930c",
+      "source": " and knocks it spinning.",
+      "translation": "，把它打得旋转飞出去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T604b200b": {
+      "id": "T604b200b",
+      "source": "The troll swings, you parry, but the force of his blow knocks your ",
+      "translation": "巨魔挥斧，你招架住了，但他的力量把你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tc5afec92": {
+      "id": "Tc5afec92",
+      "source": " away.",
+      "translation": "打飞了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb0f9b80a": {
+      "id": "Tb0f9b80a",
+      "source": "The axe knocks your ",
+      "translation": "斧头把你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tfed87cc6": {
+      "id": "Tfed87cc6",
+      "source": " out of your hand. It falls to the floor.",
+      "translation": "从手中打落。它掉到了地板上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T773f3760": {
+      "id": "T773f3760",
+      "source": "The troll hesitates, fingering his axe.",
+      "translation": "巨魔犹豫着，手指摸着斧头。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T4aa80998": {
+      "id": "T4aa80998",
+      "source": "The troll scratches his head ruminatively:  Might you be magically\nprotected, he wonders?",
+      "translation": "巨魔若有所思地挠了挠头：他心想，\n你该不会受到魔法保护吧？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T7b473709": {
+      "id": "T7b473709",
+      "source": "Conquering his fears, the troll puts you to death.",
+      "translation": "巨魔克服了恐惧，把你处死。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T6541c670": {
+      "id": "T6541c670",
+      "source": "The thief stabs nonchalantly with his stiletto and misses.",
+      "translation": "盗贼漫不经心地刺出短剑，没刺中。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T8bb4230d": {
+      "id": "T8bb4230d",
+      "source": "You dodge as the thief comes in low.",
+      "translation": "盗贼低身攻来时，你闪开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Taf236a87": {
+      "id": "Taf236a87",
+      "source": "You parry a lightning thrust, and the thief salutes you with\na grim nod.",
+      "translation": "你招架住一道闪电般的刺击，盗贼阴沉地\n点头向你致意。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T6b312773": {
+      "id": "T6b312773",
+      "source": "The thief tries to sneak past your guard, but you twist away.",
+      "translation": "盗贼想溜过你的防御，但你扭身避开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tfe947da8": {
+      "id": "Tfe947da8",
+      "source": "Shifting in the midst of a thrust, the thief knocks you unconscious\nwith the haft of his stiletto.",
+      "translation": "盗贼在刺击途中变招，用短剑的柄\n把你打晕了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3b6818c1": {
+      "id": "T3b6818c1",
+      "source": "The thief knocks you out.",
+      "translation": "盗贼把你打晕了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T9f19b13b": {
+      "id": "T9f19b13b",
+      "source": "Finishing you off, the thief inserts his blade into your heart.",
+      "translation": "盗贼结果了你，把刀刃刺进你的心脏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T3ce66bb5": {
+      "id": "T3ce66bb5",
+      "source": "The thief comes in from the side, feints, and inserts the blade\ninto your ribs.",
+      "translation": "盗贼从侧面攻来，做了个虚招，把刀刃\n刺进你的肋骨。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T66216a02": {
+      "id": "T66216a02",
+      "source": "The thief bows formally, raises his stiletto, and with a wry grin,\nends the battle and your life.",
+      "translation": "盗贼正式地鞠了一躬，举起短剑，咧嘴一笑，\n结束了战斗和你的生命。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Te74cc2b5": {
+      "id": "Te74cc2b5",
+      "source": "A quick thrust pinks your left arm, and blood starts to\ntrickle down.",
+      "translation": "一记快刺划伤你的左臂，血开始\n往下流。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tfeb7f084": {
+      "id": "Tfeb7f084",
+      "source": "The thief draws blood, raking his stiletto across your arm.",
+      "translation": "盗贼划伤了你，短剑掠过你的手臂。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T91e8b032": {
+      "id": "T91e8b032",
+      "source": "The stiletto flashes faster than you can follow, and blood wells\nfrom your leg.",
+      "translation": "短剑闪得比你反应还快，血从你的\n腿上涌出。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Td04210d4": {
+      "id": "Td04210d4",
+      "source": "The thief slowly approaches, strikes like a snake, and leaves\nyou wounded.",
+      "translation": "盗贼慢慢逼近，像蛇一样出击，\n让你受了伤。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T340513ec": {
+      "id": "T340513ec",
+      "source": "The thief strikes like a snake! The resulting wound is serious.",
+      "translation": "盗贼像蛇一样出击！造成的伤口很严重。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T23c12aac": {
+      "id": "T23c12aac",
+      "source": "The thief stabs a deep cut in your upper arm.",
+      "translation": "盗贼在你上臂刺出一道深口子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tdd5a4143": {
+      "id": "Tdd5a4143",
+      "source": "The stiletto touches your forehead, and the blood obscures your\nvision.",
+      "translation": "短剑碰到你的额头，鲜血模糊了你的\n视线。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T4506d7e8": {
+      "id": "T4506d7e8",
+      "source": "The thief strikes at your wrist, and suddenly your grip is slippery\nwith blood.",
+      "translation": "盗贼刺向你的手腕，你的手突然\n被血弄得滑腻。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T506fe6ca": {
+      "id": "T506fe6ca",
+      "source": "The butt of his stiletto cracks you on the skull, and you stagger\nback.",
+      "translation": "短剑的柄砸在你的头骨上，你踉跄\n后退。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T02557a75": {
+      "id": "T02557a75",
+      "source": "The thief rams the haft of his blade into your stomach, leaving\nyou out of breath.",
+      "translation": "盗贼把刀柄狠狠顶进你的肚子，\n让你喘不过气。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tde9e37c0": {
+      "id": "Tde9e37c0",
+      "source": "The thief attacks, and you fall back desperately.",
+      "translation": "盗贼发起攻击，你拼命后退。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T6a4ca57d": {
+      "id": "T6a4ca57d",
+      "source": "A long, theatrical slash. You catch it on your ",
+      "translation": "一记夸张的长劈。你用你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tbb4d7429": {
+      "id": "Tbb4d7429",
+      "source": ", but the\nthief twists his knife, and the ",
+      "translation": "接住了，但\n盗贼一拧刀，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T22648f6a": {
+      "id": "T22648f6a",
+      "source": " goes flying.",
+      "translation": "飞了出去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T1b38b8ed": {
+      "id": "T1b38b8ed",
+      "source": "The thief neatly flips your ",
+      "translation": "盗贼轻巧地一挑，把你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tb76e0278": {
+      "id": "Tb76e0278",
+      "source": " out of your hands, and it drops\nto the floor.",
+      "translation": "从手中挑飞，\n它掉到了地板上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T05c22b93": {
+      "id": "T05c22b93",
+      "source": "You parry a low thrust, and your ",
+      "translation": "你招架住一记低刺，你的",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Taa2ee5c1": {
+      "id": "Taa2ee5c1",
+      "source": " slips out of your hand.",
+      "translation": "却从手中滑了出去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tac5e269e": {
+      "id": "Tac5e269e",
+      "source": "The thief, a man of superior breeding, pauses for a moment to consider the propriety of finishing you off.",
+      "translation": "盗贼是个有教养的人，他停下来考虑了一下就此结果你是否合乎礼数。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T83bc8478": {
+      "id": "T83bc8478",
+      "source": "The thief amuses himself by searching your pockets.",
+      "translation": "盗贼搜你的口袋来消遣。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T7a52131a": {
+      "id": "T7a52131a",
+      "source": "The thief entertains himself by rifling your pack.",
+      "translation": "盗贼翻你的背包来消遣。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta0ec3c26": {
+      "id": "Ta0ec3c26",
+      "source": "The thief, forgetting his essentially genteel upbringing, cuts your\nthroat.",
+      "translation": "盗贼忘了自己本质上是个有教养的人，\n割开了你的喉咙。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Tafbded44": {
+      "id": "Tafbded44",
+      "source": "The thief, a pragmatist, dispatches you as a threat to his\nlivelihood.",
+      "translation": "盗贼是个实用主义者，把你当作对他生计的威胁\n处理掉了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T8dfd5282": {
+      "id": "T8dfd5282",
+      "source": "each table entry is:",
+      "translation": "每个表项是：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T72970a12": {
+      "id": "T72970a12",
+      "source": "This table must be after TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE defined!",
+      "translation": "这张表必须放在 TROLL-MELEE、THIEF-MELEE、CYCLOPS-MELEE 定义之后！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T2e75e954": {
+      "id": "T2e75e954",
+      "source": "DEMONS",
+      "translation": "DEMONS",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T4e57f2d1": {
+      "id": "T4e57f2d1",
+      "source": "Fighting demon",
+      "translation": "战斗恶魔",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T641da5ec": {
+      "id": "T641da5ec",
+      "source": "SWORD demon",
+      "translation": "SWORD 恶魔",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "Ta284112c": {
+      "id": "Ta284112c",
+      "source": "Your sword has begun to glow very brightly.",
+      "translation": "你的剑开始发出非常明亮的光。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-SWORD"
+    },
+    "T3a9f7b98": {
+      "id": "T3a9f7b98",
+      "source": "Your sword is no longer glowing.",
+      "translation": "你的剑不再发光了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-SWORD"
+    },
+    "T93b988ae": {
+      "id": "T93b988ae",
+      "source": "THIEF demon",
+      "translation": "THIEF 恶魔",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEAD-FUNCTION"
+    },
+    "T5ac6c713": {
+      "id": "T5ac6c713",
+      "source": "The robber, rummaging through his bag, dropped a few items he found\nvalueless.",
+      "translation": "强盗翻找袋子，丢出了几件他认为\n不值钱的东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DROP-JUNK"
+    },
+    "T96386e76": {
+      "id": "T96386e76",
+      "source": "You suddenly notice that the ",
+      "translation": "你突然注意到",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STEAL-JUNK"
+    },
+    "T3488bb93": {
+      "id": "T3488bb93",
+      "source": " vanished.",
+      "translation": "消失了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STEAL-JUNK"
+    },
+    "T9a1e96a0": {
+      "id": "T9a1e96a0",
+      "source": "You are in perfect health.",
+      "translation": "你身体完全健康。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T574884e2": {
+      "id": "T574884e2",
+      "source": "a light wound,",
+      "translation": "一处轻伤，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T56a05fc4": {
+      "id": "T56a05fc4",
+      "source": "a serious wound,",
+      "translation": "一处重伤，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T828ff36a": {
+      "id": "T828ff36a",
+      "source": "several wounds,",
+      "translation": "几处伤，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T97d06fdf": {
+      "id": "T97d06fdf",
+      "source": "serious wounds,",
+      "translation": "几处重伤，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "Tadb0e31a": {
+      "id": "Tadb0e31a",
+      "source": " which will be cured after ",
+      "translation": "将在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T92517aec": {
+      "id": "T92517aec",
+      "source": " moves.",
+      "translation": "回合后痊愈。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE; routine:V-SCORE"
+    },
+    "T26891632": {
+      "id": "T26891632",
+      "source": "You can ",
+      "translation": "你",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "Tf33188e7": {
+      "id": "Tf33188e7",
+      "source": "expect death soon",
+      "translation": "预计很快就会死",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "Tcade79c0": {
+      "id": "Tcade79c0",
+      "source": "be killed by one more light wound",
+      "translation": "再受一处轻伤就会死",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T14b5d27c": {
+      "id": "T14b5d27c",
+      "source": "be killed by a serious wound",
+      "translation": "受一处重伤就会死",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T214983db": {
+      "id": "T214983db",
+      "source": "survive one serious wound",
+      "translation": "还能承受一处重伤",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T0597c26a": {
+      "id": "T0597c26a",
+      "source": "survive several wounds",
+      "translation": "还能承受几处伤",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T6e2e4ca6": {
+      "id": "T6e2e4ca6",
+      "source": "You have been killed ",
+      "translation": "你已经被杀过",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T18638356": {
+      "id": "T18638356",
+      "source": "once",
+      "translation": "一次",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "Tf99abcfa": {
+      "id": "Tf99abcfa",
+      "source": "twice",
+      "translation": "两次",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-DIAGNOSE"
+    },
+    "T864d5acd": {
+      "id": "T864d5acd",
+      "source": "Your score is ",
+      "translation": "你的分数是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T100855f8": {
+      "id": "T100855f8",
+      "source": " (total of 350 points), in ",
+      "translation": "（总分 350 分），用了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "Tde509e83": {
+      "id": "Tde509e83",
+      "source": " move.",
+      "translation": "回合。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T928d3e2f": {
+      "id": "T928d3e2f",
+      "source": "This gives you the rank of ",
+      "translation": "这使你获得称号：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T7fa73581": {
+      "id": "T7fa73581",
+      "source": "Master Adventurer",
+      "translation": "大师级冒险者",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T127a661b": {
+      "id": "T127a661b",
+      "source": "Wizard",
+      "translation": "巫师",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T78f3842f": {
+      "id": "T78f3842f",
+      "source": "Master",
+      "translation": "大师",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T27d99361": {
+      "id": "T27d99361",
+      "source": "Adventurer",
+      "translation": "冒险者",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "Tcb338c40": {
+      "id": "Tcb338c40",
+      "source": "Junior Adventurer",
+      "translation": "初级冒险者",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T50feb253": {
+      "id": "T50feb253",
+      "source": "Novice Adventurer",
+      "translation": "新手冒险者",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T1e98558e": {
+      "id": "T1e98558e",
+      "source": "Amateur Adventurer",
+      "translation": "业余冒险者",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T60575a6e": {
+      "id": "T60575a6e",
+      "source": "Beginner",
+      "translation": "初学者",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCORE"
+    },
+    "T79fdf235": {
+      "id": "T79fdf235",
+      "source": "\n\nIt takes a talented person to be killed while already dead. YOU are such\na talent. Unfortunately, it takes a talented person to deal with it.\nI am not such a talent. Sorry.",
+      "translation": "能在已经死了之后还被杀死，真是种天赋。你就有这种\n天赋。不幸的是，处理这种事也需要天赋。\n我没有这种天赋。抱歉。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:JIGS-UP"
+    },
+    "T4a331242": {
+      "id": "T4a331242",
+      "source": "Bad luck, huh?",
+      "translation": "运气真差，是吧？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:JIGS-UP"
+    },
+    "Tf51a9603": {
+      "id": "Tf51a9603",
+      "source": "\n\n    ****  You have died  ****\n\n\n\n",
+      "translation": "****  你死了  ****",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:JIGS-UP"
+    },
+    "T70d474a8": {
+      "id": "T70d474a8",
+      "source": "You clearly are a suicidal maniac.  We don't allow psychotics in the\ncave, since they may harm other adventurers.  Your remains will be\ninstalled in the Land of the Living Dead, where your fellow\nadventurers may gloat over them.",
+      "translation": "你显然是个自杀狂。我们不允许精神病\n进入洞穴，因为他们可能伤害其他冒险者。你的遗骸将被\n安放在活死人之地，供其他\n冒险者幸灾乐祸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:JIGS-UP"
+    },
+    "Tddb4c951": {
+      "id": "Tddb4c951",
+      "source": "As you take your last breath, you feel relieved of your burdens. The\nfeeling passes as you find yourself before the gates of Hell, where\nthe spirits jeer at you and deny you entry.  Your senses are\ndisturbed.  The objects in the dungeon appear indistinct, bleached of\ncolor, even unreal.",
+      "translation": "当你咽下最后一口气时，你感到负担尽释。这种\n感觉很快消失，你发现自己来到地狱门前，那里的\n鬼魂嘲笑你，拒绝让你进去。你的感官\n受到干扰。地牢里的物体显得模糊不清，褪去了\n颜色，甚至不真实。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:JIGS-UP"
+    },
+    "Tbd5efb78": {
+      "id": "Tbd5efb78",
+      "source": "Now, let's take a look here...\nWell, you probably deserve another chance.  I can't quite fix you\nup completely, but you can't have everything.",
+      "translation": "现在，让我们看看……\n好吧，你大概该再有一次机会。我没法把你\n完全修好，但你不能什么都要。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:JIGS-UP"
+    },
+    "Tc2cc5f51": {
+      "id": "Tc2cc5f51",
+      "source": "coins",
+      "translation": "金币",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BAG-OF-COINS-F"
+    },
+    "Tab10ac5f": {
+      "id": "Tab10ac5f",
+      "source": "jewels",
+      "translation": "珠宝",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRUNK-F"
+    },
+    "Tbce0f874": {
+      "id": "Tbce0f874",
+      "source": " are safely inside; there's no need to do that.",
+      "translation": "都安全地在里面；没必要那么做。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STUPID-CONTAINER"
+    },
+    "T5660f8fa": {
+      "id": "T5660f8fa",
+      "source": "There are lots of ",
+      "translation": "里面有很多",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STUPID-CONTAINER"
+    },
+    "T44d92ae4": {
+      "id": "T44d92ae4",
+      "source": " in there.",
+      "translation": "。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STUPID-CONTAINER"
+    },
+    "T20411486": {
+      "id": "T20411486",
+      "source": "Don't be silly. It wouldn't be a ",
+      "translation": "别傻了。那就不是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STUPID-CONTAINER"
+    },
+    "T1e979bb8": {
+      "id": "T1e979bb8",
+      "source": " anymore.",
+      "translation": "了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STUPID-CONTAINER"
+    },
+    "T0c8ee6d9": {
+      "id": "T0c8ee6d9",
+      "source": "It looks pretty much like a ",
+      "translation": "它看起来很像",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DUMB-CONTAINER"
+    },
+    "Tc851bbda": {
+      "id": "Tc851bbda",
+      "source": "What the heck! You won't make friends this way, but nobody around\nhere is too friendly anyhow. Gulp!",
+      "translation": "管他呢！这样交不到朋友，但这里\n本来也没谁太友好。咕咚！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GARLIC-F"
+    },
+    "Tf70be487": {
+      "id": "Tf70be487",
+      "source": "The chain is secure.",
+      "translation": "链条很牢固。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHAIN-PSEUDO"
+    },
+    "Td3da8d7d": {
+      "id": "Td3da8d7d",
+      "source": "Perhaps you should do that to the basket.",
+      "translation": "也许你该对篮子那么做。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHAIN-PSEUDO"
+    },
+    "Td8fb3013": {
+      "id": "Td8fb3013",
+      "source": "The chain secures a basket within the shaft.",
+      "translation": "链条把井道里的篮子固定住了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHAIN-PSEUDO"
+    },
+    "T58ee36d1": {
+      "id": "T58ee36d1",
+      "source": "Maximum verbosity.",
+      "translation": "最详细的描述。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERBOSE"
+    },
+    "Tdba11645": {
+      "id": "Tdba11645",
+      "source": "Brief descriptions.",
+      "translation": "简短的描述。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BRIEF"
+    },
+    "T848be63e": {
+      "id": "T848be63e",
+      "source": "Superbrief descriptions.",
+      "translation": "极简描述。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SUPER-BRIEF"
+    },
+    "T6a0fb497": {
+      "id": "T6a0fb497",
+      "source": "You are empty-handed.",
+      "translation": "你两手空空。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-INVENTORY"
+    },
+    "Td8258793": {
+      "id": "Td8258793",
+      "source": "Would you like to restart the game from the beginning, restore a saved\ngame position, or end this session of the game?\n\n(Type RESTART, RESTORE, or QUIT):\n\n>",
+      "translation": "你想从开头重新开始游戏、恢复已保存的\n游戏进度，还是结束本次游戏？\n\n（输入 RESTART、RESTORE 或 QUIT）：\n\n>",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FINISH"
+    },
+    "T254aaf43": {
+      "id": "T254aaf43",
+      "source": "Failed.",
+      "translation": "失败。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FINISH; routine:V-RESTART; routine:V-RESTORE; routine:V-SAVE"
+    },
+    "T0729c635": {
+      "id": "T0729c635",
+      "source": "Ok.",
+      "translation": "好的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FINISH; routine:V-QUIT; routine:V-RESTORE; routine:V-SAVE"
+    },
+    "Ta90e08f2": {
+      "id": "Ta90e08f2",
+      "source": "Do you wish to leave the game? (Y is affirmative): ",
+      "translation": "你想离开游戏吗？（输入 Y 表示同意）：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-QUIT"
+    },
+    "T78012b91": {
+      "id": "T78012b91",
+      "source": "Do you wish to restart? (Y is affirmative): ",
+      "translation": "你想重新开始吗？（输入 Y 表示同意）：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-RESTART"
+    },
+    "Tda0f45d0": {
+      "id": "Tda0f45d0",
+      "source": "Restarting.",
+      "translation": "正在重新开始。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-RESTART"
+    },
+    "Td0959344": {
+      "id": "Td0959344",
+      "source": "Here begins a transcript of interaction with",
+      "translation": "这里开始记录与以下对象的交互记录：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SCRIPT"
+    },
+    "T7847ad75": {
+      "id": "T7847ad75",
+      "source": "Here ends a transcript of interaction with",
+      "translation": "与以下对象的交互记录到此结束：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-UNSCRIPT"
+    },
+    "Tfab236b0": {
+      "id": "Tfab236b0",
+      "source": "ZORK I: The Great Underground Empire\n\nInfocom interactive fiction - a fantasy story\n\nCopyright (c) 1981, 1982, 1983, 1984, 1985, 1986",
+      "translation": "ZORK I：伟大的地下帝国\n\nInfocom 互动小说——一个奇幻故事\n\n版权所有 (c) 1981, 1982, 1983, 1984, 1985, 1986",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERSION"
+    },
+    "Tfddb2da7": {
+      "id": "Tfddb2da7",
+      "source": "ZORK II: The Wizard of Frobozz\n\nInfocom interactive fiction - a fantasy story\n\nCopyright (c) 1981, 1982, 1983, 1986",
+      "translation": "ZORK II：弗罗博兹的巫师\n\nInfocom 互动小说——一个奇幻故事\n\n版权所有 (c) 1981, 1982, 1983, 1986",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERSION"
+    },
+    "T87650403": {
+      "id": "T87650403",
+      "source": "ZORK III: The Dungeon Master\n\nInfocom interactive fiction - a fantasy story\n\nCopyright 1982, 1983, 1984, 1986",
+      "translation": "ZORK III：地牢大师\n\nInfocom 互动小说——一个奇幻故事\n\n版权所有 1982, 1983, 1984, 1986",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERSION"
+    },
+    "Tc101aaef": {
+      "id": "Tc101aaef",
+      "source": " Infocom, Inc. All rights reserved.",
+      "translation": "Infocom, Inc. 保留所有权利。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERSION"
+    },
+    "T18d54470": {
+      "id": "T18d54470",
+      "source": "ZORK is a registered trademark of Infocom, Inc.\n\nRelease ",
+      "translation": "ZORK 是 Infocom, Inc. 的注册商标。\n\n版本",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERSION"
+    },
+    "Tb25e2b03": {
+      "id": "Tb25e2b03",
+      "source": " / Serial number ",
+      "translation": "/ 序列号",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERSION"
+    },
+    "T399f650e": {
+      "id": "T399f650e",
+      "source": "Verifying disk...",
+      "translation": "正在校验磁盘……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERIFY"
+    },
+    "T438c4530": {
+      "id": "T438c4530",
+      "source": "The disk is correct.",
+      "translation": "磁盘正确。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERIFY"
+    },
+    "T9bd839e9": {
+      "id": "T9bd839e9",
+      "source": "** Disk Failure **",
+      "translation": "** 磁盘故障 **",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-VERIFY"
+    },
+    "T4a025765": {
+      "id": "T4a025765",
+      "source": "Illegal call to #RND.",
+      "translation": "非法调用 #RND。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-RANDOM"
+    },
+    "Td4d61e96": {
+      "id": "Td4d61e96",
+      "source": "A hollow voice says \"Fool.\"",
+      "translation": "一个空洞的声音说：“傻瓜。”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ADVENT"
+    },
+    "T52abc0bb": {
+      "id": "T52abc0bb",
+      "source": " is rudely awakened.",
+      "translation": "被粗暴地吵醒了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ALARM"
+    },
+    "Tf9c6a3e9": {
+      "id": "Tf9c6a3e9",
+      "source": "He's wide awake, or haven't you noticed...",
+      "translation": "他醒得很彻底，你还没注意到吗……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ALARM"
+    },
+    "T5b28bb4f": {
+      "id": "T5b28bb4f",
+      "source": " isn't sleeping.",
+      "translation": "没有在睡觉。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ALARM"
+    },
+    "Tddc1093a": {
+      "id": "Tddc1093a",
+      "source": "Nobody seems to be awaiting your answer.",
+      "translation": "似乎没人在等你的回答。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ANSWER"
+    },
+    "T4cfe968c": {
+      "id": "T4cfe968c",
+      "source": "I've known strange people, but fighting a ",
+      "translation": "我见过不少怪人，但和",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "Taf126141": {
+      "id": "Taf126141",
+      "source": "Trying to attack a ",
+      "translation": "试图徒手攻击",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "Te52c01e6": {
+      "id": "Te52c01e6",
+      "source": " with your bare hands is suicidal.",
+      "translation": "是自杀。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "T88182c2f": {
+      "id": "T88182c2f",
+      "source": "You aren't even holding the ",
+      "translation": "你甚至没有拿着",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "Tf145bdb6": {
+      "id": "Tf145bdb6",
+      "source": "Trying to attack the ",
+      "translation": "试图攻击",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "Tbc2292dd": {
+      "id": "Tbc2292dd",
+      "source": " with a ",
+      "translation": "，用的是一把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "Tad5795e2": {
+      "id": "Tad5795e2",
+      "source": " is suicidal.",
+      "translation": "，这是自杀。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "T4c077c7b": {
+      "id": "T4c077c7b",
+      "source": "You can't.",
+      "translation": "你不能。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ATTACK"
+    },
+    "T6b1f1201": {
+      "id": "T6b1f1201",
+      "source": "Sorry, my memory is poor. Please give a direction.",
+      "translation": "抱歉，我记性不好。请给出一个方向。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BACK"
+    },
+    "Tbb360818": {
+      "id": "Tbb360818",
+      "source": "You can't blast anything by using words.",
+      "translation": "你不能光靠说话就炸开东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BLAST"
+    },
+    "T0d20419e": {
+      "id": "T0d20419e",
+      "source": " must be on the ground to be boarded.",
+      "translation": "必须在地上才能登上去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BOARD"
+    },
+    "T9304cacb": {
+      "id": "T9304cacb",
+      "source": "You are already in the ",
+      "translation": "你已经在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BOARD"
+    },
+    "T0ab8318a": {
+      "id": "T0ab8318a",
+      "source": "!",
+      "translation": "！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BOARD; routine:V-ENCHANT; routine:V-GIVE; routine:V-TELL"
+    },
+    "T70e62545": {
+      "id": "T70e62545",
+      "source": "You have a theory on how to board a ",
+      "translation": "你对怎么登上",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BOARD"
+    },
+    "Te794bca3": {
+      "id": "Te794bca3",
+      "source": ", perhaps?",
+      "translation": "有个理论，也许？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BOARD"
+    },
+    "T23569dc5": {
+      "id": "T23569dc5",
+      "source": "You are now in the ",
+      "translation": "你现在在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BOARD"
+    },
+    "T4f456334": {
+      "id": "T4f456334",
+      "source": "If you wish, but heaven only knows why.",
+      "translation": "随你便，但天知道为什么。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BRUSH"
+    },
+    "Tf9113168": {
+      "id": "Tf9113168",
+      "source": "Bug? Not in a flawless program like this! (Cough, cough).",
+      "translation": "虫子？这么完美的程序里怎么会有虫子！（咳咳。）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BUG"
+    },
+    "T9206f240": {
+      "id": "T9206f240",
+      "source": "You didn't say with what!",
+      "translation": "你没说用什么！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TELL-NO-PRSI"
+    },
+    "T4e55c608": {
+      "id": "T4e55c608",
+      "source": "With a ",
+      "translation": "用",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BURN; routine:DAM-FUNCTION; routine:WITH-TELL; routine:IBOAT-FUNCTION"
+    },
+    "Tf1f3e6ed": {
+      "id": "Tf1f3e6ed",
+      "source": "??!?",
+      "translation": "？？！？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-BURN"
+    },
+    "T04fbc20f": {
+      "id": "T04fbc20f",
+      "source": " catches fire. Unfortunately, you were ",
+      "translation": "着火了。不幸的是，你当时",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BURN"
+    },
+    "T329bb6c3": {
+      "id": "T329bb6c3",
+      "source": "holding",
+      "translation": "拿着",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BURN"
+    },
+    "Teb2f74a0": {
+      "id": "Teb2f74a0",
+      "source": " it at the time.",
+      "translation": "它。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BURN"
+    },
+    "T5d9c6dc9": {
+      "id": "T5d9c6dc9",
+      "source": " catches fire and is consumed.",
+      "translation": "着火并被烧毁了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BURN"
+    },
+    "T3746101f": {
+      "id": "T3746101f",
+      "source": "You can't burn a ",
+      "translation": "你不能烧",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-BURN"
+    },
+    "T1b5b7441": {
+      "id": "T1b5b7441",
+      "source": "Preposterous!",
+      "translation": "荒谬！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-CHOMP"
+    },
+    "Te1164292": {
+      "id": "Te1164292",
+      "source": "You can't climb onto the ",
+      "translation": "你不能爬上",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-CLIMB-ON"
+    },
+    "Teadcd9bd": {
+      "id": "Teadcd9bd",
+      "source": " do",
+      "translation": "并不",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-CLIMB-UP"
+    },
+    "T09cd68a2": {
+      "id": "T09cd68a2",
+      "source": "es",
+      "translation": "能",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-CLIMB-UP"
+    },
+    "T656b3b8e": {
+      "id": "T656b3b8e",
+      "source": "n't lead ",
+      "translation": "通向",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-CLIMB-UP"
+    },
+    "T7c0a25c0": {
+      "id": "T7c0a25c0",
+      "source": "up",
+      "translation": "上面。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-CLIMB-UP; routine:CHIMNEY-F"
+    },
     "R0001": {
       "id": "R0001",
       "source": "There is a small mailbox here.",
@@ -9090,6 +10530,398 @@
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"
+    },
+    "R0042": {
+      "id": "R0042",
+      "source": "The troll charges, and his axe slashes you on your left arm.",
+      "translation": "巨魔冲上来，他的斧头划伤了你左手臂。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0043": {
+      "id": "R0043",
+      "source": "The troll charges, and his axe slashes you on your right arm.",
+      "translation": "巨魔冲上来，他的斧头划伤了你右手臂。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0044": {
+      "id": "R0044",
+      "source": "I've known strange people, but fighting a troll?",
+      "translation": "我见过不少怪人，但和巨魔打架还是头一回。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0045": {
+      "id": "R0045",
+      "source": "I've known strange people, but fighting a thief?",
+      "translation": "我见过不少怪人，但和盗贼打架还是头一回。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0046": {
+      "id": "R0046",
+      "source": "I've known strange people, but fighting a cyclops?",
+      "translation": "我见过不少怪人，但和独眼巨人打架还是头一回。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0047": {
+      "id": "R0047",
+      "source": "Trying to attack a troll with your bare hands is suicidal.",
+      "translation": "试图徒手攻击巨魔是自杀。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0048": {
+      "id": "R0048",
+      "source": "Trying to attack a thief with your bare hands is suicidal.",
+      "translation": "试图徒手攻击盗贼是自杀。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0049": {
+      "id": "R0049",
+      "source": "Trying to attack a cyclops with your bare hands is suicidal.",
+      "translation": "试图徒手攻击独眼巨人是自杀。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0050": {
+      "id": "R0050",
+      "source": "The stairs don't lead upward.",
+      "translation": "楼梯并不通向上面。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0051": {
+      "id": "R0051",
+      "source": "The stairs don't lead downward.",
+      "translation": "楼梯并不通向下面。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0052": {
+      "id": "R0052",
+      "source": "The tree doesn't lead upward.",
+      "translation": "树并不通向上面。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0053": {
+      "id": "R0053",
+      "source": "The tree doesn't lead downward.",
+      "translation": "树并不通向下面。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0054": {
+      "id": "R0054",
+      "source": "The chimney doesn't lead upward.",
+      "translation": "烟囱并不通向上面。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0055": {
+      "id": "R0055",
+      "source": "The chimney doesn't lead downward.",
+      "translation": "烟囱并不通向下面。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "P0001": {
+      "id": "P0001",
+      "source": "Your score is {score} (total of 350 points), in {moves} move.",
+      "translation": "你的分数是 {score}（总分 350 分），用了 {moves} 回合。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0002": {
+      "id": "P0002",
+      "source": "Your score is {score} (total of 350 points), in {moves} moves.",
+      "translation": "你的分数是 {score}（总分 350 分），用了 {moves} 回合。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0003": {
+      "id": "P0003",
+      "source": "This gives you the rank of {rank}.",
+      "translation": "这使你获得称号：{rank}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0004": {
+      "id": "P0004",
+      "source": "You have a light wound, which will be cured after {n} moves.",
+      "translation": "你有一处轻伤，将在 {n} 回合后痊愈。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0005": {
+      "id": "P0005",
+      "source": "You have a serious wound, which will be cured after {n} moves.",
+      "translation": "你有一处重伤，将在 {n} 回合后痊愈。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0006": {
+      "id": "P0006",
+      "source": "You have several wounds, which will be cured after {n} moves.",
+      "translation": "你有几处伤，将在 {n} 回合后痊愈。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0007": {
+      "id": "P0007",
+      "source": "You have serious wounds, which will be cured after {n} moves.",
+      "translation": "你有几处重伤，将在 {n} 回合后痊愈。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0008": {
+      "id": "P0008",
+      "source": "You can expect death soon.",
+      "translation": "你预计很快就会死。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0009": {
+      "id": "P0009",
+      "source": "You can be killed by one more light wound.",
+      "translation": "你再受一处轻伤就会死。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0010": {
+      "id": "P0010",
+      "source": "You can be killed by a serious wound.",
+      "translation": "你受一处重伤就会死。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0011": {
+      "id": "P0011",
+      "source": "You can survive one serious wound.",
+      "translation": "你还能承受一处重伤。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0012": {
+      "id": "P0012",
+      "source": "You can survive several wounds.",
+      "translation": "你还能承受几处伤。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0013": {
+      "id": "P0013",
+      "source": "You have been killed once.",
+      "translation": "你已经被杀过一次。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0014": {
+      "id": "P0014",
+      "source": "You have been killed twice.",
+      "translation": "你已经被杀过两次。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0015": {
+      "id": "P0015",
+      "source": "Trying to attack the {actor} with a {weapon} is suicidal.",
+      "translation": "试图用{weapon}攻击{actor}是自杀。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0016": {
+      "id": "P0016",
+      "source": "You aren't even holding the {obj}.",
+      "translation": "你甚至没有拿着{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0017": {
+      "id": "P0017",
+      "source": "The {obj} must be on the ground to be boarded.",
+      "translation": "{obj}必须在地上才能登上去。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0018": {
+      "id": "P0018",
+      "source": "You are already in the {obj}!",
+      "translation": "你已经在{obj}！",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0019": {
+      "id": "P0019",
+      "source": "You have a theory on how to board a {obj}, perhaps?",
+      "translation": "你对怎么登上{obj}有个理论，也许？",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0020": {
+      "id": "P0020",
+      "source": "You are now in the {obj}.",
+      "translation": "你现在在{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0021": {
+      "id": "P0021",
+      "source": "You can't burn a {obj}.",
+      "translation": "你不能烧{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0022": {
+      "id": "P0022",
+      "source": "You can't climb onto the {obj}.",
+      "translation": "你不能爬上{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0023": {
+      "id": "P0023",
+      "source": "With a {obj}??!?",
+      "translation": "用{obj}？？！？",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0024": {
+      "id": "P0024",
+      "source": "The {obj} catches fire. Unfortunately, you were holding it at the time.",
+      "translation": "{obj}着火了。不幸的是，你当时拿着它。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0025": {
+      "id": "P0025",
+      "source": "The {obj} catches fire and is consumed.",
+      "translation": "{obj}着火并被烧毁了。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0026": {
+      "id": "P0026",
+      "source": "The {obj} don't lead upward.",
+      "translation": "{obj}并不通向上面。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0027": {
+      "id": "P0027",
+      "source": "The {obj} doesn't lead upward.",
+      "translation": "{obj}并不通向上面。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0028": {
+      "id": "P0028",
+      "source": "The {obj} don't lead downward.",
+      "translation": "{obj}并不通向下面。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0029": {
+      "id": "P0029",
+      "source": "The {obj} doesn't lead downward.",
+      "translation": "{obj}并不通向下面。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0030": {
+      "id": "P0030",
+      "source": "You are on the {place}, or have you forgotten?",
+      "translation": "你正处在{place}，还是你已经忘了？",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0031": {
+      "id": "P0031",
+      "source": "The {obj} contains:",
+      "translation": "{obj}里装着：",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0032": {
+      "id": "P0032",
+      "source": "Sitting on the {obj} is:",
+      "translation": "{obj}上放着：",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0033": {
+      "id": "P0033",
+      "source": "The {obj} is holding:",
+      "translation": "{obj}正拿着：",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0034": {
+      "id": "P0034",
+      "source": "You have {n} matches.",
+      "translation": "你有 {n} 根火柴。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0035": {
+      "id": "P0035",
+      "source": "You have {n} match.",
+      "translation": "你有 {n} 根火柴。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
     }
   }
 }

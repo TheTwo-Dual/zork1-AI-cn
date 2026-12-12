@@ -196,11 +196,36 @@ def main():
                 }
             )
 
+    pattern_entries = []
+    patterns_path = translation_dir / "patterns.csv"
+    if patterns_path.exists():
+        for row in csv.DictReader(patterns_path.open(encoding="utf-8-sig")):
+            row_id = (row.get("id") or "").strip()
+            source = (row.get("source") or "").strip()
+            translation = (row.get("translation") or "").strip()
+            if not row_id or not source or not translation:
+                errors.append(f"{patterns_path.name}: row without id, source, or translation")
+                continue
+            if row_id in seen_ids:
+                errors.append(f"{row_id}: duplicate id")
+                continue
+            seen_ids.add(row_id)
+            pattern_entries.append(
+                {
+                    "id": row_id,
+                    "source": source,
+                    "translation": translation,
+                    "priority": "PATTERN",
+                    "category": "pattern",
+                    "contexts": "runtime:pattern",
+                }
+            )
+
     if args.strict:
         errors.extend(warnings)
         warnings = []
 
-    all_entries = entries + runtime_entries
+    all_entries = entries + runtime_entries + pattern_entries
     tm = {
         "version": 1,
         "generated": datetime.now(timezone.utc).isoformat(),
@@ -225,6 +250,8 @@ def main():
     print(f"Rows: {total}, translated: {done}, missing: {total - done}")
     if runtime_entries:
         print(f"Runtime entries: {len(runtime_entries)}")
+    if pattern_entries:
+        print(f"Pattern entries: {len(pattern_entries)}")
     for priority in sorted(by_priority):
         item = by_priority[priority]
         print(f"  {priority}: {item['done']}/{item['total']}")

@@ -1,0 +1,36 @@
+﻿id,source,translation,notes
+P0001,"Your score is {score} (total of 350 points), in {moves} move.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,动态组合文本
+P0002,"Your score is {score} (total of 350 points), in {moves} moves.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,动态组合文本
+P0003,This gives you the rank of {rank}.,这使你获得称号：{rank}。,动态组合文本
+P0004,"You have a light wound, which will be cured after {n} moves.",你有一处轻伤，将在 {n} 回合后痊愈。,动态组合文本
+P0005,"You have a serious wound, which will be cured after {n} moves.",你有一处重伤，将在 {n} 回合后痊愈。,动态组合文本
+P0006,"You have several wounds, which will be cured after {n} moves.",你有几处伤，将在 {n} 回合后痊愈。,动态组合文本
+P0007,"You have serious wounds, which will be cured after {n} moves.",你有几处重伤，将在 {n} 回合后痊愈。,动态组合文本
+P0008,You can expect death soon.,你预计很快就会死。,动态组合文本
+P0009,You can be killed by one more light wound.,你再受一处轻伤就会死。,动态组合文本
+P0010,You can be killed by a serious wound.,你受一处重伤就会死。,动态组合文本
+P0011,You can survive one serious wound.,你还能承受一处重伤。,动态组合文本
+P0012,You can survive several wounds.,你还能承受几处伤。,动态组合文本
+P0013,You have been killed once.,你已经被杀过一次。,动态组合文本
+P0014,You have been killed twice.,你已经被杀过两次。,动态组合文本
+P0015,Trying to attack the {actor} with a {weapon} is suicidal.,试图用{weapon}攻击{actor}是自杀。,动态组合文本
+P0016,You aren't even holding the {obj}.,你甚至没有拿着{obj}。,动态组合文本
+P0017,The {obj} must be on the ground to be boarded.,{obj}必须在地上才能登上去。,动态组合文本
+P0018,You are already in the {obj}!,你已经在{obj}！,动态组合文本
+P0019,"You have a theory on how to board a {obj}, perhaps?",你对怎么登上{obj}有个理论，也许？,动态组合文本
+P0020,You are now in the {obj}.,你现在在{obj}。,动态组合文本
+P0021,You can't burn a {obj}.,你不能烧{obj}。,动态组合文本
+P0022,You can't climb onto the {obj}.,你不能爬上{obj}。,动态组合文本
+P0023,With a {obj}??!?,用{obj}？？！？,动态组合文本
+P0024,"The {obj} catches fire. Unfortunately, you were holding it at the time.",{obj}着火了。不幸的是，你当时拿着它。,动态组合文本
+P0025,The {obj} catches fire and is consumed.,{obj}着火并被烧毁了。,动态组合文本
+P0026,The {obj} don't lead upward.,{obj}并不通向上面。,动态组合文本
+P0027,The {obj} doesn't lead upward.,{obj}并不通向上面。,动态组合文本
+P0028,The {obj} don't lead downward.,{obj}并不通向下面。,动态组合文本
+P0029,The {obj} doesn't lead downward.,{obj}并不通向下面。,动态组合文本
+P0030,"You are on the {place}, or have you forgotten?",你正处在{place}，还是你已经忘了？,动态组合文本
+P0031,The {obj} contains:,{obj}里装着：,动态组合文本
+P0032,Sitting on the {obj} is:,{obj}上放着：,动态组合文本
+P0033,The {obj} is holding:,{obj}正拿着：,动态组合文本
+P0034,You have {n} matches.,你有 {n} 根火柴。,动态组合文本
+P0035,You have {n} match.,你有 {n} 根火柴。,动态组合文本
