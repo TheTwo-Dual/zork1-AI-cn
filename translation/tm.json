@@ -1,6 +1,1447 @@
 {
   "version": 1,
-  "generated": "2026-12-12T11:59:42.230736+00:00",
+  "generated": "2026-12-12T12:31:24.922846+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
-  "entries": {}
+  "entries": {
+    "T2bebbc88": {
+      "id": "T2bebbc88",
+      "source": "West of House",
+      "translation": "白房子西侧",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WEST-OF-HOUSE"
+    },
+    "Tc9dcdba6": {
+      "id": "Tc9dcdba6",
+      "source": "The door is boarded and you can't remove the boards.",
+      "translation": "门被木板钉死了，你撬不下来。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WEST-OF-HOUSE"
+    },
+    "T009e4780": {
+      "id": "T009e4780",
+      "source": "You are standing in front of a massive barrow of stone. In the east face\nis a huge stone door which is open. You cannot see into the dark of the tomb.",
+      "translation": "你站在一座巨大的石冢前。石冢的东面\n有一扇敞开的巨大石门。墓穴里一片漆黑，你什么也看不见。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STONE-BARROW"
+    },
+    "T7bfdeb2b": {
+      "id": "T7bfdeb2b",
+      "source": "Stone Barrow",
+      "translation": "石冢",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STONE-BARROW"
+    },
+    "T32f78290": {
+      "id": "T32f78290",
+      "source": "You are facing the north side of a white house. There is no door here,\nand all the windows are boarded up. To the north a narrow path winds through\nthe trees.",
+      "translation": "你正对着一栋白房子的北面。这里没有门，\n所有的窗户都被木板钉死了。北面有一条小径蜿蜒穿过\n树林。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NORTH-OF-HOUSE"
+    },
+    "Tbe6bbb6d": {
+      "id": "Tbe6bbb6d",
+      "source": "North of House",
+      "translation": "白房子北侧",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NORTH-OF-HOUSE"
+    },
+    "Te601ac0d": {
+      "id": "Te601ac0d",
+      "source": "The windows are all boarded.",
+      "translation": "窗户全被木板钉死了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NORTH-OF-HOUSE; room:SOUTH-OF-HOUSE"
+    },
+    "Ta1a58032": {
+      "id": "Ta1a58032",
+      "source": "You are facing the south side of a white house. There is no door here,\nand all the windows are boarded.",
+      "translation": "你正对着一栋白房子的南面。这里没有门，\n所有的窗户都被木板钉死了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SOUTH-OF-HOUSE"
+    },
+    "Tde25116b": {
+      "id": "Tde25116b",
+      "source": "South of House",
+      "translation": "白房子南侧",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SOUTH-OF-HOUSE"
+    },
+    "Taf63b933": {
+      "id": "Taf63b933",
+      "source": "Behind House",
+      "translation": "屋后",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EAST-OF-HOUSE"
+    },
+    "T6cf09c46": {
+      "id": "T6cf09c46",
+      "source": "This is a forest, with trees in all directions. To the east,\nthere appears to be sunlight.",
+      "translation": "这里是一片森林，四周都是树。东面\n似乎有阳光照进来。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-1"
+    },
+    "Tf41c4e4d": {
+      "id": "Tf41c4e4d",
+      "source": "Forest",
+      "translation": "森林",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-1; room:FOREST-2; room:MOUNTAINS; room:FOREST-3"
+    },
+    "Te4fb6131": {
+      "id": "Te4fb6131",
+      "source": "There is no tree here suitable for climbing.",
+      "translation": "这里没有适合攀爬的树。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-1; room:FOREST-2; room:FOREST-3; room:CLEARING"
+    },
+    "T509e4741": {
+      "id": "T509e4741",
+      "source": "You would need a machete to go further west.",
+      "translation": "要再往西走，你得有一把砍刀才行。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-1"
+    },
+    "Te99ff42b": {
+      "id": "Te99ff42b",
+      "source": "This is a dimly lit forest, with large trees all around.",
+      "translation": "这里是一片光线昏暗的森林，四周尽是高大的树木。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-2; room:FOREST-3"
+    },
+    "Te2e8aa3c": {
+      "id": "Te2e8aa3c",
+      "source": "The forest becomes impenetrable to the north.",
+      "translation": "北面密林已无法穿越。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-2; room:GRATING-CLEARING"
+    },
+    "Te8351f2f": {
+      "id": "Te8351f2f",
+      "source": "The forest thins out, revealing impassable mountains.",
+      "translation": "林木渐渐稀疏，露出无法翻越的群山。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MOUNTAINS"
+    },
+    "T54becc8c": {
+      "id": "T54becc8c",
+      "source": "The mountains are impassable.",
+      "translation": "群山无法翻越。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MOUNTAINS"
+    },
+    "T2390b1c6": {
+      "id": "T2390b1c6",
+      "source": "The rank undergrowth prevents eastward movement.",
+      "translation": "茂密的灌木丛挡住了向东的去路。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-3"
+    },
+    "Tdf428161": {
+      "id": "Tdf428161",
+      "source": "Storm-tossed trees block your way.",
+      "translation": "狂风摧折的树木挡住了你的去路。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:FOREST-3; room:CANYON-VIEW"
+    },
+    "Te1bde0b8": {
+      "id": "Te1bde0b8",
+      "source": "This is a path winding through a dimly lit forest. The path heads\nnorth-south here. One particularly large tree with some low branches\nstands at the edge of the path.",
+      "translation": "这是一条穿过昏暗森林的蜿蜒小径。小径在此\n呈南北走向。路边立着一棵格外粗大的树，垂着\n几根低矮的枝桠。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:PATH"
+    },
+    "T448bcc1d": {
+      "id": "T448bcc1d",
+      "source": "Forest Path",
+      "translation": "森林小径",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:PATH"
+    },
+    "Te21713ea": {
+      "id": "Te21713ea",
+      "source": "Up a Tree",
+      "translation": "树上",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:UP-A-TREE"
+    },
+    "T45c95294": {
+      "id": "T45c95294",
+      "source": "You cannot climb any higher.",
+      "translation": "你再也爬不高了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:UP-A-TREE"
+    },
+    "T28ddcb0c": {
+      "id": "T28ddcb0c",
+      "source": "Clearing",
+      "translation": "林间空地",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GRATING-CLEARING; room:CLEARING"
+    },
+    "Tad8d354e": {
+      "id": "Tad8d354e",
+      "source": "You are in a small clearing in a well marked forest path that\nextends to the east and west.",
+      "translation": "你站在一小块林间空地上，一条路标清晰的小径\n在此向东和向西延伸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CLEARING"
+    },
+    "T018618c0": {
+      "id": "T018618c0",
+      "source": "Kitchen",
+      "translation": "厨房",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:KITCHEN"
+    },
+    "T0685bd32": {
+      "id": "T0685bd32",
+      "source": "Only Santa Claus climbs down chimneys.",
+      "translation": "只有圣诞老人会顺着烟囱往下爬。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:KITCHEN"
+    },
+    "T3a00828b": {
+      "id": "T3a00828b",
+      "source": "This is the attic. The only exit is a stairway leading down.",
+      "translation": "这里是阁楼。唯一的出口是一道向下的楼梯。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ATTIC"
+    },
+    "Tfbec5750": {
+      "id": "Tfbec5750",
+      "source": "Attic",
+      "translation": "阁楼",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ATTIC"
+    },
+    "Tc7b60f3e": {
+      "id": "Tc7b60f3e",
+      "source": "Living Room",
+      "translation": "客厅",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LIVING-ROOM"
+    },
+    "T990dd40c": {
+      "id": "T990dd40c",
+      "source": "The door is nailed shut.",
+      "translation": "门被钉子钉死了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LIVING-ROOM"
+    },
+    "T72591c3b": {
+      "id": "T72591c3b",
+      "source": "NAILS",
+      "translation": "钉子",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LIVING-ROOM"
+    },
+    "T0b1b2dcf": {
+      "id": "T0b1b2dcf",
+      "source": "NAIL",
+      "translation": "钉子",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LIVING-ROOM"
+    },
+    "T0a0fef20": {
+      "id": "T0a0fef20",
+      "source": "Cellar",
+      "translation": "地窖",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CELLAR"
+    },
+    "T67db573e": {
+      "id": "T67db573e",
+      "source": "You try to ascend the ramp, but it is impossible, and you slide back down.",
+      "translation": "你想沿斜坡爬上去，却根本办不到，又滑了下来。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CELLAR"
+    },
+    "T82b39004": {
+      "id": "T82b39004",
+      "source": "This is a small room with passages to the east and south and a\nforbidding hole leading west. Bloodstains and deep scratches\n(perhaps made by an axe) mar the walls.",
+      "translation": "这是一间小房间，东面和南面各有通道，西面还有一个\n令人生畏的洞口。墙上血迹斑斑，还有深深的抓痕\n（也许是斧头留下的）。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TROLL-ROOM"
+    },
+    "Td61fb1f3": {
+      "id": "Td61fb1f3",
+      "source": "The Troll Room",
+      "translation": "巨魔房间",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TROLL-ROOM"
+    },
+    "T716ba2e9": {
+      "id": "T716ba2e9",
+      "source": "The troll fends you off with a menacing gesture.",
+      "translation": "巨魔做出凶狠的姿势，把你逼退。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TROLL-ROOM"
+    },
+    "T1b0d8ede": {
+      "id": "T1b0d8ede",
+      "source": "You are on the east edge of a chasm, the bottom of which cannot be\nseen. A narrow passage goes north, and the path you are on continues\nto the east.",
+      "translation": "你站在一道深渊的东缘，望不见底。一条狭窄的通道\n通向北方，而你脚下的小径则继续\n向东延伸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EAST-OF-CHASM"
+    },
+    "T8763ca76": {
+      "id": "T8763ca76",
+      "source": "East of Chasm",
+      "translation": "深渊之东",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EAST-OF-CHASM"
+    },
+    "Tcc776b13": {
+      "id": "Tcc776b13",
+      "source": "The chasm probably leads straight to the infernal regions.",
+      "translation": "这深渊怕是直通地狱。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EAST-OF-CHASM"
+    },
+    "Tf532dd2b": {
+      "id": "Tf532dd2b",
+      "source": "CHASM",
+      "translation": "深渊",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EAST-OF-CHASM; room:RESERVOIR-SOUTH; room:CHASM-ROOM"
+    },
+    "Tf3bbd956": {
+      "id": "Tf3bbd956",
+      "source": "This is an art gallery. Most of the paintings have been stolen by\nvandals with exceptional taste. The vandals left through either the\nnorth or west exits.",
+      "translation": "这里是一座画廊。大部分画作都被品味不俗的\n窃贼顺手牵羊了。这些大盗要么从北面、要么\n从西面的出口离去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GALLERY"
+    },
+    "T9c30a348": {
+      "id": "T9c30a348",
+      "source": "Gallery",
+      "translation": "画廊",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GALLERY"
+    },
+    "T8239b255": {
+      "id": "T8239b255",
+      "source": "This appears to have been an artist's studio. The walls and floors are\nsplattered with paints of 69 different colors. Strangely enough, nothing\nof value is hanging here. At the south end of the room is an open door\n(also covered with paint). A dark and narrow chimney leads up from a\nfireplace; although you might be able to get up it, it seems unlikely\nyou could get back down.",
+      "translation": "这里显然曾是一位画家的画室。墙壁和地板上\n溅满了69种不同颜色的颜料。奇怪的是，这里竟没有\n一件值钱的东西挂着。房间南端有一扇敞开的门\n（门上也沾满颜料）。一条又黑又窄的烟囱从壁炉向上\n延伸；你也许爬得上去，可要想再下来\n恐怕就难了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STUDIO"
+    },
+    "T5b23bd71": {
+      "id": "T5b23bd71",
+      "source": "Studio",
+      "translation": "画室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STUDIO"
+    },
+    "T20e89da3": {
+      "id": "T20e89da3",
+      "source": "DOOR",
+      "translation": "门",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STUDIO"
+    },
+    "Ted9d4036": {
+      "id": "Ted9d4036",
+      "source": "PAINT",
+      "translation": "颜料",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STUDIO"
+    },
+    "Ta205f36e": {
+      "id": "Ta205f36e",
+      "source": "This is part of a maze of twisty little passages, all alike.",
+      "translation": "这里是迷宫的一部分，一条条曲折的小通道全都一模一样。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MAZE-1; room:MAZE-2; room:MAZE-3; room:MAZE-4; room:MAZE-6; room:MAZE-7"
+    },
+    "T2202907d": {
+      "id": "T2202907d",
+      "source": "Maze",
+      "translation": "迷宫",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MAZE-1; room:MAZE-2; room:MAZE-3; room:MAZE-4; room:MAZE-5; room:MAZE-6"
+    },
+    "T5783fbb7": {
+      "id": "T5783fbb7",
+      "source": "Dead End",
+      "translation": "死路",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DEAD-END-1; room:DEAD-END-2; room:DEAD-END-3; room:DEAD-END-4; room:DEAD-END-5"
+    },
+    "Tbaab4504": {
+      "id": "Tbaab4504",
+      "source": "You have come to a dead end in the maze.",
+      "translation": "你在迷宫里走进了死胡同。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DEAD-END-1; room:DEAD-END-2; room:DEAD-END-3; room:DEAD-END-4"
+    },
+    "Taa952df4": {
+      "id": "Taa952df4",
+      "source": "This is part of a maze of twisty little passages, all alike.\nA skeleton, probably the remains of a luckless adventurer, lies here.",
+      "translation": "这里是迷宫的一部分，一条条曲折的小通道全都一模一样。\n一具骸骨横陈于此，多半是某位倒霉探险者的遗骸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MAZE-5"
+    },
+    "Tf3d28d88": {
+      "id": "Tf3d28d88",
+      "source": "Grating Room",
+      "translation": "铁栅间",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GRATING-ROOM"
+    },
+    "T63cd0e0b": {
+      "id": "T63cd0e0b",
+      "source": "The grating is closed.",
+      "translation": "铁栅门关着。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GRATING-ROOM; routine:GRATE-FUNCTION"
+    },
+    "T86e27b38": {
+      "id": "T86e27b38",
+      "source": "Cyclops Room",
+      "translation": "独眼巨人室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CYCLOPS-ROOM"
+    },
+    "T8302b484": {
+      "id": "T8302b484",
+      "source": "The east wall is solid rock.",
+      "translation": "东墙是坚实的岩石。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CYCLOPS-ROOM"
+    },
+    "Tc5fe41c7": {
+      "id": "Tc5fe41c7",
+      "source": "The cyclops doesn't look like he'll let you past.",
+      "translation": "看那独眼巨人的样子，是不打算放你过去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CYCLOPS-ROOM"
+    },
+    "T93f977b4": {
+      "id": "T93f977b4",
+      "source": "This is a long passage. To the west is one entrance. On the\neast there is an old wooden door, with a large opening in it (about\ncyclops sized).",
+      "translation": "这是一条长长的通道。西面有一个入口。\n东面有一扇旧木门，门上开了一个大洞\n（差不多有独眼巨人那么大）。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STRANGE-PASSAGE"
+    },
+    "T2ae1acbf": {
+      "id": "T2ae1acbf",
+      "source": "Strange Passage",
+      "translation": "奇异通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STRANGE-PASSAGE"
+    },
+    "T9b8f12b7": {
+      "id": "T9b8f12b7",
+      "source": "This is a large room, whose east wall is solid granite. A number\nof discarded bags, which crumble at your touch, are scattered about\non the floor. There is an exit down a staircase.",
+      "translation": "这是一间大厅，东墙是坚实的花岗岩。地上\n散落着许多被丢弃的袋子，一碰就碎成了渣。\n还有一道楼梯向下，是个出口。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TREASURE-ROOM"
+    },
+    "T5c7244d0": {
+      "id": "T5c7244d0",
+      "source": "Treasure Room",
+      "translation": "宝藏室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TREASURE-ROOM"
+    },
+    "T1e651e9a": {
+      "id": "T1e651e9a",
+      "source": "Reservoir South",
+      "translation": "水库南端",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR-SOUTH"
+    },
+    "Tbdfb2cfb": {
+      "id": "Tbdfb2cfb",
+      "source": "You would drown.",
+      "translation": "你会淹死的。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR-SOUTH; room:RESERVOIR-NORTH"
+    },
+    "T927fdb85": {
+      "id": "T927fdb85",
+      "source": "LAKE",
+      "translation": "湖",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR-SOUTH; room:RESERVOIR-NORTH"
+    },
+    "Tf19a9f3c": {
+      "id": "Tf19a9f3c",
+      "source": "Reservoir",
+      "translation": "水库",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR"
+    },
+    "T8fb65968": {
+      "id": "T8fb65968",
+      "source": "The dam blocks your way.",
+      "translation": "水坝挡住了你的去路。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR"
+    },
+    "T8b75f9ea": {
+      "id": "T8b75f9ea",
+      "source": "STREAM",
+      "translation": "溪流",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR; room:STREAM-VIEW; room:IN-STREAM"
+    },
+    "T1bb03871": {
+      "id": "T1bb03871",
+      "source": "Reservoir North",
+      "translation": "水库北端",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RESERVOIR-NORTH"
+    },
+    "T239a1b3d": {
+      "id": "T239a1b3d",
+      "source": "You are standing on a path beside a gently flowing stream. The path\nfollows the stream, which flows from west to east.",
+      "translation": "你站在一条潺潺溪流旁的小径上。小径\n顺着溪水而行，溪水自西向东流淌。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STREAM-VIEW"
+    },
+    "T7cccdfe5": {
+      "id": "T7cccdfe5",
+      "source": "Stream View",
+      "translation": "溪流之畔",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STREAM-VIEW"
+    },
+    "T5c8e6090": {
+      "id": "T5c8e6090",
+      "source": "The stream emerges from a spot too small for you to enter.",
+      "translation": "溪水从一个小得你钻不进去的地方涌出。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:STREAM-VIEW"
+    },
+    "T7ffdd173": {
+      "id": "T7ffdd173",
+      "source": "You are on the gently flowing stream. The upstream route is too narrow\nto navigate, and the downstream route is invisible due to twisting\nwalls. There is a narrow beach to land on.",
+      "translation": "你正漂在缓缓流淌的溪水上。上游水道太窄，无法\n通行；下游的水道则被蜿蜒的\n岩壁挡住，看不见。旁边有一片狭长的河滩可以上岸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:IN-STREAM"
+    },
+    "Tdf063869": {
+      "id": "Tdf063869",
+      "source": "Stream",
+      "translation": "溪流",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:IN-STREAM"
+    },
+    "Td90ddb7d": {
+      "id": "Td90ddb7d",
+      "source": "The channel is too narrow.",
+      "translation": "水道太窄了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:IN-STREAM"
+    },
+    "Taba82356": {
+      "id": "Taba82356",
+      "source": "Mirror Room",
+      "translation": "镜室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MIRROR-ROOM-1; room:MIRROR-ROOM-2"
+    },
+    "T4c5b617d": {
+      "id": "T4c5b617d",
+      "source": "This is a tiny cave with entrances west and north, and a staircase\nleading down.",
+      "translation": "这是一个小洞穴，西面和北面各有入口，还有一道\n楼梯向下。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SMALL-CAVE"
+    },
+    "T8eeb80e2": {
+      "id": "T8eeb80e2",
+      "source": "Cave",
+      "translation": "洞穴",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SMALL-CAVE; room:TINY-CAVE"
+    },
+    "T37aced13": {
+      "id": "T37aced13",
+      "source": "This is a tiny cave with entrances west and north, and a dark,\nforbidding staircase leading down.",
+      "translation": "这是一个小洞穴，西面和北面各有入口，还有一道\n幽暗可怖的楼梯向下延伸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TINY-CAVE"
+    },
+    "T5b3e1ec4": {
+      "id": "T5b3e1ec4",
+      "source": "This is a cold and damp corridor where a long east-west passageway\nturns into a southward path.",
+      "translation": "这是一条阴冷潮湿的走廊，一条长长的东西向通道\n在此拐向南面。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:COLD-PASSAGE"
+    },
+    "T50b1e6d4": {
+      "id": "T50b1e6d4",
+      "source": "Cold Passage",
+      "translation": "阴冷通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:COLD-PASSAGE"
+    },
+    "Tfd06faab": {
+      "id": "Tfd06faab",
+      "source": "This is a long and narrow corridor where a long north-south passageway\nbriefly narrows even further.",
+      "translation": "这是一条又长又窄的走廊，一条长长的南北向通道\n在此又骤然收窄了一截。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NARROW-PASSAGE"
+    },
+    "T5e0d1627": {
+      "id": "T5e0d1627",
+      "source": "Narrow Passage",
+      "translation": "狭窄通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NARROW-PASSAGE"
+    },
+    "Tfa826055": {
+      "id": "Tfa826055",
+      "source": "This is a winding passage. It seems that there are only exits\non the east and north.",
+      "translation": "这是一条蜿蜒的通道。看起来只有\n东面和北面有出口。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WINDING-PASSAGE; room:TWISTING-PASSAGE"
+    },
+    "T8ea67caa": {
+      "id": "T8ea67caa",
+      "source": "Winding Passage",
+      "translation": "蜿蜒通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WINDING-PASSAGE"
+    },
+    "Td420faf7": {
+      "id": "Td420faf7",
+      "source": "Twisting Passage",
+      "translation": "曲折通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TWISTING-PASSAGE"
+    },
+    "T61905c81": {
+      "id": "T61905c81",
+      "source": "This is an ancient room, long under water. There is an exit to\nthe south and a staircase leading up.",
+      "translation": "这是一间古老的厅室，长期浸没在水中。有一个出口\n通向南方，还有一道楼梯向上。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ATLANTIS-ROOM"
+    },
+    "Tf7ed41b2": {
+      "id": "Tf7ed41b2",
+      "source": "Atlantis Room",
+      "translation": "亚特兰蒂斯厅",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ATLANTIS-ROOM"
+    },
+    "Tdeb238cc": {
+      "id": "Tdeb238cc",
+      "source": "This is a narrow east-west passageway. There is a narrow stairway\nleading down at the north end of the room.",
+      "translation": "这是一条狭窄的东西向通道。房间北端有一道\n窄窄的楼梯向下。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EW-PASSAGE"
+    },
+    "Te900bf82": {
+      "id": "Te900bf82",
+      "source": "East-West Passage",
+      "translation": "东西通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EW-PASSAGE"
+    },
+    "T30db2140": {
+      "id": "T30db2140",
+      "source": "This is a circular stone room with passages in all directions. Several\nof them have unfortunately been blocked by cave-ins.",
+      "translation": "这是一间圆形的石室，四面八方都有通道。可惜\n其中有几条已被塌落的碎石堵死。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ROUND-ROOM"
+    },
+    "T940eeab9": {
+      "id": "T940eeab9",
+      "source": "Round Room",
+      "translation": "圆形大厅",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ROUND-ROOM"
+    },
+    "T5719bce5": {
+      "id": "T5719bce5",
+      "source": "Deep Canyon",
+      "translation": "深峡谷",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DEEP-CANYON"
+    },
+    "Td0a0df1e": {
+      "id": "Td0a0df1e",
+      "source": "This cave has exits to the west and east, and narrows to a crack toward\nthe south. The earth is particularly damp here.",
+      "translation": "这个洞穴西面和东面都有出口，向南则收窄成一条\n裂缝。这里的地面格外潮湿。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAMP-CAVE"
+    },
+    "Tf8083689": {
+      "id": "Tf8083689",
+      "source": "Damp Cave",
+      "translation": "潮湿洞穴",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAMP-CAVE"
+    },
+    "Tcaf3d1cc": {
+      "id": "Tcaf3d1cc",
+      "source": "It is too narrow for most insects.",
+      "translation": "这里太窄，大多数虫子都钻不过去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAMP-CAVE"
+    },
+    "T8113d78c": {
+      "id": "T8113d78c",
+      "source": "Loud Room",
+      "translation": "喧闹之室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LOUD-ROOM"
+    },
+    "T9d3efabf": {
+      "id": "T9d3efabf",
+      "source": "This is a high north-south passage, which forks to the northeast.",
+      "translation": "这是一条高高的南北向通道，向东北岔出一个分支。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NS-PASSAGE"
+    },
+    "Tdfab7981": {
+      "id": "Tdfab7981",
+      "source": "North-South Passage",
+      "translation": "南北通道",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NS-PASSAGE"
+    },
+    "T2953a3cf": {
+      "id": "T2953a3cf",
+      "source": "A chasm runs southwest to northeast and the path follows it. You are\non the south side of the chasm, where a crack opens into a passage.",
+      "translation": "一道深渊自西南向东北贯穿，小径沿着它延伸。你\n站在深渊南侧，此处有一道裂缝通向一条通道。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CHASM-ROOM"
+    },
+    "T99ab864a": {
+      "id": "T99ab864a",
+      "source": "Chasm",
+      "translation": "深渊",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CHASM-ROOM"
+    },
+    "T4b58d872": {
+      "id": "T4b58d872",
+      "source": "Are you out of your mind?",
+      "translation": "你疯了吗？",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CHASM-ROOM"
+    },
+    "T3e53c320": {
+      "id": "T3e53c320",
+      "source": "Entrance to Hades",
+      "translation": "冥界入口",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ENTRANCE-TO-HADES"
+    },
+    "T5e5c21f2": {
+      "id": "T5e5c21f2",
+      "source": "Some invisible force prevents you from passing through the gate.",
+      "translation": "一股无形的力量挡住了你，让你无法穿过大门。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ENTRANCE-TO-HADES"
+    },
+    "T95d2057b": {
+      "id": "T95d2057b",
+      "source": "GATE",
+      "translation": "大门",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ENTRANCE-TO-HADES"
+    },
+    "Tfab60cdf": {
+      "id": "Tfab60cdf",
+      "source": "GATES",
+      "translation": "大门",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ENTRANCE-TO-HADES"
+    },
+    "Tfa600f35": {
+      "id": "Tfa600f35",
+      "source": "You have entered the Land of the Living Dead. Thousands of lost souls\ncan be heard weeping and moaning. In the corner are stacked the remains\nof dozens of previous adventurers less fortunate than yourself.\nA passage exits to the north.",
+      "translation": "你已踏入活死人之域。成千上万的迷途亡魂\n哀号悲泣，声声入耳。墙角堆叠着数十具遗骸，\n都是些不如你走运的前辈探险者。\n一条通道通向北方。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LAND-OF-LIVING-DEAD"
+    },
+    "T6f084882": {
+      "id": "T6f084882",
+      "source": "Land of the Dead",
+      "translation": "亡灵之地",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LAND-OF-LIVING-DEAD"
+    },
+    "T3086a91b": {
+      "id": "T3086a91b",
+      "source": "You have entered a low cave with passages leading northwest and east.",
+      "translation": "你走进一个低矮的洞穴，有通道分别通向西北和东面。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ENGRAVINGS-CAVE"
+    },
+    "T3a4b1070": {
+      "id": "T3a4b1070",
+      "source": "Engravings Cave",
+      "translation": "壁画洞穴",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ENGRAVINGS-CAVE"
+    },
+    "Tbb964917": {
+      "id": "Tbb964917",
+      "source": "This is a room which looks like an Egyptian tomb. There is an\nascending staircase to the west.",
+      "translation": "这是一间酷似埃及陵墓的厅室。西面有一道\n向上的楼梯。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EGYPT-ROOM"
+    },
+    "T3e16b32c": {
+      "id": "T3e16b32c",
+      "source": "Egyptian Room",
+      "translation": "埃及室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:EGYPT-ROOM"
+    },
+    "T50014a3c": {
+      "id": "T50014a3c",
+      "source": "Dome Room",
+      "translation": "圆顶室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DOME-ROOM"
+    },
+    "T4ff2497c": {
+      "id": "T4ff2497c",
+      "source": "You cannot go down without fracturing many bones.",
+      "translation": "要想下去，非得摔断几根骨头不可。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DOME-ROOM"
+    },
+    "Tdb6bae2e": {
+      "id": "Tdb6bae2e",
+      "source": "DOME",
+      "translation": "圆顶",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DOME-ROOM; room:TORCH-ROOM"
+    },
+    "Tf7dc55c1": {
+      "id": "Tf7dc55c1",
+      "source": "Torch Room",
+      "translation": "火把室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TORCH-ROOM"
+    },
+    "Tbbb859b8": {
+      "id": "Tbbb859b8",
+      "source": "You cannot reach the rope.",
+      "translation": "你够不着那根绳子。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TORCH-ROOM"
+    },
+    "Tf16797d7": {
+      "id": "Tf16797d7",
+      "source": "This is the north end of a large temple. On the east wall is an\nancient inscription, probably a prayer in a long-forgotten language.\nBelow the prayer is a staircase leading down. The west wall is solid\ngranite. The exit to the north end of the room is through huge\nmarble pillars.",
+      "translation": "这是一座大神庙的北端。东墙上有\n一处古老的铭文，想必是用一种早已被遗忘的语言\n写成的祷文。祷文下方有一道向下的楼梯。西墙是坚实\n的花岗岩。房间北端的出口，要从巨大的\n大理石柱间穿过。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NORTH-TEMPLE"
+    },
+    "T5e83789b": {
+      "id": "T5e83789b",
+      "source": "Temple",
+      "translation": "神庙",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:NORTH-TEMPLE"
+    },
+    "Tf853cedc": {
+      "id": "Tf853cedc",
+      "source": "This is the south end of a large temple. In front of you is what\nappears to be an altar. In one corner is a small hole in the floor\nwhich leads into darkness. You probably could not get back up it.",
+      "translation": "这是大神庙的南端。你面前似乎是\n一座祭坛。角落里地板上有一个小洞，\n通向一片黑暗。你大概爬不回来。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SOUTH-TEMPLE"
+    },
+    "T6d77294d": {
+      "id": "T6d77294d",
+      "source": "Altar",
+      "translation": "祭坛",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SOUTH-TEMPLE"
+    },
+    "Tdf9ada21": {
+      "id": "Tdf9ada21",
+      "source": "You haven't a prayer of getting the coffin down there.",
+      "translation": "你想把棺材弄到下面去？祈祷也没用。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SOUTH-TEMPLE"
+    },
+    "T9c69f0c5": {
+      "id": "T9c69f0c5",
+      "source": "Dam",
+      "translation": "水坝",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAM-ROOM"
+    },
+    "Tbefebfbd": {
+      "id": "Tbefebfbd",
+      "source": "This room appears to have been the waiting room for groups touring\nthe dam. There are open doorways here to the north and east marked\n\"Private\", and there is a path leading south over the top of the dam.",
+      "translation": "这间屋子想必是参观大坝的旅行团\n等候的地方。这里北面和东面各有一道敞开的门，\n标着“私人”，另有一条小径沿着坝顶向南而去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAM-LOBBY"
+    },
+    "T42c34ab7": {
+      "id": "T42c34ab7",
+      "source": "Dam Lobby",
+      "translation": "大坝门厅",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAM-LOBBY"
+    },
+    "T212d23c2": {
+      "id": "T212d23c2",
+      "source": "This is what appears to have been the maintenance room for Flood\nControl Dam #3. Apparently, this room has been ransacked recently, for\nmost of the valuable equipment is gone. On the wall in front of you is a\ngroup of buttons colored blue, yellow, brown, and red. There are doorways to\nthe west and south.",
+      "translation": "这里想必是防洪坝三号的\n维护室。这间屋子最近似乎遭人洗劫过，\n值钱的设备多半不见了。你面前的墙上有一组\n蓝、黄、棕、红各色的按钮，西面和南面\n各有一道门。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MAINTENANCE-ROOM"
+    },
+    "Ta1c0fe22": {
+      "id": "Ta1c0fe22",
+      "source": "Maintenance Room",
+      "translation": "维护室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MAINTENANCE-ROOM"
+    },
+    "T6583f1d2": {
+      "id": "T6583f1d2",
+      "source": "You are at the base of Flood Control Dam #3, which looms above you\nand to the north. The river Frigid is flowing by here. Along the\nriver are the White Cliffs which seem to form giant walls stretching\nfrom north to south along the shores of the river as it winds its\nway downstream.",
+      "translation": "你站在防洪坝三号的脚下，坝身\n就耸立在你北面上方。寒河从旁边流过。沿\n河而下是白色峭壁，宛如巨墙，顺着\n蜿蜒的河岸自北向南\n绵延不断。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAM-BASE"
+    },
+    "Te1e20450": {
+      "id": "Te1e20450",
+      "source": "Dam Base",
+      "translation": "大坝底部",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DAM-BASE"
+    },
+    "T7a42de53": {
+      "id": "T7a42de53",
+      "source": "You are on the Frigid River in the vicinity of the Dam. The river\nflows quietly here. There is a landing on the west shore.",
+      "translation": "你泛舟于大坝附近的寒河之上。河水\n在此静静流淌。西岸有一处可以登岸的地方。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-1"
+    },
+    "T7258a5df": {
+      "id": "T7258a5df",
+      "source": "Frigid River",
+      "translation": "寒河",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-1; room:RIVER-2; room:RIVER-3; room:RIVER-4; room:RIVER-5"
+    },
+    "T4cd10795": {
+      "id": "T4cd10795",
+      "source": "You cannot go upstream due to strong currents.",
+      "translation": "水流湍急，你无法向上游去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-1; room:RIVER-2; room:RIVER-3; room:RIVER-4; room:RIVER-5"
+    },
+    "T2a01eeb2": {
+      "id": "T2a01eeb2",
+      "source": "The White Cliffs prevent your landing here.",
+      "translation": "白色峭壁让你无法在此登岸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-1; room:RIVER-2"
+    },
+    "T7448276e": {
+      "id": "T7448276e",
+      "source": "The river turns a corner here making it impossible to see the\nDam. The White Cliffs loom on the east bank and large rocks prevent\nlanding on the west.",
+      "translation": "河水在此拐了个弯，再也望不见\n大坝。东岸矗立着白色峭壁，西岸则布满巨石，\n无法登岸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-2"
+    },
+    "T28238b90": {
+      "id": "T28238b90",
+      "source": "There is no safe landing spot here.",
+      "translation": "这里没有安全的登岸之处。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-2"
+    },
+    "T248b9079": {
+      "id": "T248b9079",
+      "source": "Just in time you steer away from the rocks.",
+      "translation": "你及时拨转方向，避开了礁石。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-2"
+    },
+    "T2e0e566a": {
+      "id": "T2e0e566a",
+      "source": "The river descends here into a valley. There is a narrow beach on the\nwest shore below the cliffs. In the distance a faint rumbling can be\nheard.",
+      "translation": "河水在此落入谷中。峭壁下方的\n西岸有一片狭长的河滩。远处隐隐传来\n一阵轰鸣。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-3"
+    },
+    "Tbfe11ce6": {
+      "id": "Tbfe11ce6",
+      "source": "You are on a narrow strip of beach which runs along the base of the\nWhite Cliffs. There is a narrow path heading south along the Cliffs\nand a tight passage leading west into the cliffs themselves.",
+      "translation": "你走在一条沿着白色峭壁脚下延伸的狭长\n河滩上。一条小径贴着峭壁向南而去，另有一道\n狭窄的通道向西，深入峭壁之中。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WHITE-CLIFFS-NORTH"
+    },
+    "T23772749": {
+      "id": "T23772749",
+      "source": "White Cliffs Beach",
+      "translation": "白崖河滩",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WHITE-CLIFFS-NORTH; room:WHITE-CLIFFS-SOUTH"
+    },
+    "T7696f434": {
+      "id": "T7696f434",
+      "source": "The path is too narrow.",
+      "translation": "小径太窄了。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WHITE-CLIFFS-NORTH; room:WHITE-CLIFFS-SOUTH"
+    },
+    "T830f3023": {
+      "id": "T830f3023",
+      "source": "You are on a rocky, narrow strip of beach beside the Cliffs. A\nnarrow path leads north along the shore.",
+      "translation": "你走在峭壁旁一片布满碎石的狭长\n河滩上。一条小径沿着岸边向北而去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:WHITE-CLIFFS-SOUTH"
+    },
+    "T68c01445": {
+      "id": "T68c01445",
+      "source": "The river is running faster here and the sound ahead appears to be\nthat of rushing water. On the east shore is a sandy beach. A small\narea of beach can also be seen below the cliffs on the west shore.",
+      "translation": "河水在此流得更快，前方的声响听上去像是\n湍急的水流。东岸是一片沙滩。西岸峭壁下也能\n看见一小片沙滩。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-4"
+    },
+    "Tf4315300": {
+      "id": "Tf4315300",
+      "source": "You can land either to the east or the west.",
+      "translation": "东西两岸都可以登岸。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-4"
+    },
+    "T9a9877e7": {
+      "id": "T9a9877e7",
+      "source": "The sound of rushing water is nearly unbearable here. On the east\nshore is a large landing area.",
+      "translation": "湍急的水声在此几乎震耳欲聋。东岸有一\n大片可以登岸的地方。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:RIVER-5"
+    },
+    "T8113a0d4": {
+      "id": "T8113a0d4",
+      "source": "You are on the east shore of the river. The water here seems somewhat\ntreacherous. A path travels from north to south here, the south end\nquickly turning around a sharp corner.",
+      "translation": "你站在河的东岸。这里的水势似乎有些\n凶险。一条小径在此南北穿行，南端很快就\n绕过一个急转弯。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SHORE"
+    },
+    "T0b7eaa70": {
+      "id": "T0b7eaa70",
+      "source": "Shore",
+      "translation": "河岸",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SHORE"
+    },
+    "Tb3f7d7d8": {
+      "id": "Tb3f7d7d8",
+      "source": "You are on a large sandy beach on the east shore of the river, which is\nflowing quickly by. A path runs beside the river to the south here, and\na passage is partially buried in sand to the northeast.",
+      "translation": "你站在河东侧一片宽阔的沙滩上，河水\n湍急地流过。这里有一条小径沿河向南而去，\n东北面还有一道半埋在沙里的通道。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SANDY-BEACH"
+    },
+    "Tac737e6d": {
+      "id": "Tac737e6d",
+      "source": "Sandy Beach",
+      "translation": "沙滩",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SANDY-BEACH"
+    },
+    "Taa8c8d3b": {
+      "id": "Taa8c8d3b",
+      "source": "This is a sand-filled cave whose exit is to the southwest.",
+      "translation": "这是一个灌满沙子的洞穴，出口在西南方。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SANDY-CAVE"
+    },
+    "Tf8cccefb": {
+      "id": "Tf8cccefb",
+      "source": "Sandy Cave",
+      "translation": "沙穴",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SANDY-CAVE"
+    },
+    "T785fd892": {
+      "id": "T785fd892",
+      "source": "Aragain Falls",
+      "translation": "阿雷干瀑布",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ARAGAIN-FALLS"
+    },
+    "T07a97f74": {
+      "id": "T07a97f74",
+      "source": "It's a long way...",
+      "translation": "这下面可深得很……",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ARAGAIN-FALLS"
+    },
+    "T1edef362": {
+      "id": "T1edef362",
+      "source": "You are on top of a rainbow (I bet you never thought you would walk\non a rainbow), with a magnificent view of the Falls. The rainbow\ntravels east-west here.",
+      "translation": "你站在一道彩虹之上（我打赌你从没想过自己竟会\n在彩虹上行走），瀑布的景色壮丽无比。彩虹在此\n呈东西走向。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ON-RAINBOW"
+    },
+    "Ta4adea10": {
+      "id": "Ta4adea10",
+      "source": "On the Rainbow",
+      "translation": "彩虹之上",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:ON-RAINBOW"
+    },
+    "T22673575": {
+      "id": "T22673575",
+      "source": "You are on a small, rocky beach on the continuation of the Frigid\nRiver past the Falls. The beach is narrow due to the presence of the\nWhite Cliffs. The river canyon opens here and sunlight shines in\nfrom above. A rainbow crosses over the falls to the east and a narrow\npath continues to the southwest.",
+      "translation": "你站在瀑布下游、寒河岸边一片多石的狭长\n河滩上。由于白色峭壁的存在，这片河滩\n格外狭窄。河谷在此豁然开朗，阳光从上方\n洒落下来。一道彩虹横跨东面的瀑布，一条\n小径向西南延续而去。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:END-OF-RAINBOW"
+    },
+    "Tf9de7f8e": {
+      "id": "Tf9de7f8e",
+      "source": "End of Rainbow",
+      "translation": "彩虹尽头",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:END-OF-RAINBOW"
+    },
+    "T5ec8098f": {
+      "id": "T5ec8098f",
+      "source": "You are beneath the walls of the river canyon which may be climbable\nhere. The lesser part of the runoff of Aragain Falls flows by below.\nTo the north is a narrow path.",
+      "translation": "你处在河谷峭壁的下方，这里或许\n可以攀爬。阿雷干瀑布较小的一股水流从\n下方流过。北面有一条狭窄的小径。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CANYON-BOTTOM"
+    },
+    "T64c930e2": {
+      "id": "T64c930e2",
+      "source": "Canyon Bottom",
+      "translation": "峡谷底部",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CANYON-BOTTOM"
+    },
+    "T58d88613": {
+      "id": "T58d88613",
+      "source": "You are on a ledge about halfway up the wall of the river canyon.\nYou can see from here that the main flow from Aragain Falls twists\nalong a passage which it is impossible for you to enter. Below you is the\ncanyon bottom. Above you is more cliff, which appears\nclimbable.",
+      "translation": "你站在河谷峭壁半腰的一处岩架上。从这里\n望去，阿雷干瀑布的主水流蜿蜒穿过一条\n你根本进不去的通道。你脚下是\n谷底，头顶还有峭壁，看起来\n可以攀爬。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CLIFF-MIDDLE"
+    },
+    "Tf22f76bd": {
+      "id": "Tf22f76bd",
+      "source": "Rocky Ledge",
+      "translation": "岩架",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CLIFF-MIDDLE"
+    },
+    "T6b866c37": {
+      "id": "T6b866c37",
+      "source": "You are at the top of the Great Canyon on its west wall. From here\nthere is a marvelous view of the canyon and parts of the Frigid River\nupstream. Across the canyon, the walls of the White Cliffs join the\nmighty ramparts of the Flathead Mountains to the east. Following the\nCanyon upstream to the north, Aragain Falls may be seen, complete with\nrainbow. The mighty Frigid River flows out from a great dark cavern. To\nthe west and south can be seen an immense forest, stretching for miles\naround. A path leads northwest. It is possible to climb down into\nthe canyon from here.",
+      "translation": "你站在大峡谷西壁的上端。从这里\n可以俯瞰峡谷的壮丽景色，以及寒河上游\n的几段河道。峡谷对面，白色峭壁的崖壁与东面\n弗拉特黑德群山的巍峨壁垒相连。顺着\n峡谷溯流向北，可以望见阿雷干瀑布\n连同那道彩虹。气势磅礴的寒河从一处幽暗的\n巨大洞穴中奔涌而出。西面和南面是一望无际、\n绵延数里的广袤森林。一条小径通向西北，从这里\n可以下到峡谷之中。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CANYON-VIEW"
+    },
+    "T2a50beb4": {
+      "id": "T2a50beb4",
+      "source": "Canyon View",
+      "translation": "峡谷远眺",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:CANYON-VIEW"
+    },
+    "Tb765ac27": {
+      "id": "Tb765ac27",
+      "source": "You are standing at the entrance of what might have been a coal mine.\nThe shaft enters the west wall, and there is another exit on the south\nend of the room.",
+      "translation": "你站在一处从前可能是煤矿入口的\n地方。矿井通道通向西墙，房间南端\n还有另一个出口。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MINE-ENTRANCE"
+    },
+    "T85ab1100": {
+      "id": "T85ab1100",
+      "source": "Mine Entrance",
+      "translation": "矿井入口",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MINE-ENTRANCE"
+    },
+    "T5243a97d": {
+      "id": "T5243a97d",
+      "source": "You are in a small room. Strange squeaky sounds may be heard coming\nfrom the passage at the north end. You may also escape to the east.",
+      "translation": "你在一间小房间里。北面的通道传来阵阵\n怪异的吱呀声。你也可以向东逃走。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SQUEEKY-ROOM"
+    },
+    "T5d6969af": {
+      "id": "T5d6969af",
+      "source": "Squeaky Room",
+      "translation": "怪响之室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SQUEEKY-ROOM"
+    },
+    "T4140ed32": {
+      "id": "T4140ed32",
+      "source": "Bat Room",
+      "translation": "蝙蝠室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:BAT-ROOM"
+    },
+    "T7ddf5051": {
+      "id": "T7ddf5051",
+      "source": "This is a large room, in the middle of which is a small shaft\ndescending through the floor into darkness below. To the west and\nthe north are exits from this room. Constructed over the top of the\nshaft is a metal framework to which a heavy iron chain is attached.",
+      "translation": "这是一间大厅，正中有一道竖井，\n穿过地板直通下方的黑暗。西面和\n北面是这间屋子的出口。竖井上方架着\n一副金属框架，上面系着一条沉重的铁链。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SHAFT-ROOM"
+    },
+    "Td408b9f1": {
+      "id": "Td408b9f1",
+      "source": "Shaft Room",
+      "translation": "竖井室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SHAFT-ROOM"
+    },
+    "Tb9fa9c11": {
+      "id": "Tb9fa9c11",
+      "source": "You wouldn't fit and would die if you could.",
+      "translation": "你钻不进去；就算能进去，也会送命。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SHAFT-ROOM"
+    },
+    "T9278f85f": {
+      "id": "T9278f85f",
+      "source": "CHAIN",
+      "translation": "铁链",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SHAFT-ROOM; room:LOWER-SHAFT"
+    },
+    "Ta6bb3741": {
+      "id": "Ta6bb3741",
+      "source": "This is a small nondescript room. However, from the direction\nof a small descending staircase a foul odor can be detected. To the\nsouth is a narrow tunnel.",
+      "translation": "这是一间不起眼的小房间。不过，从一道\n向下的小楼梯那个方向，能闻到一股恶臭。南面\n是一条狭窄的地道。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SMELLY-ROOM"
+    },
+    "T2cf3d2fb": {
+      "id": "T2cf3d2fb",
+      "source": "Smelly Room",
+      "translation": "异味之室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SMELLY-ROOM"
+    },
+    "T1bdc3fae": {
+      "id": "T1bdc3fae",
+      "source": "ODOR",
+      "translation": "气味",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SMELLY-ROOM; room:GAS-ROOM"
+    },
+    "Tad4d9881": {
+      "id": "Tad4d9881",
+      "source": "GAS",
+      "translation": "煤气",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SMELLY-ROOM; room:GAS-ROOM"
+    },
+    "T7a1b0eae": {
+      "id": "T7a1b0eae",
+      "source": "This is a small room which smells strongly of coal gas. There is a\nshort climb up some stairs and a narrow tunnel leading east.",
+      "translation": "这是一间小房间，充满浓烈的煤气味。这里可以往上\n爬几级短楼梯，还有一条向东的狭窄地道。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GAS-ROOM"
+    },
+    "Tabfe79c1": {
+      "id": "Tabfe79c1",
+      "source": "Gas Room",
+      "translation": "煤气室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:GAS-ROOM"
+    },
+    "T74f4ca1a": {
+      "id": "T74f4ca1a",
+      "source": "This is a very small room. In the corner is a rickety wooden\nladder, leading downward. It might be safe to descend. There is\nalso a staircase leading upward.",
+      "translation": "这是一间极小的房间。角落里有一架摇晃的\n木梯，通向下方，走下去或许还算安全。这里还有\n一道向上的楼梯。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LADDER-TOP"
+    },
+    "T6f4207b8": {
+      "id": "T6f4207b8",
+      "source": "Ladder Top",
+      "translation": "梯顶",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LADDER-TOP"
+    }
+  }
 }
