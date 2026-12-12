@@ -99,3 +99,43 @@ P0097,How does one read a {obj}?,怎么读{obj}？,动态组合文本
 P0098,It is hardly likely that the {obj} is interested.,{obj}恐怕不太可能感兴趣。,动态组合文本
 P0099,The {obj} is now off.,{obj}现在关了。,动态组合文本
 P0100,The {obj} is now on.,{obj}现在开了。,动态组合文本
+P0101,You must address the {actor} directly.,你必须直接对{actor}说。,动态组合文本
+P0102,Why would you send for the {actor}?,你为什么要派人去找{actor}？,动态组合文本
+P0103,The contents of the {obj} spill out and disappears.,{obj}里的东西洒了出来，消失了。,动态组合文本
+P0104,The contents of the {obj} spill to the ground.,{obj}里的东西洒到了地上。,动态组合文本
+P0105,It sounds like there is something inside the {obj}.,听起来{obj}里面有东西。,动态组合文本
+P0106,The {obj} sounds empty.,{obj}听起来是空的。,动态组合文本
+P0107,It smells like a {obj}.,它闻起来像{obj}。,动态组合文本
+P0108,The {actor} does not understand this.,{actor}不明白这个。,动态组合文本
+P0109,No doubt you propose to stab the {obj} with your pinky?,你大概想用你的小指去刺{obj}？,动态组合文本
+P0110,"Since you aren't versed in hand-to-hand combat, you'd better attack the {obj} with a weapon.",既然你不懂徒手格斗，最好用武器攻击{obj}。,动态组合文本
+P0111,Swimming isn't usually allowed in the {obj}.,通常不允许在{obj}里游泳。,动态组合文本
+P0112,The {obj} isn't in the {container}.,{obj}不在{container}里。,动态组合文本
+P0113,You are now wearing the {obj}.,你现在穿着{obj}。,动态组合文本
+P0114,"The {actor} pauses for a moment, perhaps thinking that you should reread the manual.",{actor}停顿了一下，也许觉得你该重读说明书。,动态组合文本
+P0115,You can't talk to the {actor}.,你不能和{actor}说话。,动态组合文本
+P0116,You hit your head against the {obj} as you attempt this feat.,你尝试这个动作时，头撞到了{obj}。,动态组合文本
+P0117,"A terrific throw! The {obj} hits you squarely in the head. Normally, this wouldn't do much damage, but by incredible mischance, you fall over backwards trying to duck, and break your neck, justice being swift and merciful in the Great Underground Empire.",扔得漂亮！{obj}正中你的脑袋。通常这不会造成多大伤害，但极其不幸的是，你为了躲闪向后摔倒，扭断了脖子——在伟大的地下帝国，正义来得又快又仁慈。,动态组合文本
+P0118,The {actor} ducks as the {obj} flies by and crashes to the ground.,{actor}低下头，{obj}飞过，砸到地上。,动态组合文本
+P0119,You can't tie the {obj} to that.,你不能把{obj}系在那上面。,动态组合文本
+P0120,You should turn the {obj} to something.,你应该把{obj}转成别的。,动态组合文本
+P0121,Waving the {obj}.,挥动{obj}。,动态组合文本
+P0122,You can't wear the {obj}.,你不能穿{obj}。,动态组合文本
+P0123,You cannot wind up a {obj}.,你不能给{obj}上发条。,动态组合文本
+P0124,There is a {obj} here.,这里有{obj}。,动态组合文本
+P0125,There is a {obj} here (providing light).,这里有{obj}（提供光照）。,动态组合文本
+P0126,There is a {obj} here (being worn).,这里有{obj}（正穿着）。,动态组合文本
+P0127,There is a {obj} here (floating in midair).,这里有{obj}（浮在半空中）。,动态组合文本
+P0128,There is a {obj} here (outside the {container}).,这里有{obj}（在{container}外面）。,动态组合文本
+P0129,"Your load is too heavy, especially in light of your condition.",你带的东西太重了，尤其考虑到你现在的状况。,动态组合文本
+P0130,When you touch the {obj} it immediately disappears!,当你碰到{obj}时，它立刻消失了！,动态组合文本
+P0131,You're not carrying the {obj}.,你没有带着{obj}。,动态组合文本
+P0132,The {obj} isn't here!,{obj}不在这里！,动态组合文本
+P0133,The {obj} doesn't seem to work.,{obj}似乎不管用。,动态组合文本
+P0134,The {obj} isn't notably helpful.,{obj}没多大帮助。,动态组合文本
+P0135,The {obj} has no effect.,{obj}没有效果。,动态组合文本
+P0136,You can't go there in a {obj}.,你不能坐着{obj}去那里。,动态组合文本
+P0137,The {obj} comes to a rest on the shore.,{obj}在岸边停了下来。,动态组合文本
+P0138,The {obj} comes to a stop.,{obj}停了下来。,动态组合文本
+P0139,"Oh, no! A lurking grue slithered into the {obj} and devoured you!",哦，不！一只潜伏的格鲁溜进了{obj}，把你吞了！,动态组合文本
+P0140,The {actor} leaves the room.,{actor}离开了房间。,动态组合文本

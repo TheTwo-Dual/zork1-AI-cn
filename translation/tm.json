@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T13:24:44.474005+00:00",
+  "generated": "2026-12-12T13:29:57.097997+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -11643,6 +11643,1134 @@
       "category": "routine",
       "contexts": "routine:V-REPLY"
     },
+    "T05cf6551": {
+      "id": "T05cf6551",
+      "source": " is interested.",
+      "translation": "感兴趣。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-REPLY"
+    },
+    "T98389093": {
+      "id": "T98389093",
+      "source": "How, exactly, can you ring that?",
+      "translation": "你到底要怎么摇响那个？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-RING"
+    },
+    "T2896b161": {
+      "id": "T2896b161",
+      "source": "Fiddling with the ",
+      "translation": "摆弄",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-RUB"
+    },
+    "Tb1fb506d": {
+      "id": "Tb1fb506d",
+      "source": "Say what?",
+      "translation": "说什么？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SAY"
+    },
+    "T5ec24715": {
+      "id": "T5ec24715",
+      "source": "You must address the ",
+      "translation": "你必须直接对",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SAY"
+    },
+    "T72a595a1": {
+      "id": "T72a595a1",
+      "source": " directly.",
+      "translation": "说。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SAY"
+    },
+    "T3cf5897f": {
+      "id": "T3cf5897f",
+      "source": "Talking to yourself is a sign of impending mental collapse.",
+      "translation": "自言自语是精神即将崩溃的征兆。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SAY"
+    },
+    "T884246bf": {
+      "id": "T884246bf",
+      "source": "You find nothing unusual.",
+      "translation": "你没发现什么异常。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SEARCH"
+    },
+    "T59e9d3aa": {
+      "id": "T59e9d3aa",
+      "source": "Why would you send for the ",
+      "translation": "你为什么要派人去找",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SEND"
+    },
+    "Tddf788d8": {
+      "id": "Tddf788d8",
+      "source": "That doesn't make sends.",
+      "translation": "这话说不通。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SEND"
+    },
+    "T52d5b977": {
+      "id": "T52d5b977",
+      "source": "Foo!",
+      "translation": "胡说！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SGIVE"
+    },
+    "Tdb35354c": {
+      "id": "Tdb35354c",
+      "source": "This seems to have no effect.",
+      "translation": "这似乎没有效果。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "T5884a006": {
+      "id": "T5884a006",
+      "source": "You can't take it; thus, you can't shake it!",
+      "translation": "你拿不到它，所以也摇不了它！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "T9bfbf1e7": {
+      "id": "T9bfbf1e7",
+      "source": "The contents of the ",
+      "translation": "里面的东西从",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "Tc97bf254": {
+      "id": "Tc97bf254",
+      "source": " spill ",
+      "translation": "里洒了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "T7cb642b7": {
+      "id": "T7cb642b7",
+      "source": "out and disappears",
+      "translation": "出来，消失了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "Tb99b7cde": {
+      "id": "Tb99b7cde",
+      "source": "to the ground",
+      "translation": "到地上",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "T009f7fb4": {
+      "id": "T009f7fb4",
+      "source": "Shaken.",
+      "translation": "摇了摇。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "T08d3a465": {
+      "id": "T08d3a465",
+      "source": "It sounds like there is something inside the ",
+      "translation": "听起来",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "Tdfe9c7d9": {
+      "id": "Tdfe9c7d9",
+      "source": " sounds empty.",
+      "translation": "听起来是空的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SHAKE"
+    },
+    "T2e6640e7": {
+      "id": "T2e6640e7",
+      "source": "It smells like a ",
+      "translation": "它闻起来像",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SMELL"
+    },
+    "T17ce76e1": {
+      "id": "T17ce76e1",
+      "source": "You can't spin that!",
+      "translation": "你不能旋转那个！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SPIN"
+    },
+    "Tc6b23891": {
+      "id": "Tc6b23891",
+      "source": " does not understand this.",
+      "translation": "不明白这个。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SQUEEZE"
+    },
+    "T46fa8a20": {
+      "id": "T46fa8a20",
+      "source": "How singularly useless.",
+      "translation": "真是毫无用处。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SQUEEZE"
+    },
+    "Tad6a362b": {
+      "id": "Tad6a362b",
+      "source": "No doubt you propose to stab the ",
+      "translation": "你大概想用你的小指去刺",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-STAB"
+    },
+    "Tfce5dd8a": {
+      "id": "Tfce5dd8a",
+      "source": " with your pinky?",
+      "translation": "？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-STAB"
+    },
+    "T2cb191a8": {
+      "id": "T2cb191a8",
+      "source": "You are already standing, I think.",
+      "translation": "我想你已经站着了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-STAND"
+    },
+    "Tb6f7f002": {
+      "id": "Tb6f7f002",
+      "source": "You will be lost without me!",
+      "translation": "没有我你会迷路的！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-STAY"
+    },
+    "T8b9f764d": {
+      "id": "T8b9f764d",
+      "source": "Since you aren't versed in hand-to-hand combat, you'd better attack the ",
+      "translation": "既然你不懂徒手格斗，最好用武器攻击",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-STRIKE"
+    },
+    "T345c421a": {
+      "id": "T345c421a",
+      "source": " with a weapon.",
+      "translation": "。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-STRIKE"
+    },
+    "T524887a2": {
+      "id": "T524887a2",
+      "source": "Swimming isn't usually allowed in the ",
+      "translation": "通常不允许在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SWIM"
+    },
+    "T65f5d7fe": {
+      "id": "T65f5d7fe",
+      "source": "dungeon.",
+      "translation": "地牢里游泳。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SWIM"
+    },
+    "Td5ea7dbd": {
+      "id": "Td5ea7dbd",
+      "source": "What do you think you're doing?",
+      "translation": "你以为你在干什么？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SWIM"
+    },
+    "Tf179ed4e": {
+      "id": "Tf179ed4e",
+      "source": "Between the rocks and waves, you wouldn't last a minute!",
+      "translation": "在岩石和波浪之间，你撑不过一分钟！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SWIM"
+    },
+    "T35268577": {
+      "id": "T35268577",
+      "source": "Go jump in a lake!",
+      "translation": "跳湖去吧！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SWIM"
+    },
+    "Tffaf448f": {
+      "id": "Tffaf448f",
+      "source": "Whoosh!",
+      "translation": "呼！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-SWING"
+    },
+    "Ta63f8eda": {
+      "id": "Ta63f8eda",
+      "source": "You are already wearing it.",
+      "translation": "你已经穿着它了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TAKE"
+    },
+    "T2094fa76": {
+      "id": "T2094fa76",
+      "source": "You already have that!",
+      "translation": "你已经拿着那个了！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TAKE"
+    },
+    "Tabbd3324": {
+      "id": "Tabbd3324",
+      "source": "You can't reach something that's inside a closed container.",
+      "translation": "你够不到关着的容器里的东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TAKE"
+    },
+    "T6ab955c6": {
+      "id": "T6ab955c6",
+      "source": " isn't in the ",
+      "translation": "不在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TAKE"
+    },
+    "T49133644": {
+      "id": "T49133644",
+      "source": "You're inside of it!",
+      "translation": "你就在它里面！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TAKE"
+    },
+    "Tf19f58a9": {
+      "id": "Tf19f58a9",
+      "source": "You are now wearing the ",
+      "translation": "你现在穿着",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TAKE"
+    },
+    "T89c687fc": {
+      "id": "T89c687fc",
+      "source": "Taken.",
+      "translation": "拿起了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TAKE"
+    },
+    "T58cc5a76": {
+      "id": "T58cc5a76",
+      "source": " pauses for a moment, perhaps thinking that you should reread\nthe manual.",
+      "translation": "停顿了一下，也许觉得你该重读\n说明书。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TELL"
+    },
+    "T108129a4": {
+      "id": "T108129a4",
+      "source": "You can't talk to the ",
+      "translation": "你不能和",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TELL"
+    },
+    "T07712035": {
+      "id": "T07712035",
+      "source": "You can't go more than part way through the curtain.",
+      "translation": "你只能穿过帘子的一部分。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROUGH"
+    },
+    "T7dd8c23c": {
+      "id": "T7dd8c23c",
+      "source": "You hit your head against the ",
+      "translation": "你撞到了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROUGH"
+    },
+    "Tbfb2dff6": {
+      "id": "Tbfb2dff6",
+      "source": " as you attempt this feat.",
+      "translation": "，就在你尝试这个动作的时候。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROUGH"
+    },
+    "Td0f80ce5": {
+      "id": "Td0f80ce5",
+      "source": "That would involve quite a contortion!",
+      "translation": "那可得扭曲成相当奇怪的姿势！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROUGH"
+    },
+    "T6ffb6482": {
+      "id": "T6ffb6482",
+      "source": "A terrific throw! The ",
+      "translation": "扔得漂亮！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROW"
+    },
+    "T3ac7d4e1": {
+      "id": "T3ac7d4e1",
+      "source": " hits you squarely in the head. Normally,\nthis wouldn't do much damage, but by incredible mischance, you fall over\nbackwards trying to duck, and break your neck, justice being swift and\nmerciful in the Great Underground Empire.",
+      "translation": "正中你的脑袋。通常这不会造成\n多大伤害，但极其不幸的是，你为了躲闪向后摔倒，\n扭断了脖子——在伟大的地下帝国，正义来得\n又快又仁慈。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROW"
+    },
+    "T5cbfd748": {
+      "id": "T5cbfd748",
+      "source": " ducks as the ",
+      "translation": "低下头，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROW"
+    },
+    "Td60b4136": {
+      "id": "Td60b4136",
+      "source": " flies by and crashes to the ground.",
+      "translation": "飞过，砸到地上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROW"
+    },
+    "T9d5c6210": {
+      "id": "T9d5c6210",
+      "source": "Thrown.",
+      "translation": "扔出去了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROW"
+    },
+    "T00669816": {
+      "id": "T00669816",
+      "source": "You can't throw anything off of that!",
+      "translation": "你不能从那个上面扔东西下去！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-THROW-OFF"
+    },
+    "Ta4883e00": {
+      "id": "Ta4883e00",
+      "source": "You can't tie anything to yourself.",
+      "translation": "你不能把东西系在你自己身上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TIE"
+    },
+    "Tdeccad59": {
+      "id": "Tdeccad59",
+      "source": "You can't tie the ",
+      "translation": "你不能把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TIE"
+    },
+    "T9b26b27a": {
+      "id": "T9b26b27a",
+      "source": " to that.",
+      "translation": "系在那上面。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TIE"
+    },
+    "T9bf2208d": {
+      "id": "T9bf2208d",
+      "source": "You could certainly never tie it with that!",
+      "translation": "你绝对没法用那个把它系起来！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-TIE-UP"
+    },
+    "T6d445d93": {
+      "id": "T6d445d93",
+      "source": "You should turn the ",
+      "translation": "你应该把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TURN"
+    },
+    "T67e4a386": {
+      "id": "T67e4a386",
+      "source": " to something.",
+      "translation": "转成别的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TURN"
+    },
+    "Te7de49eb": {
+      "id": "Te7de49eb",
+      "source": "Your bare hands don't appear to be enough.",
+      "translation": "你的双手似乎不够用。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TURN"
+    },
+    "T88cc8941": {
+      "id": "T88cc8941",
+      "source": "You can't turn that!",
+      "translation": "你不能转动那个！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRE-TURN"
+    },
+    "T1c5776a8": {
+      "id": "T1c5776a8",
+      "source": "This cannot be tied, so it cannot be untied!",
+      "translation": "这个系不上，所以也解不开！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-UNTIE"
+    },
+    "T6db20ff0": {
+      "id": "T6db20ff0",
+      "source": "Time passes...",
+      "translation": "时间流逝……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WAIT"
+    },
+    "T4c12ce5b": {
+      "id": "T4c12ce5b",
+      "source": "There are odd noises in the darkness, and there is no exit in that\ndirection.",
+      "translation": "黑暗中有奇怪的声响，\n那个方向没有出口。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WALK"
+    },
+    "T46e24133": {
+      "id": "T46e24133",
+      "source": "Oh, no! You have walked into a den of hungry grues and it's dinner time!",
+      "translation": "哦，不！你走进了一窝饥饿的格鲁的巢穴，正好赶上晚餐时间！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WALK"
+    },
+    "T9c41aa78": {
+      "id": "T9c41aa78",
+      "source": "Oh, no! You have walked into the slavering fangs of a lurking grue!",
+      "translation": "哦，不！你一头撞进了潜伏格鲁流着口水的獠牙里！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WALK"
+    },
+    "T2b05a1ea": {
+      "id": "T2b05a1ea",
+      "source": "Use compass directions for movement.",
+      "translation": "移动请使用罗盘方向。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WALK-AROUND"
+    },
+    "Tcc9ffec5": {
+      "id": "Tcc9ffec5",
+      "source": "It's here!",
+      "translation": "就在这儿！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WALK-TO"
+    },
+    "T5f0c312c": {
+      "id": "T5f0c312c",
+      "source": "You should supply a direction!",
+      "translation": "你得给个方向！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WALK-TO"
+    },
+    "T445d1313": {
+      "id": "T445d1313",
+      "source": "Waving the ",
+      "translation": "挥动",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WAVE"
+    },
+    "Tfc0457c9": {
+      "id": "Tfc0457c9",
+      "source": "You can't wear the ",
+      "translation": "你不能穿",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WEAR"
+    },
+    "T9c54523e": {
+      "id": "T9c54523e",
+      "source": "Naturally!",
+      "translation": "当然！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WIN"
+    },
+    "T5975d280": {
+      "id": "T5975d280",
+      "source": "You cannot wind up a ",
+      "translation": "你不能给",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WIND"
+    },
+    "Tafd7d3d8": {
+      "id": "Tafd7d3d8",
+      "source": "With luck, your wish will come true.",
+      "translation": "运气好的话，你的愿望会实现。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-WISH"
+    },
+    "T45345067": {
+      "id": "T45345067",
+      "source": "Aaaarrrrgggghhhh!",
+      "translation": "啊啊啊啊啊啊！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-YELL"
+    },
+    "Td80c6f83": {
+      "id": "Td80c6f83",
+      "source": "At your service!",
+      "translation": "听候差遣！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:V-ZORK"
+    },
+    "T24cbd8e7": {
+      "id": "T24cbd8e7",
+      "source": "It is pitch black.",
+      "translation": "一片漆黑。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-ROOM"
+    },
+    "Tb43bb802": {
+      "id": "Tb43bb802",
+      "source": " You are likely to be eaten by a grue.",
+      "translation": "你很可能会被格鲁吃掉。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-ROOM"
+    },
+    "Ta5159802": {
+      "id": "Ta5159802",
+      "source": "The ground continues to slope upwards away from the lake. You can barely\ndetect a dim light from the east.",
+      "translation": "地面继续从湖边向上倾斜。你勉强能\n察觉到东边有一点微弱的光。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-ROOM"
+    },
+    "Tb487bedb": {
+      "id": "Tb487bedb",
+      "source": ", in the ",
+      "translation": "，在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-ROOM"
+    },
+    "T79d5f146": {
+      "id": "T79d5f146",
+      "source": "(You are in the ",
+      "translation": "（你在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-ROOM"
+    },
+    "Td3e80f80": {
+      "id": "Td3e80f80",
+      "source": ".)",
+      "translation": "。）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-ROOM"
+    },
+    "Tfd7452c0": {
+      "id": "Tfd7452c0",
+      "source": "Only bats can see in the dark. And you're not one.",
+      "translation": "只有蝙蝠能在黑暗中看见东西。而你不是。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECTS"
+    },
+    "T4cd3bef8": {
+      "id": "T4cd3bef8",
+      "source": "There is a ",
+      "translation": "这里有一个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECT; routine:PRINT-CONT"
+    },
+    "T0154c0da": {
+      "id": "T0154c0da",
+      "source": " here",
+      "translation": "在这里",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECT"
+    },
+    "Taa1faa17": {
+      "id": "Taa1faa17",
+      "source": " (providing light)",
+      "translation": "（提供光照）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECT"
+    },
+    "T487acd4c": {
+      "id": "T487acd4c",
+      "source": " (being worn)",
+      "translation": "（正穿着）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECT"
+    },
+    "Td2a693df": {
+      "id": "Td2a693df",
+      "source": " (floating in midair)",
+      "translation": "（浮在半空中）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECT"
+    },
+    "T6684ff89": {
+      "id": "T6684ff89",
+      "source": " (outside the ",
+      "translation": "（在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DESCRIBE-OBJECT"
+    },
+    "Tcffa50a3": {
+      "id": "Tcffa50a3",
+      "source": "and ",
+      "translation": "和",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONTENTS"
+    },
+    "Tf4cbbcf7": {
+      "id": "Tf4cbbcf7",
+      "source": " here.",
+      "translation": "在这里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T4a3245f7": {
+      "id": "T4a3245f7",
+      "source": "Your collection of treasures consists of:",
+      "translation": "你收集的宝物包括：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIRSTER"
+    },
+    "Tddd341d1": {
+      "id": "Tddd341d1",
+      "source": "You are carrying:",
+      "translation": "你带着：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIRSTER"
+    },
+    "Tbb757b01": {
+      "id": "Tbb757b01",
+      "source": "Sitting on the ",
+      "translation": "在",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIRSTER"
+    },
+    "T39214006": {
+      "id": "T39214006",
+      "source": " is: ",
+      "translation": "上放着：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIRSTER"
+    },
+    "T88acc6bd": {
+      "id": "T88acc6bd",
+      "source": " is holding: ",
+      "translation": "正拿着：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIRSTER"
+    },
+    "Taa636b1c": {
+      "id": "Taa636b1c",
+      "source": " contains:",
+      "translation": "里装着：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIRSTER"
+    },
+    "Ta6e081bd": {
+      "id": "Ta6e081bd",
+      "source": "Scoring",
+      "translation": "得分",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T88e1c13f": {
+      "id": "T88e1c13f",
+      "source": "An almost inaudible voice whispers in your ear, \"Look to your treasures\nfor the final secret.\"",
+      "translation": "一个几乎听不见的声音在你耳边低语：“去你的宝物里\n寻找最终的秘密。”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SCORE-UPD"
+    },
+    "Td8c7d877": {
+      "id": "Td8c7d877",
+      "source": "Death",
+      "translation": "死亡",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T31ba1a60": {
+      "id": "T31ba1a60",
+      "source": "Object Manipulation",
+      "translation": "物品操作",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T937e60fe": {
+      "id": "T937e60fe",
+      "source": "Your hand passes through its object.",
+      "translation": "你的手穿过了它的实体。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE; routine:DEAD-FUNCTION"
+    },
+    "T42a0e584": {
+      "id": "T42a0e584",
+      "source": "You can't reach that. It's floating above your head.",
+      "translation": "你够不到那个。它浮在你头顶上方。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "Tee5369b8": {
+      "id": "Tee5369b8",
+      "source": "It seems rooted to the spot.",
+      "translation": "它似乎生了根，一动不动。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "Te361329e": {
+      "id": "Te361329e",
+      "source": "Your load is too heavy",
+      "translation": "你带的东西太重了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "Td55470ac": {
+      "id": "Td55470ac",
+      "source": ", especially in light of your condition.",
+      "translation": "，尤其考虑到你现在的状况。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "Tabae6374": {
+      "id": "Tabae6374",
+      "source": "You're holding too many things already!",
+      "translation": "你拿的东西已经太多了！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "T1e1f3818": {
+      "id": "T1e1f3818",
+      "source": "When you touch the ",
+      "translation": "当你碰到",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "T9ae44650": {
+      "id": "T9ae44650",
+      "source": " it immediately disappears!",
+      "translation": "时，它立刻消失了！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ITAKE"
+    },
+    "T39409671": {
+      "id": "T39409671",
+      "source": "You're not carrying the ",
+      "translation": "你没有带着",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:IDROP"
+    },
+    "T5f2cbd10": {
+      "id": "T5f2cbd10",
+      "source": "Miscellaneous",
+      "translation": "杂项",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "Ta78cc110": {
+      "id": "Ta78cc110",
+      "source": " isn't here!",
+      "translation": "不在这里！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HACK-HACK"
+    },
+    "Tfb1db484": {
+      "id": "Tfb1db484",
+      "source": " doesn't seem to work.",
+      "translation": "似乎不管用。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "Te415e8ba": {
+      "id": "Te415e8ba",
+      "source": " isn't notably helpful.",
+      "translation": "没多大帮助。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T1bcf987b": {
+      "id": "T1bcf987b",
+      "source": " has no effect.",
+      "translation": "没有效果。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T9d4fef63": {
+      "id": "T9d4fef63",
+      "source": "You can't go there in a ",
+      "translation": "你不能坐着",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NO-GO-TELL"
+    },
+    "Te6b61603": {
+      "id": "Te6b61603",
+      "source": "You can't go there without a vehicle.",
+      "translation": "没有交通工具，你去不了那里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NO-GO-TELL"
+    },
+    "Tdf9aa2d8": {
+      "id": "Tdf9aa2d8",
+      "source": " comes to a rest on the shore.",
+      "translation": "在岸边停了下来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T7e86ad24": {
+      "id": "T7e86ad24",
+      "source": "The balloon lands.",
+      "translation": "气球降落了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T336cbe57": {
+      "id": "T336cbe57",
+      "source": " comes to a stop.",
+      "translation": "停了下来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T51677f40": {
+      "id": "T51677f40",
+      "source": "There are sinister gurgling noises in the darkness all around you!",
+      "translation": "你四周的黑暗里传来不祥的咕噜声！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "Tebbb0140": {
+      "id": "Tebbb0140",
+      "source": "Oh, no! Dozen of lurking grues attack and devour you! You must have\nstumbled into an authentic grue lair!",
+      "translation": "哦，不！十几只潜伏的格鲁扑上来把你吞了！你一定\n闯进了真正的格鲁巢穴！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T47d489a9": {
+      "id": "T47d489a9",
+      "source": "Oh, no! A lurking grue slithered into the ",
+      "translation": "哦，不！一只潜伏的格鲁溜进了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T27a5a05c": {
+      "id": "T27a5a05c",
+      "source": "room",
+      "translation": "房间",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T0a3f7395": {
+      "id": "T0a3f7395",
+      "source": " and devoured you!",
+      "translation": "，把你吞了！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T4f95db34": {
+      "id": "T4f95db34",
+      "source": "You have moved into a dark place.",
+      "translation": "你走进了一个黑暗的地方。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "T3832a0b7": {
+      "id": "T3832a0b7",
+      "source": " leaves the room.",
+      "translation": "离开了房间。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GOTO"
+    },
+    "Tfc668dac": {
+      "id": "Tfc668dac",
+      "source": "You can't swim in the dungeon.",
+      "translation": "你不能在地牢里游泳。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T9b56d519": {
+      "id": "T9b56d519",
+      "source": "Hello.",
+      "translation": "你好。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "Ted76289a": {
+      "id": "Ted76289a",
+      "source": "Good day.",
+      "translation": "你好啊。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T92a31749": {
+      "id": "T92a31749",
+      "source": "Nice weather we've been having lately.",
+      "translation": "最近天气不错。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T619bc388": {
+      "id": "T619bc388",
+      "source": "Goodbye.",
+      "translation": "再见。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T3499857a": {
+      "id": "T3499857a",
+      "source": "A valiant attempt.",
+      "translation": "一次勇敢的尝试。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "Te8e14e1f": {
+      "id": "Te8e14e1f",
+      "source": "You can't be serious.",
+      "translation": "你肯定不是在说真的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T8a721f1b": {
+      "id": "T8a721f1b",
+      "source": "An interesting idea...",
+      "translation": "有意思的想法……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "Tc953915d": {
+      "id": "Tc953915d",
+      "source": "What a concept!",
+      "translation": "真是个奇思妙想！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T7f292212": {
+      "id": "T7f292212",
+      "source": "Look around.",
+      "translation": "四处看看。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "T6d4d4050": {
+      "id": "T6d4d4050",
+      "source": "Too late for that.",
+      "translation": "那已经太迟了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
+    "Td779e3eb": {
+      "id": "Td779e3eb",
+      "source": "Have your eyes checked.",
+      "translation": "去检查一下眼睛吧。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PRINT-CONT"
+    },
     "R0001": {
       "id": "R0001",
       "source": "There is a small mailbox here.",
@@ -11863,22 +12991,6 @@
       "id": "R0028",
       "source": "A quantity of water",
       "translation": "一些水",
-      "priority": "RUNTIME",
-      "category": "runtime",
-      "contexts": "runtime:generated"
-    },
-    "R0029": {
-      "id": "R0029",
-      "source": "You are carrying:",
-      "translation": "你带着：",
-      "priority": "RUNTIME",
-      "category": "runtime",
-      "contexts": "runtime:generated"
-    },
-    "R0030": {
-      "id": "R0030",
-      "source": "Your collection of treasures consists of:",
-      "translation": "你收藏的宝物包括：",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"
@@ -12879,6 +13991,326 @@
       "id": "P0100",
       "source": "The {obj} is now on.",
       "translation": "{obj}现在开了。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0101": {
+      "id": "P0101",
+      "source": "You must address the {actor} directly.",
+      "translation": "你必须直接对{actor}说。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0102": {
+      "id": "P0102",
+      "source": "Why would you send for the {actor}?",
+      "translation": "你为什么要派人去找{actor}？",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0103": {
+      "id": "P0103",
+      "source": "The contents of the {obj} spill out and disappears.",
+      "translation": "{obj}里的东西洒了出来，消失了。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0104": {
+      "id": "P0104",
+      "source": "The contents of the {obj} spill to the ground.",
+      "translation": "{obj}里的东西洒到了地上。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0105": {
+      "id": "P0105",
+      "source": "It sounds like there is something inside the {obj}.",
+      "translation": "听起来{obj}里面有东西。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0106": {
+      "id": "P0106",
+      "source": "The {obj} sounds empty.",
+      "translation": "{obj}听起来是空的。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0107": {
+      "id": "P0107",
+      "source": "It smells like a {obj}.",
+      "translation": "它闻起来像{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0108": {
+      "id": "P0108",
+      "source": "The {actor} does not understand this.",
+      "translation": "{actor}不明白这个。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0109": {
+      "id": "P0109",
+      "source": "No doubt you propose to stab the {obj} with your pinky?",
+      "translation": "你大概想用你的小指去刺{obj}？",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0110": {
+      "id": "P0110",
+      "source": "Since you aren't versed in hand-to-hand combat, you'd better attack the {obj} with a weapon.",
+      "translation": "既然你不懂徒手格斗，最好用武器攻击{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0111": {
+      "id": "P0111",
+      "source": "Swimming isn't usually allowed in the {obj}.",
+      "translation": "通常不允许在{obj}里游泳。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0112": {
+      "id": "P0112",
+      "source": "The {obj} isn't in the {container}.",
+      "translation": "{obj}不在{container}里。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0113": {
+      "id": "P0113",
+      "source": "You are now wearing the {obj}.",
+      "translation": "你现在穿着{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0114": {
+      "id": "P0114",
+      "source": "The {actor} pauses for a moment, perhaps thinking that you should reread the manual.",
+      "translation": "{actor}停顿了一下，也许觉得你该重读说明书。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0115": {
+      "id": "P0115",
+      "source": "You can't talk to the {actor}.",
+      "translation": "你不能和{actor}说话。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0116": {
+      "id": "P0116",
+      "source": "You hit your head against the {obj} as you attempt this feat.",
+      "translation": "你尝试这个动作时，头撞到了{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0117": {
+      "id": "P0117",
+      "source": "A terrific throw! The {obj} hits you squarely in the head. Normally, this wouldn't do much damage, but by incredible mischance, you fall over backwards trying to duck, and break your neck, justice being swift and merciful in the Great Underground Empire.",
+      "translation": "扔得漂亮！{obj}正中你的脑袋。通常这不会造成多大伤害，但极其不幸的是，你为了躲闪向后摔倒，扭断了脖子——在伟大的地下帝国，正义来得又快又仁慈。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0118": {
+      "id": "P0118",
+      "source": "The {actor} ducks as the {obj} flies by and crashes to the ground.",
+      "translation": "{actor}低下头，{obj}飞过，砸到地上。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0119": {
+      "id": "P0119",
+      "source": "You can't tie the {obj} to that.",
+      "translation": "你不能把{obj}系在那上面。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0120": {
+      "id": "P0120",
+      "source": "You should turn the {obj} to something.",
+      "translation": "你应该把{obj}转成别的。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0121": {
+      "id": "P0121",
+      "source": "Waving the {obj}.",
+      "translation": "挥动{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0122": {
+      "id": "P0122",
+      "source": "You can't wear the {obj}.",
+      "translation": "你不能穿{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0123": {
+      "id": "P0123",
+      "source": "You cannot wind up a {obj}.",
+      "translation": "你不能给{obj}上发条。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0124": {
+      "id": "P0124",
+      "source": "There is a {obj} here.",
+      "translation": "这里有{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0125": {
+      "id": "P0125",
+      "source": "There is a {obj} here (providing light).",
+      "translation": "这里有{obj}（提供光照）。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0126": {
+      "id": "P0126",
+      "source": "There is a {obj} here (being worn).",
+      "translation": "这里有{obj}（正穿着）。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0127": {
+      "id": "P0127",
+      "source": "There is a {obj} here (floating in midair).",
+      "translation": "这里有{obj}（浮在半空中）。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0128": {
+      "id": "P0128",
+      "source": "There is a {obj} here (outside the {container}).",
+      "translation": "这里有{obj}（在{container}外面）。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0129": {
+      "id": "P0129",
+      "source": "Your load is too heavy, especially in light of your condition.",
+      "translation": "你带的东西太重了，尤其考虑到你现在的状况。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0130": {
+      "id": "P0130",
+      "source": "When you touch the {obj} it immediately disappears!",
+      "translation": "当你碰到{obj}时，它立刻消失了！",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0131": {
+      "id": "P0131",
+      "source": "You're not carrying the {obj}.",
+      "translation": "你没有带着{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0132": {
+      "id": "P0132",
+      "source": "The {obj} isn't here!",
+      "translation": "{obj}不在这里！",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0133": {
+      "id": "P0133",
+      "source": "The {obj} doesn't seem to work.",
+      "translation": "{obj}似乎不管用。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0134": {
+      "id": "P0134",
+      "source": "The {obj} isn't notably helpful.",
+      "translation": "{obj}没多大帮助。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0135": {
+      "id": "P0135",
+      "source": "The {obj} has no effect.",
+      "translation": "{obj}没有效果。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0136": {
+      "id": "P0136",
+      "source": "You can't go there in a {obj}.",
+      "translation": "你不能坐着{obj}去那里。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0137": {
+      "id": "P0137",
+      "source": "The {obj} comes to a rest on the shore.",
+      "translation": "{obj}在岸边停了下来。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0138": {
+      "id": "P0138",
+      "source": "The {obj} comes to a stop.",
+      "translation": "{obj}停了下来。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0139": {
+      "id": "P0139",
+      "source": "Oh, no! A lurking grue slithered into the {obj} and devoured you!",
+      "translation": "哦，不！一只潜伏的格鲁溜进了{obj}，把你吞了！",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0140": {
+      "id": "P0140",
+      "source": "The {actor} leaves the room.",
+      "translation": "{actor}离开了房间。",
       "priority": "PATTERN",
       "category": "pattern",
       "contexts": "runtime:pattern"

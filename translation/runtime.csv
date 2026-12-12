@@ -27,8 +27,6 @@ R0025,"You are in the living room. There is a doorway to the east, a wooden door
 R0026,"You are in the living room. There is a doorway to the east, a wooden door with strange gothic lettering to the west, which appears to be nailed shut, a trophy case, and a large oriental rug in the center of the room.",你站在客厅里。东边有一个门道，西边有一扇带着奇怪哥特式文字的旧木门，看起来被钉死了，屋里还有一个奖杯柜，房间中央还有一块很大的东方地毯。,LIVING-ROOM-FCN 组合描述
 R0027,The glass bottle contains:,玻璃瓶里装着：,gverbs.zil 容器内容提示
 R0028,  A quantity of water,  一些水,1dungeon.zil 水 DESC
-R0029,You are carrying:,你带着：,gverbs.zil 物品栏提示
-R0030,Your collection of treasures consists of:,你收藏的宝物包括：,gverbs.zil 奖杯柜提示
 R0031,You have no matches.,你没有火柴。,MATCH-FUNCTION 组合描述
 R0032,The lamp is on.,灯是开着的。,LANTERN 组合描述
 R0033,The lamp is turned off.,灯被关掉了。,LANTERN 组合描述
