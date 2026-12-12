@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T12:44:09.329419+00:00",
+  "generated": "2026-12-12T12:49:42.347304+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -1442,6 +1442,1790 @@
       "priority": "P0",
       "category": "room",
       "contexts": "room:LADDER-TOP"
+    },
+    "T7f019c07": {
+      "id": "T7f019c07",
+      "source": "This is a rather wide room. On one side is the bottom of a\nnarrow wooden ladder. To the west and the south are passages\nleaving the room.",
+      "translation": "这是一间相当宽敞的房间。一侧是\n一架狭窄木梯的底部。西边和南边\n各有一条通道离开房间。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LADDER-BOTTOM"
+    },
+    "T43153f02": {
+      "id": "T43153f02",
+      "source": "Ladder Bottom",
+      "translation": "梯子底部",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LADDER-BOTTOM"
+    },
+    "T6d2ed346": {
+      "id": "T6d2ed346",
+      "source": "You have come to a dead end in the mine.",
+      "translation": "你来到了矿坑中的死路。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:DEAD-END-5"
+    },
+    "Tc4374bda": {
+      "id": "Tc4374bda",
+      "source": "This is a long and narrow passage, which is cluttered with broken\ntimbers. A wide passage comes from the east and turns at the\nwest end of the room into a very narrow passageway. From the west\ncomes a strong draft.",
+      "translation": "这是一条又长又窄的通道，里面堆满了\n断裂的坑木。一条宽阔的通道从东边\n延伸过来，在房间西端拐成一条非常\n狭窄的过道。西边吹来一阵强风。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TIMBER-ROOM"
+    },
+    "T2ada9f8d": {
+      "id": "T2ada9f8d",
+      "source": "Timber Room",
+      "translation": "木料室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TIMBER-ROOM"
+    },
+    "T42fd0175": {
+      "id": "T42fd0175",
+      "source": "You cannot fit through this passage with that load.",
+      "translation": "带着那么重的东西，你钻不过这条通道。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:TIMBER-ROOM; room:LOWER-SHAFT"
+    },
+    "Tb02deacf": {
+      "id": "Tb02deacf",
+      "source": "This is a small drafty room in which is the bottom of a long\nshaft. To the south is a passageway and to the east a very narrow\npassage. In the shaft can be seen a heavy iron chain.",
+      "translation": "这是一间漏风的小房间，里面是一口竖井\n的底部。南边有一条通道，东边有一条\n非常狭窄的通道。竖井里可以看到一条沉重的铁链。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LOWER-SHAFT"
+    },
+    "Tce000a50": {
+      "id": "Tce000a50",
+      "source": "Drafty Room",
+      "translation": "通风室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:LOWER-SHAFT"
+    },
+    "Tfa15cb31": {
+      "id": "Tfa15cb31",
+      "source": "Machine Room",
+      "translation": "机器房",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MACHINE-ROOM"
+    },
+    "Tf064f325": {
+      "id": "Tf064f325",
+      "source": "This is a nondescript part of a coal mine.",
+      "translation": "这是煤矿中一段平平无奇的区域。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4"
+    },
+    "T3c8b0229": {
+      "id": "T3c8b0229",
+      "source": "Coal Mine",
+      "translation": "煤矿",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4"
+    },
+    "Tef425d0e": {
+      "id": "Tef425d0e",
+      "source": "This is a small chamber, which appears to have been part of a\ncoal mine. On the south wall of the chamber the letters \"Granite\nWall\" are etched in the rock. To the east is a long passage, and\nthere is a steep metal slide twisting downward. To the north is\na small opening.",
+      "translation": "这是一间小石室，似乎曾是\n煤矿的一部分。南墙上刻着“花岗岩墙”\n几个字。东边是一条长通道，还有一条\n陡峭的金属滑道盘旋而下。北边是\n一个小开口。",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SLIDE-ROOM"
+    },
+    "T37fc4309": {
+      "id": "T37fc4309",
+      "source": "Slide Room",
+      "translation": "滑道室",
+      "priority": "P0",
+      "category": "room",
+      "contexts": "room:SLIDE-ROOM"
+    },
+    "T9ea5e97d": {
+      "id": "T9ea5e97d",
+      "source": "board",
+      "translation": "木板",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOARD"
+    },
+    "Tde7c5d3f": {
+      "id": "Tde7c5d3f",
+      "source": "set of teeth",
+      "translation": "一副牙齿",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TEETH"
+    },
+    "T44a13938": {
+      "id": "T44a13938",
+      "source": "surrounding wall",
+      "translation": "周围的墙",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WALL"
+    },
+    "T340b8362": {
+      "id": "T340b8362",
+      "source": "granite wall",
+      "translation": "花岗岩墙",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GRANITE-WALL"
+    },
+    "T13f03a17": {
+      "id": "T13f03a17",
+      "source": "songbird",
+      "translation": "鸣鸟",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SONGBIRD"
+    },
+    "T362deb91": {
+      "id": "T362deb91",
+      "source": "white house",
+      "translation": "白房子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WHITE-HOUSE"
+    },
+    "T0bcd9af7": {
+      "id": "T0bcd9af7",
+      "source": "forest",
+      "translation": "森林",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:FOREST"
+    },
+    "T80655da8": {
+      "id": "T80655da8",
+      "source": "tree",
+      "translation": "树",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TREE"
+    },
+    "T137efe8a": {
+      "id": "T137efe8a",
+      "source": "mountain range",
+      "translation": "山脉",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MOUNTAIN-RANGE"
+    },
+    "T6d5a4592": {
+      "id": "T6d5a4592",
+      "source": "water",
+      "translation": "水",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GLOBAL-WATER"
+    },
+    "T91c6cd19": {
+      "id": "T91c6cd19",
+      "source": "quantity of water",
+      "translation": "一些水",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WATER"
+    },
+    "T6aa66157": {
+      "id": "T6aa66157",
+      "source": "kitchen window",
+      "translation": "厨房窗户",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:KITCHEN-WINDOW"
+    },
+    "T3cdca8b6": {
+      "id": "T3cdca8b6",
+      "source": "chimney",
+      "translation": "烟囱",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CHIMNEY"
+    },
+    "Te323b9aa": {
+      "id": "Te323b9aa",
+      "source": "number of ghosts",
+      "translation": "一群幽灵",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GHOSTS"
+    },
+    "T7d5c98c5": {
+      "id": "T7d5c98c5",
+      "source": "crystal skull",
+      "translation": "水晶头骨",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SKULL"
+    },
+    "T48f4a63b": {
+      "id": "T48f4a63b",
+      "source": "Lying in one corner of the room is a beautifully carved crystal skull.\nIt appears to be grinning at you rather nastily.",
+      "translation": "房间的一角躺着一个雕刻精美的水晶头骨。\n它似乎正不怀好意地朝你咧嘴笑。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SKULL"
+    },
+    "T69fc9c47": {
+      "id": "T69fc9c47",
+      "source": "From the chain is suspended a basket.",
+      "translation": "链子上悬挂着一个篮子。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LOWERED-BASKET"
+    },
+    "Tc9be014f": {
+      "id": "Tc9be014f",
+      "source": "basket",
+      "translation": "篮子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LOWERED-BASKET; object:RAISED-BASKET"
+    },
+    "T509c991f": {
+      "id": "T509c991f",
+      "source": "At the end of the chain is a basket.",
+      "translation": "链子的末端有一个篮子。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RAISED-BASKET"
+    },
+    "T09453054": {
+      "id": "T09453054",
+      "source": "lunch",
+      "translation": "午餐",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LUNCH"
+    },
+    "Td6ba65d1": {
+      "id": "Td6ba65d1",
+      "source": "A hot pepper sandwich is here.",
+      "translation": "这里有一个辣胡椒三明治。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LUNCH"
+    },
+    "T9b64d4ad": {
+      "id": "T9b64d4ad",
+      "source": "bat",
+      "translation": "蝙蝠",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BAT"
+    },
+    "T08b74cc1": {
+      "id": "T08b74cc1",
+      "source": "brass bell",
+      "translation": "黄铜铃",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BELL"
+    },
+    "Tbe4ff19b": {
+      "id": "Tbe4ff19b",
+      "source": "red hot brass bell",
+      "translation": "烧红的黄铜铃",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:HOT-BELL"
+    },
+    "T8d0fff10": {
+      "id": "T8d0fff10",
+      "source": "On the ground is a red hot bell.",
+      "translation": "地上有一个烧红的铃。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:HOT-BELL"
+    },
+    "Tfb50c89d": {
+      "id": "Tfb50c89d",
+      "source": "bloody axe",
+      "translation": "血淋淋的斧头",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:AXE"
+    },
+    "Tcfb20987": {
+      "id": "Tcfb20987",
+      "source": "bolt",
+      "translation": "门闩",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOLT"
+    },
+    "Tde6c33d9": {
+      "id": "Tde6c33d9",
+      "source": "green bubble",
+      "translation": "绿色气泡",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BUBBLE"
+    },
+    "T38d7cb8a": {
+      "id": "T38d7cb8a",
+      "source": "altar",
+      "translation": "祭坛",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ALTAR"
+    },
+    "T207a820c": {
+      "id": "T207a820c",
+      "source": "black book",
+      "translation": "黑皮书",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOOK"
+    },
+    "T2a3b89b9": {
+      "id": "T2a3b89b9",
+      "source": "On the altar is a large black book, open to page 569.",
+      "translation": "祭坛上有一本打开到第 569 页的黑色大书。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOOK"
+    },
+    "T2f7dc49e": {
+      "id": "T2f7dc49e",
+      "source": "Commandment #12592\n\n\n\nOh ye who go about saying unto each:  \"Hello sailor\":\n\nDost thou know the magnitude of thy sin before the gods?\n\nYea, verily, thou shalt be ground between two stones.\n\nShall the angry gods cast thy body into the whirlpool?\n\nSurely, thy eye shall be put out with a sharp stick!\n\nEven unto the ends of the earth shalt thou wander and\n\nUnto the land of the dead shalt thou be sent at last.\n\nSurely thou shalt repent of thy cunning.",
+      "translation": "戒律 #12592\n\n\n\n哦，你们这些到处对彼此说：“你好，水手”的人：\n\n你们可知道自己在诸神面前犯下的罪有多大？\n\n是的，真的，你们将被碾在两块石头之间。\n\n愤怒的诸神会把你们的身体抛进漩涡吗？\n\n你们的眼睛一定会被尖棍戳瞎！\n\n你们将流浪到天涯海角，\n\n最后被送往死者的国度。\n\n你们一定会为自己的狡猾而悔改。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOOK"
+    },
+    "Tf24d7629": {
+      "id": "Tf24d7629",
+      "source": "broken lantern",
+      "translation": "破灯笼",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BROKEN-LAMP"
+    },
+    "T6753e82a": {
+      "id": "T6753e82a",
+      "source": "sceptre",
+      "translation": "权杖",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SCEPTRE"
+    },
+    "Tba243d62": {
+      "id": "Tba243d62",
+      "source": "An ornamented sceptre, tapering to a sharp point, is here.",
+      "translation": "这里有一根装饰华丽、末端尖细的权杖。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SCEPTRE"
+    },
+    "T1bc6078d": {
+      "id": "T1bc6078d",
+      "source": "A sceptre, possibly that of ancient Egypt itself, is in the coffin. The\nsceptre is ornamented with colored enamel, and tapers to a sharp point.",
+      "translation": "棺材里有一根权杖，可能正是古埃及的权杖。\n权杖上装饰着彩色珐琅，末端逐渐收成尖头。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SCEPTRE"
+    },
+    "T0775ff05": {
+      "id": "T0775ff05",
+      "source": "broken timber",
+      "translation": "断裂的坑木",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TIMBERS"
+    },
+    "Ta68c5d84": {
+      "id": "Ta68c5d84",
+      "source": "chute",
+      "translation": "滑槽",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SLIDE"
+    },
+    "T5c5e7377": {
+      "id": "T5c5e7377",
+      "source": "kitchen table",
+      "translation": "厨房桌子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:KITCHEN-TABLE"
+    },
+    "Tc3ee137d": {
+      "id": "Tc3ee137d",
+      "source": "table",
+      "translation": "桌子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ATTIC-TABLE"
+    },
+    "Tb349d822": {
+      "id": "Tb349d822",
+      "source": "brown sack",
+      "translation": "棕色袋子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SANDWICH-BAG"
+    },
+    "Td8e9c5e1": {
+      "id": "Td8e9c5e1",
+      "source": "On the table is an elongated brown sack, smelling of hot peppers.",
+      "translation": "桌上有一个细长的棕色袋子，散发着辣胡椒的气味。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SANDWICH-BAG"
+    },
+    "T1ec3efb5": {
+      "id": "T1ec3efb5",
+      "source": "group of tool chests",
+      "translation": "一组工具箱",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TOOL-CHEST"
+    },
+    "Tb35cef57": {
+      "id": "Tb35cef57",
+      "source": "yellow button",
+      "translation": "黄色按钮",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:YELLOW-BUTTON"
+    },
+    "Tcad88f88": {
+      "id": "Tcad88f88",
+      "source": "brown button",
+      "translation": "棕色按钮",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BROWN-BUTTON"
+    },
+    "Tda3762cc": {
+      "id": "Tda3762cc",
+      "source": "red button",
+      "translation": "红色按钮",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RED-BUTTON"
+    },
+    "T66a166c0": {
+      "id": "T66a166c0",
+      "source": "blue button",
+      "translation": "蓝色按钮",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BLUE-BUTTON"
+    },
+    "Te53681d3": {
+      "id": "Te53681d3",
+      "source": "trophy case",
+      "translation": "奖杯柜",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TROPHY-CASE"
+    },
+    "Tbe207b77": {
+      "id": "Tbe207b77",
+      "source": "carpet",
+      "translation": "地毯",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RUG"
+    },
+    "T6017d32b": {
+      "id": "T6017d32b",
+      "source": "chalice",
+      "translation": "圣杯",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CHALICE"
+    },
+    "Tdccd78a2": {
+      "id": "Tdccd78a2",
+      "source": "There is a silver chalice, intricately engraved, here.",
+      "translation": "这里有一个银圣杯，上面刻着精美的花纹。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CHALICE"
+    },
+    "T7cf6e696": {
+      "id": "T7cf6e696",
+      "source": "clove of garlic",
+      "translation": "一瓣大蒜",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GARLIC"
+    },
+    "Tec131fb2": {
+      "id": "Tec131fb2",
+      "source": "crystal trident",
+      "translation": "水晶三叉戟",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TRIDENT"
+    },
+    "T933242c8": {
+      "id": "T933242c8",
+      "source": "On the shore lies Poseidon's own crystal trident.",
+      "translation": "河岸上躺着波塞冬自己的水晶三叉戟。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TRIDENT"
+    },
+    "Te24546f5": {
+      "id": "Te24546f5",
+      "source": "cyclops",
+      "translation": "独眼巨人",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CYCLOPS"
+    },
+    "T296ef201": {
+      "id": "T296ef201",
+      "source": "dam",
+      "translation": "大坝",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:DAM"
+    },
+    "T9c5c74b8": {
+      "id": "T9c5c74b8",
+      "source": "trap door",
+      "translation": "活板门",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TRAP-DOOR"
+    },
+    "T82367d6e": {
+      "id": "T82367d6e",
+      "source": "boarded window",
+      "translation": "钉上木板的窗户",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOARDED-WINDOW"
+    },
+    "T2680b674": {
+      "id": "T2680b674",
+      "source": "door",
+      "translation": "门",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:FRONT-DOOR"
+    },
+    "T4ab7705e": {
+      "id": "T4ab7705e",
+      "source": "stone door",
+      "translation": "石门",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BARROW-DOOR"
+    },
+    "T0b4210f0": {
+      "id": "T0b4210f0",
+      "source": "stone barrow",
+      "translation": "石冢",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BARROW"
+    },
+    "T3df8e7fe": {
+      "id": "T3df8e7fe",
+      "source": "glass bottle",
+      "translation": "玻璃瓶",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOTTLE"
+    },
+    "T220af22a": {
+      "id": "T220af22a",
+      "source": "A bottle is sitting on the table.",
+      "translation": "桌上放着一个瓶子。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOTTLE"
+    },
+    "Te8521910": {
+      "id": "Te8521910",
+      "source": "crack",
+      "translation": "裂缝",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CRACK"
+    },
+    "T86671862": {
+      "id": "T86671862",
+      "source": "gold coffin",
+      "translation": "金棺",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:COFFIN"
+    },
+    "Tb65edcb1": {
+      "id": "Tb65edcb1",
+      "source": "The solid-gold coffin used for the burial of Ramses II is here.",
+      "translation": "这里放着用于安葬拉美西斯二世的纯金棺材。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:COFFIN"
+    },
+    "T9411d880": {
+      "id": "T9411d880",
+      "source": "grating",
+      "translation": "格栅",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GRATE"
+    },
+    "Tbf904c69": {
+      "id": "Tbf904c69",
+      "source": "hand-held air pump",
+      "translation": "手持气泵",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PUMP"
+    },
+    "Tf93802f5": {
+      "id": "Tf93802f5",
+      "source": "huge diamond",
+      "translation": "巨大的钻石",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:DIAMOND"
+    },
+    "T322e063f": {
+      "id": "T322e063f",
+      "source": "There is an enormous diamond (perfectly cut) here.",
+      "translation": "这里有一颗巨大的钻石（切割完美）。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:DIAMOND"
+    },
+    "T6a3b5520": {
+      "id": "T6a3b5520",
+      "source": "jade figurine",
+      "translation": "玉雕像",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:JADE"
+    },
+    "T945c0483": {
+      "id": "T945c0483",
+      "source": "There is an exquisite jade figurine here.",
+      "translation": "这里有一尊精美的玉雕像。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:JADE"
+    },
+    "Te5bb500c": {
+      "id": "Te5bb500c",
+      "source": "nasty knife",
+      "translation": "凶恶的刀",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:KNIFE"
+    },
+    "T51648a75": {
+      "id": "T51648a75",
+      "source": "On a table is a nasty-looking knife.",
+      "translation": "桌上有一把看起来很凶恶的刀。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:KNIFE"
+    },
+    "T260916a2": {
+      "id": "T260916a2",
+      "source": "skeleton",
+      "translation": "骷髅",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BONES"
+    },
+    "Tf0f814cc": {
+      "id": "Tf0f814cc",
+      "source": "burned-out lantern",
+      "translation": "烧坏的灯笼",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BURNED-OUT-LANTERN"
+    },
+    "T347f17a8": {
+      "id": "T347f17a8",
+      "source": "The deceased adventurer's useless lantern is here.",
+      "translation": "这里有一个已故冒险者留下的无用灯笼。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BURNED-OUT-LANTERN"
+    },
+    "Te896b0ff": {
+      "id": "Te896b0ff",
+      "source": "leather bag of coins",
+      "translation": "装金币的皮袋",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BAG-OF-COINS"
+    },
+    "T264a7215": {
+      "id": "T264a7215",
+      "source": "An old leather bag, bulging with coins, is here.",
+      "translation": "这里有一个旧皮袋，鼓鼓囊囊地装满了金币。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BAG-OF-COINS"
+    },
+    "T127cd0fe": {
+      "id": "T127cd0fe",
+      "source": "brass lantern",
+      "translation": "黄铜灯笼",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LAMP"
+    },
+    "T946d3b9c": {
+      "id": "T946d3b9c",
+      "source": "A battery-powered brass lantern is on the trophy case.",
+      "translation": "奖杯柜上放着一盏电池供电的黄铜灯笼。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LAMP"
+    },
+    "Td772015b": {
+      "id": "Td772015b",
+      "source": "There is a brass lantern (battery-powered) here.",
+      "translation": "这里有一盏黄铜灯笼（电池供电）。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LAMP"
+    },
+    "T892621a1": {
+      "id": "T892621a1",
+      "source": "large emerald",
+      "translation": "大翡翠",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:EMERALD"
+    },
+    "T5f5555f4": {
+      "id": "T5f5555f4",
+      "source": "leaflet",
+      "translation": "传单",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ADVERTISEMENT"
+    },
+    "T0e98e13f": {
+      "id": "T0e98e13f",
+      "source": "A small leaflet is on the ground.",
+      "translation": "地上有一张小传单。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ADVERTISEMENT"
+    },
+    "T4cb5df4d": {
+      "id": "T4cb5df4d",
+      "source": "\"WELCOME TO ZORK!\n\n\n\nZORK is a game of adventure, danger, and low cunning. In it you\nwill explore some of the most amazing territory ever seen by mortals.\nNo computer should be without one!\"",
+      "translation": "“欢迎来到 ZORK！\n\n\n\nZORK 是一场充满冒险、危险和狡黠的游戏。在游戏中，\n你将探索凡人见过的最神奇的一些地域。\n没有哪台计算机能缺少它！”",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ADVERTISEMENT"
+    },
+    "T065c5c29": {
+      "id": "T065c5c29",
+      "source": "leak",
+      "translation": "漏水处",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LEAK"
+    },
+    "T7817c52b": {
+      "id": "T7817c52b",
+      "source": "machine",
+      "translation": "机器",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MACHINE"
+    },
+    "Tbcb6df28": {
+      "id": "Tbcb6df28",
+      "source": "magic boat",
+      "translation": "魔法船",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:INFLATED-BOAT"
+    },
+    "Te3e4a778": {
+      "id": "Te3e4a778",
+      "source": "small mailbox",
+      "translation": "小邮箱",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MAILBOX"
+    },
+    "T0f0d9550": {
+      "id": "T0f0d9550",
+      "source": "matchbook",
+      "translation": "火柴盒",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MATCH"
+    },
+    "T4fd970bd": {
+      "id": "T4fd970bd",
+      "source": "There is a matchbook whose cover says \"Visit Beautiful FCD#3\" here.",
+      "translation": "这里有一个火柴盒，封面上写着“参观美丽的 FCD#3”。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MATCH"
+    },
+    "T8af01c5b": {
+      "id": "T8af01c5b",
+      "source": "\n\n(Close cover before striking)\n\n\n\nYOU too can make BIG MONEY in the exciting field of PAPER SHUFFLING!\n\n\n\nMr. Anderson of Muddle, Mass. says: \"Before I took this course I\nwas a lowly bit twiddler. Now with what I learned at GUE Tech\nI feel really important and can obfuscate and confuse with the best.\"\n\n\n\nDr. Blank had this to say: \"Ten short days ago all I could look\nforward to was a dead-end job as a doctor. Now I have a promising\nfuture and make really big Zorkmids.\"\n\n\n\nGUE Tech can't promise these fantastic results to everyone. But when\nyou earn your degree from GUE Tech, your future will be brighter.",
+      "translation": "（划火柴前请关闭封面）\n\n\n\n你也能在激动人心的“纸张整理”领域赚大钱！\n\n\n\n马萨诸塞州马德尔的安德森先生说：“上这门课之前，\n我只是个卑微的位翻转工。现在凭着在 GUE 科技学到的东西，\n我觉得自己真的很重要，能像最厉害的人一样把话说得含混又混乱。”\n\n\n\n布兰克博士这样说：“短短十天前，我还能指望的\n只是一份当医生的死胡同工作。现在我有光明的前途，\n还能赚到真正大把的佐克米德。”\n\n\n\n\n\nGUE 科技不能保证每个人都能取得这些神奇成果。但当\n你从 GUE 科技拿到学位，你的未来会更加光明。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MATCH"
+    },
+    "Tffff80d2": {
+      "id": "Tffff80d2",
+      "source": "mirror",
+      "translation": "镜子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MIRROR-2; object:MIRROR-1"
+    },
+    "T36f2a10c": {
+      "id": "T36f2a10c",
+      "source": "painting",
+      "translation": "画",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PAINTING"
+    },
+    "Td33988a1": {
+      "id": "Td33988a1",
+      "source": "Fortunately, there is still one chance for you to be a vandal, for on\nthe far wall is a painting of unparalleled beauty.",
+      "translation": "幸运的是，你还有一次当破坏者的机会，因为\n远处的墙上挂着一幅美得无与伦比的画。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PAINTING"
+    },
+    "T8ee6fa62": {
+      "id": "T8ee6fa62",
+      "source": "A painting by a neglected genius is here.",
+      "translation": "这里有一幅被忽视的天才所作的画。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PAINTING"
+    },
+    "T821e9478": {
+      "id": "T821e9478",
+      "source": "pair of candles",
+      "translation": "一对蜡烛",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CANDLES"
+    },
+    "T5c63ced8": {
+      "id": "T5c63ced8",
+      "source": "On the two ends of the altar are burning candles.",
+      "translation": "祭坛的两端都点着蜡烛。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CANDLES"
+    },
+    "T67036331": {
+      "id": "T67036331",
+      "source": "small piece of vitreous slag",
+      "translation": "一小块玻璃状矿渣",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GUNK"
+    },
+    "Td7deb25e": {
+      "id": "Td7deb25e",
+      "source": "pile of bodies",
+      "translation": "一堆尸体",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BODIES"
+    },
+    "T246c1275": {
+      "id": "T246c1275",
+      "source": "pile of leaves",
+      "translation": "一堆树叶",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LEAVES"
+    },
+    "T509ee17d": {
+      "id": "T509ee17d",
+      "source": "On the ground is a pile of leaves.",
+      "translation": "地上有一堆树叶。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LEAVES"
+    },
+    "Tf595cde3": {
+      "id": "Tf595cde3",
+      "source": "punctured boat",
+      "translation": "被戳破的船",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PUNCTURED-BOAT"
+    },
+    "T22f6b8e5": {
+      "id": "T22f6b8e5",
+      "source": "pile of plastic",
+      "translation": "一堆塑料",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:INFLATABLE-BOAT"
+    },
+    "T6416af50": {
+      "id": "T6416af50",
+      "source": "There is a folded pile of plastic here which has a small valve\nattached.",
+      "translation": "这里有一堆折叠起来的塑料，上面\n连着一个小阀门。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:INFLATABLE-BOAT"
+    },
+    "T66d8b703": {
+      "id": "T66d8b703",
+      "source": "platinum bar",
+      "translation": "铂金条",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BAR"
+    },
+    "Tb29712e8": {
+      "id": "Tb29712e8",
+      "source": "On the ground is a large platinum bar.",
+      "translation": "地上有一根大铂金条。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BAR"
+    },
+    "T2e5008fd": {
+      "id": "T2e5008fd",
+      "source": "pot of gold",
+      "translation": "一罐金币",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:POT-OF-GOLD"
+    },
+    "Td575f87b": {
+      "id": "Td575f87b",
+      "source": "At the end of the rainbow is a pot of gold.",
+      "translation": "彩虹的尽头有一罐金币。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:POT-OF-GOLD"
+    },
+    "T12df55df": {
+      "id": "T12df55df",
+      "source": "prayer",
+      "translation": "祈祷文",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PRAYER"
+    },
+    "T3428f964": {
+      "id": "T3428f964",
+      "source": "The prayer is inscribed in an ancient script, rarely used today. It seems\nto be a philippic against small insects, absent-mindedness, and the picking\nup and dropping of small objects. The final verse consigns trespassers to\nthe land of the dead. All evidence indicates that the beliefs of the ancient\nZorkers were obscure.",
+      "translation": "这段祈祷文用一种如今很少使用的古老文字写成。\n它似乎是在痛斥小昆虫、心不在焉，以及捡起又丢下\n小物件的行为。最后一节把擅闯者判入死者的国度。\n所有证据都表明，古代佐克人的信仰\n晦涩难解。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PRAYER"
+    },
+    "T303daace": {
+      "id": "T303daace",
+      "source": "wooden railing",
+      "translation": "木栏杆",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RAILING"
+    },
+    "Tf1eb08c4": {
+      "id": "Tf1eb08c4",
+      "source": "rainbow",
+      "translation": "彩虹",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RAINBOW"
+    },
+    "T08fbe5a2": {
+      "id": "T08fbe5a2",
+      "source": "river",
+      "translation": "河",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RIVER; routine:RBOAT-FUNCTION"
+    },
+    "T127ae390": {
+      "id": "T127ae390",
+      "source": "red buoy",
+      "translation": "红色浮标",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BUOY"
+    },
+    "T14f0056e": {
+      "id": "T14f0056e",
+      "source": "There is a red buoy here (probably a warning).",
+      "translation": "这里有一个红色浮标（大概是警告）。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BUOY"
+    },
+    "T03976920": {
+      "id": "T03976920",
+      "source": "rope",
+      "translation": "绳子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ROPE"
+    },
+    "T42d85f25": {
+      "id": "T42d85f25",
+      "source": "A large coil of rope is lying in the corner.",
+      "translation": "角落里放着一大卷绳子。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ROPE"
+    },
+    "T1447be66": {
+      "id": "T1447be66",
+      "source": "rusty knife",
+      "translation": "生锈的刀",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RUSTY-KNIFE"
+    },
+    "T9d7828fd": {
+      "id": "T9d7828fd",
+      "source": "Beside the skeleton is a rusty knife.",
+      "translation": "骷髅旁边有一把生锈的刀。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:RUSTY-KNIFE"
+    },
+    "T42625bfe": {
+      "id": "T42625bfe",
+      "source": "sand",
+      "translation": "沙子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SAND"
+    },
+    "T63fd955f": {
+      "id": "T63fd955f",
+      "source": "sapphire-encrusted bracelet",
+      "translation": "镶蓝宝石的手镯",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BRACELET"
+    },
+    "T1fd06c7f": {
+      "id": "T1fd06c7f",
+      "source": "screwdriver",
+      "translation": "螺丝刀",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SCREWDRIVER"
+    },
+    "Tf14685ad": {
+      "id": "Tf14685ad",
+      "source": "skeleton key",
+      "translation": "万能钥匙",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:KEYS"
+    },
+    "T56849199": {
+      "id": "T56849199",
+      "source": "shovel",
+      "translation": "铲子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SHOVEL"
+    },
+    "T6e4ab6fb": {
+      "id": "T6e4ab6fb",
+      "source": "small pile of coal",
+      "translation": "一小堆煤",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:COAL"
+    },
+    "T46252e51": {
+      "id": "T46252e51",
+      "source": "wooden ladder",
+      "translation": "木梯",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LADDER"
+    },
+    "T65c70315": {
+      "id": "T65c70315",
+      "source": "beautiful jeweled scarab",
+      "translation": "美丽的宝石圣甲虫",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SCARAB"
+    },
+    "T9997408d": {
+      "id": "T9997408d",
+      "source": "large bag",
+      "translation": "大袋子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LARGE-BAG"
+    },
+    "T24045040": {
+      "id": "T24045040",
+      "source": "stiletto",
+      "translation": "短剑",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:STILETTO"
+    },
+    "T01ba7992": {
+      "id": "T01ba7992",
+      "source": "switch",
+      "translation": "开关",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MACHINE-SWITCH"
+    },
+    "T4bee7091": {
+      "id": "T4bee7091",
+      "source": "wooden door",
+      "translation": "木门",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WOODEN-DOOR"
+    },
+    "T5620ffe1": {
+      "id": "T5620ffe1",
+      "source": "The engravings translate to \"This space intentionally left blank.\"",
+      "translation": "门上的壁画翻译过来是：“此空间有意留白。”",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WOODEN-DOOR"
+    },
+    "T10b0b9bc": {
+      "id": "T10b0b9bc",
+      "source": "sword",
+      "translation": "剑",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SWORD"
+    },
+    "T127d248b": {
+      "id": "T127d248b",
+      "source": "Above the trophy case hangs an elvish sword of great antiquity.",
+      "translation": "奖杯柜上方挂着一把非常古老的精灵剑。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SWORD"
+    },
+    "T341fa671": {
+      "id": "T341fa671",
+      "source": "ancient map",
+      "translation": "古老地图",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MAP"
+    },
+    "Tedc85890": {
+      "id": "Tedc85890",
+      "source": "In the trophy case is an ancient parchment which appears to be a map.",
+      "translation": "奖杯柜里有一张古老的羊皮纸，看起来像是一幅地图。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MAP"
+    },
+    "Te3f35c45": {
+      "id": "Te3f35c45",
+      "source": "The map shows a forest with three clearings. The largest clearing contains\na house. Three paths leave the large clearing. One of these paths, leading\nsouthwest, is marked \"To Stone Barrow\".",
+      "translation": "地图显示一片森林和三块空地。最大的空地里有一\n座房子。三条小路从大空地延伸出去。其中一条向\n西南，标着“通往石冢”。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:MAP"
+    },
+    "T9f429470": {
+      "id": "T9f429470",
+      "source": "tan label",
+      "translation": "棕褐色标签",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOAT-LABEL"
+    },
+    "Te59a9d1c": {
+      "id": "Te59a9d1c",
+      "source": "  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!\n\n\n\nHello, Sailor!\n\n\n\nInstructions for use:\n\n\n\n   To get into a body of water, say \"Launch\".\n\n   To get to shore, say \"Land\" or the direction in which you want\nto maneuver the boat.\n\n\n\nWarranty:\n\n\n\n  This boat is guaranteed against all defects for a period of 76\nmilliseconds from date of purchase or until first used, whichever comes first.\n\n\n\nWarning:\n\n   This boat is made of thin plastic.\n\n   Good Luck!",
+      "translation": "！！！！弗罗博兹魔法船公司！！！！\n\n\n\n你好，水手！\n\n\n\n使用说明：\n\n\n\n   要进入水域，说“下水”。\n\n   要靠岸，说“上岸”，或者说出你想让船\n驶向的方向。\n\n\n\n保修：\n\n\n\n  本船自购买之日起 76 毫秒内，或首次使用之前（以先到者为准），\n保证无任何缺陷。\n\n\n\n警告：\n\n   本船由薄塑料制成。\n\n   祝你好运！",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BOAT-LABEL"
+    },
+    "Tc9fdea28": {
+      "id": "Tc9fdea28",
+      "source": "thief",
+      "translation": "盗贼",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:THIEF"
+    },
+    "T27b1d8f1": {
+      "id": "T27b1d8f1",
+      "source": "There is a suspicious-looking individual, holding a large bag, leaning\nagainst one wall. He is armed with a deadly stiletto.",
+      "translation": "有一个形迹可疑的人，提着大袋子，\n靠在墙边。他带着一把致命的短剑。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:THIEF"
+    },
+    "T55cc1c51": {
+      "id": "T55cc1c51",
+      "source": "pedestal",
+      "translation": "基座",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PEDESTAL"
+    },
+    "Te7de9e62": {
+      "id": "Te7de9e62",
+      "source": "torch",
+      "translation": "火炬",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TORCH"
+    },
+    "T7166e011": {
+      "id": "T7166e011",
+      "source": "Sitting on the pedestal is a flaming torch, made of ivory.",
+      "translation": "基座上放着一支象牙制成的燃烧火炬。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TORCH"
+    },
+    "Ta6dc5a15": {
+      "id": "Ta6dc5a15",
+      "source": "tour guidebook",
+      "translation": "旅游指南",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GUIDE"
+    },
+    "T8e0dba22": {
+      "id": "T8e0dba22",
+      "source": "Some guidebooks entitled \"Flood Control Dam #3\" are on the reception\ndesk.",
+      "translation": "接待台上放着几本名为《防洪坝三号（#3）》的\n旅游指南。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GUIDE"
+    },
+    "T95399ee6": {
+      "id": "T95399ee6",
+      "source": "\"\tFlood Control Dam #3\n\n\n\nFCD#3 was constructed in year 783 of the Great Underground Empire to\nharness the mighty Frigid River. This work was supported by a grant of\n37 million zorkmids from your omnipotent local tyrant Lord Dimwit\nFlathead the Excessive. This impressive structure is composed of\n370,000 cubic feet of concrete, is 256 feet tall at the center, and 193\nfeet wide at the top. The lake created behind the dam has a volume\nof 1.7 billion cubic feet, an area of 12 million square feet, and a\nshore line of 36 thousand feet.\n\n\n\nThe construction of FCD#3 took 112 days from ground breaking to\nthe dedication. It required a work force of 384 slaves, 34 slave\ndrivers, 12 engineers, 2 turtle doves, and a partridge in a pear\ntree. The work was managed by a command team composed of 2345\nbureaucrats, 2347 secretaries (at least two of whom could type),\n12,256 paper shufflers, 52,469 rubber stampers, 245,193 red tape\nprocessors, and nearly one million dead trees.\n\n\n\nWe will now point out some of the more interesting features\nof FCD#3 as we conduct you on a guided tour of the facilities:\n\n\n\n        1) You start your tour here in the Dam Lobby. You will notice\non your right that....",
+      "translation": "“防洪坝三号（#3）\n\n\n\nFCD#3 建于地下大帝国第 783 年，用来\n驯服强大的寒河。这项工程得到了\n3700 万佐克米德的拨款，来自你们全能的地方暴君\n“过度”笨蛋扁头勋爵。这座令人印象深刻的建筑由\n37 万立方英尺混凝土构成，中央高 256 英尺，顶部\n宽 193 英尺。坝后形成的湖泊体积\n为 17 亿立方英尺，面积 1200 万平方英尺，\n岸线长 3.6 万英尺。\n\n\n\nFCD#3 的建设从破土到落成共用了 112 天。\n工程动用了 384 名奴隶、34 名奴隶\n监工、12 名工程师、2 只斑鸠，以及一只梨树上的\n鹧鸪。工程由一个指挥团队管理，成员包括 2345\n名官僚、2347 名秘书（其中至少两人会打字）、\n12,256 名纸张整理员、52,469 名橡皮图章操作员、245,193 名\n繁文缛节处理员，以及近一百万棵死树。\n\n\n\n现在，在我们带你们参观设施时，\n将指出 FCD#3 的一些更有趣的特点：\n\n\n\n        1）你们的参观从大坝门厅开始。你们会注意到\n右边……",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GUIDE"
+    },
+    "T24b86618": {
+      "id": "T24b86618",
+      "source": "troll",
+      "translation": "巨魔",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TROLL"
+    },
+    "Ta5fd0dfc": {
+      "id": "Ta5fd0dfc",
+      "source": "A nasty-looking troll, brandishing a bloody axe, blocks all passages\nout of the room.",
+      "translation": "一个面目凶恶的巨魔挥舞着血淋淋的斧头，\n堵住了房间的所有出口。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TROLL; routine:TROLL-FCN"
+    },
+    "Tf34d4a05": {
+      "id": "Tf34d4a05",
+      "source": "trunk of jewels",
+      "translation": "装满珠宝的箱子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TRUNK"
+    },
+    "Tb378dc8f": {
+      "id": "Tb378dc8f",
+      "source": "Lying half buried in the mud is an old trunk, bulging with jewels.",
+      "translation": "泥里半埋着一个旧箱子，里面鼓鼓囊囊地装满了珠宝。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TRUNK"
+    },
+    "T574ef88f": {
+      "id": "T574ef88f",
+      "source": "There is an old trunk here, bulging with assorted jewels.",
+      "translation": "这里有一个旧箱子，里面鼓鼓囊囊地装着各种珠宝。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TRUNK"
+    },
+    "T0ae2f41c": {
+      "id": "T0ae2f41c",
+      "source": "tube",
+      "translation": "管子",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TUBE"
+    },
+    "T4b55be33": {
+      "id": "T4b55be33",
+      "source": "There is an object which looks like a tube of toothpaste here.",
+      "translation": "这里有一个看起来像牙膏管的东西。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TUBE"
+    },
+    "T123b1a93": {
+      "id": "T123b1a93",
+      "source": "---> Frobozz Magic Gunk Company <---\n\n\t  All-Purpose Gunk",
+      "translation": "---> 弗罗博兹魔法黏胶公司 <---\n\n\t  万能黏胶",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:TUBE"
+    },
+    "T5dd9566e": {
+      "id": "T5dd9566e",
+      "source": "viscous material",
+      "translation": "黏稠物质",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PUTTY"
+    },
+    "T6d5267de": {
+      "id": "T6d5267de",
+      "source": "wall with engravings",
+      "translation": "刻有壁画的墙",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ENGRAVINGS"
+    },
+    "T0e573913": {
+      "id": "T0e573913",
+      "source": "There are old engravings on the walls here.",
+      "translation": "这里的墙上刻着古老的壁画。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ENGRAVINGS"
+    },
+    "Td975ab44": {
+      "id": "Td975ab44",
+      "source": "The engravings were incised in the living rock of the cave wall by\nan unknown hand. They depict, in symbolic form, the beliefs of the\nancient Zorkers. Skillfully interwoven with the bas reliefs are excerpts\nillustrating the major religious tenets of that time. Unfortunately, a\nlater age seems to have considered them blasphemous and just as skillfully\nexcised them.",
+      "translation": "这些壁画是由一只未知的手刻在洞穴岩壁的\n天然岩石上的。它们以象征形式描绘了古代\n佐克人的信仰。与这些浅浮雕巧妙交织在一起的，是\n说明当时主要宗教信条的摘录。不幸的是，\n后来的时代似乎认为它们亵渎神圣，便同样巧妙地将\n它们凿掉了。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ENGRAVINGS"
+    },
+    "T7fade695": {
+      "id": "T7fade695",
+      "source": "ZORK owner's manual",
+      "translation": "ZORK 用户手册",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:OWNERS-MANUAL"
+    },
+    "Tca625e57": {
+      "id": "Tca625e57",
+      "source": "Loosely attached to a wall is a small piece of paper.",
+      "translation": "墙上松松地贴着一小片纸。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:OWNERS-MANUAL"
+    },
+    "T858b062a": {
+      "id": "T858b062a",
+      "source": "Congratulations!\n\n\n\nYou are the privileged owner of ZORK I: The Great Underground Empire,\na self-contained and self-maintaining universe. If used and maintained\nin accordance with normal operating practices for small universes, ZORK\nwill provide many months of trouble-free operation.",
+      "translation": "恭喜！\n\n\n\n你是《ZORK I：地下大帝国》的特权拥有者，\n这是一个自给自足、自我维护的宇宙。如果按照\n小型宇宙的常规操作方式使用和维护，ZORK\n将为你提供许多个月无故障运行。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:OWNERS-MANUAL"
+    },
+    "T5eaece5f": {
+      "id": "T5eaece5f",
+      "source": "cliff",
+      "translation": "悬崖",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CLIMBABLE-CLIFF"
+    },
+    "T62f7551e": {
+      "id": "T62f7551e",
+      "source": "white cliffs",
+      "translation": "白色悬崖",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WHITE-CLIFF"
+    },
+    "T84aafb84": {
+      "id": "T84aafb84",
+      "source": "wrench",
+      "translation": "扳手",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:WRENCH"
+    },
+    "T1c318dd7": {
+      "id": "T1c318dd7",
+      "source": "control panel",
+      "translation": "控制面板",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CONTROL-PANEL"
+    },
+    "Ta2cdfeae": {
+      "id": "Ta2cdfeae",
+      "source": "bird's nest",
+      "translation": "鸟巢",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:NEST"
+    },
+    "T52d82f49": {
+      "id": "T52d82f49",
+      "source": "Beside you on the branch is a small bird's nest.",
+      "translation": "你身旁的树枝上有一个小鸟巢。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:NEST"
+    },
+    "T353d9648": {
+      "id": "T353d9648",
+      "source": "jewel-encrusted egg",
+      "translation": "镶满宝石的蛋",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:EGG"
+    },
+    "Tdf94ec54": {
+      "id": "Tdf94ec54",
+      "source": "In the bird's nest is a large egg encrusted with precious jewels,\napparently scavenged by a childless songbird. The egg is covered with\nfine gold inlay, and ornamented in lapis lazuli and mother-of-pearl.\nUnlike most eggs, this one is hinged and closed with a delicate looking\nclasp. The egg appears extremely fragile.",
+      "translation": "鸟巢里有一枚镶满珍贵宝石的大蛋，\n似乎是一只没有后代的鸣鸟捡来的。蛋上覆着\n精美的金丝镶嵌，还装饰着青金石和珍珠母。\n与大多数蛋不同，这枚蛋带有铰链，用一个看起来\n很精致的搭扣扣着。这枚蛋显得极其脆弱。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:EGG"
+    },
+    "T2ce91a18": {
+      "id": "T2ce91a18",
+      "source": "broken jewel-encrusted egg",
+      "translation": "破碎的镶宝石蛋",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BROKEN-EGG"
+    },
+    "Tfab2e1ee": {
+      "id": "Tfab2e1ee",
+      "source": "There is a somewhat ruined egg here.",
+      "translation": "这里有一枚有些破损的蛋。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BROKEN-EGG"
+    },
+    "T75bb6442": {
+      "id": "T75bb6442",
+      "source": "beautiful brass bauble",
+      "translation": "美丽的黄铜小饰物",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BAUBLE"
+    },
+    "T355582e1": {
+      "id": "T355582e1",
+      "source": "golden clockwork canary",
+      "translation": "金色发条金丝雀",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CANARY"
+    },
+    "T213f04c9": {
+      "id": "T213f04c9",
+      "source": "There is a golden clockwork canary nestled in the egg. It has ruby\neyes and a silver beak. Through a crystal window below its left\nwing you can see intricate machinery inside. It appears to have\nwound down.",
+      "translation": "蛋里卧着一只金色发条金丝雀。它有红宝石\n眼睛和银色鸟喙。透过左翼下方的水晶小窗，\n可以看到里面精密的机械结构。它似乎已经\n发条走完了。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:CANARY"
+    },
+    "Ta40bb78e": {
+      "id": "Ta40bb78e",
+      "source": "broken clockwork canary",
+      "translation": "损坏的发条金丝雀",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BROKEN-CANARY"
+    },
+    "Tef3fab2d": {
+      "id": "Tef3fab2d",
+      "source": "There is a golden clockwork canary nestled in the egg. It seems to\nhave recently had a bad experience. The mountings for its jewel-like\neyes are empty, and its silver beak is crumpled. Through a cracked\ncrystal window below its left wing you can see the remains of\nintricate machinery. It is not clear what result winding it would\nhave, as the mainspring seems sprung.",
+      "translation": "蛋里卧着一只金色发条金丝雀。它似乎\n最近经历了一场糟糕的遭遇。它那宝石般的\n眼睛已经脱落，银色鸟喙也瘪了。透过左翼\n下方破裂的水晶小窗，可以看到精密机械的\n残骸。不清楚上发条会有什么结果，因为\n主发条似乎已经松脱了。",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BROKEN-CANARY"
+    },
+    "Tad53ebde": {
+      "id": "Tad53ebde",
+      "source": "such thing",
+      "translation": "这种东西",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:NOT-HERE-OBJECT"
+    },
+    "T7cdb9aa0": {
+      "id": "T7cdb9aa0",
+      "source": "blessings",
+      "translation": "祝福",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:BLESSINGS"
+    },
+    "T5f56addc": {
+      "id": "T5f56addc",
+      "source": "stairs",
+      "translation": "楼梯",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:STAIRS"
+    },
+    "T994a4f19": {
+      "id": "T994a4f19",
+      "source": "sailor",
+      "translation": "水手",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:SAILOR"
+    },
+    "Tcd12af96": {
+      "id": "Tcd12af96",
+      "source": "ground",
+      "translation": "地面",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GROUND"
+    },
+    "T3c865af9": {
+      "id": "T3c865af9",
+      "source": "lurking grue",
+      "translation": "潜伏的格鲁",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:GRUE"
+    },
+    "T8e33d76d": {
+      "id": "T8e33d76d",
+      "source": "blast of air",
+      "translation": "一股气流",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:LUNGS"
+    },
+    "T8af56de6": {
+      "id": "T8af56de6",
+      "source": "you",
+      "translation": "你",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ME"
+    },
+    "T18ff8eee": {
+      "id": "T18ff8eee",
+      "source": "cretin",
+      "translation": "白痴",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ADVENTURER"
+    },
+    "Ta62731f6": {
+      "id": "Ta62731f6",
+      "source": "passage",
+      "translation": "通道",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:PATHOBJ"
+    },
+    "Ta7217a20": {
+      "id": "Ta7217a20",
+      "source": "zorkmid",
+      "translation": "佐克米德",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:ZORKMID"
+    },
+    "T1b189110": {
+      "id": "T1b189110",
+      "source": "pair of hands",
+      "translation": "一双手",
+      "priority": "P0",
+      "category": "object",
+      "contexts": "object:HANDS"
+    },
+    "T9b30e29a": {
+      "id": "T9b30e29a",
+      "source": "I beg your pardon?",
+      "translation": "请再说一遍？",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:155; routine:LOUD-ROOM-FCN"
+    },
+    "Te322444d": {
+      "id": "Te322444d",
+      "source": "I can't help your clumsiness.",
+      "translation": "我帮不了你的笨手笨脚。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:162"
+    },
+    "T73d284ee": {
+      "id": "T73d284ee",
+      "source": "Sorry, you can't correct mistakes in quoted text.",
+      "translation": "抱歉，你不能更正引号中的错误。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:169"
+    },
+    "Tfc10be66": {
+      "id": "Tfc10be66",
+      "source": "Warning: only the first word after OOPS is used.",
+      "translation": "警告：OOPS 后只使用第一个词。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:173"
+    },
+    "T156434c8": {
+      "id": "T156434c8",
+      "source": "There was no word to replace!",
+      "translation": "没有可替换的词！",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:186"
+    },
+    "T67185f7b": {
+      "id": "T67185f7b",
+      "source": "Beg pardon?",
+      "translation": "请再说一遍？",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:194"
+    },
+    "T2d83def5": {
+      "id": "T2d83def5",
+      "source": "It's difficult to repeat fragments.",
+      "translation": "重复片段很难。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:197"
+    },
+    "Tf4a6b781": {
+      "id": "Tf4a6b781",
+      "source": "That would just repeat a mistake.",
+      "translation": "那只会重复一个错误。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:200"
+    },
+    "Tddcd8095": {
+      "id": "Tddcd8095",
+      "source": "I couldn't understand that sentence.",
+      "translation": "我无法理解那句话。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:211"
+    },
+    "Tfda64b33": {
+      "id": "Tfda64b33",
+      "source": "There were too many nouns in that sentence.",
+      "translation": "那句话里的名词太多了。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:332"
+    },
+    "T4e97708d": {
+      "id": "T4e97708d",
+      "source": "Please consult your manual for the correct way to talk to other people\nor creatures.",
+      "translation": "请查阅手册，了解与其他人物\n或生物交谈的正确方式。",
+      "priority": "P0",
+      "category": "parser",
+      "contexts": "gparser.zil:354"
+    },
+    "Tbdc118f5": {
+      "id": "Tbdc118f5",
+      "source": "I don't see what you are referring to.",
+      "translation": "我不明白你指的是什么。",
+      "priority": "P0",
+      "category": "main",
+      "contexts": "gmain.zil:196; routine:PERFORM"
+    },
+    "T3156c04f": {
+      "id": "T3156c04f",
+      "source": "You should have looked before you leaped.",
+      "translation": "你跳之前应该先看看。",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:846"
+    },
+    "T6e1222cd": {
+      "id": "T6e1222cd",
+      "source": "In the movies, your life would be passing before your eyes.",
+      "translation": "在电影里，你的一生会在眼前闪过。",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:847"
+    },
+    "Ta18951ab": {
+      "id": "Ta18951ab",
+      "source": "Geronimo...",
+      "translation": "杰罗尼莫……",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:848"
+    },
+    "T5b70066e": {
+      "id": "T5b70066e",
+      "source": "Very good. Now you can go to the second grade.",
+      "translation": "很好。现在你可以上二年级了。",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:1273"
+    },
+    "T29de2f64": {
+      "id": "T29de2f64",
+      "source": "Are you enjoying yourself?",
+      "translation": "你玩得开心吗？",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:1274"
+    },
+    "T7f2d821c": {
+      "id": "T7f2d821c",
+      "source": "Wheeeeeeeeee!!!!!",
+      "translation": "哇哦哦哦哦哦！！！！！",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:1275"
+    },
+    "T048b86f7": {
+      "id": "T048b86f7",
+      "source": "Do you expect me to applaud?",
+      "translation": "你指望我鼓掌吗？",
+      "priority": "P0",
+      "category": "verb",
+      "contexts": "gverbs.zil:1276"
     },
     "T0d7b26d5": {
       "id": "T0d7b26d5",

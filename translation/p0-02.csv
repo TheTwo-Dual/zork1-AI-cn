@@ -1,60 +1,72 @@
 ﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
 T7f019c07,"This is a rather wide room. On one side is the bottom of a
 narrow wooden ladder. To the west and the south are passages
-leaving the room.",,,,P0,room,room:LADDER-BOTTOM,1,137,28,no,south → 南; west → 西
-T43153f02,Ladder Bottom,,,,P0,room,room:LADDER-BOTTOM,1,13,2,no,
-T6d2ed346,You have come to a dead end in the mine.,,,,P0,room,room:DEAD-END-5,1,40,10,no,
+leaving the room.","这是一间相当宽敞的房间。一侧是
+一架狭窄木梯的底部。西边和南边
+各有一条通道离开房间。",,,P0,room,room:LADDER-BOTTOM,1,137,28,no,south → 南; west → 西
+T43153f02,Ladder Bottom,梯子底部,,,P0,room,room:LADDER-BOTTOM,1,13,2,no,
+T6d2ed346,You have come to a dead end in the mine.,你来到了矿坑中的死路。,,,P0,room,room:DEAD-END-5,1,40,10,no,
 Tc4374bda,"This is a long and narrow passage, which is cluttered with broken
 timbers. A wide passage comes from the east and turns at the
 west end of the room into a very narrow passageway. From the west
-comes a strong draft.",,,,P0,room,room:TIMBER-ROOM,1,214,41,no,east → 东; west → 西
-T2ada9f8d,Timber Room,,,,P0,room,room:TIMBER-ROOM,1,11,2,no,
-T42fd0175,You cannot fit through this passage with that load.,,,,P0,room,room:TIMBER-ROOM; room:LOWER-SHAFT,3,51,9,no,
+comes a strong draft.","这是一条又长又窄的通道，里面堆满了
+断裂的坑木。一条宽阔的通道从东边
+延伸过来，在房间西端拐成一条非常
+狭窄的过道。西边吹来一阵强风。",,,P0,room,room:TIMBER-ROOM,1,214,41,no,east → 东; west → 西
+T2ada9f8d,Timber Room,木料室,,,P0,room,room:TIMBER-ROOM,1,11,2,no,
+T42fd0175,You cannot fit through this passage with that load.,带着那么重的东西，你钻不过这条通道。,,,P0,room,room:TIMBER-ROOM; room:LOWER-SHAFT,3,51,9,no,
 Tb02deacf,"This is a small drafty room in which is the bottom of a long
 shaft. To the south is a passageway and to the east a very narrow
-passage. In the shaft can be seen a heavy iron chain.",,,,P0,room,room:LOWER-SHAFT,1,180,39,no,south → 南; east → 东
-Tce000a50,Drafty Room,,,,P0,room,room:LOWER-SHAFT,1,11,2,no,
-Tfa15cb31,Machine Room,,,,P0,room,room:MACHINE-ROOM,1,12,2,no,Machine Room → 机器房; machine → 机器
-Tf064f325,This is a nondescript part of a coal mine.,,,,P0,room,room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4,4,42,9,no,Coal Mine → 煤矿
-T3c8b0229,Coal Mine,,,,P0,room,room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4,4,9,2,no,Coal Mine → 煤矿
+passage. In the shaft can be seen a heavy iron chain.","这是一间漏风的小房间，里面是一口竖井
+的底部。南边有一条通道，东边有一条
+非常狭窄的通道。竖井里可以看到一条沉重的铁链。",,,P0,room,room:LOWER-SHAFT,1,180,39,no,south → 南; east → 东
+Tce000a50,Drafty Room,通风室,,,P0,room,room:LOWER-SHAFT,1,11,2,no,
+Tfa15cb31,Machine Room,机器房,,,P0,room,room:MACHINE-ROOM,1,12,2,no,Machine Room → 机器房; machine → 机器
+Tf064f325,This is a nondescript part of a coal mine.,这是煤矿中一段平平无奇的区域。,,,P0,room,room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4,4,42,9,no,Coal Mine → 煤矿
+T3c8b0229,Coal Mine,煤矿,,,P0,room,room:MINE-1; room:MINE-2; room:MINE-3; room:MINE-4,4,9,2,no,Coal Mine → 煤矿
 Tef425d0e,"This is a small chamber, which appears to have been part of a
 coal mine. On the south wall of the chamber the letters ""Granite
 Wall"" are etched in the rock. To the east is a long passage, and
 there is a steep metal slide twisting downward. To the north is
-a small opening.",,,,P0,room,room:SLIDE-ROOM,1,272,54,no,Coal Mine → 煤矿; north → 北; south → 南; east → 东
-T37fc4309,Slide Room,,,,P0,room,room:SLIDE-ROOM,1,10,2,no,
-T9ea5e97d,board,,,,P0,object,object:BOARD,1,5,1,no,
-Tde7c5d3f,set of teeth,,,,P0,object,object:TEETH,1,12,3,no,
-T44a13938,surrounding wall,,,,P0,object,object:WALL,1,16,2,no,
-T340b8362,granite wall,,,,P0,object,object:GRANITE-WALL,1,12,2,no,
-T13f03a17,songbird,,,,P0,object,object:SONGBIRD,1,8,1,no,
-T362deb91,white house,,,,P0,object,object:WHITE-HOUSE,1,11,2,no,White House → 白房子
-T0bcd9af7,forest,,,,P0,object,object:FOREST,1,6,1,no,Forest → 森林
-T80655da8,tree,,,,P0,object,object:TREE,1,4,1,no,
-T137efe8a,mountain range,,,,P0,object,object:MOUNTAIN-RANGE,1,14,2,no,
-T6d5a4592,water,,,,P0,object,object:GLOBAL-WATER,1,5,1,no,water → 水
-T91c6cd19,quantity of water,,,,P0,object,object:WATER,1,17,3,no,water → 水
-T6aa66157,kitchen window,,,,P0,object,object:KITCHEN-WINDOW,1,14,2,no,Kitchen → 厨房; window → 窗
-T3cdca8b6,chimney,,,,P0,object,object:CHIMNEY,1,7,1,no,
-Te323b9aa,number of ghosts,,,,P0,object,object:GHOSTS,1,16,3,no,
-T7d5c98c5,crystal skull,,,,P0,object,object:SKULL,1,13,2,no,
+a small opening.","这是一间小石室，似乎曾是
+煤矿的一部分。南墙上刻着“花岗岩墙”
+几个字。东边是一条长通道，还有一条
+陡峭的金属滑道盘旋而下。北边是
+一个小开口。",,,P0,room,room:SLIDE-ROOM,1,272,54,no,Coal Mine → 煤矿; north → 北; south → 南; east → 东
+T37fc4309,Slide Room,滑道室,,,P0,room,room:SLIDE-ROOM,1,10,2,no,
+T9ea5e97d,board,木板,,,P0,object,object:BOARD,1,5,1,no,
+Tde7c5d3f,set of teeth,一副牙齿,,,P0,object,object:TEETH,1,12,3,no,
+T44a13938,surrounding wall,周围的墙,,,P0,object,object:WALL,1,16,2,no,
+T340b8362,granite wall,花岗岩墙,,,P0,object,object:GRANITE-WALL,1,12,2,no,
+T13f03a17,songbird,鸣鸟,,,P0,object,object:SONGBIRD,1,8,1,no,
+T362deb91,white house,白房子,,,P0,object,object:WHITE-HOUSE,1,11,2,no,White House → 白房子
+T0bcd9af7,forest,森林,,,P0,object,object:FOREST,1,6,1,no,Forest → 森林
+T80655da8,tree,树,,,P0,object,object:TREE,1,4,1,no,
+T137efe8a,mountain range,山脉,,,P0,object,object:MOUNTAIN-RANGE,1,14,2,no,
+T6d5a4592,water,水,,,P0,object,object:GLOBAL-WATER,1,5,1,no,water → 水
+T91c6cd19,quantity of water,一些水,,,P0,object,object:WATER,1,17,3,no,water → 水
+T6aa66157,kitchen window,厨房窗户,,,P0,object,object:KITCHEN-WINDOW,1,14,2,no,Kitchen → 厨房; window → 窗
+T3cdca8b6,chimney,烟囱,,,P0,object,object:CHIMNEY,1,7,1,no,
+Te323b9aa,number of ghosts,一群幽灵,,,P0,object,object:GHOSTS,1,16,3,no,
+T7d5c98c5,crystal skull,水晶头骨,,,P0,object,object:SKULL,1,13,2,no,
 T48f4a63b,"Lying in one corner of the room is a beautifully carved crystal skull.
-It appears to be grinning at you rather nastily.",,,,P0,object,object:SKULL,1,119,22,no,
-T69fc9c47,From the chain is suspended a basket.,,,,P0,object,object:LOWERED-BASKET,1,37,7,no,
-Tc9be014f,basket,,,,P0,object,object:LOWERED-BASKET; object:RAISED-BASKET,2,6,1,no,
-T509c991f,At the end of the chain is a basket.,,,,P0,object,object:RAISED-BASKET,1,36,9,no,
-T09453054,lunch,,,,P0,object,object:LUNCH,1,5,1,no,
-Td6ba65d1,A hot pepper sandwich is here.,,,,P0,object,object:LUNCH,1,30,6,no,
-T9b64d4ad,bat,,,,P0,object,object:BAT,1,3,1,no,
-T08b74cc1,brass bell,,,,P0,object,object:BELL,1,10,2,no,
-Tbe4ff19b,red hot brass bell,,,,P0,object,object:HOT-BELL,1,18,4,no,
-T8d0fff10,On the ground is a red hot bell.,,,,P0,object,object:HOT-BELL,1,32,8,no,
-Tfb50c89d,bloody axe,,,,P0,object,object:AXE,1,10,2,no,
-Tcfb20987,bolt,,,,P0,object,object:BOLT,1,4,1,no,
-Tde6c33d9,green bubble,,,,P0,object,object:BUBBLE,1,12,2,no,
-T38d7cb8a,altar,,,,P0,object,object:ALTAR,1,5,1,no,Altar → 祭坛
-T207a820c,black book,,,,P0,object,object:BOOK,1,10,2,no,
-T2a3b89b9,"On the altar is a large black book, open to page 569.",,,,P0,object,object:BOOK,1,53,12,no,Altar → 祭坛; open → 打开
+It appears to be grinning at you rather nastily.","房间的一角躺着一个雕刻精美的水晶头骨。
+它似乎正不怀好意地朝你咧嘴笑。",,,P0,object,object:SKULL,1,119,22,no,
+T69fc9c47,From the chain is suspended a basket.,链子上悬挂着一个篮子。,,,P0,object,object:LOWERED-BASKET,1,37,7,no,
+Tc9be014f,basket,篮子,,,P0,object,object:LOWERED-BASKET; object:RAISED-BASKET,2,6,1,no,
+T509c991f,At the end of the chain is a basket.,链子的末端有一个篮子。,,,P0,object,object:RAISED-BASKET,1,36,9,no,
+T09453054,lunch,午餐,,,P0,object,object:LUNCH,1,5,1,no,
+Td6ba65d1,A hot pepper sandwich is here.,这里有一个辣胡椒三明治。,,,P0,object,object:LUNCH,1,30,6,no,
+T9b64d4ad,bat,蝙蝠,,,P0,object,object:BAT,1,3,1,no,
+T08b74cc1,brass bell,黄铜铃,,,P0,object,object:BELL,1,10,2,no,
+Tbe4ff19b,red hot brass bell,烧红的黄铜铃,,,P0,object,object:HOT-BELL,1,18,4,no,
+T8d0fff10,On the ground is a red hot bell.,地上有一个烧红的铃。,,,P0,object,object:HOT-BELL,1,32,8,no,
+Tfb50c89d,bloody axe,血淋淋的斧头,,,P0,object,object:AXE,1,10,2,no,
+Tcfb20987,bolt,门闩,,,P0,object,object:BOLT,1,4,1,no,
+Tde6c33d9,green bubble,绿色气泡,,,P0,object,object:BUBBLE,1,12,2,no,
+T38d7cb8a,altar,祭坛,,,P0,object,object:ALTAR,1,5,1,no,Altar → 祭坛
+T207a820c,black book,黑皮书,,,P0,object,object:BOOK,1,10,2,no,
+T2a3b89b9,"On the altar is a large black book, open to page 569.",祭坛上有一本打开到第 569 页的黑色大书。,,,P0,object,object:BOOK,1,53,12,no,Altar → 祭坛; open → 打开
 T2f7dc49e,"Commandment #12592
 
 
@@ -73,74 +85,99 @@ Even unto the ends of the earth shalt thou wander and
 
 Unto the land of the dead shalt thou be sent at last.
 
-Surely thou shalt repent of thy cunning.",,,,P0,object,object:BOOK,1,439,83,no,out → 出去
-Tf24d7629,broken lantern,,,,P0,object,object:BROKEN-LAMP,1,14,2,no,lantern → 灯笼
-T6753e82a,sceptre,,,,P0,object,object:SCEPTRE,1,7,1,no,sceptre → 权杖
-Tba243d62,"An ornamented sceptre, tapering to a sharp point, is here.",,,,P0,object,object:SCEPTRE,1,58,10,no,sceptre → 权杖
+Surely thou shalt repent of thy cunning.","戒律 #12592
+
+
+
+哦，你们这些到处对彼此说：“你好，水手”的人：
+
+你们可知道自己在诸神面前犯下的罪有多大？
+
+是的，真的，你们将被碾在两块石头之间。
+
+愤怒的诸神会把你们的身体抛进漩涡吗？
+
+你们的眼睛一定会被尖棍戳瞎！
+
+你们将流浪到天涯海角，
+
+最后被送往死者的国度。
+
+你们一定会为自己的狡猾而悔改。",,,P0,object,object:BOOK,1,439,83,no,out → 出去
+Tf24d7629,broken lantern,破灯笼,,,P0,object,object:BROKEN-LAMP,1,14,2,no,lantern → 灯笼
+T6753e82a,sceptre,权杖,,,P0,object,object:SCEPTRE,1,7,1,no,sceptre → 权杖
+Tba243d62,"An ornamented sceptre, tapering to a sharp point, is here.",这里有一根装饰华丽、末端尖细的权杖。,,,P0,object,object:SCEPTRE,1,58,10,no,sceptre → 权杖
 T1bc6078d,"A sceptre, possibly that of ancient Egypt itself, is in the coffin. The
-sceptre is ornamented with colored enamel, and tapers to a sharp point.",,,,P0,object,object:SCEPTRE,1,143,25,no,sceptre → 权杖
-T0775ff05,broken timber,,,,P0,object,object:TIMBERS,1,13,2,no,
-Ta68c5d84,chute,,,,P0,object,object:SLIDE,1,5,1,no,
-T5c5e7377,kitchen table,,,,P0,object,object:KITCHEN-TABLE,1,13,2,no,Kitchen → 厨房
-Tc3ee137d,table,,,,P0,object,object:ATTIC-TABLE,1,5,1,no,
-Tb349d822,brown sack,,,,P0,object,object:SANDWICH-BAG,1,10,2,no,
-Td8e9c5e1,"On the table is an elongated brown sack, smelling of hot peppers.",,,,P0,object,object:SANDWICH-BAG,1,65,12,no,
-T1ec3efb5,group of tool chests,,,,P0,object,object:TOOL-CHEST,1,20,4,no,
-Tb35cef57,yellow button,,,,P0,object,object:YELLOW-BUTTON,1,13,2,no,button → 按钮
-Tcad88f88,brown button,,,,P0,object,object:BROWN-BUTTON,1,12,2,no,button → 按钮
-Tda3762cc,red button,,,,P0,object,object:RED-BUTTON,1,10,2,no,button → 按钮
-T66a166c0,blue button,,,,P0,object,object:BLUE-BUTTON,1,11,2,no,button → 按钮
-Te53681d3,trophy case,,,,P0,object,object:TROPHY-CASE,1,11,2,no,
-Tbe207b77,carpet,,,,P0,object,object:RUG,1,6,1,no,
-T6017d32b,chalice,,,,P0,object,object:CHALICE,1,7,1,no,
-Tdccd78a2,"There is a silver chalice, intricately engraved, here.",,,,P0,object,object:CHALICE,1,54,8,no,
-T7cf6e696,clove of garlic,,,,P0,object,object:GARLIC,1,15,3,no,
-Tec131fb2,crystal trident,,,,P0,object,object:TRIDENT,1,15,2,no,
-T933242c8,On the shore lies Poseidon's own crystal trident.,,,,P0,object,object:TRIDENT,1,49,8,no,shore → 河岸
-Te24546f5,cyclops,,,,P0,object,object:CYCLOPS,1,7,1,no,Cyclops → 独眼巨人
-T296ef201,dam,,,,P0,object,object:DAM,1,3,1,no,Dam → 大坝
-T9c5c74b8,trap door,,,,P0,object,object:TRAP-DOOR,1,9,2,no,trap door → 活板门; door → 门
-T82367d6e,boarded window,,,,P0,object,object:BOARDED-WINDOW,1,14,2,no,window → 窗
-T2680b674,door,,,,P0,object,object:FRONT-DOOR,1,4,1,no,door → 门
-T4ab7705e,stone door,,,,P0,object,object:BARROW-DOOR,1,10,2,no,door → 门
-T0b4210f0,stone barrow,,,,P0,object,object:BARROW,1,12,2,no,
-T3df8e7fe,glass bottle,,,,P0,object,object:BOTTLE,1,12,2,no,
-T220af22a,A bottle is sitting on the table.,,,,P0,object,object:BOTTLE,1,33,7,no,
-Te8521910,crack,,,,P0,object,object:CRACK,1,5,1,no,
-T86671862,gold coffin,,,,P0,object,object:COFFIN,1,11,2,no,
-Tb65edcb1,The solid-gold coffin used for the burial of Ramses II is here.,,,,P0,object,object:COFFIN,1,63,12,no,
-T9411d880,grating,,,,P0,object,object:GRATE,1,7,1,no,
-Tbf904c69,hand-held air pump,,,,P0,object,object:PUMP,1,18,3,no,
-Tf93802f5,huge diamond,,,,P0,object,object:DIAMOND,1,12,2,no,
-T322e063f,There is an enormous diamond (perfectly cut) here.,,,,P0,object,object:DIAMOND,1,50,8,no,
-T6a3b5520,jade figurine,,,,P0,object,object:JADE,1,13,2,no,
-T945c0483,There is an exquisite jade figurine here.,,,,P0,object,object:JADE,1,41,7,no,
-Te5bb500c,nasty knife,,,,P0,object,object:KNIFE,1,11,2,no,
-T51648a75,On a table is a nasty-looking knife.,,,,P0,object,object:KNIFE,1,36,7,no,
-T260916a2,skeleton,,,,P0,object,object:BONES,1,8,1,no,
-Tf0f814cc,burned-out lantern,,,,P0,object,object:BURNED-OUT-LANTERN,1,18,2,no,lantern → 灯笼; out → 出去
-T347f17a8,The deceased adventurer's useless lantern is here.,,,,P0,object,object:BURNED-OUT-LANTERN,1,50,7,no,lantern → 灯笼
-Te896b0ff,leather bag of coins,,,,P0,object,object:BAG-OF-COINS,1,20,4,no,coins → 金币
-T264a7215,"An old leather bag, bulging with coins, is here.",,,,P0,object,object:BAG-OF-COINS,1,48,9,no,coins → 金币
-T127cd0fe,brass lantern,,,,P0,object,object:LAMP,1,13,2,no,brass lantern → 黄铜灯笼; lantern → 灯笼
-T946d3b9c,A battery-powered brass lantern is on the trophy case.,,,,P0,object,object:LAMP,1,54,9,no,brass lantern → 黄铜灯笼; lantern → 灯笼
-Td772015b,There is a brass lantern (battery-powered) here.,,,,P0,object,object:LAMP,1,48,7,no,brass lantern → 黄铜灯笼; lantern → 灯笼
-T892621a1,large emerald,,,,P0,object,object:EMERALD,1,13,2,no,
-T5f5555f4,leaflet,,,,P0,object,object:ADVERTISEMENT,1,7,1,no,leaflet → 传单
-T0e98e13f,A small leaflet is on the ground.,,,,P0,object,object:ADVERTISEMENT,1,33,7,no,leaflet → 传单
+sceptre is ornamented with colored enamel, and tapers to a sharp point.","棺材里有一根权杖，可能正是古埃及的权杖。
+权杖上装饰着彩色珐琅，末端逐渐收成尖头。",,,P0,object,object:SCEPTRE,1,143,25,no,sceptre → 权杖
+T0775ff05,broken timber,断裂的坑木,,,P0,object,object:TIMBERS,1,13,2,no,
+Ta68c5d84,chute,滑槽,,,P0,object,object:SLIDE,1,5,1,no,
+T5c5e7377,kitchen table,厨房桌子,,,P0,object,object:KITCHEN-TABLE,1,13,2,no,Kitchen → 厨房
+Tc3ee137d,table,桌子,,,P0,object,object:ATTIC-TABLE,1,5,1,no,
+Tb349d822,brown sack,棕色袋子,,,P0,object,object:SANDWICH-BAG,1,10,2,no,
+Td8e9c5e1,"On the table is an elongated brown sack, smelling of hot peppers.",桌上有一个细长的棕色袋子，散发着辣胡椒的气味。,,,P0,object,object:SANDWICH-BAG,1,65,12,no,
+T1ec3efb5,group of tool chests,一组工具箱,,,P0,object,object:TOOL-CHEST,1,20,4,no,
+Tb35cef57,yellow button,黄色按钮,,,P0,object,object:YELLOW-BUTTON,1,13,2,no,button → 按钮
+Tcad88f88,brown button,棕色按钮,,,P0,object,object:BROWN-BUTTON,1,12,2,no,button → 按钮
+Tda3762cc,red button,红色按钮,,,P0,object,object:RED-BUTTON,1,10,2,no,button → 按钮
+T66a166c0,blue button,蓝色按钮,,,P0,object,object:BLUE-BUTTON,1,11,2,no,button → 按钮
+Te53681d3,trophy case,奖杯柜,,,P0,object,object:TROPHY-CASE,1,11,2,no,
+Tbe207b77,carpet,地毯,,,P0,object,object:RUG,1,6,1,no,
+T6017d32b,chalice,圣杯,,,P0,object,object:CHALICE,1,7,1,no,
+Tdccd78a2,"There is a silver chalice, intricately engraved, here.",这里有一个银圣杯，上面刻着精美的花纹。,,,P0,object,object:CHALICE,1,54,8,no,
+T7cf6e696,clove of garlic,一瓣大蒜,,,P0,object,object:GARLIC,1,15,3,no,
+Tec131fb2,crystal trident,水晶三叉戟,,,P0,object,object:TRIDENT,1,15,2,no,
+T933242c8,On the shore lies Poseidon's own crystal trident.,河岸上躺着波塞冬自己的水晶三叉戟。,,,P0,object,object:TRIDENT,1,49,8,no,shore → 河岸
+Te24546f5,cyclops,独眼巨人,,,P0,object,object:CYCLOPS,1,7,1,no,Cyclops → 独眼巨人
+T296ef201,dam,大坝,,,P0,object,object:DAM,1,3,1,no,Dam → 大坝
+T9c5c74b8,trap door,活板门,,,P0,object,object:TRAP-DOOR,1,9,2,no,trap door → 活板门; door → 门
+T82367d6e,boarded window,钉上木板的窗户,,,P0,object,object:BOARDED-WINDOW,1,14,2,no,window → 窗
+T2680b674,door,门,,,P0,object,object:FRONT-DOOR,1,4,1,no,door → 门
+T4ab7705e,stone door,石门,,,P0,object,object:BARROW-DOOR,1,10,2,no,door → 门
+T0b4210f0,stone barrow,石冢,,,P0,object,object:BARROW,1,12,2,no,
+T3df8e7fe,glass bottle,玻璃瓶,,,P0,object,object:BOTTLE,1,12,2,no,
+T220af22a,A bottle is sitting on the table.,桌上放着一个瓶子。,,,P0,object,object:BOTTLE,1,33,7,no,
+Te8521910,crack,裂缝,,,P0,object,object:CRACK,1,5,1,no,
+T86671862,gold coffin,金棺,,,P0,object,object:COFFIN,1,11,2,no,
+Tb65edcb1,The solid-gold coffin used for the burial of Ramses II is here.,这里放着用于安葬拉美西斯二世的纯金棺材。,,,P0,object,object:COFFIN,1,63,12,no,
+T9411d880,grating,格栅,,,P0,object,object:GRATE,1,7,1,no,
+Tbf904c69,hand-held air pump,手持气泵,,,P0,object,object:PUMP,1,18,3,no,
+Tf93802f5,huge diamond,巨大的钻石,,,P0,object,object:DIAMOND,1,12,2,no,
+T322e063f,There is an enormous diamond (perfectly cut) here.,这里有一颗巨大的钻石（切割完美）。,,,P0,object,object:DIAMOND,1,50,8,no,
+T6a3b5520,jade figurine,玉雕像,,,P0,object,object:JADE,1,13,2,no,
+T945c0483,There is an exquisite jade figurine here.,这里有一尊精美的玉雕像。,,,P0,object,object:JADE,1,41,7,no,
+Te5bb500c,nasty knife,凶恶的刀,,,P0,object,object:KNIFE,1,11,2,no,
+T51648a75,On a table is a nasty-looking knife.,桌上有一把看起来很凶恶的刀。,,,P0,object,object:KNIFE,1,36,7,no,
+T260916a2,skeleton,骷髅,,,P0,object,object:BONES,1,8,1,no,
+Tf0f814cc,burned-out lantern,烧坏的灯笼,,,P0,object,object:BURNED-OUT-LANTERN,1,18,2,no,lantern → 灯笼; out → 出去
+T347f17a8,The deceased adventurer's useless lantern is here.,这里有一个已故冒险者留下的无用灯笼。,,,P0,object,object:BURNED-OUT-LANTERN,1,50,7,no,lantern → 灯笼
+Te896b0ff,leather bag of coins,装金币的皮袋,,,P0,object,object:BAG-OF-COINS,1,20,4,no,coins → 金币
+T264a7215,"An old leather bag, bulging with coins, is here.",这里有一个旧皮袋，鼓鼓囊囊地装满了金币。,,,P0,object,object:BAG-OF-COINS,1,48,9,no,coins → 金币
+T127cd0fe,brass lantern,黄铜灯笼,,,P0,object,object:LAMP,1,13,2,no,brass lantern → 黄铜灯笼; lantern → 灯笼
+T946d3b9c,A battery-powered brass lantern is on the trophy case.,奖杯柜上放着一盏电池供电的黄铜灯笼。,,,P0,object,object:LAMP,1,54,9,no,brass lantern → 黄铜灯笼; lantern → 灯笼
+Td772015b,There is a brass lantern (battery-powered) here.,这里有一盏黄铜灯笼（电池供电）。,,,P0,object,object:LAMP,1,48,7,no,brass lantern → 黄铜灯笼; lantern → 灯笼
+T892621a1,large emerald,大翡翠,,,P0,object,object:EMERALD,1,13,2,no,
+T5f5555f4,leaflet,传单,,,P0,object,object:ADVERTISEMENT,1,7,1,no,leaflet → 传单
+T0e98e13f,A small leaflet is on the ground.,地上有一张小传单。,,,P0,object,object:ADVERTISEMENT,1,33,7,no,leaflet → 传单
 T4cb5df4d,"""WELCOME TO ZORK!
 
 
 
 ZORK is a game of adventure, danger, and low cunning. In it you
 will explore some of the most amazing territory ever seen by mortals.
-No computer should be without one!""",,,,P0,object,object:ADVERTISEMENT,1,187,34,no,
-T065c5c29,leak,,,,P0,object,object:LEAK,1,4,1,no,
-T7817c52b,machine,,,,P0,object,object:MACHINE,1,7,1,no,machine → 机器
-Tbcb6df28,magic boat,,,,P0,object,object:INFLATED-BOAT,1,10,2,no,boat → 船
-Te3e4a778,small mailbox,,,,P0,object,object:MAILBOX,1,13,2,no,mailbox → 邮箱
-T0f0d9550,matchbook,,,,P0,object,object:MATCH,1,9,1,no,
-T4fd970bd,"There is a matchbook whose cover says ""Visit Beautiful FCD#3"" here.",,,,P0,object,object:MATCH,1,67,11,no,
+No computer should be without one!""","“欢迎来到 ZORK！
+
+
+
+ZORK 是一场充满冒险、危险和狡黠的游戏。在游戏中，
+你将探索凡人见过的最神奇的一些地域。
+没有哪台计算机能缺少它！”",,,P0,object,object:ADVERTISEMENT,1,187,34,no,
+T065c5c29,leak,漏水处,,,P0,object,object:LEAK,1,4,1,no,
+T7817c52b,machine,机器,,,P0,object,object:MACHINE,1,7,1,no,machine → 机器
+Tbcb6df28,magic boat,魔法船,,,P0,object,object:INFLATED-BOAT,1,10,2,no,boat → 船
+Te3e4a778,small mailbox,小邮箱,,,P0,object,object:MAILBOX,1,13,2,no,mailbox → 邮箱
+T0f0d9550,matchbook,火柴盒,,,P0,object,object:MATCH,1,9,1,no,
+T4fd970bd,"There is a matchbook whose cover says ""Visit Beautiful FCD#3"" here.",这里有一个火柴盒，封面上写着“参观美丽的 FCD#3”。,,,P0,object,object:MATCH,1,67,11,no,
 T8af01c5b,"
 
 (Close cover before striking)
@@ -164,62 +201,95 @@ future and make really big Zorkmids.""
 
 
 GUE Tech can't promise these fantastic results to everyone. But when
-you earn your degree from GUE Tech, your future will be brighter.",,,,P0,object,object:MATCH,1,598,111,no,close → 关闭; say → 说
-Tffff80d2,mirror,,,,P0,object,object:MIRROR-2; object:MIRROR-1,2,6,1,no,mirror → 镜子
-T36f2a10c,painting,,,,P0,object,object:PAINTING,1,8,1,no,
+you earn your degree from GUE Tech, your future will be brighter.","
+
+（划火柴前请关闭封面）
+
+
+
+你也能在激动人心的“纸张整理”领域赚大钱！
+
+
+
+马萨诸塞州马德尔的安德森先生说：“上这门课之前，
+我只是个卑微的位翻转工。现在凭着在 GUE 科技学到的东西，
+我觉得自己真的很重要，能像最厉害的人一样把话说得含混又混乱。”
+
+
+
+布兰克博士这样说：“短短十天前，我还能指望的
+只是一份当医生的死胡同工作。现在我有光明的前途，
+还能赚到真正大把的佐克米德。”
+
+
+
+
+
+GUE 科技不能保证每个人都能取得这些神奇成果。但当
+你从 GUE 科技拿到学位，你的未来会更加光明。",,,P0,object,object:MATCH,1,598,111,no,close → 关闭; say → 说
+Tffff80d2,mirror,镜子,,,P0,object,object:MIRROR-2; object:MIRROR-1,2,6,1,no,mirror → 镜子
+T36f2a10c,painting,画,,,P0,object,object:PAINTING,1,8,1,no,
 Td33988a1,"Fortunately, there is still one chance for you to be a vandal, for on
-the far wall is a painting of unparalleled beauty.",,,,P0,object,object:PAINTING,1,120,23,no,
-T8ee6fa62,A painting by a neglected genius is here.,,,,P0,object,object:PAINTING,1,41,8,no,
-T821e9478,pair of candles,,,,P0,object,object:CANDLES,1,15,3,no,
-T5c63ced8,On the two ends of the altar are burning candles.,,,,P0,object,object:CANDLES,1,49,10,no,Altar → 祭坛
-T67036331,small piece of vitreous slag,,,,P0,object,object:GUNK,1,28,5,no,
-Td7deb25e,pile of bodies,,,,P0,object,object:BODIES,1,14,3,no,
-T246c1275,pile of leaves,,,,P0,object,object:LEAVES,1,14,3,no,
-T509ee17d,On the ground is a pile of leaves.,,,,P0,object,object:LEAVES,1,34,8,no,
-Tf595cde3,punctured boat,,,,P0,object,object:PUNCTURED-BOAT,1,14,2,no,boat → 船
-T22f6b8e5,pile of plastic,,,,P0,object,object:INFLATABLE-BOAT,1,15,3,no,
+the far wall is a painting of unparalleled beauty.","幸运的是，你还有一次当破坏者的机会，因为
+远处的墙上挂着一幅美得无与伦比的画。",,,P0,object,object:PAINTING,1,120,23,no,
+T8ee6fa62,A painting by a neglected genius is here.,这里有一幅被忽视的天才所作的画。,,,P0,object,object:PAINTING,1,41,8,no,
+T821e9478,pair of candles,一对蜡烛,,,P0,object,object:CANDLES,1,15,3,no,
+T5c63ced8,On the two ends of the altar are burning candles.,祭坛的两端都点着蜡烛。,,,P0,object,object:CANDLES,1,49,10,no,Altar → 祭坛
+T67036331,small piece of vitreous slag,一小块玻璃状矿渣,,,P0,object,object:GUNK,1,28,5,no,
+Td7deb25e,pile of bodies,一堆尸体,,,P0,object,object:BODIES,1,14,3,no,
+T246c1275,pile of leaves,一堆树叶,,,P0,object,object:LEAVES,1,14,3,no,
+T509ee17d,On the ground is a pile of leaves.,地上有一堆树叶。,,,P0,object,object:LEAVES,1,34,8,no,
+Tf595cde3,punctured boat,被戳破的船,,,P0,object,object:PUNCTURED-BOAT,1,14,2,no,boat → 船
+T22f6b8e5,pile of plastic,一堆塑料,,,P0,object,object:INFLATABLE-BOAT,1,15,3,no,
 T6416af50,"There is a folded pile of plastic here which has a small valve
-attached.",,,,P0,object,object:INFLATABLE-BOAT,1,72,14,no,
-T66d8b703,platinum bar,,,,P0,object,object:BAR,1,12,2,no,
-Tb29712e8,On the ground is a large platinum bar.,,,,P0,object,object:BAR,1,38,8,no,
-T2e5008fd,pot of gold,,,,P0,object,object:POT-OF-GOLD,1,11,3,no,
-Td575f87b,At the end of the rainbow is a pot of gold.,,,,P0,object,object:POT-OF-GOLD,1,43,11,no,rainbow → 彩虹
-T12df55df,prayer,,,,P0,object,object:PRAYER,1,6,1,no,prayer → 祈祷文
+attached.","这里有一堆折叠起来的塑料，上面
+连着一个小阀门。",,,P0,object,object:INFLATABLE-BOAT,1,72,14,no,
+T66d8b703,platinum bar,铂金条,,,P0,object,object:BAR,1,12,2,no,
+Tb29712e8,On the ground is a large platinum bar.,地上有一根大铂金条。,,,P0,object,object:BAR,1,38,8,no,
+T2e5008fd,pot of gold,一罐金币,,,P0,object,object:POT-OF-GOLD,1,11,3,no,
+Td575f87b,At the end of the rainbow is a pot of gold.,彩虹的尽头有一罐金币。,,,P0,object,object:POT-OF-GOLD,1,43,11,no,rainbow → 彩虹
+T12df55df,prayer,祈祷文,,,P0,object,object:PRAYER,1,6,1,no,prayer → 祈祷文
 T3428f964,"The prayer is inscribed in an ancient script, rarely used today. It seems
 to be a philippic against small insects, absent-mindedness, and the picking
 up and dropping of small objects. The final verse consigns trespassers to
 the land of the dead. All evidence indicates that the beliefs of the ancient
-Zorkers were obscure.",,,,P0,object,object:PRAYER,1,322,53,no,prayer → 祈祷文
-T303daace,wooden railing,,,,P0,object,object:RAILING,1,14,2,no,
-Tf1eb08c4,rainbow,,,,P0,object,object:RAINBOW,1,7,1,no,rainbow → 彩虹
-T08fbe5a2,river,,,,P0,object,object:RIVER; routine:RBOAT-FUNCTION,2,5,1,no,
-T127ae390,red buoy,,,,P0,object,object:BUOY,1,8,2,no,
-T14f0056e,There is a red buoy here (probably a warning).,,,,P0,object,object:BUOY,1,46,9,no,
-T03976920,rope,,,,P0,object,object:ROPE,1,4,1,no,
-T42d85f25,A large coil of rope is lying in the corner.,,,,P0,object,object:ROPE,1,44,10,no,
-T1447be66,rusty knife,,,,P0,object,object:RUSTY-KNIFE,1,11,2,no,
-T9d7828fd,Beside the skeleton is a rusty knife.,,,,P0,object,object:RUSTY-KNIFE,1,37,7,no,
-T42625bfe,sand,,,,P0,object,object:SAND,1,4,1,no,
-T63fd955f,sapphire-encrusted bracelet,,,,P0,object,object:BRACELET,1,27,2,no,
-T1fd06c7f,screwdriver,,,,P0,object,object:SCREWDRIVER,1,11,1,no,
-Tf14685ad,skeleton key,,,,P0,object,object:KEYS,1,12,2,no,key → 钥匙
-T56849199,shovel,,,,P0,object,object:SHOVEL,1,6,1,no,
-T6e4ab6fb,small pile of coal,,,,P0,object,object:COAL,1,18,4,no,
-T46252e51,wooden ladder,,,,P0,object,object:LADDER,1,13,2,no,
-T65c70315,beautiful jeweled scarab,,,,P0,object,object:SCARAB,1,24,3,no,
-T9997408d,large bag,,,,P0,object,object:LARGE-BAG,1,9,2,no,
-T24045040,stiletto,,,,P0,object,object:STILETTO,1,8,1,no,
-T01ba7992,switch,,,,P0,object,object:MACHINE-SWITCH,1,6,1,no,switch → 开关
-T4bee7091,wooden door,,,,P0,object,object:WOODEN-DOOR,1,11,2,no,door → 门
-T5620ffe1,"The engravings translate to ""This space intentionally left blank.""",,,,P0,object,object:WOODEN-DOOR,1,66,9,no,engravings → 壁画
-T10b0b9bc,sword,,,,P0,object,object:SWORD,1,5,1,no,sword → 剑
-T127d248b,Above the trophy case hangs an elvish sword of great antiquity.,,,,P0,object,object:SWORD,1,63,11,no,sword → 剑
-T341fa671,ancient map,,,,P0,object,object:MAP,1,11,2,no,
-Tedc85890,In the trophy case is an ancient parchment which appears to be a map.,,,,P0,object,object:MAP,1,69,14,no,
+Zorkers were obscure.","这段祈祷文用一种如今很少使用的古老文字写成。
+它似乎是在痛斥小昆虫、心不在焉，以及捡起又丢下
+小物件的行为。最后一节把擅闯者判入死者的国度。
+所有证据都表明，古代佐克人的信仰
+晦涩难解。",,,P0,object,object:PRAYER,1,322,53,no,prayer → 祈祷文
+T303daace,wooden railing,木栏杆,,,P0,object,object:RAILING,1,14,2,no,
+Tf1eb08c4,rainbow,彩虹,,,P0,object,object:RAINBOW,1,7,1,no,rainbow → 彩虹
+T08fbe5a2,river,河,,,P0,object,object:RIVER; routine:RBOAT-FUNCTION,2,5,1,no,
+T127ae390,red buoy,红色浮标,,,P0,object,object:BUOY,1,8,2,no,
+T14f0056e,There is a red buoy here (probably a warning).,这里有一个红色浮标（大概是警告）。,,,P0,object,object:BUOY,1,46,9,no,
+T03976920,rope,绳子,,,P0,object,object:ROPE,1,4,1,no,
+T42d85f25,A large coil of rope is lying in the corner.,角落里放着一大卷绳子。,,,P0,object,object:ROPE,1,44,10,no,
+T1447be66,rusty knife,生锈的刀,,,P0,object,object:RUSTY-KNIFE,1,11,2,no,
+T9d7828fd,Beside the skeleton is a rusty knife.,骷髅旁边有一把生锈的刀。,,,P0,object,object:RUSTY-KNIFE,1,37,7,no,
+T42625bfe,sand,沙子,,,P0,object,object:SAND,1,4,1,no,
+T63fd955f,sapphire-encrusted bracelet,镶蓝宝石的手镯,,,P0,object,object:BRACELET,1,27,2,no,
+T1fd06c7f,screwdriver,螺丝刀,,,P0,object,object:SCREWDRIVER,1,11,1,no,
+Tf14685ad,skeleton key,万能钥匙,,,P0,object,object:KEYS,1,12,2,no,key → 钥匙
+T56849199,shovel,铲子,,,P0,object,object:SHOVEL,1,6,1,no,
+T6e4ab6fb,small pile of coal,一小堆煤,,,P0,object,object:COAL,1,18,4,no,
+T46252e51,wooden ladder,木梯,,,P0,object,object:LADDER,1,13,2,no,
+T65c70315,beautiful jeweled scarab,美丽的宝石圣甲虫,,,P0,object,object:SCARAB,1,24,3,no,
+T9997408d,large bag,大袋子,,,P0,object,object:LARGE-BAG,1,9,2,no,
+T24045040,stiletto,短剑,,,P0,object,object:STILETTO,1,8,1,no,
+T01ba7992,switch,开关,,,P0,object,object:MACHINE-SWITCH,1,6,1,no,switch → 开关
+T4bee7091,wooden door,木门,,,P0,object,object:WOODEN-DOOR,1,11,2,no,door → 门
+T5620ffe1,"The engravings translate to ""This space intentionally left blank.""",门上的壁画翻译过来是：“此空间有意留白。”,,,P0,object,object:WOODEN-DOOR,1,66,9,no,engravings → 壁画
+T10b0b9bc,sword,剑,,,P0,object,object:SWORD,1,5,1,no,sword → 剑
+T127d248b,Above the trophy case hangs an elvish sword of great antiquity.,奖杯柜上方挂着一把非常古老的精灵剑。,,,P0,object,object:SWORD,1,63,11,no,sword → 剑
+T341fa671,ancient map,古老地图,,,P0,object,object:MAP,1,11,2,no,
+Tedc85890,In the trophy case is an ancient parchment which appears to be a map.,奖杯柜里有一张古老的羊皮纸，看起来像是一幅地图。,,,P0,object,object:MAP,1,69,14,no,
 Te3f35c45,"The map shows a forest with three clearings. The largest clearing contains
 a house. Three paths leave the large clearing. One of these paths, leading
-southwest, is marked ""To Stone Barrow"".",,,,P0,object,object:MAP,1,189,31,no,southwest → 西南; Clearing → 林间空地; Forest → 森林
-T9f429470,tan label,,,,P0,object,object:BOAT-LABEL,1,9,2,no,
+southwest, is marked ""To Stone Barrow"".","地图显示一片森林和三块空地。最大的空地里有一
+座房子。三条小路从大空地延伸出去。其中一条向
+西南，标着“通往石冢”。",,,P0,object,object:MAP,1,189,31,no,southwest → 西南; Clearing → 林间空地; Forest → 森林
+T9f429470,tan label,棕褐色标签,,,P0,object,object:BOAT-LABEL,1,9,2,no,
 Te59a9d1c,"  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!
 
 
@@ -252,16 +322,50 @@ Warning:
 
    This boat is made of thin plastic.
 
-   Good Luck!",,,,P0,object,object:BOAT-LABEL,1,406,70,no,Frobozz → 弗罗博兹; water → 水; shore → 河岸; boat → 船; say → 说
-Tc9fdea28,thief,,,,P0,object,object:THIEF,1,5,1,no,Thief → 盗贼
+   Good Luck!","  ！！！！弗罗博兹魔法船公司！！！！
+
+
+
+你好，水手！
+
+
+
+使用说明：
+
+
+
+   要进入水域，说“下水”。
+
+   要靠岸，说“上岸”，或者说出你想让船
+驶向的方向。
+
+
+
+保修：
+
+
+
+  本船自购买之日起 76 毫秒内，或首次使用之前（以先到者为准），
+保证无任何缺陷。
+
+
+
+警告：
+
+   本船由薄塑料制成。
+
+   祝你好运！",,,P0,object,object:BOAT-LABEL,1,406,70,no,Frobozz → 弗罗博兹; water → 水; shore → 河岸; boat → 船; say → 说
+Tc9fdea28,thief,盗贼,,,P0,object,object:THIEF,1,5,1,no,Thief → 盗贼
 T27b1d8f1,"There is a suspicious-looking individual, holding a large bag, leaning
-against one wall. He is armed with a deadly stiletto.",,,,P0,object,object:THIEF,1,124,20,no,
-T55cc1c51,pedestal,,,,P0,object,object:PEDESTAL,1,8,1,no,
-Te7de9e62,torch,,,,P0,object,object:TORCH,1,5,1,no,
-T7166e011,"Sitting on the pedestal is a flaming torch, made of ivory.",,,,P0,object,object:TORCH,1,58,11,no,
-Ta6dc5a15,tour guidebook,,,,P0,object,object:GUIDE,1,14,2,no,
+against one wall. He is armed with a deadly stiletto.","有一个形迹可疑的人，提着大袋子，
+靠在墙边。他带着一把致命的短剑。",,,P0,object,object:THIEF,1,124,20,no,
+T55cc1c51,pedestal,基座,,,P0,object,object:PEDESTAL,1,8,1,no,
+Te7de9e62,torch,火炬,,,P0,object,object:TORCH,1,5,1,no,
+T7166e011,"Sitting on the pedestal is a flaming torch, made of ivory.",基座上放着一支象牙制成的燃烧火炬。,,,P0,object,object:TORCH,1,58,11,no,
+Ta6dc5a15,tour guidebook,旅游指南,,,P0,object,object:GUIDE,1,14,2,no,
 T8e0dba22,"Some guidebooks entitled ""Flood Control Dam #3"" are on the reception
-desk.",,,,P0,object,object:GUIDE,1,74,12,no,Flood Control Dam #3 → 防洪坝三号; Dam → 大坝
+desk.","接待台上放着几本名为《防洪坝三号（#3）》的
+旅游指南。",,,P0,object,object:GUIDE,1,74,12,no,Flood Control Dam #3 → 防洪坝三号; Dam → 大坝
 T95399ee6,"""	Flood Control Dam #3
 
 
@@ -293,29 +397,68 @@ of FCD#3 as we conduct you on a guided tour of the facilities:
 
 
         1) You start your tour here in the Dam Lobby. You will notice
-on your right that....",,,,P0,object,object:GUIDE,1,1173,211,no,Flood Control Dam #3 → 防洪坝三号; Frigid River → 寒河; shore → 河岸; Dam → 大坝; out → 出去
-T24b86618,troll,,,,P0,object,object:TROLL,1,5,1,no,Troll → 巨魔
+on your right that....","“防洪坝三号（#3）
+
+
+
+FCD#3 建于地下大帝国第 783 年，用来
+驯服强大的寒河。这项工程得到了
+3700 万佐克米德的拨款，来自你们全能的地方暴君
+“过度”笨蛋扁头勋爵。这座令人印象深刻的建筑由
+37 万立方英尺混凝土构成，中央高 256 英尺，顶部
+宽 193 英尺。坝后形成的湖泊体积
+为 17 亿立方英尺，面积 1200 万平方英尺，
+岸线长 3.6 万英尺。
+
+
+
+FCD#3 的建设从破土到落成共用了 112 天。
+工程动用了 384 名奴隶、34 名奴隶
+监工、12 名工程师、2 只斑鸠，以及一只梨树上的
+鹧鸪。工程由一个指挥团队管理，成员包括 2345
+名官僚、2347 名秘书（其中至少两人会打字）、
+12,256 名纸张整理员、52,469 名橡皮图章操作员、245,193 名
+繁文缛节处理员，以及近一百万棵死树。
+
+
+
+现在，在我们带你们参观设施时，
+将指出 FCD#3 的一些更有趣的特点：
+
+
+
+        1）你们的参观从大坝门厅开始。你们会注意到
+右边……",,,P0,object,object:GUIDE,1,1173,211,no,Flood Control Dam #3 → 防洪坝三号; Frigid River → 寒河; shore → 河岸; Dam → 大坝; out → 出去
+T24b86618,troll,巨魔,,,P0,object,object:TROLL,1,5,1,no,Troll → 巨魔
 Ta5fd0dfc,"A nasty-looking troll, brandishing a bloody axe, blocks all passages
-out of the room.",,,,P0,object,object:TROLL; routine:TROLL-FCN,4,85,14,no,Troll → 巨魔; out → 出去
-Tf34d4a05,trunk of jewels,,,,P0,object,object:TRUNK,1,15,3,no,
-Tb378dc8f,"Lying half buried in the mud is an old trunk, bulging with jewels.",,,,P0,object,object:TRUNK,1,66,13,no,
-T574ef88f,"There is an old trunk here, bulging with assorted jewels.",,,,P0,object,object:TRUNK,1,57,10,no,
-T0ae2f41c,tube,,,,P0,object,object:TUBE,1,4,1,no,
-T4b55be33,There is an object which looks like a tube of toothpaste here.,,,,P0,object,object:TUBE,1,62,12,no,
+out of the room.","一个面目凶恶的巨魔挥舞着血淋淋的斧头，
+堵住了房间的所有出口。",,,P0,object,object:TROLL; routine:TROLL-FCN,4,85,14,no,Troll → 巨魔; out → 出去
+Tf34d4a05,trunk of jewels,装满珠宝的箱子,,,P0,object,object:TRUNK,1,15,3,no,
+Tb378dc8f,"Lying half buried in the mud is an old trunk, bulging with jewels.",泥里半埋着一个旧箱子，里面鼓鼓囊囊地装满了珠宝。,,,P0,object,object:TRUNK,1,66,13,no,
+T574ef88f,"There is an old trunk here, bulging with assorted jewels.",这里有一个旧箱子，里面鼓鼓囊囊地装着各种珠宝。,,,P0,object,object:TRUNK,1,57,10,no,
+T0ae2f41c,tube,管子,,,P0,object,object:TUBE,1,4,1,no,
+T4b55be33,There is an object which looks like a tube of toothpaste here.,这里有一个看起来像牙膏管的东西。,,,P0,object,object:TUBE,1,62,12,no,
 T123b1a93,"---> Frobozz Magic Gunk Company <---
 
-	  All-Purpose Gunk",,,,P0,object,object:TUBE,1,53,8,no,Frobozz → 弗罗博兹
-T5dd9566e,viscous material,,,,P0,object,object:PUTTY,1,16,2,no,
-T6d5267de,wall with engravings,,,,P0,object,object:ENGRAVINGS,1,20,3,no,engravings → 壁画
-T0e573913,There are old engravings on the walls here.,,,,P0,object,object:ENGRAVINGS,1,43,8,no,engravings → 壁画
+	  All-Purpose Gunk","---> 弗罗博兹魔法黏胶公司 <---
+
+	  万能黏胶",,,P0,object,object:TUBE,1,53,8,no,Frobozz → 弗罗博兹
+T5dd9566e,viscous material,黏稠物质,,,P0,object,object:PUTTY,1,16,2,no,
+T6d5267de,wall with engravings,刻有壁画的墙,,,P0,object,object:ENGRAVINGS,1,20,3,no,engravings → 壁画
+T0e573913,There are old engravings on the walls here.,这里的墙上刻着古老的壁画。,,,P0,object,object:ENGRAVINGS,1,43,8,no,engravings → 壁画
 Td975ab44,"The engravings were incised in the living rock of the cave wall by
 an unknown hand. They depict, in symbolic form, the beliefs of the
 ancient Zorkers. Skillfully interwoven with the bas reliefs are excerpts
 illustrating the major religious tenets of that time. Unfortunately, a
 later age seems to have considered them blasphemous and just as skillfully
-excised them.",,,,P0,object,object:ENGRAVINGS,1,366,59,no,engravings → 壁画
-T7fade695,ZORK owner's manual,,,,P0,object,object:OWNERS-MANUAL,1,19,3,no,
-Tca625e57,Loosely attached to a wall is a small piece of paper.,,,,P0,object,object:OWNERS-MANUAL,1,53,11,no,
+excised them.","这些壁画是由一只未知的手刻在洞穴岩壁的
+天然岩石上的。它们以象征形式描绘了古代
+佐克人的信仰。与这些浅浮雕巧妙交织在一起的，是
+说明当时主要宗教信条的摘录。不幸的是，
+后来的时代似乎认为它们亵渎神圣，便同样巧妙地将
+它们凿掉了。",,,P0,object,object:ENGRAVINGS,1,366,59,no,engravings → 壁画
+T7fade695,ZORK owner's manual,ZORK 用户手册,,,P0,object,object:OWNERS-MANUAL,1,19,3,no,
+Tca625e57,Loosely attached to a wall is a small piece of paper.,墙上松松地贴着一小片纸。,,,P0,object,object:OWNERS-MANUAL,1,53,11,no,
 T858b062a,"Congratulations!
 
 
@@ -323,7 +466,14 @@ T858b062a,"Congratulations!
 You are the privileged owner of ZORK I: The Great Underground Empire,
 a self-contained and self-maintaining universe. If used and maintained
 in accordance with normal operating practices for small universes, ZORK
-will provide many months of trouble-free operation.",,,,P0,object,object:OWNERS-MANUAL,1,281,39,no,
-T5eaece5f,cliff,,,,P0,object,object:CLIMBABLE-CLIFF,1,5,1,no,
-T62f7551e,white cliffs,,,,P0,object,object:WHITE-CLIFF,1,12,2,no,
-T84aafb84,wrench,,,,P0,object,object:WRENCH,1,6,1,no,
+will provide many months of trouble-free operation.","恭喜！
+
+
+
+你是《ZORK I：地下大帝国》的特权拥有者，
+这是一个自给自足、自我维护的宇宙。如果按照
+小型宇宙的常规操作方式使用和维护，ZORK
+将为你提供许多个月无故障运行。",,,P0,object,object:OWNERS-MANUAL,1,281,39,no,
+T5eaece5f,cliff,悬崖,,,P0,object,object:CLIMBABLE-CLIFF,1,5,1,no,
+T62f7551e,white cliffs,白色悬崖,,,P0,object,object:WHITE-CLIFF,1,12,2,no,
+T84aafb84,wrench,扳手,,,P0,object,object:WRENCH,1,6,1,no,

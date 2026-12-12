@@ -1,45 +1,57 @@
 ﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
-T1c318dd7,control panel,,,,P0,object,object:CONTROL-PANEL,1,13,2,no,
-Ta2cdfeae,bird's nest,,,,P0,object,object:NEST,1,11,2,no,
-T52d82f49,Beside you on the branch is a small bird's nest.,,,,P0,object,object:NEST,1,48,10,no,
-T353d9648,jewel-encrusted egg,,,,P0,object,object:EGG,1,19,2,no,jewel → 宝石; egg → 蛋
+T1c318dd7,control panel,控制面板,,,P0,object,object:CONTROL-PANEL,1,13,2,no,
+Ta2cdfeae,bird's nest,鸟巢,,,P0,object,object:NEST,1,11,2,no,
+T52d82f49,Beside you on the branch is a small bird's nest.,你身旁的树枝上有一个小鸟巢。,,,P0,object,object:NEST,1,48,10,no,
+T353d9648,jewel-encrusted egg,镶满宝石的蛋,,,P0,object,object:EGG,1,19,2,no,jewel → 宝石; egg → 蛋
 Tdf94ec54,"In the bird's nest is a large egg encrusted with precious jewels,
 apparently scavenged by a childless songbird. The egg is covered with
 fine gold inlay, and ornamented in lapis lazuli and mother-of-pearl.
 Unlike most eggs, this one is hinged and closed with a delicate looking
-clasp. The egg appears extremely fragile.",,,,P0,object,object:EGG,1,318,52,no,egg → 蛋
-T2ce91a18,broken jewel-encrusted egg,,,,P0,object,object:BROKEN-EGG,1,26,3,no,jewel → 宝石; egg → 蛋
-Tfab2e1ee,There is a somewhat ruined egg here.,,,,P0,object,object:BROKEN-EGG,1,36,7,no,egg → 蛋
-T75bb6442,beautiful brass bauble,,,,P0,object,object:BAUBLE,1,22,3,no,
-T355582e1,golden clockwork canary,,,,P0,object,object:CANARY,1,23,3,no,canary → 金丝雀
+clasp. The egg appears extremely fragile.","鸟巢里有一枚镶满珍贵宝石的大蛋，
+似乎是一只没有后代的鸣鸟捡来的。蛋上覆着
+精美的金丝镶嵌，还装饰着青金石和珍珠母。
+与大多数蛋不同，这枚蛋带有铰链，用一个看起来
+很精致的搭扣扣着。这枚蛋显得极其脆弱。",,,P0,object,object:EGG,1,318,52,no,egg → 蛋
+T2ce91a18,broken jewel-encrusted egg,破碎的镶宝石蛋,,,P0,object,object:BROKEN-EGG,1,26,3,no,jewel → 宝石; egg → 蛋
+Tfab2e1ee,There is a somewhat ruined egg here.,这里有一枚有些破损的蛋。,,,P0,object,object:BROKEN-EGG,1,36,7,no,egg → 蛋
+T75bb6442,beautiful brass bauble,美丽的黄铜小饰物,,,P0,object,object:BAUBLE,1,22,3,no,
+T355582e1,golden clockwork canary,金色发条金丝雀,,,P0,object,object:CANARY,1,23,3,no,canary → 金丝雀
 T213f04c9,"There is a golden clockwork canary nestled in the egg. It has ruby
 eyes and a silver beak. Through a crystal window below its left
 wing you can see intricate machinery inside. It appears to have
-wound down.",,,,P0,object,object:CANARY,1,206,38,no,canary → 金丝雀; window → 窗; down → 下; egg → 蛋
-Ta40bb78e,broken clockwork canary,,,,P0,object,object:BROKEN-CANARY,1,23,3,no,canary → 金丝雀
+wound down.","蛋里卧着一只金色发条金丝雀。它有红宝石
+眼睛和银色鸟喙。透过左翼下方的水晶小窗，
+可以看到里面精密的机械结构。它似乎已经
+发条走完了。",,,P0,object,object:CANARY,1,206,38,no,canary → 金丝雀; window → 窗; down → 下; egg → 蛋
+Ta40bb78e,broken clockwork canary,损坏的发条金丝雀,,,P0,object,object:BROKEN-CANARY,1,23,3,no,canary → 金丝雀
 Tef3fab2d,"There is a golden clockwork canary nestled in the egg. It seems to
 have recently had a bad experience. The mountings for its jewel-like
 eyes are empty, and its silver beak is crumpled. Through a cracked
 crystal window below its left wing you can see the remains of
 intricate machinery. It is not clear what result winding it would
-have, as the mainspring seems sprung.",,,,P0,object,object:BROKEN-CANARY,1,368,65,no,canary → 金丝雀; window → 窗; jewel → 宝石; egg → 蛋
+have, as the mainspring seems sprung.","蛋里卧着一只金色发条金丝雀。它似乎
+最近经历了一场糟糕的遭遇。它那宝石般的
+眼睛已经脱落，银色鸟喙也瘪了。透过左翼
+下方破裂的水晶小窗，可以看到精密机械的
+残骸。不清楚上发条会有什么结果，因为
+主发条似乎已经松脱了。",,,P0,object,object:BROKEN-CANARY,1,368,65,no,canary → 金丝雀; window → 窗; jewel → 宝石; egg → 蛋
 Te69f20e9,F,,,,P0,object,object:LOCAL-GLOBALS,2,1,1,no,
 Tf3390fe2,FOOBAR,,,,P0,object,object:LOCAL-GLOBALS,1,6,1,no,
 T53b0a1b2,number,,,,P0,object,object:INTNUM,1,6,1,no,
 Teb5ca0f2,pseudo,,,,P0,object,object:PSEUDO-OBJECT,1,6,1,no,
 Tfc292810,random object,,,,P0,object,object:IT,1,13,2,no,
-Tad53ebde,such thing,,,,P0,object,object:NOT-HERE-OBJECT,1,10,2,no,
-T7cdb9aa0,blessings,,,,P0,object,object:BLESSINGS,1,9,1,no,
-T5f56addc,stairs,,,,P0,object,object:STAIRS,1,6,1,no,
-T994a4f19,sailor,,,,P0,object,object:SAILOR,1,6,1,no,
-Tcd12af96,ground,,,,P0,object,object:GROUND,1,6,1,no,
-T3c865af9,lurking grue,,,,P0,object,object:GRUE,1,12,2,no,Grue → 格鲁
-T8e33d76d,blast of air,,,,P0,object,object:LUNGS,1,12,3,no,
-T8af56de6,you,,,,P0,object,object:ME,1,3,1,no,
-T18ff8eee,cretin,,,,P0,object,object:ADVENTURER,1,6,1,no,
-Ta62731f6,passage,,,,P0,object,object:PATHOBJ,1,7,1,no,
-Ta7217a20,zorkmid,,,,P0,object,object:ZORKMID,1,7,1,no,Zorkmid → 佐克米德
-T1b189110,pair of hands,,,,P0,object,object:HANDS,1,13,3,no,
+Tad53ebde,such thing,这种东西,,,P0,object,object:NOT-HERE-OBJECT,1,10,2,no,
+T7cdb9aa0,blessings,祝福,,,P0,object,object:BLESSINGS,1,9,1,no,
+T5f56addc,stairs,楼梯,,,P0,object,object:STAIRS,1,6,1,no,
+T994a4f19,sailor,水手,,,P0,object,object:SAILOR,1,6,1,no,
+Tcd12af96,ground,地面,,,P0,object,object:GROUND,1,6,1,no,
+T3c865af9,lurking grue,潜伏的格鲁,,,P0,object,object:GRUE,1,12,2,no,Grue → 格鲁
+T8e33d76d,blast of air,一股气流,,,P0,object,object:LUNGS,1,12,3,no,
+T8af56de6,you,你,,,P0,object,object:ME,1,3,1,no,
+T18ff8eee,cretin,白痴,,,P0,object,object:ADVENTURER,1,6,1,no,
+Ta62731f6,passage,通道,,,P0,object,object:PATHOBJ,1,7,1,no,
+Ta7217a20,zorkmid,佐克米德,,,P0,object,object:ZORKMID,1,7,1,no,Zorkmid → 佐克米德
+T1b189110,pair of hands,一双手,,,P0,object,object:HANDS,1,13,3,no,
 T8f094897,"Parser global variable convention:  All parser globals will
   begin with 'P-'.  Local variables are not restricted in any
   way.
@@ -54,19 +66,20 @@ T1c8748a4," Grovel down the input finding the verb, prepositions, and noun claus
    setting PRSA to ,V?WALK and PRSO to <direction>.  Otherwise, perform
    all required orphaning, syntax checking, and noun clause lookup.",,,,P0,parser,gparser.zil:104,1,276,41,no,down → 下; out → 出去
 T091385be,>,,,,P0,parser,gparser.zil:152; routine:YES?; routine:LOUD-ROOM-FCN,3,1,1,no,
-T9b30e29a,I beg your pardon?,,,,P0,parser,gparser.zil:155; routine:LOUD-ROOM-FCN,2,18,4,no,
-Te322444d,I can't help your clumsiness.,,,,P0,parser,gparser.zil:162,1,29,5,no,
-T73d284ee,"Sorry, you can't correct mistakes in quoted text.",,,,P0,parser,gparser.zil:169,1,49,8,no,
-Tfc10be66,Warning: only the first word after OOPS is used.,,,,P0,parser,gparser.zil:173,1,48,9,no,
-T156434c8,There was no word to replace!,,,,P0,parser,gparser.zil:186,1,29,6,no,
-T67185f7b,Beg pardon?,,,,P0,parser,gparser.zil:194,1,11,2,no,
-T2d83def5,It's difficult to repeat fragments.,,,,P0,parser,gparser.zil:197,1,35,5,no,
-Tf4a6b781,That would just repeat a mistake.,,,,P0,parser,gparser.zil:200,1,33,6,no,
-Tddcd8095,I couldn't understand that sentence.,,,,P0,parser,gparser.zil:211,1,36,5,no,
-Tfda64b33,There were too many nouns in that sentence.,,,,P0,parser,gparser.zil:332,1,43,8,no,
+T9b30e29a,I beg your pardon?,请再说一遍？,,,P0,parser,gparser.zil:155; routine:LOUD-ROOM-FCN,2,18,4,no,
+Te322444d,I can't help your clumsiness.,我帮不了你的笨手笨脚。,,,P0,parser,gparser.zil:162,1,29,5,no,
+T73d284ee,"Sorry, you can't correct mistakes in quoted text.",抱歉，你不能更正引号中的错误。,,,P0,parser,gparser.zil:169,1,49,8,no,
+Tfc10be66,Warning: only the first word after OOPS is used.,警告：OOPS 后只使用第一个词。,,,P0,parser,gparser.zil:173,1,48,9,no,
+T156434c8,There was no word to replace!,没有可替换的词！,,,P0,parser,gparser.zil:186,1,29,6,no,
+T67185f7b,Beg pardon?,请再说一遍？,,,P0,parser,gparser.zil:194,1,11,2,no,
+T2d83def5,It's difficult to repeat fragments.,重复片段很难。,,,P0,parser,gparser.zil:197,1,35,5,no,
+Tf4a6b781,That would just repeat a mistake.,那只会重复一个错误。,,,P0,parser,gparser.zil:200,1,33,6,no,
+Tddcd8095,I couldn't understand that sentence.,我无法理解那句话。,,,P0,parser,gparser.zil:211,1,36,5,no,
+Tfda64b33,There were too many nouns in that sentence.,那句话里的名词太多了。,,,P0,parser,gparser.zil:332,1,43,8,no,
 T4e97708d,"Please consult your manual for the correct way to talk to other people
-or creatures.",,,,P0,parser,gparser.zil:354,1,84,15,no,
-Tbdc118f5,I don't see what you are referring to.,,,,P0,main,gmain.zil:196; routine:PERFORM,2,38,8,no,
+or creatures.","请查阅手册，了解与其他人物
+或生物交谈的正确方式。",,,P0,parser,gparser.zil:354,1,84,15,no,
+Tbdc118f5,I don't see what you are referring to.,我不明白你指的是什么。,,,P0,main,gmain.zil:196; routine:PERFORM,2,38,8,no,
 T8172d93c,  Default ->,,,,P0,main,gmain.zil:295,1,10,2,no,
 T6b8bdd37, -> ,,,,P0,main,gmain.zil:296,1,2,1,no,
 T915120b0,Fatal,,,,P0,main,gmain.zil:303,1,5,1,no,
@@ -74,13 +87,13 @@ Ta785cdda,Not handled,,,,P0,main,gmain.zil:305,1,11,2,no,
 Tbee630ef,Handled,,,,P0,main,gmain.zil:306,1,7,1,no,
 Tb2801e82,Verb Functions for Game Commands,,,,P0,verb,gverbs.zil:7,1,32,5,no,
 T6543aba8,Real Verb Functions,,,,P0,verb,gverbs.zil:151,1,19,3,yes,
-T3156c04f,You should have looked before you leaped.,,,,P0,verb,gverbs.zil:846,1,41,7,no,
-T6e1222cd,"In the movies, your life would be passing before your eyes.",,,,P0,verb,gverbs.zil:847,1,59,11,no,
-Ta18951ab,Geronimo...,,,,P0,verb,gverbs.zil:848,1,11,1,no,
-T5b70066e,Very good. Now you can go to the second grade.,,,,P0,verb,gverbs.zil:1273,1,46,10,no,
-T29de2f64,Are you enjoying yourself?,,,,P0,verb,gverbs.zil:1274,1,26,4,no,
-T7f2d821c,Wheeeeeeeeee!!!!!,,,,P0,verb,gverbs.zil:1275,1,17,1,no,
-T048b86f7,Do you expect me to applaud?,,,,P0,verb,gverbs.zil:1276,1,28,6,no,
+T3156c04f,You should have looked before you leaped.,你跳之前应该先看看。,,,P0,verb,gverbs.zil:846,1,41,7,no,
+T6e1222cd,"In the movies, your life would be passing before your eyes.",在电影里，你的一生会在眼前闪过。,,,P0,verb,gverbs.zil:847,1,59,11,no,
+Ta18951ab,Geronimo...,杰罗尼莫……,,,P0,verb,gverbs.zil:848,1,11,1,no,
+T5b70066e,Very good. Now you can go to the second grade.,很好。现在你可以上二年级了。,,,P0,verb,gverbs.zil:1273,1,46,10,no,
+T29de2f64,Are you enjoying yourself?,你玩得开心吗？,,,P0,verb,gverbs.zil:1274,1,26,4,no,
+T7f2d821c,Wheeeeeeeeee!!!!!,哇哦哦哦哦哦！！！！！,,,P0,verb,gverbs.zil:1275,1,17,1,no,
+T048b86f7,Do you expect me to applaud?,你指望我鼓掌吗？,,,P0,verb,gverbs.zil:1276,1,28,6,no,
 T89cbae67,Verb-Associated Routines,,,,P0,verb,gverbs.zil:1622,1,24,2,yes,
 T72e4c870,Descriptions,,,,P0,verb,gverbs.zil:1624,1,12,1,yes,
 T26517d40,"DESCRIBE-OBJECT -- takes object and flag.  if flag is true will print a
