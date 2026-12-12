@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T13:03:33.774571+00:00",
+  "generated": "2026-12-12T13:06:53.280374+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -5883,6 +5883,1446 @@
       "category": "routine",
       "contexts": "routine:TUBE-FUNCTION"
     },
+    "T2358e47d": {
+      "id": "T2358e47d",
+      "source": "The viscous material oozes into your hand.",
+      "translation": "黏稠的物质渗到你手上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TUBE-FUNCTION"
+    },
+    "Tdb5cdf54": {
+      "id": "Tdb5cdf54",
+      "source": "The tube is apparently empty.",
+      "translation": "管子显然是空的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TUBE-FUNCTION"
+    },
+    "T5a8e0abf": {
+      "id": "T5a8e0abf",
+      "source": "The tube is closed.",
+      "translation": "管子是关着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TUBE-FUNCTION"
+    },
+    "T20e4096a": {
+      "id": "T20e4096a",
+      "source": "Sounds reasonable, but this isn't how.",
+      "translation": "“听起来有道理，但不是这么回事。”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-FUNCTION"
+    },
+    "T15c3929c": {
+      "id": "T15c3929c",
+      "source": "Are you the little Dutch boy, then? Sorry, this is a big dam.",
+      "translation": "那你是那个小荷兰男孩吗？抱歉，这可是座大坝。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-FUNCTION"
+    },
+    "T95896037": {
+      "id": "T95896037",
+      "source": "? Do you know how big this dam is? You could only\nstop a tiny leak with that.",
+      "translation": "？你知道这座坝有多大吗？你那样只能\n堵住一个很小的漏洞。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-FUNCTION"
+    },
+    "T6ce36093": {
+      "id": "T6ce36093",
+      "source": "You are in a long room, to the north of which was formerly a lake.\nHowever, with the water level lowered, there is merely a wide stream\nrunning through the center of the room.",
+      "translation": "你站在一个长房间里，北边过去是一个湖。\n不过，水位降低后，只有一条宽阔的溪流\n从房间中央穿过。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-SOUTH-FCN"
+    },
+    "T83e93ce8": {
+      "id": "T83e93ce8",
+      "source": "You are in a long room. To the north is a large lake, too deep\nto cross. You notice, however, that the water level appears to be\ndropping at a rapid rate. Before long, it might be possible to cross\nto the other side from here.",
+      "translation": "你站在一个长房间里。北边是一个大湖，太深\n无法渡过。不过你注意到，水位似乎正在\n迅速下降。也许要不了多久，就能从这里\n走到对岸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-SOUTH-FCN"
+    },
+    "T1a79441c": {
+      "id": "T1a79441c",
+      "source": "You are in a long room, to the north of which is a wide area which\nwas formerly a reservoir, but now is merely a stream. You notice,\nhowever, that the level of the stream is rising quickly and that\nbefore long it will be impossible to cross here.",
+      "translation": "你站在一个长房间里，北边是一片宽阔的区域，\n过去是水库，现在只是一条溪流。不过你注意到，\n溪水的水位正在迅速上涨，要不了多久，\n这里就无法通过了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-SOUTH-FCN"
+    },
+    "T607d9447": {
+      "id": "T607d9447",
+      "source": "You are in a long room on the south shore of a large lake, far\ntoo deep and wide for crossing.",
+      "translation": "你站在一个长房间里，位于一个大湖的南岸，\n湖水太深太宽，无法渡过。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-SOUTH-FCN"
+    },
+    "T0da27da9": {
+      "id": "T0da27da9",
+      "source": "There is a path along the stream to the east or west, a steep pathway\nclimbing southwest along the edge of a chasm, and a path leading into a\ncanyon to the southeast.",
+      "translation": "沿溪流东边或西边有一条小路，一条陡峭的小径\n沿着峡谷边缘向西南攀升，还有一条小路\n向东南通往峡谷。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-SOUTH-FCN"
+    },
+    "T0863c6fb": {
+      "id": "T0863c6fb",
+      "source": "You notice that the water level here is rising rapidly. The currents\nare also becoming stronger. Staying here seems quite perilous!",
+      "translation": "你注意到这里的水位正在迅速上涨。水流\n也越来越强。待在这里似乎相当危险！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-FCN"
+    },
+    "T191b54a8": {
+      "id": "T191b54a8",
+      "source": "You are on what used to be a large lake, but which is now a large\nmud pile. There are \"shores\" to the north and south.",
+      "translation": "你站在过去是一个大湖的地方，如今这里\n只是一大堆泥。北边和南边都有“岸”。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-FCN"
+    },
+    "T8af7da2c": {
+      "id": "T8af7da2c",
+      "source": "You are on the lake. Beaches can be seen north and south.\nUpstream a small stream enters the lake through a narrow cleft\nin the rocks. The dam can be seen downstream.",
+      "translation": "你站在湖上。南北两边都能看到沙滩。\n上游有一条小溪穿过岩石间的狭窄裂缝\n流入湖中。下游可以看到大坝。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-FCN"
+    },
+    "Tc9e4a25b": {
+      "id": "Tc9e4a25b",
+      "source": "You are in a large cavernous room, the south of which was formerly\na lake. However, with the water level lowered, there is merely\na wide stream running through there.",
+      "translation": "你站在一个巨大的洞穴状房间里，南边过去\n是一个湖。不过，水位降低后，那里只有\n一条宽阔的溪流穿过。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-NORTH-FCN"
+    },
+    "Tfe5a3145": {
+      "id": "Tfe5a3145",
+      "source": "You are in a large cavernous area. To the south is a wide lake,\nwhose water level appears to be falling rapidly.",
+      "translation": "你站在一个巨大的洞穴状区域里。南边是一个宽阔的湖，\n湖水水位似乎正在迅速下降。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-NORTH-FCN"
+    },
+    "Tbee5f431": {
+      "id": "Tbee5f431",
+      "source": "You are in a cavernous area, to the south of which is a very wide\nstream. The level of the stream is rising rapidly, and it appears\nthat before long it will be impossible to cross to the other side.",
+      "translation": "你站在一个洞穴状区域里，南边是一条非常宽阔的\n溪流。溪水水位正在迅速上涨，看来\n要不了多久就无法走到对岸了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-NORTH-FCN"
+    },
+    "T2f85604f": {
+      "id": "T2f85604f",
+      "source": "You are in a large cavernous room, north of a large lake.",
+      "translation": "你站在一个巨大的洞穴状房间里，位于一个大湖的北边。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-NORTH-FCN"
+    },
+    "T0e1dcd6d": {
+      "id": "T0e1dcd6d",
+      "source": "There is a slimy stairway leaving the room to the north.",
+      "translation": "北边有一条黏滑的楼梯离开这个房间。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RESERVOIR-NORTH-FCN"
+    },
+    "T8c35d1b3": {
+      "id": "T8c35d1b3",
+      "source": "The bottle hits the far wall and shatters.",
+      "translation": "瓶子撞到远处的墙上，碎了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOTTLE-FUNCTION"
+    },
+    "T2b68b41a": {
+      "id": "T2b68b41a",
+      "source": "A brilliant maneuver destroys the bottle.",
+      "translation": "一次漂亮的操作毁掉了瓶子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOTTLE-FUNCTION"
+    },
+    "T1ee316e0": {
+      "id": "T1ee316e0",
+      "source": "The water spills to the floor and evaporates.",
+      "translation": "水洒到地板上，蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOTTLE-FUNCTION"
+    },
+    "T96878d92": {
+      "id": "T96878d92",
+      "source": "No use talking to him. He's fast asleep.",
+      "translation": "别跟他说了。他睡得正香。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T7c64828f": {
+      "id": "T7c64828f",
+      "source": "The cyclops prefers eating to making conversation.",
+      "translation": "独眼巨人更喜欢吃东西，而不是聊天。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T188c2a11": {
+      "id": "T188c2a11",
+      "source": "The cyclops is sleeping like a baby, albeit a very ugly one.",
+      "translation": "独眼巨人像个婴儿一样睡着，只不过是个非常丑的婴儿。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T872a1ed8": {
+      "id": "T872a1ed8",
+      "source": "The cyclops yawns and stares at the thing that woke him up.",
+      "translation": "独眼巨人打了个哈欠，盯着把他吵醒的东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T19dc772a": {
+      "id": "T19dc772a",
+      "source": "A hungry cyclops is standing at the foot of the stairs.",
+      "translation": "一个饥饿的独眼巨人站在楼梯脚下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T3bcb9854": {
+      "id": "T3bcb9854",
+      "source": "The cyclops says \"Mmm Mmm. I love hot peppers! But oh, could I use\na drink. Perhaps I could drink the blood of that thing.\"  From the\ngleam in his eye, it could be surmised that you are \"that thing\".",
+      "translation": "独眼巨人说：“嗯嗯。我爱吃辣胡椒！可是，我要是\n能喝点什么就好了。也许我可以喝那东西的血。”从他眼里的\n光芒可以推测，你就是“那东西”。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T81492bea": {
+      "id": "T81492bea",
+      "source": "The cyclops takes the bottle, checks that it's open, and drinks the water.\nA moment later, he lets out a yawn that nearly blows you over, and then\nfalls fast asleep (what did you put in that drink, anyway?).",
+      "translation": "独眼巨人拿起瓶子，确认瓶口开着，然后把水喝了。\n片刻之后，他打了个几乎把你吹倒的哈欠，接着\n就沉沉睡去（你到底往那饮料里放了什么？）。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T506da0fd": {
+      "id": "T506da0fd",
+      "source": "The cyclops apparently is not thirsty and refuses your generous offer.",
+      "translation": "独眼巨人显然不渴，拒绝了你慷慨的提议。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T18e7f8c9": {
+      "id": "T18e7f8c9",
+      "source": "The cyclops may be hungry, but there is a limit.",
+      "translation": "独眼巨人也许饿了，但总有个限度。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T4f7c3db6": {
+      "id": "T4f7c3db6",
+      "source": "The cyclops is not so stupid as to eat THAT!",
+      "translation": "独眼巨人还没蠢到会吃那个东西！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T43b17a3e": {
+      "id": "T43b17a3e",
+      "source": "\"Do you think I'm as stupid as my father was?\", he says, dodging.",
+      "translation": "“你觉得我像我父亲那么蠢吗？”他一边闪避一边说。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "Tebe6ab1c": {
+      "id": "Tebe6ab1c",
+      "source": "The cyclops shrugs but otherwise ignores your pitiful attempt.",
+      "translation": "独眼巨人耸了耸肩，除此之外不理会你可怜的攻击。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T7158017d": {
+      "id": "T7158017d",
+      "source": "The cyclops doesn't take kindly to being grabbed.",
+      "translation": "独眼巨人可不乐意被人抓住。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "T1c94f1ea": {
+      "id": "T1c94f1ea",
+      "source": "You cannot tie the cyclops, though he is fit to be tied.",
+      "translation": "你没法把独眼巨人捆起来，尽管他确实该被捆起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "Tb280fa2a": {
+      "id": "Tb280fa2a",
+      "source": "You can hear his stomach rumbling.",
+      "translation": "你能听见他的肚子在咕咕叫。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-FCN"
+    },
+    "Tff91e86f": {
+      "id": "Tff91e86f",
+      "source": "The cyclops, tired of all of your games and trickery, grabs you firmly.\nAs he licks his chops, he says \"Mmm. Just like Mom used to make 'em.\"\nIt's nice to be appreciated.",
+      "translation": "独眼巨人厌倦了你所有的游戏和诡计，一把抓住你。\n他舔了舔嘴唇，说：“嗯，就像妈妈以前做的那样。”\n被人欣赏的感觉真好。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-CYCLOPS"
+    },
+    "Tc0f1beaf": {
+      "id": "Tc0f1beaf",
+      "source": "This room has an exit on the northwest, and a staircase leading up.",
+      "translation": "这个房间西北边有一个出口，还有一段向上的楼梯。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-ROOM-FCN"
+    },
+    "T2ac59d2c": {
+      "id": "T2ac59d2c",
+      "source": "The cyclops is sleeping blissfully at the foot of the stairs.",
+      "translation": "独眼巨人正幸福地睡在楼梯脚下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-ROOM-FCN"
+    },
+    "T7a9cab42": {
+      "id": "T7a9cab42",
+      "source": "The east wall, previously solid, now has a cyclops-sized opening in it.",
+      "translation": "东墙原本是实心的，现在上面有一个独眼巨人大小的开口。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-ROOM-FCN"
+    },
+    "Tce670417": {
+      "id": "Tce670417",
+      "source": "A cyclops, who looks prepared to eat horses (much less mere\nadventurers), blocks the staircase. From his state of health, and\nthe bloodstains on the walls, you gather that he is not very\nfriendly, though he likes people.",
+      "translation": "一个看起来能吃下马的独眼巨人（更别说区区\n冒险者了）堵住了楼梯。从他的健康状况和\n墙上的血迹来看，你推断他不太\n友好，尽管他喜欢人。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-ROOM-FCN"
+    },
+    "T1bfe13b9": {
+      "id": "T1bfe13b9",
+      "source": "The cyclops is standing in the corner, eyeing you closely. I don't\nthink he likes you very much. He looks extremely hungry, even for a\ncyclops.",
+      "translation": "独眼巨人站在角落里，紧紧盯着你。我觉得\n他不太喜欢你。他看起来饿极了，就算按\n独眼巨人的标准也是如此。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-ROOM-FCN"
+    },
+    "Tc6fb7357": {
+      "id": "Tc6fb7357",
+      "source": "The cyclops, having eaten the hot peppers, appears to be gasping.\nHis enflamed tongue protrudes from his man-sized mouth.",
+      "translation": "独眼巨人吃了辣胡椒后，似乎在喘气。\n他那条火辣辣的舌头从他大如常人的嘴里伸了出来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CYCLOPS-ROOM-FCN"
+    },
+    "Td3e3aa13": {
+      "id": "Td3e3aa13",
+      "source": "This is a large room with a ceiling which cannot be detected from\nthe ground. There is a narrow passage from east to west and a stone\nstairway leading upward.",
+      "translation": "这是一间大房间，天花板高得从地面\n看不出来。有一条狭窄的通道从东通向西，还有一段石制\n楼梯向上延伸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "T5da651d0": {
+      "id": "T5da651d0",
+      "source": " The room is eerie in its quietness.",
+      "translation": "房间里静得诡异。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "T2909b9bc": {
+      "id": "T2909b9bc",
+      "source": " The room is deafeningly loud with an\nundetermined rushing sound. The sound seems to reverberate from all\nof the walls, making it difficult even to think.",
+      "translation": "房间里响得震耳欲聋，有一种\n来源不明的奔流声。声音似乎从四面\n墙壁回荡而来，让人连思考都困难。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "Tc647a2b6": {
+      "id": "Tc647a2b6",
+      "source": "It is unbearably loud here, with an ear-splitting roar seeming to\ncome from all around you. There is a pounding in your head which won't\nstop. With a tremendous effort, you scramble out of the room.",
+      "translation": "这里响得让人受不了，一阵撕裂耳膜的轰鸣似乎\n从四面八方传来。你脑子里有个敲击声停不下来。\n你费了好大劲，才从房间里逃出来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "T5907757d": {
+      "id": "T5907757d",
+      "source": "The rest of your commands have been lost in the noise.",
+      "translation": "你剩下的命令都被噪声淹没了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "T764a671e": {
+      "id": "T764a671e",
+      "source": "That's only your opinion.",
+      "translation": "那只是你的看法。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "T1fc7cbd6": {
+      "id": "T1fc7cbd6",
+      "source": "The acoustics of the room change subtly.",
+      "translation": "房间的声学效果发生了微妙的变化。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LOUD-ROOM-FCN"
+    },
+    "T55f319f5": {
+      "id": "T55f319f5",
+      "source": "You are on the south edge of a deep canyon. Passages lead off to the\neast, northwest and southwest. A stairway leads down.",
+      "translation": "你站在一个深峡谷的南缘。通道向东、\n西北和西南延伸。有一段楼梯向下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEEP-CANYON-F"
+    },
+    "Tfffea8e0": {
+      "id": "Tfffea8e0",
+      "source": " You can hear a loud roaring sound, like that of rushing water, from\nbelow.",
+      "translation": "你能从下方听到一阵响亮的轰鸣，\n像是有水在奔流。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEEP-CANYON-F"
+    },
+    "Tc4eaa71c": {
+      "id": "Tc4eaa71c",
+      "source": " You can hear the sound of flowing water from below.",
+      "translation": "你能从下方听到流水声。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DEEP-CANYON-F"
+    },
+    "Taffc40aa": {
+      "id": "Taffc40aa",
+      "source": "Someone carrying a large bag is casually leaning against one of the\nwalls here. He does not speak, but it is clear from his aspect that\nthe bag will be taken only over his dead body.",
+      "translation": "一个背着大袋子的人随意地靠在墙边。\n他不说话，但从他的神态可以明显看出，\n只有杀了他才能拿走那个袋子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T7f9741f2": {
+      "id": "T7f9741f2",
+      "source": "You feel a light finger-touch, and turning, notice a grinning figure\nholding a large bag in one hand and a stiletto in the other.",
+      "translation": "你感到有手指轻轻碰了一下，回头一看，一个咧嘴笑着的身影\n一手提着大袋子，另一手握着短剑。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "Tdea95d2e": {
+      "id": "Tdea95d2e",
+      "source": "Your opponent, determining discretion to be the better part of\nvalor, decides to terminate this little contretemps. With a rueful\nnod of his head, he steps backward into the gloom and disappears.",
+      "translation": "你的对手认为谨慎胜过\n勇敢，决定结束这场小冲突。他遗憾地\n点了点头，后退走进阴暗处，消失了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "Te168febe": {
+      "id": "Te168febe",
+      "source": "The holder of the large bag just left, looking disgusted.\nFortunately, he took nothing.",
+      "translation": "那个提着大袋子的人刚离开，一脸厌恶。\n幸运的是，他什么也没拿走。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "Taa8790e5": {
+      "id": "Taa8790e5",
+      "source": "A seedy-looking individual with a large bag just wandered through\nthe room. On the way through, he quietly abstracted some valuables from ",
+      "translation": "一个衣衫褴褛的人提着大袋子刚从房间里走过。\n路过时，他悄悄从",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T47a42f9a": {
+      "id": "T47a42f9a",
+      "source": "the room",
+      "translation": "房间里",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T401d4297": {
+      "id": "T401d4297",
+      "source": "your possession",
+      "translation": "你身上",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "Tfe968367": {
+      "id": "Tfe968367",
+      "source": ", mumbling something about\n\"Doing unto others before...\"",
+      "translation": "，嘴里嘟囔着\n“先对别人做……”之类的话。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T81fa92d8": {
+      "id": "T81fa92d8",
+      "source": "The thief just left, still carrying his large bag. You may\nnot have noticed that he ",
+      "translation": "盗贼刚离开，仍然提着他的大袋子。你可能\n没注意到他",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T068e5eb3": {
+      "id": "T068e5eb3",
+      "source": "robbed you blind first.",
+      "translation": "先把你洗劫一空。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T3e90b5b8": {
+      "id": "T3e90b5b8",
+      "source": "appropriated the valuables in the room.",
+      "translation": "把房间里的贵重物品据为己有。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T91c83f4c": {
+      "id": "T91c83f4c",
+      "source": "The thief, finding nothing of value, left disgusted.",
+      "translation": "盗贼发现没有值钱的东西，厌恶地离开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "Tbdba3026": {
+      "id": "Tbdba3026",
+      "source": "A \"lean and hungry\" gentleman just wandered through, carrying a\nlarge bag. Finding nothing of value, he left disgruntled.",
+      "translation": "一位“又瘦又饿”的绅士提着大袋子刚从房间里走过。\n他发现没有值钱的东西，便不满地离开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-VS-ADVENTURER"
+    },
+    "T2c6c6984": {
+      "id": "T2c6c6984",
+      "source": "The thief seems to have left you in the dark.",
+      "translation": "盗贼似乎把你留在了黑暗里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STOLE-LIGHT?"
+    },
+    "T2e0293f4": {
+      "id": "T2e0293f4",
+      "source": "You hear, off in the distance, someone saying \"My, I wonder what\nthis fine ",
+      "translation": "你听见远处有人说：“哎呀，我想知道这件漂亮的\n东西",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROB-MAZE"
+    },
+    "Tbf3ff501": {
+      "id": "Tbf3ff501",
+      "source": " is doing here.\"",
+      "translation": "在这里做什么。”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROB-MAZE"
+    },
+    "T83b8b68c": {
+      "id": "T83b8b68c",
+      "source": "The thief is a strong, silent type.",
+      "translation": "盗贼是个强壮而沉默的家伙。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T39958b76": {
+      "id": "T39958b76",
+      "source": "The thief, being temporarily incapacitated, is unable to acknowledge\nyour greeting with his usual graciousness.",
+      "translation": "盗贼暂时失去了行动能力，无法像往常那样\n彬彬有礼地回应你的问候。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Te7955b43": {
+      "id": "Te7955b43",
+      "source": "You evidently frightened the robber, though you didn't hit him. He\nflees",
+      "translation": "你显然吓到了强盗，虽然并没打中他。他\n逃走了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T343910d1": {
+      "id": "T343910d1",
+      "source": ", but the contents of his bag fall on the floor.",
+      "translation": "，但他袋子里的东西掉在了地板上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Tf7207ba6": {
+      "id": "Tf7207ba6",
+      "source": "You missed. The thief makes no attempt to take the knife, though it\nwould be a fine addition to the collection in his bag. He does seem\nangered by your attempt.",
+      "translation": "你没打中。盗贼没有去捡那把刀，尽管它\n会是他袋子里收藏的一件好东西。他确实\n被你的举动激怒了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Td646e5c5": {
+      "id": "Td646e5c5",
+      "source": "Your proposed victim suddenly recovers consciousness.",
+      "translation": "你预定的受害者突然恢复了知觉。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T3030219a": {
+      "id": "T3030219a",
+      "source": "The thief takes his stiletto and salutes you with a small nod of\nhis head.",
+      "translation": "盗贼拔出短剑，\n微微点头向你致意。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Tb4e3c63d": {
+      "id": "Tb4e3c63d",
+      "source": "The thief is taken aback by your unexpected generosity, but accepts\nthe ",
+      "translation": "盗贼被你出乎意料的慷慨吓了一跳，\n但还是收下了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T2ad5f4b2": {
+      "id": "T2ad5f4b2",
+      "source": " and stops to admire its beauty.",
+      "translation": "，并停下来欣赏它的美丽。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T43f23aee": {
+      "id": "T43f23aee",
+      "source": "The thief places the ",
+      "translation": "盗贼把",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T9be61af8": {
+      "id": "T9be61af8",
+      "source": " in his bag and thanks\nyou politely.",
+      "translation": "放进自己的袋子，\n礼貌地向你道谢。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T39f7b841": {
+      "id": "T39f7b841",
+      "source": "Once you got him, what would you do with him?",
+      "translation": "一旦你抓住他，你打算拿他怎么办？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Tb2321c11": {
+      "id": "Tb2321c11",
+      "source": "The thief is a slippery character with beady eyes that flit back\nand forth. He carries, along with an unmistakable arrogance, a large bag\nover his shoulder and a vicious stiletto, whose blade is aimed\nmenacingly in your direction. I'd watch out if I were you.",
+      "translation": "盗贼是个滑溜的家伙，一双小眼睛滴溜溜地\n转来转去。他带着一种毫不掩饰的傲慢，肩上挎着\n一个大袋子，手里握着一把凶恶的短剑，刀尖\n威胁地指向你的方向。我要是你，就会小心点。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T097a1ec1": {
+      "id": "T097a1ec1",
+      "source": "The thief says nothing, as you have not been formally introduced.",
+      "translation": "盗贼什么也没说，因为你还没有被正式介绍过。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T53870b73": {
+      "id": "T53870b73",
+      "source": "The robber, somewhat surprised at this turn of events, nimbly\nretrieves his stiletto.",
+      "translation": "强盗对事情的变化有些吃惊，敏捷地\n捡回了他的短剑。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T6d0694d0": {
+      "id": "T6d0694d0",
+      "source": "The chalice is now safe to take.",
+      "translation": "现在可以安全地拿走圣杯了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Tcdcc872c": {
+      "id": "Tcdcc872c",
+      "source": "As the thief dies, the power of his magic decreases, and his\ntreasures reappear:",
+      "translation": "随着盗贼死去，他的魔法力量减弱，\n他的宝物重新出现：",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T4c6f0dc9": {
+      "id": "T4c6f0dc9",
+      "source": ", with ",
+      "translation": "，还有",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "Tc175355d": {
+      "id": "Tc175355d",
+      "source": "His booty remains.",
+      "translation": "他的战利品还在。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T56c4fac6": {
+      "id": "T56c4fac6",
+      "source": "The robber revives, briefly feigning continued unconsciousness, and,\nwhen he sees his moment, scrambles away from you.",
+      "translation": "强盗苏醒过来，短暂地假装仍然昏迷，\n然后看准时机，从你身边爬走了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:ROBBER-FUNCTION"
+    },
+    "T0c495322": {
+      "id": "T0c495322",
+      "source": "Sadly for you, the robber collapsed on top of the bag. Trying to take\nit would wake him.",
+      "translation": "很遗憾，强盗倒在了袋子上。想拿走它\n会把他吵醒。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LARGE-BAG-F"
+    },
+    "T7cbb6bd7": {
+      "id": "T7cbb6bd7",
+      "source": "The bag will be taken over his dead body.",
+      "translation": "想拿走袋子，除非从他尸体上跨过去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LARGE-BAG-F"
+    },
+    "T6070d025": {
+      "id": "T6070d025",
+      "source": "It would be a good trick.",
+      "translation": "那会是个好把戏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LARGE-BAG-F"
+    },
+    "T26bb0b4c": {
+      "id": "T26bb0b4c",
+      "source": "Getting close enough would be a good trick.",
+      "translation": "要靠近到那种程度，得有个好把戏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LARGE-BAG-F"
+    },
+    "T6f240459": {
+      "id": "T6f240459",
+      "source": "The bag is underneath the thief, so one can't say what, if anything, is\ninside.",
+      "translation": "袋子在盗贼身下，所以没法说里面\n到底有没有东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LARGE-BAG-F"
+    },
+    "T8286c20c": {
+      "id": "T8286c20c",
+      "source": "You'd be stabbed in the back first.",
+      "translation": "你会先被从背后捅一刀。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHALICE-FCN"
+    },
+    "T6f61b0c9": {
+      "id": "T6f61b0c9",
+      "source": "You can't. It's not a very good chalice, is it?",
+      "translation": "你不能。这圣杯也不怎么样，对吧？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHALICE-FCN"
+    },
+    "T82444852": {
+      "id": "T82444852",
+      "source": "You hear a scream of anguish as you violate the robber's hideaway.\nUsing passages unknown to you, he rushes to its defense.",
+      "translation": "你闯进强盗的藏身处时，听到一声痛苦的尖叫。\n他穿过你不知道的通道，冲回来保卫这里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TREASURE-ROOM-FCN"
+    },
+    "T2efdc646": {
+      "id": "T2efdc646",
+      "source": "The thief gestures mysteriously, and the treasures in the room\nsuddenly vanish.",
+      "translation": "盗贼神秘地做了个手势，房间里的宝物\n突然消失了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:THIEF-IN-TREASURE"
+    },
+    "T33beaa9a": {
+      "id": "T33beaa9a",
+      "source": "The door cannot be opened.",
+      "translation": "门打不开。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FRONT-DOOR-FCN"
+    },
+    "T10f35355": {
+      "id": "T10f35355",
+      "source": "You cannot burn this door.",
+      "translation": "你烧不了这扇门。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FRONT-DOOR-FCN"
+    },
+    "T80b95c91": {
+      "id": "T80b95c91",
+      "source": "You can't seem to damage the door.",
+      "translation": "你似乎无法损坏这扇门。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FRONT-DOOR-FCN"
+    },
+    "T38bd5e08": {
+      "id": "T38bd5e08",
+      "source": "It won't open.",
+      "translation": "它打不开。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FRONT-DOOR-FCN"
+    },
+    "T4862707d": {
+      "id": "T4862707d",
+      "source": "A force keeps you from taking the bodies.",
+      "translation": "一股力量阻止你拿走那些尸体。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BODY-FUNCTION"
+    },
+    "Tbea101dd": {
+      "id": "Tbea101dd",
+      "source": "The voice of the guardian of the dungeon booms out from the darkness,\n\"Your disrespect costs you your life!\" and places your head on a sharp\npole.",
+      "translation": "地牢守护者的声音从黑暗中轰然响起：\n“你的不敬会让你付出生命！”然后把你的头\n插在一根尖杆上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BODY-FUNCTION"
+    },
+    "T85f374fa": {
+      "id": "T85f374fa",
+      "source": "The book is already open to page 569.",
+      "translation": "书已经翻到第 569 页。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BLACK-BOOK"
+    },
+    "Tf0701816": {
+      "id": "Tf0701816",
+      "source": "As hard as you try, the book cannot be closed.",
+      "translation": "无论你怎么用力，书都合不上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BLACK-BOOK"
+    },
+    "Ta911e8a3": {
+      "id": "Ta911e8a3",
+      "source": "Beside page 569, there is only one other page with any legible printing on\nit. Most of it is unreadable, but the subject seems to be the banishment of\nevil. Apparently, certain noises, lights, and prayers are efficacious in this\nregard.",
+      "translation": "除了第 569 页，只有另一页还有可辨认的文字。\n大部分内容都无法辨认，但主题似乎是驱逐\n邪恶。显然，某些声音、光和祈祷在这方面\n很有效。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BLACK-BOOK"
+    },
+    "T4f6d6e19": {
+      "id": "T4f6d6e19",
+      "source": "A booming voice says \"Wrong, cretin!\" and you notice that you have\nturned into a pile of dust. How, I can't imagine.",
+      "translation": "一个低沉的声音说：“错了，白痴！”然后你发现自己\n变成了一堆灰尘。怎么变的，我想象不出来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BLACK-BOOK"
+    },
+    "T2be99ce2": {
+      "id": "T2be99ce2",
+      "source": "There is a worthless piece of canvas here.",
+      "translation": "这里有一块毫无价值的画布。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PAINTING-FCN"
+    },
+    "Ta9ddef4c": {
+      "id": "Ta9ddef4c",
+      "source": "Congratulations! Unlike the other vandals, who merely stole the\nartist's masterpieces, you have destroyed one.",
+      "translation": "恭喜！别的破坏者只是偷走了艺术家的杰作，\n而你却毁掉了一幅。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PAINTING-FCN"
+    },
+    "T8004414f": {
+      "id": "T8004414f",
+      "source": "The lamp has smashed into the floor, and the light has gone out.",
+      "translation": "灯砸在地板上，光熄灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "T18171562": {
+      "id": "T18171562",
+      "source": "A burned-out lamp won't light.",
+      "translation": "烧坏的灯点不亮。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "T290f7b79": {
+      "id": "T290f7b79",
+      "source": "The lamp has already burned out.",
+      "translation": "灯已经烧坏了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "Ta4794613": {
+      "id": "Ta4794613",
+      "source": "The lamp ",
+      "translation": "灯",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "T1d5e8fc4": {
+      "id": "T1d5e8fc4",
+      "source": "has burned out.",
+      "translation": "已经烧坏了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "T9bafbd00": {
+      "id": "T9bafbd00",
+      "source": "is on.",
+      "translation": "是开着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "T482da00e": {
+      "id": "T482da00e",
+      "source": "is turned off.",
+      "translation": "被关掉了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LANTERN"
+    },
+    "Te7a146a5": {
+      "id": "Te7a146a5",
+      "source": "It is securely anchored.",
+      "translation": "它牢牢地固定住了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAILBOX-F"
+    },
+    "Tbfaedb52": {
+      "id": "Tbfaedb52",
+      "source": "I'm afraid that you have run out of matches.",
+      "translation": "恐怕你的火柴用完了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "T400e9f1c": {
+      "id": "T400e9f1c",
+      "source": "This room is drafty, and the match goes out instantly.",
+      "translation": "这个房间有穿堂风，火柴立刻就灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "T4271b28b": {
+      "id": "T4271b28b",
+      "source": "One of the matches starts to burn.",
+      "translation": "其中一根火柴开始燃烧。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "T4f067645": {
+      "id": "T4f067645",
+      "source": "The match is out.",
+      "translation": "火柴灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "Tcdaf0cfa": {
+      "id": "Tcdaf0cfa",
+      "source": "It's pitch black in here!",
+      "translation": "这里漆黑一片！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "T799c9f2a": {
+      "id": "T799c9f2a",
+      "source": "You have ",
+      "translation": "你有",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION; routine:V-DIAGNOSE"
+    },
+    "Tfd128635": {
+      "id": "Tfd128635",
+      "source": "no",
+      "translation": "没有",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "Tef5c844e": {
+      "id": "Tef5c844e",
+      "source": " match",
+      "translation": "根火柴",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "Tdf566d7c": {
+      "id": "Tdf566d7c",
+      "source": "es.",
+      "translation": "。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "T681eef55": {
+      "id": "T681eef55",
+      "source": "The match is burning.",
+      "translation": "火柴在燃烧。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "T13339c97": {
+      "id": "T13339c97",
+      "source": "The matchbook isn't very interesting, except for what's written on it.",
+      "translation": "火柴盒没什么意思，除了上面写的东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MATCH-FUNCTION"
+    },
+    "Tdfe20b2a": {
+      "id": "Tdfe20b2a",
+      "source": "The match has gone out.",
+      "translation": "火柴熄灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-MATCH"
+    },
+    "Tc86f422e": {
+      "id": "Tc86f422e",
+      "source": "You'd better have more light than from the ",
+      "translation": "你最好有比",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIGHT-INT"
+    },
+    "Tc5bf0f75": {
+      "id": "Tc5bf0f75",
+      "source": "Alas, there's not much left of the candles. Certainly not enough to\nburn.",
+      "translation": "唉，蜡烛剩得不多了。肯定不够\n再烧了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T2b968e7b": {
+      "id": "T2b968e7b",
+      "source": "(with the match)",
+      "translation": "（用火柴）",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T9881f426": {
+      "id": "T9881f426",
+      "source": "You should say what to light them with.",
+      "translation": "你该说明用什么点燃它们。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "Tfc225ed7": {
+      "id": "Tfc225ed7",
+      "source": "The candles are ",
+      "translation": "蜡烛",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "Ta14e1374": {
+      "id": "Ta14e1374",
+      "source": "already lit.",
+      "translation": "已经点着了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T7e3916fe": {
+      "id": "T7e3916fe",
+      "source": "lit.",
+      "translation": "点着了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T42ad6a14": {
+      "id": "T42ad6a14",
+      "source": "You realize, just in time, that the candles are already lighted.",
+      "translation": "你及时意识到，蜡烛已经点着了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T88e42d3d": {
+      "id": "T88e42d3d",
+      "source": "The heat from the torch is so intense that the candles are vaporized.",
+      "translation": "火炬的热量太强，蜡烛被蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T7a61cca5": {
+      "id": "T7a61cca5",
+      "source": "You have to light them with something that's burning, you know.",
+      "translation": "你得用正在燃烧的东西来点它们。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T634002dd": {
+      "id": "T634002dd",
+      "source": "Let's see, how many objects in a pair? Don't tell me, I'll get it.",
+      "translation": "让我想想，一对里有几个东西？别告诉我，我会想出来的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "Tb061c609": {
+      "id": "Tb061c609",
+      "source": "The flame is extinguished.",
+      "translation": "火焰熄灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T54206b96": {
+      "id": "T54206b96",
+      "source": " It's really dark in here....",
+      "translation": "这里真的很黑……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "Te8cd9cae": {
+      "id": "Te8cd9cae",
+      "source": "The candles are not lighted.",
+      "translation": "蜡烛没有点着。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T5529fec2": {
+      "id": "T5529fec2",
+      "source": "That wouldn't be smart.",
+      "translation": "那可不聪明。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T1ea9968f": {
+      "id": "T1ea9968f",
+      "source": "burning.",
+      "translation": "燃烧着。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "T01db1581": {
+      "id": "T01db1581",
+      "source": "out.",
+      "translation": "熄灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CANDLES-FCN"
+    },
+    "Tb69f2a7e": {
+      "id": "Tb69f2a7e",
+      "source": "A gust of wind blows out your candles!",
+      "translation": "一阵风吹灭了你的蜡烛！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CAVE2-ROOM"
+    },
+    "T34faba8f": {
+      "id": "T34faba8f",
+      "source": "It is now completely dark.",
+      "translation": "现在完全黑了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CAVE2-ROOM"
+    },
+    "Tf2060e13": {
+      "id": "Tf2060e13",
+      "source": "Your sword is glowing with a faint blue glow.",
+      "translation": "你的剑发出微弱的蓝光。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SWORD-FCN; routine:I-SWORD"
+    },
+    "T9ab8503a": {
+      "id": "T9ab8503a",
+      "source": "Your sword is glowing very brightly.",
+      "translation": "你的剑发出非常明亮的光。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SWORD-FCN"
+    },
+    "T9653291c": {
+      "id": "T9653291c",
+      "source": "How sad for an aspiring adventurer to light a ",
+      "translation": "一个立志冒险的人，点燃",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOOM-ROOM"
+    },
+    "T6aedc396": {
+      "id": "T6aedc396",
+      "source": " in a room which\nreeks of gas. Fortunately, there is justice in the world.",
+      "translation": "，而房间\n充满煤气味。幸好，世间还有公道。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOOM-ROOM"
+    },
+    "T5fcc93e0": {
+      "id": "T5fcc93e0",
+      "source": "Oh dear. It appears that the smell coming from this room was coal gas.\nI would have thought twice about carrying flaming objects in here.",
+      "translation": "天哪。看来这个房间里的气味是煤气。\n要是我的话，带明火进来之前会三思。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOOM-ROOM"
+    },
+    "T8e150e86": {
+      "id": "T8e150e86",
+      "source": "\n\n      ** BOOOOOOOOOOOM **",
+      "translation": "** 轰 隆 隆 隆 隆 **",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOOM-ROOM"
+    },
+    "T915c7254": {
+      "id": "T915c7254",
+      "source": "In the corner of the room on the ceiling is a large vampire bat who\nis obviously deranged and holding his nose.",
+      "translation": "房间角落的天花板上有一只巨大的吸血蝙蝠，\n显然已经发疯，还捏着自己的鼻子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BAT-D"
+    },
+    "T8ae6825e": {
+      "id": "T8ae6825e",
+      "source": "A large vampire bat, hanging from the ceiling, swoops down at you!",
+      "translation": "一只巨大的吸血蝙蝠从天花板垂下，朝你猛扑过来！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BAT-D"
+    },
+    "T219e7dac": {
+      "id": "T219e7dac",
+      "source": "You are in a small room which has doors only to the east and south.",
+      "translation": "你站在一个小房间里，只有东边和南边有门。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BATS-ROOM"
+    },
+    "T09f23a97": {
+      "id": "T09f23a97",
+      "source": "This is a large, cold room whose sole exit is to the north. In one\ncorner there is a machine which is reminiscent of a clothes\ndryer. On its face is a switch which is labelled \"START\".\nThe switch does not appear to be manipulable by any human hand (unless the\nfingers are about 1/16 by 1/4 inch). On the front of the machine is a large\nlid, which is ",
+      "translation": "这是一间又大又冷的房间，唯一的出口在北边。角落里\n有一台机器，让人想起衣服烘干机。机器正面有一个\n标着“START”的开关。这个开关似乎不是任何人的手\n能操作的（除非手指大约只有 1/16 乘 1/4 英寸）。\n机器正面有一个大盖子，\n盖子",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-ROOM-FCN"
+    },
+    "T0c2908a0": {
+      "id": "T0c2908a0",
+      "source": "closed.",
+      "translation": "是关着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-ROOM-FCN"
+    },
+    "T7f7e4668": {
+      "id": "T7f7e4668",
+      "source": "It is far too large to carry.",
+      "translation": "它太大了，搬不动。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-F"
+    },
+    "T02326f6a": {
+      "id": "T02326f6a",
+      "source": "The lid opens, revealing ",
+      "translation": "盖子打开，露出",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-F"
+    },
+    "T32cd1ca9": {
+      "id": "T32cd1ca9",
+      "source": "The lid opens.",
+      "translation": "盖子打开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-F"
+    },
+    "T27467728": {
+      "id": "T27467728",
+      "source": "The lid closes.",
+      "translation": "盖子关上了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-F"
+    },
+    "Ta9371f21": {
+      "id": "Ta9371f21",
+      "source": "It's not clear how to turn it on with your bare hands.",
+      "translation": "不清楚怎么用赤手空拳把它打开。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MACHINE-F"
+    },
+    "T2382529e": {
+      "id": "T2382529e",
+      "source": "The machine doesn't seem to want to do anything.",
+      "translation": "机器似乎不想做任何事。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MSWITCH-FUNCTION"
+    },
+    "Te8017169": {
+      "id": "Te8017169",
+      "source": "The machine comes to life (figuratively) with a dazzling display of\ncolored lights and bizarre noises. After a few moments, the\nexcitement abates.",
+      "translation": "机器（象征性地）活了过来，展示出一片炫目的\n彩色灯光和奇怪的噪声。过了一会儿，\n兴奋平息了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MSWITCH-FUNCTION"
+    },
+    "T833c86b8": {
+      "id": "T833c86b8",
+      "source": "It seems that a ",
+      "translation": "看来",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MSWITCH-FUNCTION"
+    },
+    "T44eda108": {
+      "id": "T44eda108",
+      "source": " won't do.",
+      "translation": "不行。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MSWITCH-FUNCTION"
+    },
+    "T5a330e7f": {
+      "id": "T5a330e7f",
+      "source": "The slag was rather insubstantial, and crumbles into dust at your touch.",
+      "translation": "矿渣相当不结实，你一碰就碎成了灰。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GUNK-FUNCTION"
+    },
+    "Tb3c0eb2b": {
+      "id": "Tb3c0eb2b",
+      "source": "Suddenly, the rainbow appears to become solid and, I venture,\nwalkable (I think the giveaway was the stairs and bannister).",
+      "translation": "突然，彩虹似乎变得坚实，我斗胆说，\n可以走上去（我想破绽在于那些楼梯和扶手）。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SCEPTRE-FUNCTION"
+    },
+    "Tac2c0696": {
+      "id": "Tac2c0696",
+      "source": "A shimmering pot of gold appears at the end of the rainbow.",
+      "translation": "彩虹尽头出现了一锅闪闪发光的金子。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SCEPTRE-FUNCTION"
+    },
+    "T40808cc7": {
+      "id": "T40808cc7",
+      "source": "The rainbow seems to have become somewhat run-of-the-mill.",
+      "translation": "彩虹似乎变得有些普通了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SCEPTRE-FUNCTION"
+    },
+    "T672cdded": {
+      "id": "T672cdded",
+      "source": "The structural integrity of the rainbow is severely compromised,\nleaving you hanging in midair, supported only by water vapor. Bye.",
+      "translation": "彩虹的结构完整性受到严重破坏，\n让你悬在半空中，只靠水蒸气支撑。再见。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SCEPTRE-FUNCTION"
+    },
+    "Tb70589ec": {
+      "id": "Tb70589ec",
+      "source": "A dazzling display of color briefly emanates from the sceptre.",
+      "translation": "权杖短暂地放射出一阵炫目的色彩。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SCEPTRE-FUNCTION"
+    },
+    "T4d74c984": {
+      "id": "T4d74c984",
+      "source": "You are at the top of Aragain Falls, an enormous waterfall with a\ndrop of about 450 feet. The only path here is on the north end.",
+      "translation": "你站在阿拉盖恩瀑布顶部，这是一座巨大的瀑布，\n落差约 450 英尺。这里唯一的路在北端。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FALLS-ROOM"
+    },
+    "Tf8c1f55f": {
+      "id": "Tf8c1f55f",
+      "source": "A solid rainbow spans the falls.",
+      "translation": "一道坚实的彩虹横跨瀑布。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FALLS-ROOM"
+    },
+    "T1d364ac2": {
+      "id": "T1d364ac2",
+      "source": "A beautiful rainbow can be seen over the falls and to the west.",
+      "translation": "瀑布上方和西边可以看到一道美丽的彩虹。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FALLS-ROOM"
+    },
+    "T1265f45b": {
+      "id": "T1265f45b",
+      "source": "From here?!?",
+      "translation": "从这里？！？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RAINBOW-FCN"
+    },
     "R0001": {
       "id": "R0001",
       "source": "There is a small mailbox here.",
@@ -6119,6 +7559,70 @@
       "id": "R0030",
       "source": "Your collection of treasures consists of:",
       "translation": "你收藏的宝物包括：",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0031": {
+      "id": "R0031",
+      "source": "You have no matches.",
+      "translation": "你没有火柴。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0032": {
+      "id": "R0032",
+      "source": "The lamp is on.",
+      "translation": "灯是开着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0033": {
+      "id": "R0033",
+      "source": "The lamp is turned off.",
+      "translation": "灯被关掉了。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0034": {
+      "id": "R0034",
+      "source": "The lamp has burned out.",
+      "translation": "灯已经烧坏了。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0035": {
+      "id": "R0035",
+      "source": "The candles are already lit.",
+      "translation": "蜡烛已经点着了。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0036": {
+      "id": "R0036",
+      "source": "The candles are lit.",
+      "translation": "蜡烛点着了。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0037": {
+      "id": "R0037",
+      "source": "The candles are burning.",
+      "translation": "蜡烛燃烧着。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0038": {
+      "id": "R0038",
+      "source": "The candles are out.",
+      "translation": "蜡烛熄灭了。",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"

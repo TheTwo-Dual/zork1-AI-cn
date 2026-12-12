@@ -29,3 +29,11 @@ R0027,The glass bottle contains:,玻璃瓶里装着：,gverbs.zil 容器内容�
 R0028,  A quantity of water,  一些水,1dungeon.zil 水 DESC
 R0029,You are carrying:,你带着：,gverbs.zil 物品栏提示
 R0030,Your collection of treasures consists of:,你收藏的宝物包括：,gverbs.zil 奖杯柜提示
+R0031,You have no matches.,你没有火柴。,MATCH-FUNCTION 组合描述
+R0032,The lamp is on.,灯是开着的。,LANTERN 组合描述
+R0033,The lamp is turned off.,灯被关掉了。,LANTERN 组合描述
+R0034,The lamp has burned out.,灯已经烧坏了。,LANTERN 组合描述
+R0035,The candles are already lit.,蜡烛已经点着了。,CANDLES-FCN 组合描述
+R0036,The candles are lit.,蜡烛点着了。,CANDLES-FCN 组合描述
+R0037,The candles are burning.,蜡烛燃烧着。,CANDLES-FCN 组合描述
+R0038,The candles are out.,蜡烛熄灭了。,CANDLES-FCN 组合描述
