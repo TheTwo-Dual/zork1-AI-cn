@@ -55,3 +55,17 @@ VERSION=0.1.0 RELEASE=1 SERIAL=261212 ./build.sh
 * 浏览器：在 <https://iplayif.com/> 中打开该文件
 
 首个可游玩版本为 v0.1.0（游戏内显示 Release 1 / Serial 261212），其逐条命令输出已与仓库内 Infocom 原始 `COMPILED/zork1.z3` 对比一致。
+
+__汉化与 AI UI 方案（中文）__
+
+* 待翻译文本清单：[docs/translation-inventory.md](docs/translation-inventory.md)
+* 汉化技术方案（含 AI 自然语言前端与 UI 架构）：[docs/localization-plan.md](docs/localization-plan.md)
+* 术语表初始版：[docs/glossary-starter.csv](docs/glossary-starter.csv)
+* 解析器词汇表：[docs/vocabulary.csv](docs/vocabulary.csv)
+
+重新生成清单：
+
+```sh
+python3 tools/extract_strings.py
+python3 tools/extract_vocabulary.py --root . --out docs
+```

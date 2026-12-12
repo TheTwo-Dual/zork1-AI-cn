@@ -1,2 +1,5 @@
 /dist/
 *.zap
+
+__pycache__/
+*.pyc
