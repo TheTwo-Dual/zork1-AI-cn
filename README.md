@@ -31,3 +31,27 @@ __What is the Purpose of this Repository__
 This collection is meant for education, discussion, and historical work, allowing researchers and students to study how code was made for these interactive fiction games and how the system dealt with input and processing.
 
 Researchers are encouraged to share their discoveries about the information in this source code and the history of Infocom and its many innovative employees.
+
+__构建与游玩（中文）__
+
+本仓库已使用开源编译器 [ZILF](https://zilf.io) 1.10 重新编译，可直接生成可游玩的 Z-machine v3 故事文件。
+
+```sh
+# 安装 ZILF 1.10+ 后（确保 zilf、zapf 在 PATH 中）
+./build.sh
+# 输出：dist/zork1-v0.1.0.z3
+```
+
+可自定义版本号、release 和 serial：
+
+```sh
+VERSION=0.1.0 RELEASE=1 SERIAL=261212 ./build.sh
+```
+
+游玩方式：用任意 Z-machine 解释器打开生成的 `.z3` 文件。
+
+* 桌面：Windows Frotz、Gargoyle、Lectrote
+* 命令行：`dfrotz dist/zork1-v0.1.0.z3`
+* 浏览器：在 <https://iplayif.com/> 中打开该文件
+
+首个可游玩版本为 v0.1.0（游戏内显示 Release 1 / Serial 261212），其逐条命令输出已与仓库内 Infocom 原始 `COMPILED/zork1.z3` 对比一致。
