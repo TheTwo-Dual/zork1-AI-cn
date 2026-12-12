@@ -14,7 +14,8 @@
     "dist:win": "electron-vite build && electron-builder --win nsis --publish never",
     "dist:mac": "electron-vite build && electron-builder --mac dmg --publish never",
     "test:translation": "tsx scripts/test-translation.ts",
-    "test:restart": "tsx scripts/test-restart.ts"
+    "test:restart": "tsx scripts/test-restart.ts",
+    "test:nlu": "tsx scripts/test-nlu.ts"
   },
   "dependencies": {
     "glkote-term": "^0.4.0",

@@ -17,34 +17,52 @@ chmod +x Zork-I-CN-0.1.0.AppImage
 ## 功能
 
 - 中文自然语言输入：例如「看看邮箱」「往北走」「拿灯笼」「用剑砍巨魔」。
-- 规则映射兜底：没有本地模型时也能玩；界面会提示「本地模型未连接，已使用规则映射。」
-- 本地模型增强：兼容 Ollama、llama.cpp server、LM Studio 等 OpenAI 兼容接口；完全离线。
+- 规则映射兜底：没有本地模型时也能玩；界面会提示「模型未连接，已使用规则映射。」
+- 本地模型增强：默认使用 Qwen3-0.6B，兼容 llama.cpp、Ollama、LM Studio 等 OpenAI 兼容接口。
+- 云端 API：可切换到任意 OpenAI 兼容云端服务；API Key 只保存在本机配置文件中。
+- 自由对话：可问规则、攻略、背景故事，不会执行游戏命令；与「游戏命令」模式一键切换。
 - 翻译记忆：优先使用 `tm.json`；可切换「翻译记忆 + 本地模型」对未翻译文本做机翻。
 - 英文原文对照：设置里可开启「同时显示英文原文」。
 - 游戏内「新游戏」：自动确认 Zork 的重开提示，不需要手动输入 `yes`。
 - 存档/读档：使用系统文件对话框，存档文件由游戏自己写入。
 - 内置中文字体：Noto Sans SC / Noto Serif SC，Linux 上不装中文字体也不会出现方框。
 
-## 本地模型（可选）
+## 自然语言理解（Qwen3-0.6B）
 
-应用默认连接 `http://127.0.0.1:11434/v1`，模型名 `qwen2.5:7b-instruct`。用 Ollama 的示例：
+命令理解默认走本地 Qwen3-0.6B。推荐用 llama.cpp：
+
+```bash
+llama-server -m Qwen3-0.6B-Q4_K_M.gguf --port 8080 --host 127.0.0.1 -c 4096
+```
+
+设置里保持：
+
+```text
+后端：本地 Qwen3-0.6B
+地址：http://127.0.0.1:8080/v1
+模型名：qwen3-0.6b
+```
+
+也可以用 Ollama：
 
 ```bash
 ollama serve
-ollama pull qwen2.5:7b-instruct
+ollama pull qwen3:0.6b
 ```
 
-然后在应用「设置」里确认地址和模型名，点「测试连接」。
+地址改为 `http://127.0.0.1:11434/v1`，模型名改为 `qwen3:0.6b`。
 
-llama.cpp server 示例：
+模型只输出严格 JSON 意图，再转成标准英文命令交给原版 Zork 解析器；解析器本身不改。模型不可用时自动退回规则映射，游戏不会卡住。
 
-```bash
-llama-server -m Qwen2.5-7B-Instruct-Q4_K_M.gguf --port 8080 --host 127.0.0.1
-```
+## 云端 API 与自由对话
 
-设置里把地址改成 `http://127.0.0.1:8080/v1`，模型名填实际名称即可。
+设置里可以把「后端」切换为「云端 OpenAI 兼容 API」，填写地址、模型名和 API Key。云端请求会把当前输入和少量游戏上下文发送到所填服务，请自行确认隐私与费用。
 
-模型不可用时应用不会卡死：命令会退回规则映射，未翻译文本显示英文原文。
+「自由对话」是可选功能。启用后右上角出现「自由对话 / 游戏命令」切换按钮；自由对话只聊天、解释规则或给提示，不会执行游戏命令。
+
+## 翻译模型（可选）
+
+翻译兜底仍使用独立的 OpenAI 兼容配置，默认 `http://127.0.0.1:11434/v1`、`qwen2.5:7b-instruct`。它与命令理解模型分开设置，避免 0.6B 模型同时承担翻译。
 
 ## 翻译工作流
 
@@ -87,13 +105,15 @@ npm run dist:linux   # 生成 AppImage
 npm run test:session
 npm run test:translation
 npm run test:restart
+npm run test:nlu
 ```
 
 ## 目录
 
 ```
 app/
-  electron/          主进程：游戏会话、LLM、翻译、配置、存档对话框
+  electron/          主进程：游戏会话、NLU、翻译、配置、存档对话框
+  electron/nlu/      自然语言理解库：规则、Qwen3-0.6B、云端 API、自由对话
   src/               渲染进程：React UI
   src/assets/        内置中文字体（WOFF2 子集）
   resources/         应用图标、字体许可

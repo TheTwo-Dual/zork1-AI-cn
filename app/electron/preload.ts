@@ -10,9 +10,13 @@ contextBridge.exposeInMainWorld('api', {
   startGame: () => ipcRenderer.invoke('game:start'),
   restartGame: () => ipcRenderer.invoke('game:restart'),
   sendCommand: (utterance: string) => ipcRenderer.invoke('game:command', utterance),
+  nluChat: (utterance: string, history: any[]) =>
+    ipcRenderer.invoke('nlu:chat', utterance, history),
   getConfig: () => ipcRenderer.invoke('config:get'),
   setConfig: (config: any) => ipcRenderer.invoke('config:set', config),
   testLlm: () => ipcRenderer.invoke('llm:test'),
+  testNlu: () => ipcRenderer.invoke('nlu:test'),
+  nluStatus: () => ipcRenderer.invoke('nlu:status'),
   relaunchApp: () => ipcRenderer.invoke('app:relaunch'),
   reloadTranslation: () => ipcRenderer.invoke('translation:reload'),
   translateTerm: (term: string) => ipcRenderer.invoke('translation:term', term),

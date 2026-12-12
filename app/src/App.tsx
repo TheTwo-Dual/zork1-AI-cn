@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type {
   AppConfig,
+  ChatResponse,
   CommandResponse,
   GameLine,
   GameSnapshot,
+  NluStatus,
   StartResponse,
 } from './types';
 
@@ -16,6 +18,27 @@ const DEFAULT_CONFIG: AppConfig = {
     temperature: 0.2,
     timeoutMs: 60000,
   },
+  nlu: {
+    backend: 'local',
+    local: {
+      enabled: true,
+      baseUrl: 'http://127.0.0.1:8080/v1',
+      model: 'qwen3-0.6b',
+      apiKey: '',
+      temperature: 0.1,
+      timeoutMs: 12000,
+    },
+    cloud: {
+      enabled: false,
+      baseUrl: 'https://api.openai.com/v1',
+      model: 'gpt-4o-mini',
+      apiKey: '',
+      temperature: 0.2,
+      timeoutMs: 30000,
+    },
+    freeChat: false,
+    maxTokens: 512,
+  },
   translation: {
     mode: 'tm',
     showOriginal: false,
@@ -25,7 +48,7 @@ const DEFAULT_CONFIG: AppConfig = {
   },
 };
 
-type Role = 'user' | 'game' | 'system';
+type Role = 'user' | 'game' | 'system' | 'assistant';
 
 interface Message {
   id: number;
@@ -74,6 +97,8 @@ export default function App() {
   const [testResult, setTestResult] = useState<string | null>(null);
   const [startInfo, setStartInfo] = useState<StartResponse | null>(null);
   const [exited, setExited] = useState(false);
+  const [chatMode, setChatMode] = useState(false);
+  const [nluStatus, setNluStatus] = useState<NluStatus | null>(null);
   const [debug, setDebug] = useState<{
     command?: string;
     source?: string;
@@ -160,12 +185,15 @@ export default function App() {
       .then((loaded) => {
         setConfig(loaded);
         setDraft(loaded);
+        if (!loaded.nlu.freeChat) setChatMode(false);
+        void window.api.nluStatus().then(setNluStatus).catch(() => undefined);
       })
       .catch(() => undefined);
     window.api
       .startGame()
       .then((info) => {
         setStartInfo(info);
+        void window.api.nluStatus().then(setNluStatus).catch(() => undefined);
         if (info.tmSize === 0) {
           append(
             'system',
@@ -199,13 +227,30 @@ export default function App() {
     }
   }, [settingsOpen, config]);
 
-  const send = async (text: string) => {
+  const send = async (text: string, mode: 'command' | 'chat' = chatMode ? 'chat' : 'command') => {
     const utterance = text.trim();
     if (!utterance || busy || exited) return;
+    if (mode === 'chat' && !config.nlu.freeChat) {
+      append('system', '自由对话未开启，请先在设置中启用。');
+      return;
+    }
     append('user', utterance);
     setInput('');
     setBusy(true);
     try {
+      if (mode === 'chat') {
+        const history = messages
+          .filter(
+            (message): message is Message & { role: 'user' | 'assistant' } =>
+              message.role === 'user' || message.role === 'assistant'
+          )
+          .slice(-8)
+          .map((message) => ({ role: message.role, content: message.text }));
+        const response: ChatResponse = await window.api.nluChat(utterance, history);
+        append('assistant', response.reply);
+        showWarning(response.warning);
+        return;
+      }
       const response: CommandResponse = await window.api.sendCommand(utterance);
       if (response.ok) {
         setDebug({
@@ -214,7 +259,7 @@ export default function App() {
           confidence: response.confidence,
           warning: response.warning,
         });
-        if (response.source === 'llm') lastWarning.current = '';
+        if (response.source !== 'rules') lastWarning.current = '';
         showWarning(response.warning);
       } else {
         setDebug({
@@ -225,7 +270,7 @@ export default function App() {
         showWarning(response.warning);
       }
     } catch (error) {
-      append('system', `命令失败：${(error as Error).message}`);
+      append('system', `${mode === 'chat' ? '对话' : '命令'}失败：${(error as Error).message}`);
     } finally {
       setBusy(false);
       inputRef.current?.focus();
@@ -238,7 +283,7 @@ export default function App() {
       inputRef.current?.focus();
       return;
     }
-    void send(action);
+    void send(action, 'command');
   };
 
   const newGame = async () => {
@@ -265,6 +310,8 @@ export default function App() {
     try {
       const saved = await window.api.setConfig(draft);
       setConfig(saved);
+      if (!saved.nlu.freeChat) setChatMode(false);
+      void window.api.nluStatus().then(setNluStatus).catch(() => undefined);
       setSettingsOpen(false);
     } catch (error) {
       setTestResult(`保存失败：${(error as Error).message}`);
@@ -276,14 +323,41 @@ export default function App() {
     try {
       await window.api.setConfig(draft);
       setConfig(draft);
-      const result = await window.api.testLlm();
+      const result = await window.api.testNlu();
       setTestResult(result.ok ? `连接成功：${result.message}` : `连接失败：${result.message}`);
     } catch (error) {
       setTestResult(`连接失败：${(error as Error).message}`);
     }
   };
 
+  const setNlu = (patch: Partial<AppConfig['nlu']>) => {
+    setDraft((current) => ({ ...current, nlu: { ...current.nlu, ...patch } }));
+  };
+  const setNluEndpoint = (
+    kind: 'local' | 'cloud',
+    patch: Partial<AppConfig['nlu']['local']>
+  ) => {
+    setDraft((current) => ({
+      ...current,
+      nlu: {
+        ...current.nlu,
+        [kind]: { ...current.nlu[kind], ...patch },
+      },
+    }));
+  };
+
   const tmLabel = startInfo ? `${startInfo.tmSize} 条` : '—';
+  const sourceLabel = (source?: string) => {
+    if (source === 'local') return '本地 Qwen3-0.6B';
+    if (source === 'cloud') return '云端 API';
+    if (source === 'llm') return '模型';
+    return '规则映射';
+  };
+  const nluLabel = nluStatus
+    ? nluStatus.backend === 'rules'
+      ? '规则映射'
+      : `${nluStatus.label}${nluStatus.model ? ` · ${nluStatus.model}` : ''}`
+    : '加载中…';
   const modeLabel =
     config.translation.mode === 'tm'
       ? '翻译记忆'
@@ -303,6 +377,18 @@ export default function App() {
           <span>步数 {status.turns}</span>
         </div>
         <div className="top-actions">
+          <button
+            className={chatMode ? 'active' : ''}
+            onClick={() => setChatMode((value) => !value)}
+            disabled={!config.nlu.freeChat}
+            title={
+              config.nlu.freeChat
+                ? '在游戏命令和自由对话之间切换'
+                : '请先在设置中启用自由对话'
+            }
+          >
+            {chatMode ? '游戏命令' : '自由对话'}
+          </button>
           <button onClick={() => void newGame()}>新游戏</button>
           <button onClick={() => setSettingsOpen(true)}>设置</button>
         </div>
@@ -316,6 +402,13 @@ export default function App() {
                 return (
                   <div key={message.id} className="user-row">
                     <div className="user-bubble">{message.text}</div>
+                  </div>
+                );
+              }
+              if (message.role === 'assistant') {
+                return (
+                  <div key={message.id} className="assistant-row">
+                    <div className="assistant-bubble">{message.text}</div>
                   </div>
                 );
               }
@@ -348,7 +441,7 @@ export default function App() {
             })}
             {busy && (
               <div className="system-row thinking">
-                <span className="dot" /> 正在理解…
+                <span className="dot" /> {chatMode ? '正在思考…' : '正在理解…'}
               </div>
             )}
           </div>
@@ -364,16 +457,22 @@ export default function App() {
               ref={inputRef}
               value={input}
               onChange={(event) => setInput(event.target.value)}
-              placeholder="用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼"
+              placeholder={
+                chatMode
+                  ? '自由对话：可以问规则、攻略、背景故事…'
+                  : '用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼'
+              }
               disabled={busy || exited}
               autoFocus
             />
             <button type="submit" disabled={busy || exited || !input.trim()}>
-              {busy ? '理解中…' : '发送'}
+              {busy ? (chatMode ? '思考中…' : '理解中…') : chatMode ? '对话' : '发送'}
             </button>
           </form>
           <div className="composer-hint">
-            Enter 发送 · 中文自然语言 · 原版 Zork I 解析器保持不动
+            {chatMode
+              ? '自由对话不会执行游戏命令 · 点击右上角“游戏命令”切回'
+              : 'Enter 发送 · 中文自然语言 · 原版 Zork I 解析器保持不动'}
           </div>
         </section>
 
@@ -401,6 +500,14 @@ export default function App() {
                 <dt>翻译模式</dt>
                 <dd>{modeLabel}</dd>
               </div>
+              <div>
+                <dt>理解引擎</dt>
+                <dd>{nluLabel}</dd>
+              </div>
+              <div>
+                <dt>自由对话</dt>
+                <dd>{config.nlu.freeChat ? (chatMode ? '已开启 · 当前模式' : '已开启') : '未开启'}</dd>
+              </div>
             </dl>
           </section>
 
@@ -424,7 +531,7 @@ export default function App() {
               </div>
               <div>
                 <dt>来源</dt>
-                <dd>{debug.source === 'llm' ? '本地模型' : debug.source === 'rules' ? '规则映射' : '—'}</dd>
+                <dd>{debug.source ? sourceLabel(debug.source) : '—'}</dd>
               </div>
               <div>
                 <dt>置信度</dt>
@@ -439,6 +546,7 @@ export default function App() {
             <p>“看看邮箱” → open mailbox</p>
             <p>“往北走” → north</p>
             <p>“用剑砍巨魔” → attack troll with sword</p>
+            <p>自由对话可问规则、攻略和背景，不会执行游戏命令。</p>
             <p>模型不可用时会自动退回规则映射，游戏不会卡住。</p>
           </section>
         </aside>
@@ -451,7 +559,153 @@ export default function App() {
               <h2>设置</h2>
 
             <fieldset>
-              <legend>本地模型（离线）</legend>
+              <legend>自然语言理解</legend>
+              <label>
+                后端
+                <select
+                  value={draft.nlu.backend}
+                  onChange={(event) =>
+                    setNlu({
+                      backend: event.target.value as AppConfig['nlu']['backend'],
+                    })
+                  }
+                >
+                  <option value="rules">仅规则映射（最快）</option>
+                  <option value="local">本地 Qwen3-0.6B</option>
+                  <option value="cloud">云端 OpenAI 兼容 API</option>
+                </select>
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.nlu.freeChat}
+                  onChange={(event) => setNlu({ freeChat: event.target.checked })}
+                />
+                启用自由对话（不执行游戏命令）
+              </label>
+
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.nlu.local.enabled}
+                  onChange={(event) =>
+                    setNluEndpoint('local', { enabled: event.target.checked })
+                  }
+                />
+                本地模型（llama.cpp / Ollama / LM Studio）
+              </label>
+              <label>
+                本地地址
+                <input
+                  value={draft.nlu.local.baseUrl}
+                  onChange={(event) =>
+                    setNluEndpoint('local', { baseUrl: event.target.value })
+                  }
+                  placeholder="http://127.0.0.1:8080/v1"
+                />
+              </label>
+              <label>
+                本地模型名
+                <input
+                  value={draft.nlu.local.model}
+                  onChange={(event) =>
+                    setNluEndpoint('local', { model: event.target.value })
+                  }
+                  placeholder="qwen3-0.6b"
+                />
+              </label>
+              <label>
+                本地 API Key（可选）
+                <input
+                  type="password"
+                  value={draft.nlu.local.apiKey}
+                  onChange={(event) =>
+                    setNluEndpoint('local', { apiKey: event.target.value })
+                  }
+                />
+              </label>
+              <div className="row">
+                <label>
+                  本地温度
+                  <input
+                    type="number"
+                    min={0}
+                    max={2}
+                    step={0.1}
+                    value={draft.nlu.local.temperature}
+                    onChange={(event) =>
+                      setNluEndpoint('local', {
+                        temperature: Number(event.target.value),
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  本地超时（毫秒）
+                  <input
+                    type="number"
+                    min={1000}
+                    step={1000}
+                    value={draft.nlu.local.timeoutMs}
+                    onChange={(event) =>
+                      setNluEndpoint('local', {
+                        timeoutMs: Number(event.target.value),
+                      })
+                    }
+                  />
+                </label>
+              </div>
+
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.nlu.cloud.enabled}
+                  onChange={(event) =>
+                    setNluEndpoint('cloud', { enabled: event.target.checked })
+                  }
+                />
+                云端 API（OpenAI 兼容）
+              </label>
+              <label>
+                云端地址
+                <input
+                  value={draft.nlu.cloud.baseUrl}
+                  onChange={(event) =>
+                    setNluEndpoint('cloud', { baseUrl: event.target.value })
+                  }
+                  placeholder="https://api.openai.com/v1"
+                />
+              </label>
+              <label>
+                云端模型名
+                <input
+                  value={draft.nlu.cloud.model}
+                  onChange={(event) =>
+                    setNluEndpoint('cloud', { model: event.target.value })
+                  }
+                  placeholder="gpt-4o-mini"
+                />
+              </label>
+              <label>
+                云端 API Key
+                <input
+                  type="password"
+                  value={draft.nlu.cloud.apiKey}
+                  onChange={(event) =>
+                    setNluEndpoint('cloud', { apiKey: event.target.value })
+                  }
+                />
+              </label>
+              <p className="modal-note">
+                Qwen3-0.6B 可用 llama.cpp 启动：
+                <code>llama-server -m Qwen3-0.6B-Q4_K_M.gguf --port 8080</code>，
+                地址填 <code>http://127.0.0.1:8080/v1</code>。
+                云端模式会把输入发送到所填服务；模型不可用时自动退回规则映射。
+              </p>
+            </fieldset>
+
+            <fieldset>
+              <legend>翻译模型（可选）</legend>
               <label className="check">
                 <input
                   type="checkbox"
@@ -601,7 +855,7 @@ export default function App() {
             </div>
 
             <div className="modal-actions">
-              <button onClick={() => void testConnection()}>测试连接</button>
+              <button onClick={() => void testConnection()}>测试理解模型</button>
               <span className="spacer" />
               <button onClick={() => setSettingsOpen(false)}>取消</button>
               <button className="primary" onClick={() => void saveSettings()}>

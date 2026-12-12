@@ -1,0 +1,45 @@
+export type NluBackend = 'rules' | 'local' | 'cloud';
+export type NluSource = NluBackend;
+
+export interface ModelEndpoint {
+  enabled: boolean;
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+  temperature: number;
+  timeoutMs: number;
+}
+
+export interface NluConfig {
+  backend: NluBackend;
+  local: ModelEndpoint;
+  cloud: ModelEndpoint;
+  freeChat: boolean;
+  maxTokens: number;
+}
+
+export interface NluContext {
+  room: string;
+  score: number;
+  turns: number;
+  recent: Array<{ zh: string; en: string; result?: string }>;
+}
+
+export interface NluResult {
+  command: string | null;
+  confidence: number;
+  clarify: string | null;
+  source: NluSource;
+  warning?: string;
+}
+
+export interface ChatResult {
+  reply: string;
+  source: NluSource;
+  warning?: string;
+}
+
+export interface ChatMessage {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+}

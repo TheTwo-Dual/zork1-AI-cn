@@ -137,6 +137,17 @@ button {
   color: var(--gold);
 }
 
+.top-actions button.active {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.top-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
@@ -244,6 +255,24 @@ button {
   color: #f4e5c4;
   font-size: 14px;
   line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.assistant-row {
+  display: flex;
+  justify-content: flex-start;
+  margin: 16px 0;
+}
+
+.assistant-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(106, 169, 255, 0.08);
+  border: 1px solid rgba(106, 169, 255, 0.22);
+  color: #d8e6ff;
+  font-size: 14px;
+  line-height: 1.7;
   white-space: pre-wrap;
 }
 
@@ -557,6 +586,15 @@ legend {
   color: var(--faint);
   font-size: 11px;
   line-height: 1.6;
+}
+
+.modal-note code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #c9d6e6;
+  font-size: 10px;
+  overflow-wrap: anywhere;
 }
 
 .test-result {

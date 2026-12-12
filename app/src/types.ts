@@ -26,6 +26,23 @@ export interface LlmConfig {
   timeoutMs: number;
 }
 
+export interface ModelEndpoint {
+  enabled: boolean;
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+  temperature: number;
+  timeoutMs: number;
+}
+
+export interface NluConfig {
+  backend: 'rules' | 'local' | 'cloud';
+  local: ModelEndpoint;
+  cloud: ModelEndpoint;
+  freeChat: boolean;
+  maxTokens: number;
+}
+
 export interface TranslationConfig {
   mode: 'tm' | 'tm+llm' | 'off';
   showOriginal: boolean;
@@ -33,6 +50,7 @@ export interface TranslationConfig {
 
 export interface AppConfig {
   llm: LlmConfig;
+  nlu: NluConfig;
   translation: TranslationConfig;
   ui: { fontSize: number };
 }
@@ -41,9 +59,22 @@ export interface CommandResponse {
   ok: boolean;
   command?: string;
   confidence?: number;
-  source?: 'llm' | 'rules';
+  source?: 'rules' | 'local' | 'cloud' | 'llm';
   clarify?: string | null;
   warning?: string;
+}
+
+export interface ChatResponse {
+  reply: string;
+  source: 'rules' | 'local' | 'cloud';
+  warning?: string;
+}
+
+export interface NluStatus {
+  backend: 'rules' | 'local' | 'cloud';
+  label: string;
+  model: string;
+  freeChat: boolean;
 }
 
 export interface StartResponse {
@@ -58,9 +89,15 @@ export interface Api {
   startGame(): Promise<StartResponse>;
   restartGame(): Promise<{ ok: boolean; error?: string }>;
   sendCommand(utterance: string): Promise<CommandResponse>;
+  nluChat(
+    utterance: string,
+    history: Array<{ role: 'user' | 'assistant'; content: string }>
+  ): Promise<ChatResponse>;
   getConfig(): Promise<AppConfig>;
   setConfig(config: AppConfig): Promise<AppConfig>;
   testLlm(): Promise<{ ok: boolean; message: string }>;
+  testNlu(): Promise<{ ok: boolean; message: string }>;
+  nluStatus(): Promise<NluStatus>;
   relaunchApp(): Promise<void>;
   reloadTranslation(): Promise<{ tmSize: number }>;
   translateTerm(term: string): Promise<string>;

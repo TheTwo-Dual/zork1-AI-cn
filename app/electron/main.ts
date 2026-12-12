@@ -7,16 +7,17 @@ import { loadConfig, saveConfig, type AppConfig } from './config';
 import {
   loadGlossary,
   loadVocabulary,
-  mapCommand,
   testLlm,
   type CommandContext,
   type GlossaryEntry,
 } from './llm';
+import { NluService } from './nlu';
 import { Translator, type TranslatedLine } from './translation';
 
 let mainWindow: BrowserWindow | null = null;
 let session: GameSession | null = null;
 let translator: Translator | null = null;
+let nlu: NluService | null = null;
 let glossary: GlossaryEntry[] = [];
 let vocabulary = new Set<string>();
 let config: AppConfig = loadConfig();
@@ -171,15 +172,27 @@ function reloadTranslator() {
   glossary = loadGlossary(docsPath('glossary-starter.csv'));
   vocabulary = loadVocabulary(docsPath('vocabulary.csv'));
   translator = new Translator(tmPath(), glossary);
+  nlu = new NluService(config.nlu, glossary, vocabulary);
 }
 
 function registerIpc() {
   ipcMain.handle('config:get', () => config);
   ipcMain.handle('config:set', (_event, next: AppConfig) => {
     config = saveConfig(next);
+    nlu = new NluService(config.nlu, glossary, vocabulary);
     return config;
   });
   ipcMain.handle('llm:test', () => testLlm(config));
+  ipcMain.handle('nlu:test', () => {
+    if (!nlu) reloadTranslator();
+    return nlu?.test() ?? { ok: false, message: 'NLU 尚未初始化。' };
+  });
+  ipcMain.handle('nlu:status', () => ({
+    backend: nlu?.backend ?? 'rules',
+    label: nlu?.label ?? '规则映射',
+    model: nlu?.model ?? '',
+    freeChat: config.nlu.freeChat,
+  }));
   ipcMain.handle('app:relaunch', () => {
     app.relaunch();
     app.exit(0);
@@ -204,7 +217,8 @@ function registerIpc() {
       turns: snapshot?.turns ?? 0,
       recent,
     };
-    const result = await mapCommand(utterance, context, config, glossary, vocabulary);
+    if (!nlu) reloadTranslator();
+    const result = await nlu!.interpret(utterance, context);
     if (!result.command) {
       return {
         ok: false,
@@ -232,6 +246,35 @@ function registerIpc() {
       warning: result.warning,
     };
   });
+
+  ipcMain.handle(
+    'nlu:chat',
+    async (
+      _event,
+      utterance: string,
+      history: Array<{ role: 'user' | 'assistant'; content: string }> = []
+    ) => {
+      const snapshot = lastSnapshot;
+      const context: CommandContext = {
+        room: snapshot?.room ?? '',
+        score: snapshot?.score ?? 0,
+        turns: snapshot?.turns ?? 0,
+        recent,
+      };
+      if (!nlu) reloadTranslator();
+      const safeHistory = Array.isArray(history)
+        ? history
+            .filter(
+              (item) =>
+                item &&
+                (item.role === 'user' || item.role === 'assistant') &&
+                typeof item.content === 'string'
+            )
+            .slice(-8)
+        : [];
+      return nlu!.chat(utterance, context, safeHistory);
+    }
+  );
 
   ipcMain.handle('translation:reload', () => {
     reloadTranslator();

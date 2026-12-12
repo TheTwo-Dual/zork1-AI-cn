@@ -1,0 +1,106 @@
+import http from 'node:http';
+import { NluService } from '../electron/nlu';
+import type { NluConfig } from '../electron/nlu/types';
+import type { GlossaryEntry } from '../electron/llm';
+
+const glossary: GlossaryEntry[] = [
+  { zh: '邮箱', en: 'mailbox', type: 'item', note: '' },
+  { zh: '灯', en: 'lamp', type: 'item', note: '' },
+];
+const vocabulary = new Set(['examine', 'mailbox', 'turn', 'on', 'lamp', 'north']);
+const context = { room: '白房子西侧', score: 0, turns: 0, recent: [] };
+
+function assert(condition: boolean, message: string) {
+  if (!condition) throw new Error(message);
+  console.log(`✓ ${message}`);
+}
+
+const rulesConfig: NluConfig = {
+  backend: 'rules',
+  local: {
+    enabled: false,
+    baseUrl: '',
+    model: '',
+    apiKey: '',
+    temperature: 0,
+    timeoutMs: 1000,
+  },
+  cloud: {
+    enabled: false,
+    baseUrl: '',
+    model: '',
+    apiKey: '',
+    temperature: 0,
+    timeoutMs: 1000,
+  },
+  freeChat: false,
+  maxTokens: 128,
+};
+
+async function main() {
+  const rules = new NluService(rulesConfig, glossary, vocabulary);
+  const ruleResult = await rules.interpret('看看邮箱', context);
+  assert(ruleResult.command === 'examine mailbox', '规则解析：看看邮箱 -> examine mailbox');
+  assert(ruleResult.source === 'rules', '规则模式来源正确');
+
+  let requests = 0;
+const server = http.createServer((request, response) => {
+  let body = '';
+  request.on('data', (chunk) => {
+    body += chunk;
+  });
+  request.on('end', () => {
+    requests += 1;
+    const payload = JSON.parse(body) as {
+      messages?: Array<{ content?: string }>;
+    };
+    const system = payload.messages?.[0]?.content ?? '';
+    const content = system.includes('游戏助手')
+      ? '这是自由对话的回复。'
+      : '```json\n{"command":"turn on lamp","confidence":0.92,"clarify":null}\n```';
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end(
+      JSON.stringify({
+        choices: [{ message: { content } }],
+      })
+    );
+  });
+});
+await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+const address = server.address();
+if (!address || typeof address === 'string') throw new Error('测试服务器启动失败');
+const baseUrl = `http://127.0.0.1:${address.port}/v1`;
+
+const cloudConfig: NluConfig = {
+  ...rulesConfig,
+  backend: 'cloud',
+  cloud: {
+    enabled: true,
+    baseUrl,
+    model: 'test-model',
+    apiKey: '',
+    temperature: 0.1,
+    timeoutMs: 5000,
+  },
+  freeChat: true,
+};
+
+const cloud = new NluService(cloudConfig, glossary, vocabulary);
+const cloudResult = await cloud.interpret('这里黑得伸手不见五指', context);
+assert(cloudResult.command === 'turn on lamp', '云端后端解析自然语言');
+assert(cloudResult.source === 'cloud', '云端来源正确');
+
+const chat = await cloud.chat('我该怎么开始？', context, []);
+assert(chat.reply === '这是自由对话的回复。', '自由对话返回模型回复');
+assert(chat.source === 'cloud', '自由对话来源正确');
+
+const noChat = new NluService({ ...cloudConfig, freeChat: false }, glossary, vocabulary);
+const blocked = await noChat.chat('你好', context, []);
+assert(blocked.source === 'rules' && blocked.reply.includes('未开启'), '未开启自由对话时拒绝对话');
+
+  assert(requests === 2, '只发起了命令与对话两次模型请求');
+  server.close();
+  console.log('NLU_OK');
+}
+
+void main();
