@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T12:56:07.874905+00:00",
+  "generated": "2026-12-12T13:03:33.774571+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -4443,6 +4443,1446 @@
       "category": "routine",
       "contexts": "routine:KITCHEN-WINDOW-F"
     },
+    "Tadaf70b1": {
+      "id": "Tadaf70b1",
+      "source": "The window is slightly ajar, but not enough to allow entry.",
+      "translation": "窗户微微开着，但还不足以钻进去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-WINDOW-F"
+    },
+    "T0aadf811": {
+      "id": "T0aadf811",
+      "source": "You can see ",
+      "translation": "你能看到",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-WINDOW-F"
+    },
+    "T4a1ff1c3": {
+      "id": "T4a1ff1c3",
+      "source": "a clear area leading towards a forest.",
+      "translation": "一片通向森林的空地。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-WINDOW-F"
+    },
+    "T2cf6ee74": {
+      "id": "T2cf6ee74",
+      "source": "what appears to be a kitchen.",
+      "translation": "看起来像厨房的地方。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-WINDOW-F"
+    },
+    "Tee6eb58e": {
+      "id": "Tee6eb58e",
+      "source": "The spirits jeer loudly and ignore you.",
+      "translation": "幽灵们大声嘲笑你，不理会你。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GHOSTS-F"
+    },
+    "T48ecde66": {
+      "id": "T48ecde66",
+      "source": "Only the ceremony itself has any effect.",
+      "translation": "只有仪式本身才有用。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GHOSTS-F"
+    },
+    "T7524f2b6": {
+      "id": "T7524f2b6",
+      "source": "How can you attack a spirit with material objects?",
+      "translation": "你怎么能用实物攻击幽灵呢？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GHOSTS-F"
+    },
+    "T409b56bd": {
+      "id": "T409b56bd",
+      "source": "You seem unable to interact with these spirits.",
+      "translation": "你似乎无法与这些幽灵互动。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GHOSTS-F"
+    },
+    "Ta54cd2b0": {
+      "id": "Ta54cd2b0",
+      "source": "The basket is raised to the top of the shaft.",
+      "translation": "篮子被升到竖井顶部。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BASKET-F"
+    },
+    "T8316cc0c": {
+      "id": "T8316cc0c",
+      "source": "The basket is lowered to the bottom of the shaft.",
+      "translation": "篮子被降到竖井底部。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BASKET-F"
+    },
+    "Tafaf9826": {
+      "id": "Tafaf9826",
+      "source": "The basket is at the other end of the chain.",
+      "translation": "篮子挂在链子的另一端。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BASKET-F"
+    },
+    "Ta2bd7dfa": {
+      "id": "Ta2bd7dfa",
+      "source": "The cage is securely fastened to the iron chain.",
+      "translation": "笼子牢牢固定在铁链上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BASKET-F"
+    },
+    "T3daa7faa": {
+      "id": "T3daa7faa",
+      "source": "You can't reach him; he's on the ceiling.",
+      "translation": "你够不到他；他在天花板上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BAT-F"
+    },
+    "Taf7ba213": {
+      "id": "Taf7ba213",
+      "source": "The bat grabs you by the scruff of your neck and lifts you away....",
+      "translation": "蝙蝠咬住你的后颈，把你叼走了……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FLY-ME"
+    },
+    "T7350b266": {
+      "id": "T7350b266",
+      "source": "    Fweep!",
+      "translation": "啾！",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FWEEP"
+    },
+    "T7a5c85e6": {
+      "id": "T7a5c85e6",
+      "source": "Ding, dong.",
+      "translation": "叮，咚。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BELL-F"
+    },
+    "Tb0bd48e3": {
+      "id": "Tb0bd48e3",
+      "source": "The bell is very hot and cannot be taken.",
+      "translation": "铃非常烫，拿不起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HOT-BELL-F"
+    },
+    "Tbf020119": {
+      "id": "Tbf020119",
+      "source": " burns and is consumed.",
+      "translation": "烧了起来，化为灰烬。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HOT-BELL-F"
+    },
+    "T3f5d0b9a": {
+      "id": "T3f5d0b9a",
+      "source": "The bell is too hot to touch.",
+      "translation": "铃太烫了，碰不得。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HOT-BELL-F"
+    },
+    "T379fcf16": {
+      "id": "T379fcf16",
+      "source": "The heat from the bell is too intense.",
+      "translation": "铃发出的热浪太强烈了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HOT-BELL-F"
+    },
+    "T28c1a965": {
+      "id": "T28c1a965",
+      "source": "The water cools the bell and is evaporated.",
+      "translation": "水冷却了铃，自己也蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HOT-BELL-F"
+    },
+    "T4d565788": {
+      "id": "T4d565788",
+      "source": "The bell is too hot to reach.",
+      "translation": "铃太烫了，够不到。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:HOT-BELL-F"
+    },
+    "Te73fd2b6": {
+      "id": "Te73fd2b6",
+      "source": "The windows are boarded and can't be opened.",
+      "translation": "窗户被木板封住，打不开。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOARDED-WINDOW-FCN"
+    },
+    "Taf725d1b": {
+      "id": "Taf725d1b",
+      "source": "You can't break the windows open.",
+      "translation": "你没法把窗户砸开。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOARDED-WINDOW-FCN"
+    },
+    "T1bc8ca7b": {
+      "id": "T1bc8ca7b",
+      "source": "The nails, deeply imbedded in the door, cannot be removed.",
+      "translation": "钉子深深钉在门里，拔不出来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:NAILS-PSEUDO"
+    },
+    "T2fca746c": {
+      "id": "T2fca746c",
+      "source": "You can't fit through the crack.",
+      "translation": "你钻不过这条裂缝。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CRACK-FCN"
+    },
+    "Tf7316320": {
+      "id": "Tf7316320",
+      "source": "You are in the kitchen of the white house. A table seems to\nhave been used recently for the preparation of food. A passage\nleads to the west and a dark staircase can be seen leading\nupward. A dark chimney leads down and to the east is a small\nwindow which is ",
+      "translation": "你站在白房子的厨房里。这张桌子似乎\n最近被用来准备过食物。一条通道\n向西延伸，可以看到一段黑暗的楼梯\n向上通往别处。一个黑暗的烟囱向下延伸，东边有一扇\n小窗，窗户是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-FCN"
+    },
+    "T900d0bf6": {
+      "id": "T900d0bf6",
+      "source": "There are no stairs leading down.",
+      "translation": "没有向下的楼梯。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:KITCHEN-FCN"
+    },
+    "Ta532bd26": {
+      "id": "Ta532bd26",
+      "source": "Inside the Barrow\n\nAs you enter the barrow, the door closes inexorably behind you. Around\nyou it is dark, but ahead is an enormous cavern, brightly lit. Through\nits center runs a wide stream. Spanning the stream is a small wooden\nfootbridge, and beyond a path leads into a dark tunnel. Above the\nbridge, floating in the air, is a large sign. It reads:  All ye who\nstand before this bridge have completed a great and perilous adventure\nwhich has tested your wit and courage. You have mastered",
+      "translation": "石冢内部\n\n当你走进石冢，门在身后无情地关上了。四周\n一片黑暗，但前方是一个巨大而明亮的洞穴。\n一条宽阔的溪流从洞穴中央穿过。溪上架着\n一座小木桥，桥那边有一条小路通向黑暗的隧道。\n桥上方悬浮着一块巨大的牌子。上面写着：所有\n站在这座桥前的人，都已经完成了一场伟大而危险的\n冒险，它考验了你们的智慧和勇气。你们已经掌握了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STONE-BARROW-FCN"
+    },
+    "Tb627d48a": {
+      "id": "Tb627d48a",
+      "source": "\nthe first part of the ZORK trilogy. Those who pass over this bridge must be\nprepared to undertake an even greater adventure that will severely test your\nskill and bravery!\n\n\n\nThe ZORK trilogy continues with \"ZORK II: The Wizard of Frobozz\" and\nis completed in \"ZORK III: The Dungeon Master.\"",
+      "translation": "《ZORK》三部曲的第一部分。走过这座桥的人必须\n准备好踏上一场更伟大的冒险，它将严峻考验你的\n技巧和勇气！\n\n\n\n《ZORK》三部曲在《ZORK II：弗罗博兹的巫师》中继续，\n并在《ZORK III：地牢大师》中完结。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STONE-BARROW-FCN"
+    },
+    "T43e15995": {
+      "id": "T43e15995",
+      "source": "\nZORK: The Great Underground Empire.\n",
+      "translation": "ZORK：地下大帝国。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:STONE-BARROW-FCN"
+    },
+    "Tcd06b2ce": {
+      "id": "Tcd06b2ce",
+      "source": "The door is too heavy.",
+      "translation": "门太重了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BARROW-DOOR-FCN"
+    },
+    "Te2662d7b": {
+      "id": "Te2662d7b",
+      "source": "The trophy case is securely fastened to the wall.",
+      "translation": "奖杯柜牢牢固定在墙上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROPHY-CASE-FCN"
+    },
+    "T920c7163": {
+      "id": "T920c7163",
+      "source": "You are in the living room. There is a doorway to the east",
+      "translation": "你站在客厅里。东边有一个门道",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "Tedaad22c": {
+      "id": "Tedaad22c",
+      "source": ". To the\nwest is a cyclops-shaped opening in an old wooden door, above which is\nsome strange gothic lettering, ",
+      "translation": "。西边是一扇旧木门，门上有一个\n独眼巨人形状的开口，开口上方有\n一些奇怪的哥特式文字，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "Tfb9456c8": {
+      "id": "Tfb9456c8",
+      "source": ", a wooden\ndoor with strange gothic lettering to the west, which appears to be\nnailed shut, ",
+      "translation": "，西边有一扇\n带着奇怪哥特式文字的旧木门，看起来\n被钉死了，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "Td09bb48c": {
+      "id": "Td09bb48c",
+      "source": "a trophy case, ",
+      "translation": "一个奖杯柜，",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "T7166500e": {
+      "id": "T7166500e",
+      "source": "and a rug lying beside an open trap door.",
+      "translation": "还有一块地毯，铺在一个打开的活板门旁边。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "T9a475a71": {
+      "id": "T9a475a71",
+      "source": "and a closed trap door at your feet.",
+      "translation": "脚边还有一个关着的活板门。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "Tf9dc66d5": {
+      "id": "Tf9dc66d5",
+      "source": "and an open trap door at your feet.",
+      "translation": "脚边还有一个打开的活板门。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "T6773e616": {
+      "id": "T6773e616",
+      "source": "and a large oriental rug in the center of the room.",
+      "translation": "房间中央还有一块很大的东方地毯。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LIVING-ROOM-FCN"
+    },
+    "T12188ebd": {
+      "id": "T12188ebd",
+      "source": "The door reluctantly opens to reveal a rickety staircase descending into\ndarkness.",
+      "translation": "门不情愿地打开了，露出一段摇摇晃晃的楼梯，\n向下通往黑暗。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-FCN"
+    },
+    "T687efbc8": {
+      "id": "T687efbc8",
+      "source": "The door swings shut and closes.",
+      "translation": "门荡回来关上了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-FCN"
+    },
+    "Taa39b5ef": {
+      "id": "Taa39b5ef",
+      "source": "You see a rickety staircase descending into darkness.",
+      "translation": "你看到一段摇摇晃晃的楼梯向下通往黑暗。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-FCN"
+    },
+    "Tb7ab4f4d": {
+      "id": "Tb7ab4f4d",
+      "source": "It's closed.",
+      "translation": "它是关着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-FCN"
+    },
+    "T0f59b37e": {
+      "id": "T0f59b37e",
+      "source": "The door is locked from above.",
+      "translation": "门从上面锁住了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-FCN"
+    },
+    "T55736916": {
+      "id": "T55736916",
+      "source": "The door closes and locks.",
+      "translation": "门关上并锁住了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-FCN"
+    },
+    "T6e9c5fae": {
+      "id": "T6e9c5fae",
+      "source": "You are in a dark and damp cellar with a narrow passageway leading\nnorth, and a crawlway to the south. On the west is the bottom of a\nsteep metal ramp which is unclimbable.",
+      "translation": "你站在一个黑暗潮湿的地窖里，一条狭窄的通道向北\n延伸，南边有一条低矮的爬行通道。西边是一段\n陡峭金属坡道的底部，根本爬不上去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CELLAR-FCN"
+    },
+    "T0cc0bfa9": {
+      "id": "T0cc0bfa9",
+      "source": "The trap door crashes shut, and you hear someone barring it.",
+      "translation": "活板门砰地关上，你听见有人把门闩上了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CELLAR-FCN"
+    },
+    "T9cf7b41f": {
+      "id": "T9cf7b41f",
+      "source": "The chimney leads ",
+      "translation": "烟囱向",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHIMNEY-F"
+    },
+    "T5a3b8f83": {
+      "id": "T5a3b8f83",
+      "source": "ward, and looks climbable.",
+      "translation": "延伸，看起来可以攀爬。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CHIMNEY-F"
+    },
+    "Tbb0907fc": {
+      "id": "Tbb0907fc",
+      "source": "Going up empty-handed is a bad idea.",
+      "translation": "空手上去可不是个好主意。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:UP-CHIMNEY-FUNCTION"
+    },
+    "Tf1c3d167": {
+      "id": "Tf1c3d167",
+      "source": "You can't get up there with what you're carrying.",
+      "translation": "带着你身上的东西，你爬不上去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:UP-CHIMNEY-FUNCTION"
+    },
+    "Tcc450dd5": {
+      "id": "Tcc450dd5",
+      "source": "The trap door is closed.",
+      "translation": "活板门是关着的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TRAP-DOOR-EXIT"
+    },
+    "Ta5b1f48d": {
+      "id": "Ta5b1f48d",
+      "source": "The rug is too heavy to lift",
+      "translation": "地毯太重了，抬不起来",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "T257130c3": {
+      "id": "T257130c3",
+      "source": ", but in trying to take it you have\nnoticed an irregularity beneath it.",
+      "translation": "，但在试图拿起它时，你\n注意到下面有一处不平整。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "T94b89df1": {
+      "id": "T94b89df1",
+      "source": "Having moved the carpet previously, you find it impossible to move\nit again.",
+      "translation": "你之前已经挪过地毯，现在发现\n再也挪不动它了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "T31351224": {
+      "id": "T31351224",
+      "source": "With a great effort, the rug is moved to one side of the room, revealing\nthe dusty cover of a closed trap door.",
+      "translation": "你费了好大劲，把地毯挪到房间一侧，\n露出一个关着的活板门，上面覆满灰尘。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "T4e6e094b": {
+      "id": "T4e6e094b",
+      "source": "The rug is extremely heavy and cannot be carried.",
+      "translation": "地毯极重，搬不动。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "Tad48b88e": {
+      "id": "Tad48b88e",
+      "source": "Underneath the rug is a closed trap door. As you drop the corner of the\nrug, the trap door is once again concealed from view.",
+      "translation": "地毯下面是一个关着的活板门。当你松开\n地毯一角，活板门又消失在视线之外。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "Tdae0b667": {
+      "id": "Tdae0b667",
+      "source": "As you sit, you notice an irregularity underneath it. Rather than be\nuncomfortable, you stand up again.",
+      "translation": "你坐下时，注意到下面有一处不平整。为了不\n难受，你又站了起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "T299d06d4": {
+      "id": "T299d06d4",
+      "source": "I suppose you think it's a magic carpet?",
+      "translation": "我猜你以为这是块魔毯？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUG-FCN"
+    },
+    "T3dc11444": {
+      "id": "T3dc11444",
+      "source": " swings it out of your reach.",
+      "translation": "把它挥到你够不到的地方。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WEAPON-FUNCTION"
+    },
+    "T481f4331": {
+      "id": "T481f4331",
+      "source": " seems white-hot. You can't hold on to it.",
+      "translation": "似乎白热化了。你握不住它。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:WEAPON-FUNCTION"
+    },
+    "T7732f2a2": {
+      "id": "T7732f2a2",
+      "source": "The troll isn't much of a conversationalist.",
+      "translation": "巨魔不太会聊天。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Td2963cfb": {
+      "id": "Td2963cfb",
+      "source": "The troll, angered and humiliated, recovers his weapon. He appears to have\nan axe to grind with you.",
+      "translation": "巨魔又怒又羞，捡回了武器。看来他\n跟你有一斧之仇。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T45905a9b": {
+      "id": "T45905a9b",
+      "source": "A pathetically babbling troll is here.",
+      "translation": "这里有一个可怜巴巴、胡言乱语的巨魔。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tfc533bda": {
+      "id": "Tfc533bda",
+      "source": "The troll, disarmed, cowers in terror, pleading for his life in\nthe guttural tongue of the trolls.",
+      "translation": "巨魔被缴了械，惊恐地缩成一团，用\n巨魔粗哑的语言求饶。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T5576efa4": {
+      "id": "T5576efa4",
+      "source": "An unconscious troll is sprawled on the floor. All passages\nout of the room are open.",
+      "translation": "一个失去知觉的巨魔摊在地板上。\n房间的所有出口都敞开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tf0739fa0": {
+      "id": "Tf0739fa0",
+      "source": "The troll stirs, quickly resuming a fighting stance.",
+      "translation": "巨魔动了动，很快又摆出战斗姿势。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tebb777dd": {
+      "id": "Tebb777dd",
+      "source": "A troll is here.",
+      "translation": "这里有一个巨魔。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T470a7928": {
+      "id": "T470a7928",
+      "source": "The troll scratches his head in confusion, then takes the axe.",
+      "translation": "巨魔困惑地挠了挠头，然后拿起了斧头。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T7b1d69d2": {
+      "id": "T7b1d69d2",
+      "source": "You would have to get the ",
+      "translation": "你得先拿到",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tde4771d4": {
+      "id": "Tde4771d4",
+      "source": " first, and that seems unlikely.",
+      "translation": "，而这似乎不太可能。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tb5ca83fb": {
+      "id": "Tb5ca83fb",
+      "source": "The troll, who is remarkably coordinated, catches the ",
+      "translation": "巨魔身手出奇地协调，接住了",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T5418719d": {
+      "id": "T5418719d",
+      "source": "The troll, who is not overly proud, graciously accepts the gift",
+      "translation": "巨魔并不太骄傲，欣然接受了这份礼物",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tdbf2e592": {
+      "id": "Tdbf2e592",
+      "source": " and eats it hungrily. Poor troll, he dies from an internal hemorrhage\nand his carcass disappears in a sinister black fog.",
+      "translation": "，饿狼般地吃了下去。可怜的巨魔，他死于内出血，\n尸体在一阵邪恶的黑雾中消失了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tc558ec22": {
+      "id": "Tc558ec22",
+      "source": " and, being for the moment sated, throws it back. Fortunately, the\ntroll has poor control, and the ",
+      "translation": "，暂时吃饱了，又把它扔了回来。幸运的是，\n巨魔准头很差，那个",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T98a6f3c2": {
+      "id": "T98a6f3c2",
+      "source": " falls to the floor. He does\nnot look pleased.",
+      "translation": "掉到了地板上。他看起来\n不太高兴。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Tacf9b89a": {
+      "id": "Tacf9b89a",
+      "source": " and not having the most discriminating tastes, gleefully eats it.",
+      "translation": "，而且品味不太挑剔，兴高采烈地吃了下去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T87f521ea": {
+      "id": "T87f521ea",
+      "source": "The troll spits in your face, grunting \"Better luck next time\" in a\nrather barbarous accent.",
+      "translation": "巨魔朝你脸上啐了一口，用相当粗野的\n口音咕哝道：“下次运气好点。”",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T96bb3bd3": {
+      "id": "T96bb3bd3",
+      "source": "The troll laughs at your puny gesture.",
+      "translation": "巨魔嘲笑你这点微不足道的动作。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Taaf999c8": {
+      "id": "Taaf999c8",
+      "source": "Every so often the troll says something, probably uncomplimentary, in\nhis guttural tongue.",
+      "translation": "巨魔时不时用粗哑的语言说些什么，\n多半不是什么好话。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "T6833fc52": {
+      "id": "T6833fc52",
+      "source": "Unfortunately, the troll can't hear you.",
+      "translation": "不幸的是，巨魔听不见你说话。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TROLL-FCN"
+    },
+    "Ta7a198ce": {
+      "id": "Ta7a198ce",
+      "source": "In disturbing the pile of leaves, a grating is revealed.",
+      "translation": "你拨动那堆树叶，露出一块格栅。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAVES-APPEAR"
+    },
+    "T9580e0bd": {
+      "id": "T9580e0bd",
+      "source": "With the leaves moved, a grating is revealed.",
+      "translation": "树叶被挪开后，露出一块格栅。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAVES-APPEAR"
+    },
+    "T6ae389dc": {
+      "id": "T6ae389dc",
+      "source": "There are 69,105 leaves here.",
+      "translation": "这里有 69,105 片树叶。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAF-PILE"
+    },
+    "T92e72308": {
+      "id": "T92e72308",
+      "source": "The leaves burn.",
+      "translation": "树叶烧了起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAF-PILE"
+    },
+    "T6a5c204e": {
+      "id": "T6a5c204e",
+      "source": "The leaves burn, and so do you.",
+      "translation": "树叶烧了起来，你也烧了起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAF-PILE"
+    },
+    "Tcd2245b7": {
+      "id": "Tcd2245b7",
+      "source": "You rustle the leaves around, making quite a mess.",
+      "translation": "你把树叶拨来拨去，弄得一团糟。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAF-PILE"
+    },
+    "Td8ff6da8": {
+      "id": "Td8ff6da8",
+      "source": "Underneath the pile of leaves is a grating. As you release the leaves,\nthe grating is once again concealed from view.",
+      "translation": "树叶堆下面是一块格栅。当你松开树叶，\n格栅又消失在视线之外。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LEAF-PILE"
+    },
+    "Tae17c1f2": {
+      "id": "Tae17c1f2",
+      "source": "You are in a clearing, with a forest surrounding you on all sides. A\npath leads south.",
+      "translation": "你站在一片空地上，四周被森林环绕。\n一条小路向南延伸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CLEARING-FCN"
+    },
+    "T9ef41311": {
+      "id": "T9ef41311",
+      "source": "There is an open grating, descending into darkness.",
+      "translation": "这里有一块打开的格栅，向下通往黑暗。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CLEARING-FCN"
+    },
+    "Tb0b64e97": {
+      "id": "Tb0b64e97",
+      "source": "There is a grating securely fastened into the ground.",
+      "translation": "这里有一块牢牢固定在地面上的格栅。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:CLEARING-FCN"
+    },
+    "T4a8186ab": {
+      "id": "T4a8186ab",
+      "source": "You are in a small room near the maze. There are twisty passages\nin the immediate vicinity.",
+      "translation": "你站在迷宫附近的一个小房间里。附近\n有几条曲折的通道。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAZE-11-FCN"
+    },
+    "Tba8f66e2": {
+      "id": "Tba8f66e2",
+      "source": "Above you is an open grating with sunlight pouring in.",
+      "translation": "你上方是一块打开的格栅，阳光倾泻而下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAZE-11-FCN"
+    },
+    "T206f13fa": {
+      "id": "T206f13fa",
+      "source": "Above you is a grating.",
+      "translation": "你上方是一块格栅。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAZE-11-FCN"
+    },
+    "Ta8f6d97d": {
+      "id": "Ta8f6d97d",
+      "source": "Above you is a grating locked with a skull-and-crossbones lock.",
+      "translation": "你上方是一块格栅，锁着一把骷髅交叉骨图案的锁。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAZE-11-FCN"
+    },
+    "T6bbd9afb": {
+      "id": "T6bbd9afb",
+      "source": "The grate is locked.",
+      "translation": "格栅锁着。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Tdffd828e": {
+      "id": "Tdffd828e",
+      "source": "You can't lock it from this side.",
+      "translation": "你没法从这一侧锁上它。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Te1ff4f90": {
+      "id": "Te1ff4f90",
+      "source": "The grate is unlocked.",
+      "translation": "格栅没锁。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "T1f01be38": {
+      "id": "T1f01be38",
+      "source": "You can't reach the lock from here.",
+      "translation": "你从这里够不到锁。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Tb3e54732": {
+      "id": "Tb3e54732",
+      "source": "Can you unlock a grating with a ",
+      "translation": "你能用",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "T6689bd3e": {
+      "id": "T6689bd3e",
+      "source": "You can't pick the lock.",
+      "translation": "你撬不开这把锁。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Tfb5dd74f": {
+      "id": "Tfb5dd74f",
+      "source": "The grating opens.",
+      "translation": "格栅打开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "T8be767ee": {
+      "id": "T8be767ee",
+      "source": "The grating opens to reveal trees above you.",
+      "translation": "格栅打开，露出上方的树木。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Taf9b4526": {
+      "id": "Taf9b4526",
+      "source": "A pile of leaves falls onto your head and to the ground.",
+      "translation": "一堆树叶落到你头上，又掉到地上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Tbf3bac10": {
+      "id": "Tbf3bac10",
+      "source": "The grating is locked.",
+      "translation": "格栅锁着。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Ta40c7f98": {
+      "id": "Ta40c7f98",
+      "source": "It won't fit through the grating.",
+      "translation": "它塞不过格栅。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "Te68018ed": {
+      "id": "Te68018ed",
+      "source": " goes through the grating into the darkness below.",
+      "translation": "穿过格栅，落入下方的黑暗。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:GRATE-FUNCTION"
+    },
+    "T68ee6161": {
+      "id": "T68ee6161",
+      "source": "You won't be able to get back up to the tunnel you are going through\nwhen it gets to the next room.",
+      "translation": "等这条通道通到下一个房间，你就没法\n再爬回你正在走的隧道了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MAZE-DIODES"
+    },
+    "T194d8a37": {
+      "id": "T194d8a37",
+      "source": "As you touch the rusty knife, your sword gives a single pulse of blinding\nblue light.",
+      "translation": "你碰到生锈的刀时，你的剑闪出一道\n刺眼的蓝光。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUSTY-KNIFE-FCN"
+    },
+    "T5e0f26ec": {
+      "id": "T5e0f26ec",
+      "source": "As the knife approaches its victim, your mind is submerged by an\novermastering will. Slowly, your hand turns, until the rusty blade\nis an inch from your neck. The knife seems to sing as it savagely\nslits your throat.",
+      "translation": "当刀逼近受害者时，你的心智被一股\n压倒性的意志淹没了。你的手慢慢转过来，直到生锈的刀锋\n离你的脖子只有一英寸。刀似乎在歌唱，同时残忍地\n割开了你的喉咙。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:RUSTY-KNIFE-FCN"
+    },
+    "T3098bd88": {
+      "id": "T3098bd88",
+      "source": "A ghost appears in the room and is appalled at your desecration of\nthe remains of a fellow adventurer. He casts a curse on your valuables\nand banishes them to the Land of the Living Dead. The ghost leaves,\nmuttering obscenities.",
+      "translation": "房间里出现了一个幽灵，对你亵渎一位\n同行冒险者遗骸的行为感到震惊。他对你的财物施下诅咒，\n把它们放逐到活死人之地。幽灵离开了，\n嘴里嘟囔着污言秽语。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:SKELETON"
+    },
+    "Tcd5ba9c4": {
+      "id": "Tcd5ba9c4",
+      "source": "The torch is burning.",
+      "translation": "火炬在燃烧。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TORCH-OBJECT"
+    },
+    "T086adb19": {
+      "id": "T086adb19",
+      "source": "The water evaporates before it gets close.",
+      "translation": "水还没靠近就蒸发了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TORCH-OBJECT"
+    },
+    "T86876eed": {
+      "id": "T86876eed",
+      "source": "You nearly burn your hand trying to extinguish the flame.",
+      "translation": "你试图灭火时差点烧到自己的手。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TORCH-OBJECT"
+    },
+    "T479ceb22": {
+      "id": "T479ceb22",
+      "source": "You are in a large square room with tall ceilings. On the south wall\nis an enormous mirror which fills the entire wall. There are exits\non the other three sides of the room.",
+      "translation": "你站在一个天花板很高的大方形房间里。南墙上\n有一面占满整面墙的巨大镜子。房间的\n另外三面都有出口。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-ROOM"
+    },
+    "T449d5212": {
+      "id": "T449d5212",
+      "source": "Unfortunately, the mirror has been destroyed by your recklessness.",
+      "translation": "不幸的是，镜子已经被你的鲁莽毁掉了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-ROOM"
+    },
+    "T2d4e1841": {
+      "id": "T2d4e1841",
+      "source": "You feel a faint tingling transmitted through the ",
+      "translation": "你感到一阵微弱的刺痛透过",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "T32eedd1d": {
+      "id": "T32eedd1d",
+      "source": "There is a rumble from deep within the earth and the room shakes.",
+      "translation": "地底深处传来一阵轰鸣，房间摇晃起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "Taf68b847": {
+      "id": "Taf68b847",
+      "source": "The mirror is broken into many pieces.",
+      "translation": "镜子碎成了许多片。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "Ta680619c": {
+      "id": "Ta680619c",
+      "source": "There is an ugly person staring back at you.",
+      "translation": "镜子里有一个丑陋的人正盯着你。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "T5ee10cc6": {
+      "id": "T5ee10cc6",
+      "source": "The mirror is many times your size. Give up.",
+      "translation": "镜子比你大好多倍。放弃吧。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "T90e3ad83": {
+      "id": "T90e3ad83",
+      "source": "Haven't you done enough damage already?",
+      "translation": "你造成的破坏还不够多吗？",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "T19c10383": {
+      "id": "T19c10383",
+      "source": "You have broken the mirror. I hope you have a seven years' supply of\ngood luck handy.",
+      "translation": "你把镜子打碎了。希望你手边备有\n够用七年的好运。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:MIRROR-MIRROR"
+    },
+    "Tbc63956e": {
+      "id": "Tbc63956e",
+      "source": "This is a large room with a prominent doorway leading to a down\nstaircase. Above you is a large dome. Up around the edge of the\ndome (20 feet up) is a wooden railing. In the center of the room\nsits a white marble pedestal.",
+      "translation": "这是一间大房间，有一个显眼的门道通向\n一段向下的楼梯。你上方是一个大圆顶。圆顶边缘\n（约 20 英尺高）有一圈木栏杆。房间中央\n放着一个白色大理石基座。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TORCH-ROOM-FCN"
+    },
+    "Td0748b83": {
+      "id": "Td0748b83",
+      "source": "A piece of rope descends from the railing above, ending some\nfive feet above your head.",
+      "translation": "一条绳子从上方栏杆垂下，末端停在\n你头顶大约五英尺处。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TORCH-ROOM-FCN"
+    },
+    "Ted4fda36": {
+      "id": "Ted4fda36",
+      "source": "You are at the periphery of a large dome, which forms the ceiling\nof another room below. Protecting you from a precipitous drop is a\nwooden railing which circles the dome.",
+      "translation": "你站在一个大圆顶的边缘，这个圆顶是下方\n另一个房间的天花板。一圈环绕圆顶的木栏杆\n保护着你，免得你直坠而下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DOME-ROOM-FCN"
+    },
+    "T04917c4a": {
+      "id": "T04917c4a",
+      "source": "Hanging down from the railing is a rope which ends about ten feet\nfrom the floor below.",
+      "translation": "栏杆上垂下一根绳子，末端离下面的地板\n大约十英尺。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DOME-ROOM-FCN"
+    },
+    "T092e4a39": {
+      "id": "T092e4a39",
+      "source": "As you enter the dome you feel a strong pull as if from a wind\ndrawing you over the railing and down.",
+      "translation": "你进入圆顶时，感到一股强烈的拉力，仿佛\n有风把你拉过栏杆、向下坠去。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DOME-ROOM-FCN"
+    },
+    "T0247ab89": {
+      "id": "T0247ab89",
+      "source": "I'm afraid that the leap you attempted has done you in.",
+      "translation": "恐怕你刚才那一跳要了你的命。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DOME-ROOM-FCN"
+    },
+    "T41383832": {
+      "id": "T41383832",
+      "source": "You are outside a large gateway, on which is inscribed\n\n\n  Abandon every hope\nall ye who enter here!\n\n\nThe gate is open; through it you can see a desolation, with a pile of\nmangled bodies in one corner. Thousands of voices, lamenting some\nhideous fate, can be heard.",
+      "translation": "你站在一座巨大的门洞外，门上刻着\n\n\n  放弃一切希望\n所有进入此地的人！\n\n\n门开着；透过门，你能看到一片荒凉，角落里\n堆着一堆残缺不全的尸体。你能听见成千上万的声音，\n在为某种可怕的命运哀嚎。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T7346bbdf": {
+      "id": "T7346bbdf",
+      "source": "The way through the gate is barred by evil spirits, who jeer at your\nattempts to pass.",
+      "translation": "门后的路被恶灵挡住了，他们嘲笑你\n想要通过的尝试。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T51d807f0": {
+      "id": "T51d807f0",
+      "source": "You must perform the ceremony.",
+      "translation": "你必须举行仪式。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T573275db": {
+      "id": "T573275db",
+      "source": "You aren't equipped for an exorcism.",
+      "translation": "你没有举行驱魔仪式的装备。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T6892a44e": {
+      "id": "T6892a44e",
+      "source": "The bell suddenly becomes red hot and falls to the ground. The\nwraiths, as if paralyzed, stop their jeering and slowly turn to face\nyou. On their ashen faces, the expression of a long-forgotten terror\ntakes shape.",
+      "translation": "铃突然变得通红，掉到地上。幽灵们\n仿佛被定住了，停止嘲笑，慢慢转向你。\n它们灰白的脸上，逐渐浮现出一种\n久已遗忘的恐惧表情。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T1a851e96": {
+      "id": "T1a851e96",
+      "source": "In your confusion, the candles drop to the ground (and they are out).",
+      "translation": "混乱中，蜡烛掉到地上（而且熄灭了）。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T361255e6": {
+      "id": "T361255e6",
+      "source": "Each word of the prayer reverberates through the hall in a deafening\nconfusion. As the last word fades, a voice, loud and commanding,\nspeaks: \"Begone, fiends!\" A heart-stopping scream fills the cavern,\nand the spirits, sensing a greater power, flee through the walls.",
+      "translation": "祈祷文的每一个字都在大厅中回荡，震耳欲聋，\n一片混乱。当最后一个字消散，一个洪亮而威严的\n声音说道：“滚开，恶魔！”一声令人心胆俱裂的尖叫\n充满洞穴，幽灵们感到有更强大的力量，穿墙逃走了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "T5157611e": {
+      "id": "T5157611e",
+      "source": "The flames flicker wildly and appear to dance. The earth beneath\nyour feet trembles, and your legs nearly buckle beneath you.\nThe spirits cower at your unearthly power.",
+      "translation": "火焰疯狂闪烁，仿佛在跳舞。你脚下的\n大地颤抖，你的双腿几乎支撑不住。\n幽灵们在你超凡的力量面前畏缩了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:LLD-ROOM"
+    },
+    "Tdb8fb2be": {
+      "id": "Tdb8fb2be",
+      "source": "The tension of this ceremony is broken, and the wraiths, amused but\nshaken at your clumsy attempt, resume their hideous jeering.",
+      "translation": "仪式的紧张气氛被打破了，幽灵们对你笨拙的\n尝试感到好笑又震惊，又开始了它们可怕的嘲笑。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-XB"
+    },
+    "T6c659f9c": {
+      "id": "T6c659f9c",
+      "source": "The bell appears to have cooled down.",
+      "translation": "铃似乎已经冷却了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-XBH"
+    },
+    "T3f8d176a": {
+      "id": "T3f8d176a",
+      "source": "You are standing on the top of the Flood Control Dam #3, which was\nquite a tourist attraction in times far distant. There are paths to\nthe north, south, and west, and a scramble down.",
+      "translation": "你站在防洪坝三号（#3）的顶部，在遥远的过去，\n这里曾是一个相当受欢迎的旅游景点。北边、南边和西边\n都有小路，还有一条需要攀爬的下坡路。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "Tcd88dc91": {
+      "id": "Tcd88dc91",
+      "source": "The water level behind the dam is low: The sluice gates have been\nopened. Water rushes through the dam and downstream.",
+      "translation": "坝后的水位很低：泄洪闸已经\n打开了。水冲过大坝，流向下方。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "T3ff92b14": {
+      "id": "T3ff92b14",
+      "source": "The sluice gates are open, and water rushes through the dam. The\nwater level behind the dam is still high.",
+      "translation": "泄洪闸开着，水冲过大坝。\n坝后的水位仍然很高。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "Td3898121": {
+      "id": "Td3898121",
+      "source": "The sluice gates are closed. The water level in the reservoir is\nquite low, but the level is rising quickly.",
+      "translation": "泄洪闸关着。水库里的水位\n相当低，但正在迅速上涨。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "T6d70864a": {
+      "id": "T6d70864a",
+      "source": "The sluice gates on the dam are closed. Behind the dam, there can be\nseen a wide reservoir. Water is pouring over the top of the now\nabandoned dam.",
+      "translation": "大坝上的泄洪闸关着。坝后可以\n看到一片宽阔的水库。水正从如今\n已被废弃的大坝顶部倾泻而下。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "Tb72eadd6": {
+      "id": "Tb72eadd6",
+      "source": "There is a control panel here, on which a large metal bolt is mounted.\nDirectly above the bolt is a small green plastic bubble",
+      "translation": "这里有一个控制面板，上面装着一根大金属螺栓。\n螺栓正上方有一个绿色的小塑料泡",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "T674b00c1": {
+      "id": "T674b00c1",
+      "source": " which is\nglowing serenely",
+      "translation": "，正安详地\n发着光",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:DAM-ROOM-FCN"
+    },
+    "T7c193b77": {
+      "id": "T7c193b77",
+      "source": "The sluice gates close and water starts to collect behind the dam.",
+      "translation": "泄洪闸关闭，水开始在大坝后积聚。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOLT-F"
+    },
+    "T45db3cb9": {
+      "id": "T45db3cb9",
+      "source": "The sluice gates open and water pours through the dam.",
+      "translation": "泄洪闸打开，水冲过大坝。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOLT-F"
+    },
+    "T7f32f9be": {
+      "id": "T7f32f9be",
+      "source": "The bolt won't turn with your best effort.",
+      "translation": "你用尽全力也拧不动螺栓。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOLT-F"
+    },
+    "T6d7e36e2": {
+      "id": "T6d7e36e2",
+      "source": "The bolt won't turn using the ",
+      "translation": "用",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOLT-F"
+    },
+    "T0e267592": {
+      "id": "T0e267592",
+      "source": "Hmm. It appears the tube contained glue, not oil. Turning the bolt\nwon't get any easier....",
+      "translation": "嗯。看来管子里装的是胶水，不是油。拧动螺栓\n不会因此变得更容易……",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BOLT-F"
+    },
+    "Te2419978": {
+      "id": "Te2419978",
+      "source": "It is an integral part of the control panel.",
+      "translation": "它是控制面板不可分割的一部分。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:INTEGRAL-PART"
+    },
+    "T43de0e70": {
+      "id": "T43de0e70",
+      "source": "The boat lifts gently out of the mud and is now floating on\nthe reservoir.",
+      "translation": "船轻轻从泥里浮起，现在漂在\n水库上。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RFILL"
+    },
+    "Tc20c964b": {
+      "id": "Tc20c964b",
+      "source": "You are lifted up by the rising river! You try to swim, but the\ncurrents are too strong. You come closer, closer to the awesome\nstructure of Flood Control Dam #3. The dam beckons to you.\nThe roar of the water nearly deafens you, but you remain conscious\nas you tumble over the dam toward your certain doom among the rocks\nat its base.",
+      "translation": "上涨的河水把你托了起来！你想游，但\n水流太强了。你越来越近，越来越近地靠近\n防洪坝三号（#3）那令人敬畏的结构。大坝在召唤你。\n水的轰鸣几乎震聋了你，但你仍保持清醒，\n翻滚着越过水坝，冲向坝底岩石间\n注定的死亡。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RFILL"
+    },
+    "T1b879ce7": {
+      "id": "T1b879ce7",
+      "source": "A sound, like that of flowing water, starts to come from below.",
+      "translation": "下方开始传来一种像流水一样的声音。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RFILL"
+    },
+    "T243ede4b": {
+      "id": "T243ede4b",
+      "source": "All of a sudden, an alarmingly loud roaring sound fills the room.\nFilled with fear, you scramble away.",
+      "translation": "突然，一阵响得吓人的轰鸣充满了房间。\n你满心恐惧，慌忙逃开。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RFILL"
+    },
+    "Tc9205416": {
+      "id": "Tc9205416",
+      "source": "You notice that the water level has risen to the point that it\nis impossible to cross.",
+      "translation": "你注意到水位已经涨到了\n无法通过的程度。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-RFILL"
+    },
+    "Teb677865": {
+      "id": "Teb677865",
+      "source": "The water level has dropped to the point at which the boat can no\nlonger stay afloat. It sinks into the mud.",
+      "translation": "水位已经降到船再也\n浮不起来的地步。它沉进了泥里。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-REMPTY"
+    },
+    "T7fed38c0": {
+      "id": "T7fed38c0",
+      "source": "The roar of rushing water is quieter now.",
+      "translation": "奔流的水声现在小了一些。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-REMPTY"
+    },
+    "T7ce18e22": {
+      "id": "T7ce18e22",
+      "source": "The water level is now quite low here and you could easily cross over\nto the other side.",
+      "translation": "这里的水位现在相当低，你可以轻松地\n走到对岸。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-REMPTY"
+    },
+    "T32f4e87f": {
+      "id": "T32f4e87f",
+      "source": "They're greek to you.",
+      "translation": "这些字对你来说就像天书。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "T929cd104": {
+      "id": "T929cd104",
+      "source": "There is a rumbling sound and a stream of water appears to burst\nfrom the east wall of the room (apparently, a leak has occurred in a\npipe).",
+      "translation": "传来一阵轰鸣，一股水流似乎从房间的东墙\n喷了出来（显然是管道\n发生了泄漏）。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "Tde4a56fb": {
+      "id": "Tde4a56fb",
+      "source": "The blue button appears to be jammed.",
+      "translation": "蓝色按钮似乎卡住了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "Tc90cb551": {
+      "id": "Tc90cb551",
+      "source": "The lights within the room ",
+      "translation": "房间里的灯",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "Tf89dab5c": {
+      "id": "Tf89dab5c",
+      "source": "shut off.",
+      "translation": "熄灭了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "Ta27a0ea0": {
+      "id": "Ta27a0ea0",
+      "source": "come on.",
+      "translation": "亮了起来。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "Td4043761": {
+      "id": "Td4043761",
+      "source": "Click.",
+      "translation": "咔嗒。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:BUTTON-F"
+    },
+    "T6e697225": {
+      "id": "T6e697225",
+      "source": "The chests are all empty.",
+      "translation": "所有箱子都是空的。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TOOL-CHEST-FCN"
+    },
+    "T3fed309b": {
+      "id": "T3fed309b",
+      "source": "The chests are so rusty and corroded that they crumble when you\ntouch them.",
+      "translation": "箱子锈蚀得太厉害，你一碰就\n碎成了渣。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TOOL-CHEST-FCN"
+    },
+    "T131611a9": {
+      "id": "T131611a9",
+      "source": "The chests are already open.",
+      "translation": "箱子已经打开了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TOOL-CHEST-FCN"
+    },
+    "T39c442f7": {
+      "id": "T39c442f7",
+      "source": "The water level here is now ",
+      "translation": "这里的水位现在是",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-MAINT-ROOM"
+    },
+    "T1c4e1d04": {
+      "id": "T1c4e1d04",
+      "source": "The room is full of water and cannot be entered.",
+      "translation": "房间里充满了水，无法进入。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-MAINT-ROOM"
+    },
+    "Te5f2b748": {
+      "id": "Te5f2b748",
+      "source": "I'm afraid you have done drowned yourself.",
+      "translation": "恐怕你已经把自己淹死了。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-MAINT-ROOM"
+    },
+    "Tdd0d85ce": {
+      "id": "Tdd0d85ce",
+      "source": "The rising water carries the boat over the dam, down the river, and over\nthe falls. Tsk, tsk.",
+      "translation": "上涨的水把船带过大坝，冲下河流，又越过\n瀑布。啧啧。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:I-MAINT-ROOM"
+    },
+    "Teec08b8e": {
+      "id": "Teec08b8e",
+      "source": "By some miracle of Zorkian technology, you have managed to stop the\nleak in the dam.",
+      "translation": "凭着佐克式技术的某种奇迹，你竟然\n堵住了大坝的泄漏。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:FIX-MAINT-LEAK"
+    },
+    "Td71b49c5": {
+      "id": "Td71b49c5",
+      "source": "The all-purpose gunk isn't a lubricant.",
+      "translation": "万能黏胶不是润滑剂。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:PUTTY-FCN"
+    },
+    "T2c77a56b": {
+      "id": "T2c77a56b",
+      "source": "The tube refuses to accept anything.",
+      "translation": "管子不接受任何东西。",
+      "priority": "P1",
+      "category": "routine",
+      "contexts": "routine:TUBE-FUNCTION"
+    },
     "R0001": {
       "id": "R0001",
       "source": "There is a small mailbox here.",
@@ -4567,6 +6007,118 @@
       "id": "R0016",
       "source": "The water level here is now high in your lungs.",
       "translation": "这里的水位现在淹到你的肺里。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0017": {
+      "id": "R0017",
+      "source": "You are in the kitchen of the white house. A table seems to have been used recently for the preparation of food. A passage leads to the west and a dark staircase can be seen leading upward. A dark chimney leads down and to the east is a small window which is open.",
+      "translation": "你站在白房子的厨房里。这张桌子似乎最近被用来准备过食物。一条通道向西延伸，可以看到一段黑暗的楼梯向上通往别处。一个黑暗的烟囱向下延伸，东边有一扇小窗，窗户是开着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0018": {
+      "id": "R0018",
+      "source": "You are in the kitchen of the white house. A table seems to have been used recently for the preparation of food. A passage leads to the west and a dark staircase can be seen leading upward. A dark chimney leads down and to the east is a small window which is slightly ajar.",
+      "translation": "你站在白房子的厨房里。这张桌子似乎最近被用来准备过食物。一条通道向西延伸，可以看到一段黑暗的楼梯向上通往别处。一个黑暗的烟囱向下延伸，东边有一扇小窗，窗户是微微开着的。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0019": {
+      "id": "R0019",
+      "source": "You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and a rug lying beside an open trap door.",
+      "translation": "你站在客厅里。东边有一个门道。西边是一扇旧木门，门上有一个独眼巨人形状的开口，开口上方有一些奇怪的哥特式文字，屋里还有一个奖杯柜，还有一块地毯，铺在一个打开的活板门旁边。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0020": {
+      "id": "R0020",
+      "source": "You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and a closed trap door at your feet.",
+      "translation": "你站在客厅里。东边有一个门道。西边是一扇旧木门，门上有一个独眼巨人形状的开口，开口上方有一些奇怪的哥特式文字，屋里还有一个奖杯柜，脚边还有一个关着的活板门。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0021": {
+      "id": "R0021",
+      "source": "You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and an open trap door at your feet.",
+      "translation": "你站在客厅里。东边有一个门道。西边是一扇旧木门，门上有一个独眼巨人形状的开口，开口上方有一些奇怪的哥特式文字，屋里还有一个奖杯柜，脚边还有一个打开的活板门。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0022": {
+      "id": "R0022",
+      "source": "You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and a large oriental rug in the center of the room.",
+      "translation": "你站在客厅里。东边有一个门道。西边是一扇旧木门，门上有一个独眼巨人形状的开口，开口上方有一些奇怪的哥特式文字，屋里还有一个奖杯柜，房间中央还有一块很大的东方地毯。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0023": {
+      "id": "R0023",
+      "source": "You are in the living room. There is a doorway to the east, a wooden door with strange gothic lettering to the west, which appears to be nailed shut, a trophy case, and a rug lying beside an open trap door.",
+      "translation": "你站在客厅里。东边有一个门道，西边有一扇带着奇怪哥特式文字的旧木门，看起来被钉死了，屋里还有一个奖杯柜，还有一块地毯，铺在一个打开的活板门旁边。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0024": {
+      "id": "R0024",
+      "source": "You are in the living room. There is a doorway to the east, a wooden door with strange gothic lettering to the west, which appears to be nailed shut, a trophy case, and a closed trap door at your feet.",
+      "translation": "你站在客厅里。东边有一个门道，西边有一扇带着奇怪哥特式文字的旧木门，看起来被钉死了，屋里还有一个奖杯柜，脚边还有一个关着的活板门。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0025": {
+      "id": "R0025",
+      "source": "You are in the living room. There is a doorway to the east, a wooden door with strange gothic lettering to the west, which appears to be nailed shut, a trophy case, and an open trap door at your feet.",
+      "translation": "你站在客厅里。东边有一个门道，西边有一扇带着奇怪哥特式文字的旧木门，看起来被钉死了，屋里还有一个奖杯柜，脚边还有一个打开的活板门。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0026": {
+      "id": "R0026",
+      "source": "You are in the living room. There is a doorway to the east, a wooden door with strange gothic lettering to the west, which appears to be nailed shut, a trophy case, and a large oriental rug in the center of the room.",
+      "translation": "你站在客厅里。东边有一个门道，西边有一扇带着奇怪哥特式文字的旧木门，看起来被钉死了，屋里还有一个奖杯柜，房间中央还有一块很大的东方地毯。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0027": {
+      "id": "R0027",
+      "source": "The glass bottle contains:",
+      "translation": "玻璃瓶里装着：",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0028": {
+      "id": "R0028",
+      "source": "A quantity of water",
+      "translation": "一些水",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0029": {
+      "id": "R0029",
+      "source": "You are carrying:",
+      "translation": "你带着：",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0030": {
+      "id": "R0030",
+      "source": "Your collection of treasures consists of:",
+      "translation": "你收藏的宝物包括：",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"

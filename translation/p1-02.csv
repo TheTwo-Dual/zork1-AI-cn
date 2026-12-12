@@ -1,36 +1,40 @@
 ﻿id,source,translation,mt_draft,notes,priority,category,contexts,occurrences,char_count,word_count,likely_fragment,suggested_terms
-Tadaf70b1,"The window is slightly ajar, but not enough to allow entry.",,,,P1,routine,routine:KITCHEN-WINDOW-F,1,59,11,no,window → 窗
-T0aadf811,You can see ,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,11,3,yes,
-T4a1ff1c3,a clear area leading towards a forest.,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,38,7,yes,Forest → 森林
-T2cf6ee74,what appears to be a kitchen.,,,,P1,routine,routine:KITCHEN-WINDOW-F,1,29,6,yes,Kitchen → 厨房
-Tee6eb58e,The spirits jeer loudly and ignore you.,,,,P1,routine,routine:GHOSTS-F,1,39,7,no,
-T48ecde66,Only the ceremony itself has any effect.,,,,P1,routine,routine:GHOSTS-F,1,40,7,no,
-T7524f2b6,How can you attack a spirit with material objects?,,,,P1,routine,routine:GHOSTS-F,1,50,9,no,attack → 攻击
-T409b56bd,You seem unable to interact with these spirits.,,,,P1,routine,routine:GHOSTS-F,1,47,8,no,
-Ta54cd2b0,The basket is raised to the top of the shaft.,,,,P1,routine,routine:BASKET-F,1,45,10,no,
-T8316cc0c,The basket is lowered to the bottom of the shaft.,,,,P1,routine,routine:BASKET-F,1,49,10,no,
-Tafaf9826,The basket is at the other end of the chain.,,,,P1,routine,routine:BASKET-F,1,44,10,no,
-Ta2bd7dfa,The cage is securely fastened to the iron chain.,,,,P1,routine,routine:BASKET-F,1,48,9,no,
-T3daa7faa,You can't reach him; he's on the ceiling.,,,,P1,routine,routine:BAT-F,1,41,8,no,
-Taf7ba213,The bat grabs you by the scruff of your neck and lifts you away....,,,,P1,routine,routine:FLY-ME,1,67,14,no,
-T7350b266,    Fweep!,,,,P1,routine,routine:FWEEP,1,6,1,yes,
-T7a5c85e6,"Ding, dong.",,,,P1,routine,routine:BELL-F,1,11,2,no,
-Tb0bd48e3,The bell is very hot and cannot be taken.,,,,P1,routine,routine:HOT-BELL-F,1,41,9,no,
-Tbf020119, burns and is consumed.,,,,P1,routine,routine:HOT-BELL-F,1,22,4,yes,
-T3f5d0b9a,The bell is too hot to touch.,,,,P1,routine,routine:HOT-BELL-F,1,29,7,no,
-T379fcf16,The heat from the bell is too intense.,,,,P1,routine,routine:HOT-BELL-F,1,38,8,no,
-T28c1a965,The water cools the bell and is evaporated.,,,,P1,routine,routine:HOT-BELL-F,1,43,8,no,water → 水
-T4d565788,The bell is too hot to reach.,,,,P1,routine,routine:HOT-BELL-F,1,29,7,no,
-Te73fd2b6,The windows are boarded and can't be opened.,,,,P1,routine,routine:BOARDED-WINDOW-FCN,1,44,8,no,
-Taf725d1b,You can't break the windows open.,,,,P1,routine,routine:BOARDED-WINDOW-FCN,1,33,6,no,open → 打开
-T1bc8ca7b,"The nails, deeply imbedded in the door, cannot be removed.",,,,P1,routine,routine:NAILS-PSEUDO,1,58,10,no,door → 门
-T2fca746c,You can't fit through the crack.,,,,P1,routine,routine:CRACK-FCN,1,32,6,no,
+Tadaf70b1,"The window is slightly ajar, but not enough to allow entry.",窗户微微开着，但还不足以钻进去。,,,P1,routine,routine:KITCHEN-WINDOW-F,1,59,11,no,window → 窗
+T0aadf811,You can see ,你能看到,,,P1,routine,routine:KITCHEN-WINDOW-F,1,11,3,yes,
+T4a1ff1c3,a clear area leading towards a forest.,一片通向森林的空地。,,,P1,routine,routine:KITCHEN-WINDOW-F,1,38,7,yes,Forest → 森林
+T2cf6ee74,what appears to be a kitchen.,看起来像厨房的地方。,,,P1,routine,routine:KITCHEN-WINDOW-F,1,29,6,yes,Kitchen → 厨房
+Tee6eb58e,The spirits jeer loudly and ignore you.,幽灵们大声嘲笑你，不理会你。,,,P1,routine,routine:GHOSTS-F,1,39,7,no,
+T48ecde66,Only the ceremony itself has any effect.,只有仪式本身才有用。,,,P1,routine,routine:GHOSTS-F,1,40,7,no,
+T7524f2b6,How can you attack a spirit with material objects?,你怎么能用实物攻击幽灵呢？,,,P1,routine,routine:GHOSTS-F,1,50,9,no,attack → 攻击
+T409b56bd,You seem unable to interact with these spirits.,你似乎无法与这些幽灵互动。,,,P1,routine,routine:GHOSTS-F,1,47,8,no,
+Ta54cd2b0,The basket is raised to the top of the shaft.,篮子被升到竖井顶部。,,,P1,routine,routine:BASKET-F,1,45,10,no,
+T8316cc0c,The basket is lowered to the bottom of the shaft.,篮子被降到竖井底部。,,,P1,routine,routine:BASKET-F,1,49,10,no,
+Tafaf9826,The basket is at the other end of the chain.,篮子挂在链子的另一端。,,,P1,routine,routine:BASKET-F,1,44,10,no,
+Ta2bd7dfa,The cage is securely fastened to the iron chain.,笼子牢牢固定在铁链上。,,,P1,routine,routine:BASKET-F,1,48,9,no,
+T3daa7faa,You can't reach him; he's on the ceiling.,你够不到他；他在天花板上。,,,P1,routine,routine:BAT-F,1,41,8,no,
+Taf7ba213,The bat grabs you by the scruff of your neck and lifts you away....,蝙蝠咬住你的后颈，把你叼走了……,,,P1,routine,routine:FLY-ME,1,67,14,no,
+T7350b266,    Fweep!,    啾！,,,P1,routine,routine:FWEEP,1,6,1,yes,
+T7a5c85e6,"Ding, dong.",叮，咚。,,,P1,routine,routine:BELL-F,1,11,2,no,
+Tb0bd48e3,The bell is very hot and cannot be taken.,铃非常烫，拿不起来。,,,P1,routine,routine:HOT-BELL-F,1,41,9,no,
+Tbf020119, burns and is consumed.,烧了起来，化为灰烬。,,,P1,routine,routine:HOT-BELL-F,1,22,4,yes,
+T3f5d0b9a,The bell is too hot to touch.,铃太烫了，碰不得。,,,P1,routine,routine:HOT-BELL-F,1,29,7,no,
+T379fcf16,The heat from the bell is too intense.,铃发出的热浪太强烈了。,,,P1,routine,routine:HOT-BELL-F,1,38,8,no,
+T28c1a965,The water cools the bell and is evaporated.,水冷却了铃，自己也蒸发了。,,,P1,routine,routine:HOT-BELL-F,1,43,8,no,water → 水
+T4d565788,The bell is too hot to reach.,铃太烫了，够不到。,,,P1,routine,routine:HOT-BELL-F,1,29,7,no,
+Te73fd2b6,The windows are boarded and can't be opened.,窗户被木板封住，打不开。,,,P1,routine,routine:BOARDED-WINDOW-FCN,1,44,8,no,
+Taf725d1b,You can't break the windows open.,你没法把窗户砸开。,,,P1,routine,routine:BOARDED-WINDOW-FCN,1,33,6,no,open → 打开
+T1bc8ca7b,"The nails, deeply imbedded in the door, cannot be removed.",钉子深深钉在门里，拔不出来。,,,P1,routine,routine:NAILS-PSEUDO,1,58,10,no,door → 门
+T2fca746c,You can't fit through the crack.,你钻不过这条裂缝。,,,P1,routine,routine:CRACK-FCN,1,32,6,no,
 Tf7316320,"You are in the kitchen of the white house. A table seems to
 have been used recently for the preparation of food. A passage
 leads to the west and a dark staircase can be seen leading
 upward. A dark chimney leads down and to the east is a small
-window which is ",,,,P1,routine,routine:KITCHEN-FCN,1,258,52,no,White House → 白房子; Kitchen → 厨房; window → 窗; food → 食物; east → 东; west → 西; down → 下
-T900d0bf6,There are no stairs leading down.,,,,P1,routine,routine:KITCHEN-FCN,1,33,6,no,down → 下
+window which is ","你站在白房子的厨房里。这张桌子似乎
+最近被用来准备过食物。一条通道
+向西延伸，可以看到一段黑暗的楼梯
+向上通往别处。一个黑暗的烟囱向下延伸，东边有一扇
+小窗，窗户是 ",,,P1,routine,routine:KITCHEN-FCN,1,258,52,no,White House → 白房子; Kitchen → 厨房; window → 窗; food → 食物; east → 东; west → 西; down → 下
+T900d0bf6,There are no stairs leading down.,没有向下的楼梯。,,,P1,routine,routine:KITCHEN-FCN,1,33,6,no,down → 下
 Ta532bd26,"Inside the Barrow
 
 As you enter the barrow, the door closes inexorably behind you. Around
@@ -39,7 +43,15 @@ its center runs a wide stream. Spanning the stream is a small wooden
 footbridge, and beyond a path leads into a dark tunnel. Above the
 bridge, floating in the air, is a large sign. It reads:  All ye who
 stand before this bridge have completed a great and perilous adventure
-which has tested your wit and courage. You have mastered",,,,P1,routine,routine:STONE-BARROW-FCN,1,489,88,no,door → 门
+which has tested your wit and courage. You have mastered","石冢内部
+
+当你走进石冢，门在身后无情地关上了。四周
+一片黑暗，但前方是一个巨大而明亮的洞穴。
+一条宽阔的溪流从洞穴中央穿过。溪上架着
+一座小木桥，桥那边有一条小路通向黑暗的隧道。
+桥上方悬浮着一块巨大的牌子。上面写着：所有
+站在这座桥前的人，都已经完成了一场伟大而危险的
+冒险，它考验了你们的智慧和勇气。你们已经掌握了",,,P1,routine,routine:STONE-BARROW-FCN,1,489,88,no,door → 门
 Tb627d48a,"
 the first part of the ZORK trilogy. Those who pass over this bridge must be
 prepared to undertake an even greater adventure that will severely test your
@@ -48,153 +60,205 @@ skill and bravery!
 
 
 The ZORK trilogy continues with ""ZORK II: The Wizard of Frobozz"" and
-is completed in ""ZORK III: The Dungeon Master.""",,,,P1,routine,routine:STONE-BARROW-FCN,1,288,50,yes,Frobozz → 弗罗博兹
+is completed in ""ZORK III: The Dungeon Master.""","
+《ZORK》三部曲的第一部分。走过这座桥的人必须
+准备好踏上一场更伟大的冒险，它将严峻考验你的
+技巧和勇气！
+
+
+
+《ZORK》三部曲在《ZORK II：弗罗博兹的巫师》中继续，
+并在《ZORK III：地牢大师》中完结。",,,P1,routine,routine:STONE-BARROW-FCN,1,288,50,yes,Frobozz → 弗罗博兹
 T43e15995,"
 ZORK: The Great Underground Empire.
-",,,,P1,routine,routine:STONE-BARROW-FCN,1,35,5,yes,
-Tcd06b2ce,The door is too heavy.,,,,P1,routine,routine:BARROW-DOOR-FCN,1,22,5,no,door → 门
-Te2662d7b,The trophy case is securely fastened to the wall.,,,,P1,routine,routine:TROPHY-CASE-FCN,1,49,9,no,
-T920c7163,You are in the living room. There is a doorway to the east,,,,P1,routine,routine:LIVING-ROOM-FCN,1,58,13,no,Living Room → 客厅; east → 东
+","
+ZORK：地下大帝国。
+",,,P1,routine,routine:STONE-BARROW-FCN,1,35,5,yes,
+Tcd06b2ce,The door is too heavy.,门太重了。,,,P1,routine,routine:BARROW-DOOR-FCN,1,22,5,no,door → 门
+Te2662d7b,The trophy case is securely fastened to the wall.,奖杯柜牢牢固定在墙上。,,,P1,routine,routine:TROPHY-CASE-FCN,1,49,9,no,
+T920c7163,You are in the living room. There is a doorway to the east,你站在客厅里。东边有一个门道,,,P1,routine,routine:LIVING-ROOM-FCN,1,58,13,no,Living Room → 客厅; east → 东
 Tedaad22c,". To the
 west is a cyclops-shaped opening in an old wooden door, above which is
-some strange gothic lettering, ",,,,P1,routine,routine:LIVING-ROOM-FCN,1,110,20,no,Cyclops → 独眼巨人; door → 门; west → 西
+some strange gothic lettering, ","。西边是一扇旧木门，门上有一个
+独眼巨人形状的开口，开口上方有
+一些奇怪的哥特式文字，",,,P1,routine,routine:LIVING-ROOM-FCN,1,110,20,no,Cyclops → 独眼巨人; door → 门; west → 西
 Tfb9456c8,", a wooden
 door with strange gothic lettering to the west, which appears to be
-nailed shut, ",,,,P1,routine,routine:LIVING-ROOM-FCN,1,91,17,no,door → 门; west → 西
-Td09bb48c,"a trophy case, ",,,,P1,routine,routine:LIVING-ROOM-FCN,1,14,3,yes,
-T7166500e,and a rug lying beside an open trap door.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,41,9,yes,trap door → 活板门; door → 门; open → 打开; rug → 地毯
-T9a475a71,and a closed trap door at your feet.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,36,8,yes,trap door → 活板门; door → 门
-Tf9dc66d5,and an open trap door at your feet.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,35,8,yes,trap door → 活板门; door → 门; open → 打开
-T6773e616,and a large oriental rug in the center of the room.,,,,P1,routine,routine:LIVING-ROOM-FCN,1,51,11,yes,rug → 地毯
+nailed shut, ","，西边有一扇
+带着奇怪哥特式文字的旧木门，看起来
+被钉死了，",,,P1,routine,routine:LIVING-ROOM-FCN,1,91,17,no,door → 门; west → 西
+Td09bb48c,"a trophy case, ",一个奖杯柜，,,,P1,routine,routine:LIVING-ROOM-FCN,1,14,3,yes,
+T7166500e,and a rug lying beside an open trap door.,还有一块地毯，铺在一个打开的活板门旁边。,,,P1,routine,routine:LIVING-ROOM-FCN,1,41,9,yes,trap door → 活板门; door → 门; open → 打开; rug → 地毯
+T9a475a71,and a closed trap door at your feet.,脚边还有一个关着的活板门。,,,P1,routine,routine:LIVING-ROOM-FCN,1,36,8,yes,trap door → 活板门; door → 门
+Tf9dc66d5,and an open trap door at your feet.,脚边还有一个打开的活板门。,,,P1,routine,routine:LIVING-ROOM-FCN,1,35,8,yes,trap door → 活板门; door → 门; open → 打开
+T6773e616,and a large oriental rug in the center of the room.,房间中央还有一块很大的东方地毯。,,,P1,routine,routine:LIVING-ROOM-FCN,1,51,11,yes,rug → 地毯
 T12188ebd,"The door reluctantly opens to reveal a rickety staircase descending into
-darkness.",,,,P1,routine,routine:TRAP-DOOR-FCN,1,82,12,no,door → 门
-T687efbc8,The door swings shut and closes.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,32,6,no,door → 门
-Taa39b5ef,You see a rickety staircase descending into darkness.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,53,8,no,
-Tb7ab4f4d,It's closed.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,12,2,no,
-T0f59b37e,The door is locked from above.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,30,6,no,door → 门
-T55736916,The door closes and locks.,,,,P1,routine,routine:TRAP-DOOR-FCN,1,26,5,no,door → 门
+darkness.","门不情愿地打开了，露出一段摇摇晃晃的楼梯，
+向下通往黑暗。",,,P1,routine,routine:TRAP-DOOR-FCN,1,82,12,no,door → 门
+T687efbc8,The door swings shut and closes.,门荡回来关上了。,,,P1,routine,routine:TRAP-DOOR-FCN,1,32,6,no,door → 门
+Taa39b5ef,You see a rickety staircase descending into darkness.,你看到一段摇摇晃晃的楼梯向下通往黑暗。,,,P1,routine,routine:TRAP-DOOR-FCN,1,53,8,no,
+Tb7ab4f4d,It's closed.,它是关着的。,,,P1,routine,routine:TRAP-DOOR-FCN,1,12,2,no,
+T0f59b37e,The door is locked from above.,门从上面锁住了。,,,P1,routine,routine:TRAP-DOOR-FCN,1,30,6,no,door → 门
+T55736916,The door closes and locks.,门关上并锁住了。,,,P1,routine,routine:TRAP-DOOR-FCN,1,26,5,no,door → 门
 T6e9c5fae,"You are in a dark and damp cellar with a narrow passageway leading
 north, and a crawlway to the south. On the west is the bottom of a
-steep metal ramp which is unclimbable.",,,,P1,routine,routine:CELLAR-FCN,1,172,34,no,Cellar → 地窖; north → 北; south → 南; west → 西
-T0cc0bfa9,"The trap door crashes shut, and you hear someone barring it.",,,,P1,routine,routine:CELLAR-FCN,1,60,11,no,trap door → 活板门; door → 门
-T9cf7b41f,The chimney leads ,,,,P1,routine,routine:CHIMNEY-F,1,17,3,yes,
-T5a3b8f83,"ward, and looks climbable.",,,,P1,routine,routine:CHIMNEY-F,1,26,4,yes,
-Tbb0907fc,Going up empty-handed is a bad idea.,,,,P1,routine,routine:UP-CHIMNEY-FUNCTION,1,36,7,no,
-Tf1c3d167,You can't get up there with what you're carrying.,,,,P1,routine,routine:UP-CHIMNEY-FUNCTION,1,49,9,no,
-Tcc450dd5,The trap door is closed.,,,,P1,routine,routine:TRAP-DOOR-EXIT,1,24,5,no,trap door → 活板门; door → 门
-Ta5b1f48d,The rug is too heavy to lift,,,,P1,routine,routine:RUG-FCN,1,28,7,yes,rug → 地毯
+steep metal ramp which is unclimbable.","你站在一个黑暗潮湿的地窖里，一条狭窄的通道向北
+延伸，南边有一条低矮的爬行通道。西边是一段
+陡峭金属坡道的底部，根本爬不上去。",,,P1,routine,routine:CELLAR-FCN,1,172,34,no,Cellar → 地窖; north → 北; south → 南; west → 西
+T0cc0bfa9,"The trap door crashes shut, and you hear someone barring it.",活板门砰地关上，你听见有人把门闩上了。,,,P1,routine,routine:CELLAR-FCN,1,60,11,no,trap door → 活板门; door → 门
+T9cf7b41f,The chimney leads ,烟囱向,,,P1,routine,routine:CHIMNEY-F,1,17,3,yes,
+T5a3b8f83,"ward, and looks climbable.",延伸，看起来可以攀爬。,,,P1,routine,routine:CHIMNEY-F,1,26,4,yes,
+Tbb0907fc,Going up empty-handed is a bad idea.,空手上去可不是个好主意。,,,P1,routine,routine:UP-CHIMNEY-FUNCTION,1,36,7,no,
+Tf1c3d167,You can't get up there with what you're carrying.,带着你身上的东西，你爬不上去。,,,P1,routine,routine:UP-CHIMNEY-FUNCTION,1,49,9,no,
+Tcc450dd5,The trap door is closed.,活板门是关着的。,,,P1,routine,routine:TRAP-DOOR-EXIT,1,24,5,no,trap door → 活板门; door → 门
+Ta5b1f48d,The rug is too heavy to lift,地毯太重了，抬不起来,,,P1,routine,routine:RUG-FCN,1,28,7,yes,rug → 地毯
 T257130c3,", but in trying to take it you have
-noticed an irregularity beneath it.",,,,P1,routine,routine:RUG-FCN,1,71,14,no,take → 拿
+noticed an irregularity beneath it.","，但在试图拿起它时，你
+注意到下面有一处不平整。",,,P1,routine,routine:RUG-FCN,1,71,14,no,take → 拿
 T94b89df1,"Having moved the carpet previously, you find it impossible to move
-it again.",,,,P1,routine,routine:RUG-FCN,1,76,13,no,again → 重复; move → 移动
+it again.","你之前已经挪过地毯，现在发现
+再也挪不动它了。",,,P1,routine,routine:RUG-FCN,1,76,13,no,again → 重复; move → 移动
 T31351224,"With a great effort, the rug is moved to one side of the room, revealing
-the dusty cover of a closed trap door.",,,,P1,routine,routine:RUG-FCN,1,111,23,no,trap door → 活板门; door → 门; rug → 地毯
-T4e6e094b,The rug is extremely heavy and cannot be carried.,,,,P1,routine,routine:RUG-FCN,1,49,9,no,rug → 地毯
+the dusty cover of a closed trap door.","你费了好大劲，把地毯挪到房间一侧，
+露出一个关着的活板门，上面覆满灰尘。",,,P1,routine,routine:RUG-FCN,1,111,23,no,trap door → 活板门; door → 门; rug → 地毯
+T4e6e094b,The rug is extremely heavy and cannot be carried.,地毯极重，搬不动。,,,P1,routine,routine:RUG-FCN,1,49,9,no,rug → 地毯
 Tad48b88e,"Underneath the rug is a closed trap door. As you drop the corner of the
-rug, the trap door is once again concealed from view.",,,,P1,routine,routine:RUG-FCN,1,125,25,no,trap door → 活板门; again → 重复; door → 门; drop → 放下; rug → 地毯
+rug, the trap door is once again concealed from view.","地毯下面是一个关着的活板门。当你松开
+地毯一角，活板门又消失在视线之外。",,,P1,routine,routine:RUG-FCN,1,125,25,no,trap door → 活板门; again → 重复; door → 门; drop → 放下; rug → 地毯
 Tdae0b667,"As you sit, you notice an irregularity underneath it. Rather than be
-uncomfortable, you stand up again.",,,,P1,routine,routine:RUG-FCN,1,103,17,no,again → 重复
-T299d06d4,I suppose you think it's a magic carpet?,,,,P1,routine,routine:RUG-FCN,1,40,8,no,
-T3dc11444, swings it out of your reach.,,,,P1,routine,routine:WEAPON-FUNCTION,1,28,6,yes,out → 出去
-T481f4331, seems white-hot. You can't hold on to it.,,,,P1,routine,routine:WEAPON-FUNCTION,1,41,8,yes,
-T7732f2a2,The troll isn't much of a conversationalist.,,,,P1,routine,routine:TROLL-FCN,1,44,7,no,Troll → 巨魔
+uncomfortable, you stand up again.","你坐下时，注意到下面有一处不平整。为了不
+难受，你又站了起来。",,,P1,routine,routine:RUG-FCN,1,103,17,no,again → 重复
+T299d06d4,I suppose you think it's a magic carpet?,我猜你以为这是块魔毯？,,,P1,routine,routine:RUG-FCN,1,40,8,no,
+T3dc11444, swings it out of your reach.,把它挥到你够不到的地方。,,,P1,routine,routine:WEAPON-FUNCTION,1,28,6,yes,out → 出去
+T481f4331, seems white-hot. You can't hold on to it.,似乎白热化了。你握不住它。,,,P1,routine,routine:WEAPON-FUNCTION,1,41,8,yes,
+T7732f2a2,The troll isn't much of a conversationalist.,巨魔不太会聊天。,,,P1,routine,routine:TROLL-FCN,1,44,7,no,Troll → 巨魔
 Td2963cfb,"The troll, angered and humiliated, recovers his weapon. He appears to have
-an axe to grind with you.",,,,P1,routine,routine:TROLL-FCN,1,100,18,no,Troll → 巨魔
-T45905a9b,A pathetically babbling troll is here.,,,,P1,routine,routine:TROLL-FCN,1,38,6,no,Troll → 巨魔
+an axe to grind with you.","巨魔又怒又羞，捡回了武器。看来他
+跟你有一斧之仇。",,,P1,routine,routine:TROLL-FCN,1,100,18,no,Troll → 巨魔
+T45905a9b,A pathetically babbling troll is here.,这里有一个可怜巴巴、胡言乱语的巨魔。,,,P1,routine,routine:TROLL-FCN,1,38,6,no,Troll → 巨魔
 Tfc533bda,"The troll, disarmed, cowers in terror, pleading for his life in
-the guttural tongue of the trolls.",,,,P1,routine,routine:TROLL-FCN,1,98,17,no,Troll → 巨魔
+the guttural tongue of the trolls.","巨魔被缴了械，惊恐地缩成一团，用
+巨魔粗哑的语言求饶。",,,P1,routine,routine:TROLL-FCN,1,98,17,no,Troll → 巨魔
 T5576efa4,"An unconscious troll is sprawled on the floor. All passages
-out of the room are open.",,,,P1,routine,routine:TROLL-FCN,1,85,16,no,Troll → 巨魔; open → 打开; out → 出去
-Tf0739fa0,"The troll stirs, quickly resuming a fighting stance.",,,,P1,routine,routine:TROLL-FCN,1,52,8,no,Troll → 巨魔
-Tebb777dd,A troll is here.,,,,P1,routine,routine:TROLL-FCN,1,16,4,no,Troll → 巨魔
-T470a7928,"The troll scratches his head in confusion, then takes the axe.",,,,P1,routine,routine:TROLL-FCN,1,62,11,no,Troll → 巨魔
-T7b1d69d2,You would have to get the ,,,,P1,routine,routine:TROLL-FCN,1,25,6,yes,
-Tde4771d4," first, and that seems unlikely.",,,,P1,routine,routine:TROLL-FCN,1,31,5,yes,
-Tb5ca83fb,"The troll, who is remarkably coordinated, catches the ",,,,P1,routine,routine:TROLL-FCN,1,53,8,yes,Troll → 巨魔
-T5418719d,"The troll, who is not overly proud, graciously accepts the gift",,,,P1,routine,routine:TROLL-FCN,1,63,11,no,Troll → 巨魔
+out of the room are open.","一个失去知觉的巨魔摊在地板上。
+房间的所有出口都敞开了。",,,P1,routine,routine:TROLL-FCN,1,85,16,no,Troll → 巨魔; open → 打开; out → 出去
+Tf0739fa0,"The troll stirs, quickly resuming a fighting stance.",巨魔动了动，很快又摆出战斗姿势。,,,P1,routine,routine:TROLL-FCN,1,52,8,no,Troll → 巨魔
+Tebb777dd,A troll is here.,这里有一个巨魔。,,,P1,routine,routine:TROLL-FCN,1,16,4,no,Troll → 巨魔
+T470a7928,"The troll scratches his head in confusion, then takes the axe.",巨魔困惑地挠了挠头，然后拿起了斧头。,,,P1,routine,routine:TROLL-FCN,1,62,11,no,Troll → 巨魔
+T7b1d69d2,You would have to get the ,你得先拿到,,,P1,routine,routine:TROLL-FCN,1,25,6,yes,
+Tde4771d4," first, and that seems unlikely.",，而这似乎不太可能。,,,P1,routine,routine:TROLL-FCN,1,31,5,yes,
+Tb5ca83fb,"The troll, who is remarkably coordinated, catches the ",巨魔身手出奇地协调，接住了,,,P1,routine,routine:TROLL-FCN,1,53,8,yes,Troll → 巨魔
+T5418719d,"The troll, who is not overly proud, graciously accepts the gift",巨魔并不太骄傲，欣然接受了这份礼物,,,P1,routine,routine:TROLL-FCN,1,63,11,no,Troll → 巨魔
 Tdbf2e592," and eats it hungrily. Poor troll, he dies from an internal hemorrhage
-and his carcass disappears in a sinister black fog.",,,,P1,routine,routine:TROLL-FCN,1,121,21,yes,Troll → 巨魔
+and his carcass disappears in a sinister black fog.","，饿狼般地吃了下去。可怜的巨魔，他死于内出血，
+尸体在一阵邪恶的黑雾中消失了。",,,P1,routine,routine:TROLL-FCN,1,121,21,yes,Troll → 巨魔
 Tc558ec22," and, being for the moment sated, throws it back. Fortunately, the
-troll has poor control, and the ",,,,P1,routine,routine:TROLL-FCN,1,97,17,yes,Troll → 巨魔
+troll has poor control, and the ","，暂时吃饱了，又把它扔了回来。幸运的是，
+巨魔准头很差，那个",,,P1,routine,routine:TROLL-FCN,1,97,17,yes,Troll → 巨魔
 T98a6f3c2," falls to the floor. He does
-not look pleased.",,,,P1,routine,routine:TROLL-FCN,1,45,9,yes,
-Tacf9b89a," and not having the most discriminating tastes, gleefully eats it.",,,,P1,routine,routine:TROLL-FCN,1,65,10,yes,
+not look pleased.","掉到了地板上。他看起来
+不太高兴。",,,P1,routine,routine:TROLL-FCN,1,45,9,yes,
+Tacf9b89a," and not having the most discriminating tastes, gleefully eats it.",，而且品味不太挑剔，兴高采烈地吃了下去。,,,P1,routine,routine:TROLL-FCN,1,65,10,yes,
 T87f521ea,"The troll spits in your face, grunting ""Better luck next time"" in a
-rather barbarous accent.",,,,P1,routine,routine:TROLL-FCN,1,92,16,no,Troll → 巨魔
-T96bb3bd3,The troll laughs at your puny gesture.,,,,P1,routine,routine:TROLL-FCN,1,38,7,no,Troll → 巨魔
+rather barbarous accent.","巨魔朝你脸上啐了一口，用相当粗野的
+口音咕哝道：“下次运气好点。”",,,P1,routine,routine:TROLL-FCN,1,92,16,no,Troll → 巨魔
+T96bb3bd3,The troll laughs at your puny gesture.,巨魔嘲笑你这点微不足道的动作。,,,P1,routine,routine:TROLL-FCN,1,38,7,no,Troll → 巨魔
 Taaf999c8,"Every so often the troll says something, probably uncomplimentary, in
-his guttural tongue.",,,,P1,routine,routine:TROLL-FCN,1,90,13,no,Troll → 巨魔
-T6833fc52,"Unfortunately, the troll can't hear you.",,,,P1,routine,routine:TROLL-FCN,1,40,6,no,Troll → 巨魔
-Ta7a198ce,"In disturbing the pile of leaves, a grating is revealed.",,,,P1,routine,routine:LEAVES-APPEAR,1,56,10,no,
-T9580e0bd,"With the leaves moved, a grating is revealed.",,,,P1,routine,routine:LEAVES-APPEAR,1,45,8,no,
-T6ae389dc,"There are 69,105 leaves here.",,,,P1,routine,routine:LEAF-PILE,1,29,5,no,
-T92e72308,The leaves burn.,,,,P1,routine,routine:LEAF-PILE,1,16,3,no,
-T6a5c204e,"The leaves burn, and so do you.",,,,P1,routine,routine:LEAF-PILE,1,31,7,no,
-Tcd2245b7,"You rustle the leaves around, making quite a mess.",,,,P1,routine,routine:LEAF-PILE,1,50,9,no,
+his guttural tongue.","巨魔时不时用粗哑的语言说些什么，
+多半不是什么好话。",,,P1,routine,routine:TROLL-FCN,1,90,13,no,Troll → 巨魔
+T6833fc52,"Unfortunately, the troll can't hear you.",不幸的是，巨魔听不见你说话。,,,P1,routine,routine:TROLL-FCN,1,40,6,no,Troll → 巨魔
+Ta7a198ce,"In disturbing the pile of leaves, a grating is revealed.",你拨动那堆树叶，露出一块格栅。,,,P1,routine,routine:LEAVES-APPEAR,1,56,10,no,
+T9580e0bd,"With the leaves moved, a grating is revealed.",树叶被挪开后，露出一块格栅。,,,P1,routine,routine:LEAVES-APPEAR,1,45,8,no,
+T6ae389dc,"There are 69,105 leaves here.","这里有 69,105 片树叶。",,,P1,routine,routine:LEAF-PILE,1,29,5,no,
+T92e72308,The leaves burn.,树叶烧了起来。,,,P1,routine,routine:LEAF-PILE,1,16,3,no,
+T6a5c204e,"The leaves burn, and so do you.",树叶烧了起来，你也烧了起来。,,,P1,routine,routine:LEAF-PILE,1,31,7,no,
+Tcd2245b7,"You rustle the leaves around, making quite a mess.",你把树叶拨来拨去，弄得一团糟。,,,P1,routine,routine:LEAF-PILE,1,50,9,no,
 Td8ff6da8,"Underneath the pile of leaves is a grating. As you release the leaves,
-the grating is once again concealed from view.",,,,P1,routine,routine:LEAF-PILE,1,117,21,no,again → 重复
+the grating is once again concealed from view.","树叶堆下面是一块格栅。当你松开树叶，
+格栅又消失在视线之外。",,,P1,routine,routine:LEAF-PILE,1,117,21,no,again → 重复
 Tae17c1f2,"You are in a clearing, with a forest surrounding you on all sides. A
-path leads south.",,,,P1,routine,routine:CLEARING-FCN,1,86,17,no,Clearing → 林间空地; Forest → 森林; south → 南
-T9ef41311,"There is an open grating, descending into darkness.",,,,P1,routine,routine:CLEARING-FCN,1,51,8,no,open → 打开
-Tb0b64e97,There is a grating securely fastened into the ground.,,,,P1,routine,routine:CLEARING-FCN,1,53,9,no,
+path leads south.","你站在一片空地上，四周被森林环绕。
+一条小路向南延伸。",,,P1,routine,routine:CLEARING-FCN,1,86,17,no,Clearing → 林间空地; Forest → 森林; south → 南
+T9ef41311,"There is an open grating, descending into darkness.",这里有一块打开的格栅，向下通往黑暗。,,,P1,routine,routine:CLEARING-FCN,1,51,8,no,open → 打开
+Tb0b64e97,There is a grating securely fastened into the ground.,这里有一块牢牢固定在地面上的格栅。,,,P1,routine,routine:CLEARING-FCN,1,53,9,no,
 T4a8186ab,"You are in a small room near the maze. There are twisty passages
-in the immediate vicinity.",,,,P1,routine,routine:MAZE-11-FCN,1,91,17,no,
-Tba8f66e2,Above you is an open grating with sunlight pouring in.,,,,P1,routine,routine:MAZE-11-FCN,1,54,10,no,open → 打开
-T206f13fa,Above you is a grating.,,,,P1,routine,routine:MAZE-11-FCN,1,23,5,no,
-Ta8f6d97d,Above you is a grating locked with a skull-and-crossbones lock.,,,,P1,routine,routine:MAZE-11-FCN,1,63,10,no,
-T6bbd9afb,The grate is locked.,,,,P1,routine,routine:GRATE-FUNCTION,1,20,4,no,
-Tdffd828e,You can't lock it from this side.,,,,P1,routine,routine:GRATE-FUNCTION,1,33,7,no,
-Te1ff4f90,The grate is unlocked.,,,,P1,routine,routine:GRATE-FUNCTION,1,22,4,no,
-T1f01be38,You can't reach the lock from here.,,,,P1,routine,routine:GRATE-FUNCTION,1,35,7,no,
-Tb3e54732,Can you unlock a grating with a ,,,,P1,routine,routine:GRATE-FUNCTION,1,31,7,yes,
-T6689bd3e,You can't pick the lock.,,,,P1,routine,routine:GRATE-FUNCTION,1,24,5,no,
-Tfb5dd74f,The grating opens.,,,,P1,routine,routine:GRATE-FUNCTION,1,18,3,no,
-T8be767ee,The grating opens to reveal trees above you.,,,,P1,routine,routine:GRATE-FUNCTION,1,44,8,no,
-Taf9b4526,A pile of leaves falls onto your head and to the ground.,,,,P1,routine,routine:GRATE-FUNCTION,1,56,12,no,
-Tbf3bac10,The grating is locked.,,,,P1,routine,routine:GRATE-FUNCTION,1,22,4,no,
-Ta40c7f98,It won't fit through the grating.,,,,P1,routine,routine:GRATE-FUNCTION,1,33,6,no,
-Te68018ed, goes through the grating into the darkness below.,,,,P1,routine,routine:GRATE-FUNCTION,1,49,8,yes,
+in the immediate vicinity.","你站在迷宫附近的一个小房间里。附近
+有几条曲折的通道。",,,P1,routine,routine:MAZE-11-FCN,1,91,17,no,
+Tba8f66e2,Above you is an open grating with sunlight pouring in.,你上方是一块打开的格栅，阳光倾泻而下。,,,P1,routine,routine:MAZE-11-FCN,1,54,10,no,open → 打开
+T206f13fa,Above you is a grating.,你上方是一块格栅。,,,P1,routine,routine:MAZE-11-FCN,1,23,5,no,
+Ta8f6d97d,Above you is a grating locked with a skull-and-crossbones lock.,你上方是一块格栅，锁着一把骷髅交叉骨图案的锁。,,,P1,routine,routine:MAZE-11-FCN,1,63,10,no,
+T6bbd9afb,The grate is locked.,格栅锁着。,,,P1,routine,routine:GRATE-FUNCTION,1,20,4,no,
+Tdffd828e,You can't lock it from this side.,你没法从这一侧锁上它。,,,P1,routine,routine:GRATE-FUNCTION,1,33,7,no,
+Te1ff4f90,The grate is unlocked.,格栅没锁。,,,P1,routine,routine:GRATE-FUNCTION,1,22,4,no,
+T1f01be38,You can't reach the lock from here.,你从这里够不到锁。,,,P1,routine,routine:GRATE-FUNCTION,1,35,7,no,
+Tb3e54732,Can you unlock a grating with a ,你能用,,,P1,routine,routine:GRATE-FUNCTION,1,31,7,yes,
+T6689bd3e,You can't pick the lock.,你撬不开这把锁。,,,P1,routine,routine:GRATE-FUNCTION,1,24,5,no,
+Tfb5dd74f,The grating opens.,格栅打开了。,,,P1,routine,routine:GRATE-FUNCTION,1,18,3,no,
+T8be767ee,The grating opens to reveal trees above you.,格栅打开，露出上方的树木。,,,P1,routine,routine:GRATE-FUNCTION,1,44,8,no,
+Taf9b4526,A pile of leaves falls onto your head and to the ground.,一堆树叶落到你头上，又掉到地上。,,,P1,routine,routine:GRATE-FUNCTION,1,56,12,no,
+Tbf3bac10,The grating is locked.,格栅锁着。,,,P1,routine,routine:GRATE-FUNCTION,1,22,4,no,
+Ta40c7f98,It won't fit through the grating.,它塞不过格栅。,,,P1,routine,routine:GRATE-FUNCTION,1,33,6,no,
+Te68018ed, goes through the grating into the darkness below.,穿过格栅，落入下方的黑暗。,,,P1,routine,routine:GRATE-FUNCTION,1,49,8,yes,
 T68ee6161,"You won't be able to get back up to the tunnel you are going through
-when it gets to the next room.",,,,P1,routine,routine:MAZE-DIODES,1,99,22,no,
+when it gets to the next room.","等这条通道通到下一个房间，你就没法
+再爬回你正在走的隧道了。",,,P1,routine,routine:MAZE-DIODES,1,99,22,no,
 T194d8a37,"As you touch the rusty knife, your sword gives a single pulse of blinding
-blue light.",,,,P1,routine,routine:RUSTY-KNIFE-FCN,1,85,16,no,sword → 剑
+blue light.","你碰到生锈的刀时，你的剑闪出一道
+刺眼的蓝光。",,,P1,routine,routine:RUSTY-KNIFE-FCN,1,85,16,no,sword → 剑
 T5e0f26ec,"As the knife approaches its victim, your mind is submerged by an
 overmastering will. Slowly, your hand turns, until the rusty blade
 is an inch from your neck. The knife seems to sing as it savagely
-slits your throat.",,,,P1,routine,routine:RUSTY-KNIFE-FCN,1,216,39,no,
+slits your throat.","当刀逼近受害者时，你的心智被一股
+压倒性的意志淹没了。你的手慢慢转过来，直到生锈的刀锋
+离你的脖子只有一英寸。刀似乎在歌唱，同时残忍地
+割开了你的喉咙。",,,P1,routine,routine:RUSTY-KNIFE-FCN,1,216,39,no,
 T3098bd88,"A ghost appears in the room and is appalled at your desecration of
 the remains of a fellow adventurer. He casts a curse on your valuables
 and banishes them to the Land of the Living Dead. The ghost leaves,
-muttering obscenities.",,,,P1,routine,routine:SKELETON,1,228,41,no,
-Tcd5ba9c4,The torch is burning.,,,,P1,routine,routine:TORCH-OBJECT,1,21,4,no,
-T086adb19,The water evaporates before it gets close.,,,,P1,routine,routine:TORCH-OBJECT,1,42,7,no,water → 水; close → 关闭
-T86876eed,You nearly burn your hand trying to extinguish the flame.,,,,P1,routine,routine:TORCH-OBJECT,1,57,10,no,
+muttering obscenities.","房间里出现了一个幽灵，对你亵渎一位
+同行冒险者遗骸的行为感到震惊。他对你的财物施下诅咒，
+把它们放逐到活死人之地。幽灵离开了，
+嘴里嘟囔着污言秽语。",,,P1,routine,routine:SKELETON,1,228,41,no,
+Tcd5ba9c4,The torch is burning.,火炬在燃烧。,,,P1,routine,routine:TORCH-OBJECT,1,21,4,no,
+T086adb19,The water evaporates before it gets close.,水还没靠近就蒸发了。,,,P1,routine,routine:TORCH-OBJECT,1,42,7,no,water → 水; close → 关闭
+T86876eed,You nearly burn your hand trying to extinguish the flame.,你试图灭火时差点烧到自己的手。,,,P1,routine,routine:TORCH-OBJECT,1,57,10,no,
 T479ceb22,"You are in a large square room with tall ceilings. On the south wall
 is an enormous mirror which fills the entire wall. There are exits
-on the other three sides of the room.",,,,P1,routine,routine:MIRROR-ROOM,1,173,34,no,mirror → 镜子; south → 南
-T449d5212,"Unfortunately, the mirror has been destroyed by your recklessness.",,,,P1,routine,routine:MIRROR-ROOM,1,66,9,no,mirror → 镜子
-T2d4e1841,You feel a faint tingling transmitted through the ,,,,P1,routine,routine:MIRROR-MIRROR,1,49,8,yes,
-T32eedd1d,There is a rumble from deep within the earth and the room shakes.,,,,P1,routine,routine:MIRROR-MIRROR,1,65,13,no,
-Taf68b847,The mirror is broken into many pieces.,,,,P1,routine,routine:MIRROR-MIRROR,1,38,7,no,mirror → 镜子
-Ta680619c,There is an ugly person staring back at you.,,,,P1,routine,routine:MIRROR-MIRROR,1,44,9,no,
-T5ee10cc6,The mirror is many times your size. Give up.,,,,P1,routine,routine:MIRROR-MIRROR,1,44,9,no,mirror → 镜子
-T90e3ad83,Haven't you done enough damage already?,,,,P1,routine,routine:MIRROR-MIRROR,1,39,6,no,
+on the other three sides of the room.","你站在一个天花板很高的大方形房间里。南墙上
+有一面占满整面墙的巨大镜子。房间的
+另外三面都有出口。",,,P1,routine,routine:MIRROR-ROOM,1,173,34,no,mirror → 镜子; south → 南
+T449d5212,"Unfortunately, the mirror has been destroyed by your recklessness.",不幸的是，镜子已经被你的鲁莽毁掉了。,,,P1,routine,routine:MIRROR-ROOM,1,66,9,no,mirror → 镜子
+T2d4e1841,You feel a faint tingling transmitted through the ,你感到一阵微弱的刺痛透过,,,P1,routine,routine:MIRROR-MIRROR,1,49,8,yes,
+T32eedd1d,There is a rumble from deep within the earth and the room shakes.,地底深处传来一阵轰鸣，房间摇晃起来。,,,P1,routine,routine:MIRROR-MIRROR,1,65,13,no,
+Taf68b847,The mirror is broken into many pieces.,镜子碎成了许多片。,,,P1,routine,routine:MIRROR-MIRROR,1,38,7,no,mirror → 镜子
+Ta680619c,There is an ugly person staring back at you.,镜子里有一个丑陋的人正盯着你。,,,P1,routine,routine:MIRROR-MIRROR,1,44,9,no,
+T5ee10cc6,The mirror is many times your size. Give up.,镜子比你大好多倍。放弃吧。,,,P1,routine,routine:MIRROR-MIRROR,1,44,9,no,mirror → 镜子
+T90e3ad83,Haven't you done enough damage already?,你造成的破坏还不够多吗？,,,P1,routine,routine:MIRROR-MIRROR,1,39,6,no,
 T19c10383,"You have broken the mirror. I hope you have a seven years' supply of
-good luck handy.",,,,P1,routine,routine:MIRROR-MIRROR,1,85,17,no,mirror → 镜子
+good luck handy.","你把镜子打碎了。希望你手边备有
+够用七年的好运。",,,P1,routine,routine:MIRROR-MIRROR,1,85,17,no,mirror → 镜子
 Tbc63956e,"This is a large room with a prominent doorway leading to a down
 staircase. Above you is a large dome. Up around the edge of the
 dome (20 feet up) is a wooden railing. In the center of the room
-sits a white marble pedestal.",,,,P1,routine,routine:TORCH-ROOM-FCN,1,222,45,no,down → 下
+sits a white marble pedestal.","这是一间大房间，有一个显眼的门道通向
+一段向下的楼梯。你上方是一个大圆顶。圆顶边缘
+（约 20 英尺高）有一圈木栏杆。房间中央
+放着一个白色大理石基座。",,,P1,routine,routine:TORCH-ROOM-FCN,1,222,45,no,down → 下
 Td0748b83,"A piece of rope descends from the railing above, ending some
-five feet above your head.",,,,P1,routine,routine:TORCH-ROOM-FCN,1,87,16,no,
+five feet above your head.","一条绳子从上方栏杆垂下，末端停在
+你头顶大约五英尺处。",,,P1,routine,routine:TORCH-ROOM-FCN,1,87,16,no,
 Ted4fda36,"You are at the periphery of a large dome, which forms the ceiling
 of another room below. Protecting you from a precipitous drop is a
-wooden railing which circles the dome.",,,,P1,routine,routine:DOME-ROOM-FCN,1,171,31,no,drop → 放下
+wooden railing which circles the dome.","你站在一个大圆顶的边缘，这个圆顶是下方
+另一个房间的天花板。一圈环绕圆顶的木栏杆
+保护着你，免得你直坠而下。",,,P1,routine,routine:DOME-ROOM-FCN,1,171,31,no,drop → 放下
 T04917c4a,"Hanging down from the railing is a rope which ends about ten feet
-from the floor below.",,,,P1,routine,routine:DOME-ROOM-FCN,1,87,17,no,down → 下
+from the floor below.","栏杆上垂下一根绳子，末端离下面的地板
+大约十英尺。",,,P1,routine,routine:DOME-ROOM-FCN,1,87,17,no,down → 下
 T092e4a39,"As you enter the dome you feel a strong pull as if from a wind
-drawing you over the railing and down.",,,,P1,routine,routine:DOME-ROOM-FCN,1,101,22,no,pull → 拉; down → 下
-T0247ab89,I'm afraid that the leap you attempted has done you in.,,,,P1,routine,routine:DOME-ROOM-FCN,1,55,11,no,
+drawing you over the railing and down.","你进入圆顶时，感到一股强烈的拉力，仿佛
+有风把你拉过栏杆、向下坠去。",,,P1,routine,routine:DOME-ROOM-FCN,1,101,22,no,pull → 拉; down → 下
+T0247ab89,I'm afraid that the leap you attempted has done you in.,恐怕你刚才那一跳要了你的命。,,,P1,routine,routine:DOME-ROOM-FCN,1,55,11,no,
 T41383832,"You are outside a large gateway, on which is inscribed
 
 
@@ -204,86 +268,130 @@ all ye who enter here!
 
 The gate is open; through it you can see a desolation, with a pile of
 mangled bodies in one corner. Thousands of voices, lamenting some
-hideous fate, can be heard.",,,,P1,routine,routine:LLD-ROOM,1,260,48,no,open → 打开
+hideous fate, can be heard.","你站在一座巨大的门洞外，门上刻着
+
+
+  放弃一切希望
+所有进入此地的人！
+
+
+门开着；透过门，你能看到一片荒凉，角落里
+堆着一堆残缺不全的尸体。你能听见成千上万的声音，
+在为某种可怕的命运哀嚎。",,,P1,routine,routine:LLD-ROOM,1,260,48,no,open → 打开
 T7346bbdf,"The way through the gate is barred by evil spirits, who jeer at your
-attempts to pass.",,,,P1,routine,routine:LLD-ROOM,1,86,17,no,
-T51d807f0,You must perform the ceremony.,,,,P1,routine,routine:LLD-ROOM,1,30,5,no,
-T573275db,You aren't equipped for an exorcism.,,,,P1,routine,routine:LLD-ROOM,1,36,6,no,
+attempts to pass.","门后的路被恶灵挡住了，他们嘲笑你
+想要通过的尝试。",,,P1,routine,routine:LLD-ROOM,1,86,17,no,
+T51d807f0,You must perform the ceremony.,你必须举行仪式。,,,P1,routine,routine:LLD-ROOM,1,30,5,no,
+T573275db,You aren't equipped for an exorcism.,你没有举行驱魔仪式的装备。,,,P1,routine,routine:LLD-ROOM,1,36,6,no,
 T6892a44e,"The bell suddenly becomes red hot and falls to the ground. The
 wraiths, as if paralyzed, stop their jeering and slowly turn to face
 you. On their ashen faces, the expression of a long-forgotten terror
-takes shape.",,,,P1,routine,routine:LLD-ROOM,1,213,37,no,
-T1a851e96,"In your confusion, the candles drop to the ground (and they are out).",,,,P1,routine,routine:LLD-ROOM,1,69,13,no,drop → 放下; out → 出去
+takes shape.","铃突然变得通红，掉到地上。幽灵们
+仿佛被定住了，停止嘲笑，慢慢转向你。
+它们灰白的脸上，逐渐浮现出一种
+久已遗忘的恐惧表情。",,,P1,routine,routine:LLD-ROOM,1,213,37,no,
+T1a851e96,"In your confusion, the candles drop to the ground (and they are out).",混乱中，蜡烛掉到地上（而且熄灭了）。,,,P1,routine,routine:LLD-ROOM,1,69,13,no,drop → 放下; out → 出去
 T361255e6,"Each word of the prayer reverberates through the hall in a deafening
 confusion. As the last word fades, a voice, loud and commanding,
 speaks: ""Begone, fiends!"" A heart-stopping scream fills the cavern,
-and the spirits, sensing a greater power, flee through the walls.",,,,P1,routine,routine:LLD-ROOM,1,267,43,no,prayer → 祈祷文
+and the spirits, sensing a greater power, flee through the walls.","祈祷文的每一个字都在大厅中回荡，震耳欲聋，
+一片混乱。当最后一个字消散，一个洪亮而威严的
+声音说道：“滚开，恶魔！”一声令人心胆俱裂的尖叫
+充满洞穴，幽灵们感到有更强大的力量，穿墙逃走了。",,,P1,routine,routine:LLD-ROOM,1,267,43,no,prayer → 祈祷文
 T5157611e,"The flames flicker wildly and appear to dance. The earth beneath
 your feet trembles, and your legs nearly buckle beneath you.
-The spirits cower at your unearthly power.",,,,P1,routine,routine:LLD-ROOM,1,168,28,no,
+The spirits cower at your unearthly power.","火焰疯狂闪烁，仿佛在跳舞。你脚下的
+大地颤抖，你的双腿几乎支撑不住。
+幽灵们在你超凡的力量面前畏缩了。",,,P1,routine,routine:LLD-ROOM,1,168,28,no,
 Tdb8fb2be,"The tension of this ceremony is broken, and the wraiths, amused but
-shaken at your clumsy attempt, resume their hideous jeering.",,,,P1,routine,routine:I-XB,1,128,21,no,
-T6c659f9c,The bell appears to have cooled down.,,,,P1,routine,routine:I-XBH,1,37,7,no,down → 下
+shaken at your clumsy attempt, resume their hideous jeering.","仪式的紧张气氛被打破了，幽灵们对你笨拙的
+尝试感到好笑又震惊，又开始了它们可怕的嘲笑。",,,P1,routine,routine:I-XB,1,128,21,no,
+T6c659f9c,The bell appears to have cooled down.,铃似乎已经冷却了。,,,P1,routine,routine:I-XBH,1,37,7,no,down → 下
 T3f8d176a,"You are standing on the top of the Flood Control Dam #3, which was
 quite a tourist attraction in times far distant. There are paths to
-the north, south, and west, and a scramble down.",,,,P1,routine,routine:DAM-ROOM-FCN,1,183,35,no,Flood Control Dam #3 → 防洪坝三号; north → 北; south → 南; west → 西; down → 下; Dam → 大坝
+the north, south, and west, and a scramble down.","你站在防洪坝三号（#3）的顶部，在遥远的过去，
+这里曾是一个相当受欢迎的旅游景点。北边、南边和西边
+都有小路，还有一条需要攀爬的下坡路。",,,P1,routine,routine:DAM-ROOM-FCN,1,183,35,no,Flood Control Dam #3 → 防洪坝三号; north → 北; south → 南; west → 西; down → 下; Dam → 大坝
 Tcd88dc91,"The water level behind the dam is low: The sluice gates have been
-opened. Water rushes through the dam and downstream.",,,,P1,routine,routine:DAM-ROOM-FCN,1,118,21,no,water → 水; Dam → 大坝
+opened. Water rushes through the dam and downstream.","坝后的水位很低：泄洪闸已经
+打开了。水冲过大坝，流向下方。",,,P1,routine,routine:DAM-ROOM-FCN,1,118,21,no,water → 水; Dam → 大坝
 T3ff92b14,"The sluice gates are open, and water rushes through the dam. The
-water level behind the dam is still high.",,,,P1,routine,routine:DAM-ROOM-FCN,1,106,20,no,water → 水; open → 打开; Dam → 大坝
+water level behind the dam is still high.","泄洪闸开着，水冲过大坝。
+坝后的水位仍然很高。",,,P1,routine,routine:DAM-ROOM-FCN,1,106,20,no,water → 水; open → 打开; Dam → 大坝
 Td3898121,"The sluice gates are closed. The water level in the reservoir is
-quite low, but the level is rising quickly.",,,,P1,routine,routine:DAM-ROOM-FCN,1,108,20,no,Reservoir → 水库; water → 水
+quite low, but the level is rising quickly.","泄洪闸关着。水库里的水位
+相当低，但正在迅速上涨。",,,P1,routine,routine:DAM-ROOM-FCN,1,108,20,no,Reservoir → 水库; water → 水
 T6d70864a,"The sluice gates on the dam are closed. Behind the dam, there can be
 seen a wide reservoir. Water is pouring over the top of the now
-abandoned dam.",,,,P1,routine,routine:DAM-ROOM-FCN,1,147,29,no,Reservoir → 水库; water → 水; Dam → 大坝
+abandoned dam.","大坝上的泄洪闸关着。坝后可以
+看到一片宽阔的水库。水正从如今
+已被废弃的大坝顶部倾泻而下。",,,P1,routine,routine:DAM-ROOM-FCN,1,147,29,no,Reservoir → 水库; water → 水; Dam → 大坝
 Tb72eadd6,"There is a control panel here, on which a large metal bolt is mounted.
-Directly above the bolt is a small green plastic bubble",,,,P1,routine,routine:DAM-ROOM-FCN,1,126,24,no,
+Directly above the bolt is a small green plastic bubble","这里有一个控制面板，上面装着一根大金属螺栓。
+螺栓正上方有一个绿色的小塑料泡",,,P1,routine,routine:DAM-ROOM-FCN,1,126,24,no,
 T674b00c1," which is
-glowing serenely",,,,P1,routine,routine:DAM-ROOM-FCN,1,25,4,yes,
-T7c193b77,The sluice gates close and water starts to collect behind the dam.,,,,P1,routine,routine:BOLT-F,1,66,12,no,water → 水; close → 关闭; Dam → 大坝
-T45db3cb9,The sluice gates open and water pours through the dam.,,,,P1,routine,routine:BOLT-F,1,54,10,no,water → 水; open → 打开; Dam → 大坝
-T7f32f9be,The bolt won't turn with your best effort.,,,,P1,routine,routine:BOLT-F,1,42,8,no,
-T6d7e36e2,The bolt won't turn using the ,,,,P1,routine,routine:BOLT-F,1,29,6,yes,
+glowing serenely","，正安详地
+发着光",,,P1,routine,routine:DAM-ROOM-FCN,1,25,4,yes,
+T7c193b77,The sluice gates close and water starts to collect behind the dam.,泄洪闸关闭，水开始在大坝后积聚。,,,P1,routine,routine:BOLT-F,1,66,12,no,water → 水; close → 关闭; Dam → 大坝
+T45db3cb9,The sluice gates open and water pours through the dam.,泄洪闸打开，水冲过大坝。,,,P1,routine,routine:BOLT-F,1,54,10,no,water → 水; open → 打开; Dam → 大坝
+T7f32f9be,The bolt won't turn with your best effort.,你用尽全力也拧不动螺栓。,,,P1,routine,routine:BOLT-F,1,42,8,no,
+T6d7e36e2,The bolt won't turn using the ,用,,,P1,routine,routine:BOLT-F,1,29,6,yes,
 T0e267592,"Hmm. It appears the tube contained glue, not oil. Turning the bolt
-won't get any easier....",,,,P1,routine,routine:BOLT-F,1,91,16,no,
-Te2419978,It is an integral part of the control panel.,,,,P1,routine,routine:INTEGRAL-PART,1,44,9,no,
+won't get any easier....","嗯。看来管子里装的是胶水，不是油。拧动螺栓
+不会因此变得更容易……",,,P1,routine,routine:BOLT-F,1,91,16,no,
+Te2419978,It is an integral part of the control panel.,它是控制面板不可分割的一部分。,,,P1,routine,routine:INTEGRAL-PART,1,44,9,no,
 T43de0e70,"The boat lifts gently out of the mud and is now floating on
-the reservoir.",,,,P1,routine,routine:I-RFILL,1,74,15,no,Reservoir → 水库; boat → 船; out → 出去
+the reservoir.","船轻轻从泥里浮起，现在漂在
+水库上。",,,P1,routine,routine:I-RFILL,1,74,15,no,Reservoir → 水库; boat → 船; out → 出去
 Tc20c964b,"You are lifted up by the rising river! You try to swim, but the
 currents are too strong. You come closer, closer to the awesome
 structure of Flood Control Dam #3. The dam beckons to you.
 The roar of the water nearly deafens you, but you remain conscious
 as you tumble over the dam toward your certain doom among the rocks
-at its base.",,,,P1,routine,routine:I-RFILL,1,334,64,no,Flood Control Dam #3 → 防洪坝三号; water → 水; swim → 游泳; Dam → 大坝
-T1b879ce7,"A sound, like that of flowing water, starts to come from below.",,,,P1,routine,routine:I-RFILL,1,63,12,no,water → 水
+at its base.","上涨的河水把你托了起来！你想游，但
+水流太强了。你越来越近，越来越近地靠近
+防洪坝三号（#3）那令人敬畏的结构。大坝在召唤你。
+水的轰鸣几乎震聋了你，但你仍保持清醒，
+翻滚着越过水坝，冲向坝底岩石间
+注定的死亡。",,,P1,routine,routine:I-RFILL,1,334,64,no,Flood Control Dam #3 → 防洪坝三号; water → 水; swim → 游泳; Dam → 大坝
+T1b879ce7,"A sound, like that of flowing water, starts to come from below.",下方开始传来一种像流水一样的声音。,,,P1,routine,routine:I-RFILL,1,63,12,no,water → 水
 T243ede4b,"All of a sudden, an alarmingly loud roaring sound fills the room.
-Filled with fear, you scramble away.",,,,P1,routine,routine:I-RFILL,1,102,18,no,
+Filled with fear, you scramble away.","突然，一阵响得吓人的轰鸣充满了房间。
+你满心恐惧，慌忙逃开。",,,P1,routine,routine:I-RFILL,1,102,18,no,
 Tc9205416,"You notice that the water level has risen to the point that it
-is impossible to cross.",,,,P1,routine,routine:I-RFILL,1,86,17,no,water → 水
+is impossible to cross.","你注意到水位已经涨到了
+无法通过的程度。",,,P1,routine,routine:I-RFILL,1,86,17,no,water → 水
 Teb677865,"The water level has dropped to the point at which the boat can no
-longer stay afloat. It sinks into the mud.",,,,P1,routine,routine:I-REMPTY,1,108,22,no,water → 水; boat → 船
-T7fed38c0,The roar of rushing water is quieter now.,,,,P1,routine,routine:I-REMPTY,1,41,8,no,water → 水
+longer stay afloat. It sinks into the mud.","水位已经降到船再也
+浮不起来的地步。它沉进了泥里。",,,P1,routine,routine:I-REMPTY,1,108,22,no,water → 水; boat → 船
+T7fed38c0,The roar of rushing water is quieter now.,奔流的水声现在小了一些。,,,P1,routine,routine:I-REMPTY,1,41,8,no,water → 水
 T7ce18e22,"The water level is now quite low here and you could easily cross over
-to the other side.",,,,P1,routine,routine:I-REMPTY,1,88,18,no,water → 水
-T32f4e87f,They're greek to you.,,,,P1,routine,routine:BUTTON-F,1,21,4,no,
+to the other side.","这里的水位现在相当低，你可以轻松地
+走到对岸。",,,P1,routine,routine:I-REMPTY,1,88,18,no,water → 水
+T32f4e87f,They're greek to you.,这些字对你来说就像天书。,,,P1,routine,routine:BUTTON-F,1,21,4,no,
 T929cd104,"There is a rumbling sound and a stream of water appears to burst
 from the east wall of the room (apparently, a leak has occurred in a
-pipe).",,,,P1,routine,routine:BUTTON-F,1,140,28,no,water → 水; east → 东
-Tde4a56fb,The blue button appears to be jammed.,,,,P1,routine,routine:BUTTON-F,1,37,7,no,button → 按钮
-Tc90cb551,The lights within the room ,,,,P1,routine,routine:BUTTON-F,1,26,5,yes,
-Tf89dab5c,shut off.,,,,P1,routine,routine:BUTTON-F,1,9,2,yes,
-Ta27a0ea0,come on.,,,,P1,routine,routine:BUTTON-F,1,8,2,yes,
-Td4043761,Click.,,,,P1,routine,routine:BUTTON-F,2,6,1,no,
-T6e697225,The chests are all empty.,,,,P1,routine,routine:TOOL-CHEST-FCN,1,25,5,no,
+pipe).","传来一阵轰鸣，一股水流似乎从房间的东墙
+喷了出来（显然是管道
+发生了泄漏）。",,,P1,routine,routine:BUTTON-F,1,140,28,no,water → 水; east → 东
+Tde4a56fb,The blue button appears to be jammed.,蓝色按钮似乎卡住了。,,,P1,routine,routine:BUTTON-F,1,37,7,no,button → 按钮
+Tc90cb551,The lights within the room ,房间里的灯,,,P1,routine,routine:BUTTON-F,1,26,5,yes,
+Tf89dab5c,shut off.,熄灭了。,,,P1,routine,routine:BUTTON-F,1,9,2,yes,
+Ta27a0ea0,come on.,亮了起来。,,,P1,routine,routine:BUTTON-F,1,8,2,yes,
+Td4043761,Click.,咔嗒。,,,P1,routine,routine:BUTTON-F,2,6,1,no,
+T6e697225,The chests are all empty.,所有箱子都是空的。,,,P1,routine,routine:TOOL-CHEST-FCN,1,25,5,no,
 T3fed309b,"The chests are so rusty and corroded that they crumble when you
-touch them.",,,,P1,routine,routine:TOOL-CHEST-FCN,1,75,14,no,
-T131611a9,The chests are already open.,,,,P1,routine,routine:TOOL-CHEST-FCN,1,28,5,no,open → 打开
-T39c442f7,The water level here is now ,,,,P1,routine,routine:I-MAINT-ROOM,1,27,6,yes,water → 水
-T1c4e1d04,The room is full of water and cannot be entered.,,,,P1,routine,routine:I-MAINT-ROOM,1,48,10,no,water → 水
-Te5f2b748,I'm afraid you have done drowned yourself.,,,,P1,routine,routine:I-MAINT-ROOM,1,42,7,no,
+touch them.","箱子锈蚀得太厉害，你一碰就
+碎成了渣。",,,P1,routine,routine:TOOL-CHEST-FCN,1,75,14,no,
+T131611a9,The chests are already open.,箱子已经打开了。,,,P1,routine,routine:TOOL-CHEST-FCN,1,28,5,no,open → 打开
+T39c442f7,The water level here is now ,这里的水位现在是,,,P1,routine,routine:I-MAINT-ROOM,1,27,6,yes,water → 水
+T1c4e1d04,The room is full of water and cannot be entered.,房间里充满了水，无法进入。,,,P1,routine,routine:I-MAINT-ROOM,1,48,10,no,water → 水
+Te5f2b748,I'm afraid you have done drowned yourself.,恐怕你已经把自己淹死了。,,,P1,routine,routine:I-MAINT-ROOM,1,42,7,no,
 Tdd0d85ce,"The rising water carries the boat over the dam, down the river, and over
-the falls. Tsk, tsk.",,,,P1,routine,routine:I-MAINT-ROOM,1,93,18,no,water → 水; boat → 船; down → 下; Dam → 大坝
+the falls. Tsk, tsk.","上涨的水把船带过大坝，冲下河流，又越过
+瀑布。啧啧。",,,P1,routine,routine:I-MAINT-ROOM,1,93,18,no,water → 水; boat → 船; down → 下; Dam → 大坝
 Teec08b8e,"By some miracle of Zorkian technology, you have managed to stop the
-leak in the dam.",,,,P1,routine,routine:FIX-MAINT-LEAK,1,84,16,no,Dam → 大坝
-Td71b49c5,The all-purpose gunk isn't a lubricant.,,,,P1,routine,routine:PUTTY-FCN,1,39,6,no,
-T2c77a56b,The tube refuses to accept anything.,,,,P1,routine,routine:TUBE-FUNCTION,1,36,6,no,
+leak in the dam.","凭着佐克式技术的某种奇迹，你竟然
+堵住了大坝的泄漏。",,,P1,routine,routine:FIX-MAINT-LEAK,1,84,16,no,Dam → 大坝
+Td71b49c5,The all-purpose gunk isn't a lubricant.,万能黏胶不是润滑剂。,,,P1,routine,routine:PUTTY-FCN,1,39,6,no,
+T2c77a56b,The tube refuses to accept anything.,管子不接受任何东西。,,,P1,routine,routine:TUBE-FUNCTION,1,36,6,no,
