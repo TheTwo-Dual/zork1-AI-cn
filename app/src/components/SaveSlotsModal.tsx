@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useFocusTrap } from '../useFocusTrap';
 import type { SaveSlot } from '../types';
 
 interface SaveSlotsModalProps {
@@ -44,6 +45,8 @@ export function SaveSlotsModal({
 }: SaveSlotsModalProps) {
   const [name, setName] = useState(defaultName);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  useFocusTrap(open, ref);
 
   useEffect(() => {
     if (open) {
@@ -57,6 +60,8 @@ export function SaveSlotsModal({
   return (
     <div className="modal-backdrop" onClick={busy ? undefined : onCancel}>
       <div
+        ref={ref}
+        tabIndex={-1}
         className="modal save-modal"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
@@ -89,6 +94,7 @@ export function SaveSlotsModal({
                   onFocus={(event) => event.currentTarget.select()}
                   placeholder="例如：刚进入白房子"
                   autoFocus
+                  data-autofocus
                 />
               </label>
               <div className="save-primary">

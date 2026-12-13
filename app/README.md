@@ -113,13 +113,17 @@ Windows 签名需要受信任的 PFX/P12 证书或 Microsoft Trusted Signing，�
 测试脚本：
 
 ```bash
+npm run check          # tsc + 全部测试 + build
 npm run test:session
 npm run test:translation
 npm run test:restart
 npm run test:nlu
 npm run test:messages
 npm run test:map
+npm run sbom           # 生成 release/sbom.cdx.json（CycloneDX）
 ```
+
+CI 和签名工作流模板在 `../docs/ci-workflow.yml`、`../docs/windows-signed-workflow.yml`；复制到 `.github/workflows/` 后启用。
 
 ## 目录
 
@@ -138,4 +142,7 @@ app/
 
 - 本应用是《Zork I》的玩家自制中文化前端。Zork I 的版权归 Activision/Infocom 所有；请仅在合法拥有的副本上使用。
 - 翻译数据采用人工审校流程：机翻只作为「翻译记忆 + 本地模型」模式下的兜底，不会覆盖人工译文。
-- 0.1.0 是首个桌面版；翻译记忆为空时界面会显示英文原文和「未翻译」标记，这是预期行为。
+- 当前桌面版为 2.3.0；翻译记忆为空时界面会显示英文原文和「未翻译」标记，这是预期行为。
+- API Key 使用 Electron `safeStorage` 加密后写入本机配置；Linux 上是否使用系统密钥环取决于桌面环境。
+- 渲染进程启用 `sandbox`、`contextIsolation`，生产构建带 CSP；外部链接只允许 `http/https`。
+- 存档索引带版本号，旧版数组格式会自动读取并在下次写入时迁移。

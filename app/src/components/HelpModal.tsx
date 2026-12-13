@@ -1,3 +1,6 @@
+import { useRef } from 'react';
+import { useFocusTrap } from '../useFocusTrap';
+
 interface HelpModalProps {
   open: boolean;
   onClose: () => void;
@@ -30,11 +33,15 @@ const SHORTCUTS = [
 ];
 
 export function HelpModal({ open, onClose }: HelpModalProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFocusTrap(open, ref);
   if (!open) return null;
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div
+        ref={ref}
+        tabIndex={-1}
         className="modal help-modal"
         role="dialog"
         aria-modal="true"

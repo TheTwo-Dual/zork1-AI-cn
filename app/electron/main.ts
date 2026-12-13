@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, Menu, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, Menu, ipcMain, session as electronSession, shell } from 'electron';
 import { GameSession, type GameLine, type GameSnapshot } from './game-session';
 import { ElectronDialog } from './dialog';
-import { loadConfig, saveConfig, type AppConfig } from './config';
+import { DEFAULT_CONFIG, loadConfig, saveConfig, type AppConfig } from './config';
 import {
   loadGlossary,
   loadVocabulary,
@@ -31,7 +31,7 @@ let nlu: NluService | null = null;
 let nluConfigKey = '';
 let glossary: GlossaryEntry[] = [];
 let vocabulary = new Set<string>();
-let config: AppConfig = loadConfig();
+let config: AppConfig = structuredClone(DEFAULT_CONFIG);
 let lastSnapshot: GameSnapshot | null = null;
 let recent: Array<{ zh: string; en: string; result?: string }> = [];
 let handlingSpecial = false;
@@ -56,6 +56,16 @@ interface PeekResult {
 
 let peekCapture: PeekCapture | null = null;
 
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function safeText(value: unknown, maxLength: number) {
+  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+}
+
 function dataRoot() {
   return app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), '..');
 }
@@ -76,6 +86,32 @@ function tmPath() {
     : path.join(dataRoot(), 'translation', 'tm.json');
 }
 
+function isHttpUrl(value: string) {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function openExternalUrl(value: string) {
+  if (isHttpUrl(value)) void shell.openExternal(value);
+}
+
+function installCsp() {
+  electronSession.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+    callback({
+      responseHeaders: {
+        ...details.responseHeaders,
+        'Content-Security-Policy': [
+          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+        ],
+      },
+    });
+  });
+}
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1180,
@@ -89,13 +125,18 @@ function createWindow() {
       preload: path.join(__dirname, '../preload/preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
+      sandbox: true,
     },
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    openExternalUrl(url);
     return { action: 'deny' };
+  });
+
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    event.preventDefault();
+    openExternalUrl(url);
   });
 
   if (process.env.ELECTRON_RENDERER_URL) {
@@ -353,9 +394,9 @@ function warmupNlu() {
 
 function registerIpc() {
   ipcMain.handle('config:get', () => config);
-  ipcMain.handle('config:set', (_event, next: AppConfig) => {
+  ipcMain.handle('config:set', async (_event, next: unknown) => {
     const previousNlu = JSON.stringify(config.nlu);
-    config = saveConfig(next);
+    config = await saveConfig(next);
     if (!nlu || previousNlu !== JSON.stringify(config.nlu)) {
       nlu = new NluService(config.nlu, glossary, vocabulary);
       nluConfigKey = JSON.stringify(config.nlu);
@@ -402,7 +443,8 @@ function registerIpc() {
       ? { ok: true }
       : { ok: false, error: '找不到这个存档槽位。' };
   });
-  ipcMain.handle('special:respond', (_event, response: any) => {
+  ipcMain.handle('special:respond', (_event, response: unknown) => {
+    const payload = asRecord(response);
     if (!session || !pendingSpecial) {
       return { ok: false, error: '没有待处理的存档请求。' };
     }
@@ -420,39 +462,40 @@ function registerIpc() {
       }
     };
 
-    if (!response || response.action === 'cancel') {
+    if (!payload || payload.action === 'cancel') {
       finish(null);
       return { ok: true };
     }
 
-    if (response.action === 'save') {
+    if (payload.action === 'save') {
       if (special.filemode !== 'write') {
         return { ok: false, error: '当前不是存档请求。' };
       }
       const meta = currentSaveMeta();
       let slot = null as ReturnType<typeof createSaveSlot> | null;
-      if (response.slotId) {
-        slot = listSaveSlots().find((entry) => entry.id === response.slotId) ?? null;
+      const slotId = typeof payload.slotId === 'string' ? payload.slotId : '';
+      if (slotId) {
+        slot = listSaveSlots().find((entry) => entry.id === slotId) ?? null;
         if (!slot) return { ok: false, error: '找不到要覆盖的存档槽位。' };
       } else {
         slot = createSaveSlot(
-          typeof response.name === 'string' ? response.name : '',
+          typeof payload.name === 'string' ? payload.name : '',
           meta
         );
       }
       const file = saveSlotPath(slot.id);
       if (!file) return { ok: false, error: '无法创建存档文件。' };
-      const isNew = !response.slotId;
+      const isNew = !slotId;
       finish(file);
       setTimeout(() => finalizeSaveSlot(file, slot!.id, isNew, meta), 120);
       return { ok: true };
     }
 
-    if (response.action === 'restore') {
+    if (payload.action === 'restore') {
       if (special.filemode === 'write') {
         return { ok: false, error: '当前不是读档请求。' };
       }
-      const file = saveSlotPath(String(response.slotId || ''));
+      const file = saveSlotPath(String(payload.slotId || ''));
       if (!file || !fs.existsSync(file)) {
         return { ok: false, error: '存档文件不存在，可能已被删除。' };
       }
@@ -479,7 +522,9 @@ function registerIpc() {
     return session.restart();
   });
 
-  ipcMain.handle('game:command', async (_event, utterance: string) => {
+  ipcMain.handle('game:command', async (_event, utterance: unknown) => {
+    const input = safeText(utterance, 500);
+    if (!input) return { ok: false, clarify: '请输入命令。' };
     if (!session) return { ok: false, clarify: '游戏还没有开始。' };
     if (peekCapture) return { ok: false, clarify: '正在读取物品栏，请稍候。' };
     const snapshot = lastSnapshot;
@@ -490,7 +535,7 @@ function registerIpc() {
       recent,
     };
     if (!nlu) reloadTranslator();
-    const result = await nlu!.interpret(utterance, context);
+    const result = await nlu!.interpret(input, context);
     broadcastNluStatus();
     if (!result.command) {
       return {
@@ -509,7 +554,7 @@ function registerIpc() {
         warning: result.warning,
       };
     }
-    recent.push({ zh: utterance, en: result.command });
+    recent.push({ zh: input, en: result.command });
     if (recent.length > 8) recent = recent.slice(-8);
     return {
       ok: true,
@@ -524,9 +569,11 @@ function registerIpc() {
     'nlu:chat',
     async (
       _event,
-      utterance: string,
+      utterance: unknown,
       history: Array<{ role: 'user' | 'assistant'; content: string }> = []
     ) => {
+      const input = safeText(utterance, 4000);
+      if (!input) return { reply: '请输入内容。', source: 'rules' as const };
       const snapshot = lastSnapshot;
       const context: CommandContext = {
         room: localizedRoom(),
@@ -543,9 +590,10 @@ function registerIpc() {
                 (item.role === 'user' || item.role === 'assistant') &&
                 typeof item.content === 'string'
             )
+            .map((item) => ({ ...item, content: item.content.slice(0, 4000) }))
             .slice(-8)
         : [];
-      const result = await nlu!.chat(utterance, context, safeHistory);
+      const result = await nlu!.chat(input, context, safeHistory);
       broadcastNluStatus();
       return result;
     }
@@ -556,13 +604,16 @@ function registerIpc() {
     return { tmSize: translator?.size ?? 0 };
   });
 
-  ipcMain.handle('translation:term', (_event, term: string) => {
-    return translator?.translateTerm(term) ?? term;
+  ipcMain.handle('translation:term', (_event, term: unknown) => {
+    const query = safeText(term, 200);
+    return translator?.translateTerm(query) ?? query;
   });
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  config = await loadConfig();
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
+  if (!process.env.ELECTRON_RENDERER_URL) installCsp();
   registerIpc();
   createWindow();
   app.on('activate', () => {

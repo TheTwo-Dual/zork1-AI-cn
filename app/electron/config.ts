@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { app } from 'electron';
-import type { NluConfig } from './nlu/types';
+import { app, safeStorage } from 'electron';
+import type { ModelEndpoint, NluBackend, NluConfig } from './nlu/types';
 
 export interface LlmConfig {
   enabled: boolean;
@@ -73,46 +73,126 @@ export const DEFAULT_CONFIG: AppConfig = {
   },
 };
 
+const SECRET_PREFIX = 'enc:v1:';
 let cached: AppConfig | null = null;
 
 function configPath() {
   return path.join(app.getPath('userData'), 'config.json');
 }
 
-export function loadConfig(): AppConfig {
+function record(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function text(value: unknown, fallback: string, maxLength = 2048) {
+  return typeof value === 'string' ? value.slice(0, maxLength) : fallback;
+}
+
+function flag(value: unknown, fallback: boolean) {
+  return typeof value === 'boolean' ? value : fallback;
+}
+
+function numberIn(value: unknown, fallback: number, min: number, max: number) {
+  const parsed = typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
+function oneOf<T extends string>(value: unknown, options: readonly T[], fallback: T): T {
+  return typeof value === 'string' && options.includes(value as T) ? (value as T) : fallback;
+}
+
+function endpoint(value: unknown, fallback: ModelEndpoint): ModelEndpoint {
+  const raw = record(value);
+  return {
+    enabled: flag(raw.enabled, fallback.enabled),
+    baseUrl: text(raw.baseUrl, fallback.baseUrl).trim(),
+    model: text(raw.model, fallback.model, 200).trim(),
+    apiKey: text(raw.apiKey, fallback.apiKey, 8192),
+    temperature: numberIn(raw.temperature, fallback.temperature, 0, 2),
+    timeoutMs: numberIn(raw.timeoutMs, fallback.timeoutMs, 1000, 120000),
+  };
+}
+
+export function normalizeConfig(value: unknown): AppConfig {
+  const raw = record(value);
+  const llm = record(raw.llm);
+  const nlu = record(raw.nlu);
+  const translation = record(raw.translation);
+  const ui = record(raw.ui);
+
+  return {
+    llm: {
+      enabled: flag(llm.enabled, DEFAULT_CONFIG.llm.enabled),
+      baseUrl: text(llm.baseUrl, DEFAULT_CONFIG.llm.baseUrl).trim(),
+      model: text(llm.model, DEFAULT_CONFIG.llm.model, 200).trim(),
+      apiKey: text(llm.apiKey, DEFAULT_CONFIG.llm.apiKey, 8192),
+      temperature: numberIn(llm.temperature, DEFAULT_CONFIG.llm.temperature, 0, 2),
+      timeoutMs: numberIn(llm.timeoutMs, DEFAULT_CONFIG.llm.timeoutMs, 1000, 120000),
+    },
+    nlu: {
+      backend: oneOf<NluBackend>(nlu.backend, ['rules', 'local', 'cloud'], DEFAULT_NLU.backend),
+      local: endpoint(nlu.local, DEFAULT_NLU.local),
+      cloud: endpoint(nlu.cloud, DEFAULT_NLU.cloud),
+      freeChat: flag(nlu.freeChat, DEFAULT_NLU.freeChat),
+      maxTokens: numberIn(nlu.maxTokens, DEFAULT_NLU.maxTokens, 64, 4096),
+    },
+    translation: {
+      mode: oneOf(translation.mode, ['tm', 'tm+llm', 'off'] as const, DEFAULT_CONFIG.translation.mode),
+      showOriginal: flag(translation.showOriginal, DEFAULT_CONFIG.translation.showOriginal),
+    },
+    ui: {
+      fontSize: numberIn(ui.fontSize, DEFAULT_CONFIG.ui.fontSize, 12, 24),
+      theme: oneOf(ui.theme, ['dark', 'light'] as const, DEFAULT_CONFIG.ui.theme),
+    },
+  };
+}
+
+async function encryptSecret(value: string) {
+  if (!value || value.startsWith(SECRET_PREFIX)) return value;
+  try {
+    if (!(await safeStorage.isAsyncEncryptionAvailable())) return value;
+    return `${SECRET_PREFIX}${(await safeStorage.encryptStringAsync(value)).toString('base64')}`;
+  } catch {
+    return value;
+  }
+}
+
+async function decryptSecret(value: string) {
+  if (!value.startsWith(SECRET_PREFIX)) return value;
+  try {
+    if (!(await safeStorage.isAsyncEncryptionAvailable())) return '';
+    const decrypted = await safeStorage.decryptStringAsync(
+      Buffer.from(value.slice(SECRET_PREFIX.length), 'base64')
+    );
+    return decrypted.result;
+  } catch {
+    return '';
+  }
+}
+
+export async function loadConfig(): Promise<AppConfig> {
   if (cached) return cached;
   try {
-    const raw = JSON.parse(fs.readFileSync(configPath(), 'utf8'));
-    cached = {
-      llm: { ...DEFAULT_CONFIG.llm, ...(raw.llm || {}) },
-      nlu: {
-        ...DEFAULT_NLU,
-        ...(raw.nlu || {}),
-        local: { ...DEFAULT_NLU.local, ...(raw.nlu?.local || {}) },
-        cloud: { ...DEFAULT_NLU.cloud, ...(raw.nlu?.cloud || {}) },
-      },
-      translation: { ...DEFAULT_CONFIG.translation, ...(raw.translation || {}) },
-      ui: { ...DEFAULT_CONFIG.ui, ...(raw.ui || {}) },
-    };
+    const parsed = normalizeConfig(JSON.parse(fs.readFileSync(configPath(), 'utf8')));
+    parsed.llm.apiKey = await decryptSecret(parsed.llm.apiKey);
+    parsed.nlu.local.apiKey = await decryptSecret(parsed.nlu.local.apiKey);
+    parsed.nlu.cloud.apiKey = await decryptSecret(parsed.nlu.cloud.apiKey);
+    cached = parsed;
   } catch {
     cached = structuredClone(DEFAULT_CONFIG);
   }
   return cached;
 }
 
-export function saveConfig(next: AppConfig): AppConfig {
-  cached = {
-    llm: { ...DEFAULT_CONFIG.llm, ...(next.llm || {}) },
-    nlu: {
-      ...DEFAULT_NLU,
-      ...(next.nlu || {}),
-      local: { ...DEFAULT_NLU.local, ...(next.nlu?.local || {}) },
-      cloud: { ...DEFAULT_NLU.cloud, ...(next.nlu?.cloud || {}) },
-    },
-    translation: { ...DEFAULT_CONFIG.translation, ...(next.translation || {}) },
-    ui: { ...DEFAULT_CONFIG.ui, ...(next.ui || {}) },
-  };
+export async function saveConfig(next: unknown): Promise<AppConfig> {
+  cached = normalizeConfig(next);
+  const disk = structuredClone(cached);
+  disk.llm.apiKey = await encryptSecret(disk.llm.apiKey);
+  disk.nlu.local.apiKey = await encryptSecret(disk.nlu.local.apiKey);
+  disk.nlu.cloud.apiKey = await encryptSecret(disk.nlu.cloud.apiKey);
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  fs.writeFileSync(configPath(), JSON.stringify(cached, null, 2), 'utf8');
+  fs.writeFileSync(configPath(), JSON.stringify(disk, null, 2), 'utf8');
   return cached;
 }

@@ -25,6 +25,7 @@ import { MapModal } from './components/MapModal';
 import { InventoryDrawer } from './components/InventoryDrawer';
 import { SaveSlotsModal } from './components/SaveSlotsModal';
 import { HelpModal } from './components/HelpModal';
+import { useFocusTrap } from './useFocusTrap';
 
 const DEFAULT_CONFIG: AppConfig = {
   llm: {
@@ -123,6 +124,7 @@ export default function App() {
   const [saveError, setSaveError] = useState('');
   const messageId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const settingsRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const exitedRef = useRef(false);
   const lastWarning = useRef('');
@@ -134,6 +136,8 @@ export default function App() {
   const inventoryLoaded = useRef(false);
   const inventoryDirty = useRef(true);
   const guideShown = useRef(false);
+
+  useFocusTrap(settingsOpen, settingsRef);
 
   const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
     setMessages((previous) =>
@@ -772,7 +776,13 @@ export default function App() {
 
       <main className="main">
         <section className="game-panel">
-          <div className="transcript" ref={scrollRef}>
+          <div
+            className="transcript"
+            ref={scrollRef}
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
             {messages.map((message) => {
               if (message.role === 'user') {
                 return (
@@ -901,7 +911,12 @@ export default function App() {
 
       {settingsOpen && (
         <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
-          <div className="modal" onClick={(event) => event.stopPropagation()}>
+          <div
+            ref={settingsRef}
+            tabIndex={-1}
+            className="modal"
+            onClick={(event) => event.stopPropagation()}
+          >
             <div className="modal-body">
               <h2>设置</h2>
 

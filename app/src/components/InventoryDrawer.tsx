@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import type { InventoryItem } from '../types';
+import { useFocusTrap } from '../useFocusTrap';
 
 interface InventoryDrawerProps {
   open: boolean;
@@ -23,13 +25,22 @@ export function InventoryDrawer({
   onRefresh,
   onClose,
 }: InventoryDrawerProps) {
+  const ref = useRef<HTMLElement>(null);
+  useFocusTrap(open, ref);
   if (!open) return null;
   const selected = items.find((item) => item.id === selectedId) ?? items[0] ?? null;
 
   return (
     <>
       <div className="drawer-backdrop" onClick={onClose} />
-      <aside className="inventory-drawer" role="dialog" aria-modal="true" aria-label="物品栏">
+      <aside
+        ref={ref}
+        tabIndex={-1}
+        className="inventory-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="物品栏"
+      >
         <header className="drawer-header">
           <div>
             <span className="drawer-kicker">INVENTORY</span>

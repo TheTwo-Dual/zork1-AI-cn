@@ -20,6 +20,13 @@ export interface SaveMeta {
   turns: number;
 }
 
+const INDEX_VERSION = 1;
+
+interface SaveIndex {
+  version: number;
+  slots: SaveSlot[];
+}
+
 function savesDir() {
   return path.join(app.getPath('userData'), 'saves');
 }
@@ -32,27 +39,48 @@ function ensureDir() {
   fs.mkdirSync(savesDir(), { recursive: true });
 }
 
-function readSlots(): SaveSlot[] {
+function isSaveSlot(value: unknown): value is SaveSlot {
+  const slot = value as Partial<SaveSlot> | null;
+  return (
+    Boolean(slot) &&
+    typeof slot?.id === 'string' &&
+    typeof slot.name === 'string' &&
+    typeof slot.createdAt === 'string' &&
+    typeof slot.updatedAt === 'string'
+  );
+}
+
+function readIndex(): SaveIndex {
   try {
     const parsed = JSON.parse(fs.readFileSync(indexFile(), 'utf8'));
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (slot): slot is SaveSlot =>
-        Boolean(slot) &&
-        typeof slot.id === 'string' &&
-        typeof slot.name === 'string' &&
-        typeof slot.createdAt === 'string' &&
-        typeof slot.updatedAt === 'string'
-    );
+    // v0 stored a bare array; keep reading it so existing players keep their saves.
+    if (Array.isArray(parsed)) {
+      return { version: 0, slots: parsed.filter(isSaveSlot) };
+    }
+    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.slots)) {
+      return {
+        version: typeof parsed.version === 'number' ? parsed.version : 0,
+        slots: parsed.slots.filter(isSaveSlot),
+      };
+    }
   } catch {
-    return [];
+    // Missing or corrupt index is treated as empty.
   }
+  return { version: INDEX_VERSION, slots: [] };
+}
+
+function readSlots(): SaveSlot[] {
+  return readIndex().slots;
 }
 
 function writeSlots(slots: SaveSlot[]) {
   ensureDir();
   const temporary = `${indexFile()}.tmp`;
-  fs.writeFileSync(temporary, JSON.stringify(slots, null, 2), 'utf8');
+  fs.writeFileSync(
+    temporary,
+    JSON.stringify({ version: INDEX_VERSION, slots }, null, 2),
+    'utf8'
+  );
   fs.renameSync(temporary, indexFile());
 }
 

@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import type { MapState } from '../map';
+import { useFocusTrap } from '../useFocusTrap';
 import { MapPanel } from './MapPanel';
 
 interface MapModalProps {
@@ -10,11 +12,15 @@ interface MapModalProps {
 }
 
 export function MapModal({ open, map, currentRoom, onClear, onClose }: MapModalProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useFocusTrap(open, ref);
   if (!open) return null;
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div
+        ref={ref}
+        tabIndex={-1}
         className="modal map-modal"
         role="dialog"
         aria-modal="true"

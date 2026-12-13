@@ -1,6 +1,6 @@
 {
   "name": "zork1-cn-desktop",
-  "version": "0.1.0",
+  "version": "2.3.0",
   "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",
@@ -12,6 +12,8 @@
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
+    "sbom": "node scripts/sbom.mjs",
+    "check": "tsc --noEmit && npm run test:map && npm run test:messages && npm run test:translation && npm run test:nlu && npm run test:session && npm run test:restart && npm run build",
     "preview": "electron-vite preview",
     "test:session": "tsx scripts/test-session.ts",
     "dist:linux": "electron-vite build && electron-builder --linux AppImage --publish never",
@@ -47,6 +49,11 @@
   },
   "build": {
     "appId": "cn.zork1.ai",
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
     "productName": "Zork I 中文版",
     "directories": {
       "output": "release"
