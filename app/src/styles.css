@@ -167,7 +167,9 @@ button:disabled {
 .statusbar {
   display: flex;
   flex: 1;
+  justify-content: flex-end;
   min-width: 0;
+  overflow: hidden;
 }
 
 .status-item {
@@ -267,17 +269,16 @@ button:disabled {
 /* Main terminal layout */
 
 .main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  display: flex;
   flex: 1;
   min-height: 0;
 }
 
 .game-panel {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-height: 0;
-  border-right: 1px solid var(--border);
   background: var(--bg);
   overflow: hidden;
 }
@@ -414,6 +415,7 @@ button:disabled {
   font-size: 11px;
   line-height: 1.5;
   text-align: left;
+  white-space: pre-wrap;
 }
 
 .system-row::before {
@@ -907,6 +909,101 @@ button:disabled {
   padding: 18px 20px;
 }
 
+.map-modal {
+  width: min(780px, 100%);
+}
+
+.map-modal .modal-body {
+  position: relative;
+  padding: 14px 16px 16px;
+}
+
+.map-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.map-modal .map-card {
+  padding: 0;
+  border-top: 0;
+}
+
+.map-modal .map-card h3 {
+  padding-right: 36px;
+}
+
+.map-modal .map-viewport {
+  max-height: 58vh;
+}
+
+.help-modal {
+  width: min(720px, 100%);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+}
+
+.help-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.help-columns section {
+  min-width: 0;
+}
+
+.help-columns h3 {
+  margin: 12px 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.help-list {
+  margin: 0;
+}
+
+.help-list > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.help-list dt {
+  flex: 0 0 112px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.help-list dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.help-list kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
 .modal h2 {
   margin: 0 0 14px;
   color: var(--text);
@@ -1395,11 +1492,37 @@ legend {
   display: grid;
   place-items: center;
   background: var(--bg);
-  pointer-events: none;
-  animation: introVeil 3.2s ease forwards;
+  animation: introIn 0.25s ease both;
 }
 
-.intro-frame {
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 3px,
+    rgba(255, 255, 255, 0.012) 3px 4px
+  );
+}
+
+:root[data-theme="light"] .intro::after {
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.02) 3px 4px
+  );
+}
+
+.intro-closing {
+  animation: introOut 0.2s ease forwards;
+}
+
+.intro-screen {
+  position: relative;
+  z-index: 1;
+  width: min(560px, calc(100vw - 40px));
   padding: 24px;
   text-align: center;
 }
@@ -1412,6 +1535,7 @@ legend {
   font-weight: 400;
   letter-spacing: 0.22em;
   line-height: 1;
+  animation: titleIn 0.4s steps(1) both;
 }
 
 .intro-subtitle {
@@ -1421,18 +1545,29 @@ legend {
   letter-spacing: 0.28em;
 }
 
-.intro-rule {
-  width: min(320px, 50vw);
-  height: 1px;
-  margin: 20px auto;
-  background: var(--border);
-}
-
 .intro-cn {
-  margin: 0;
+  margin: 8px 0 0;
   color: var(--muted);
   font-size: 12px;
   letter-spacing: 0.2em;
+}
+
+.intro-boot {
+  width: min(420px, 100%);
+  margin: 28px auto 0;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.intro-boot p {
+  margin: 0;
+  opacity: 0;
+  animation-name: bootLine;
+  animation-duration: 0.12s;
+  animation-timing-function: steps(1);
+  animation-fill-mode: forwards;
 }
 
 .intro-hint {
@@ -1440,22 +1575,52 @@ legend {
   color: var(--faint);
   font-size: 9px;
   letter-spacing: 0.12em;
-  animation: blink 1.2s step-end infinite;
 }
 
-@keyframes introVeil {
-  0% {
+.intro-hint::after {
+  content: " _";
+  animation: blink 1s step-end infinite;
+}
+
+.intro-boot p:last-child::after {
+  content: " _";
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes introIn {
+  from {
     opacity: 0;
   }
-  8% {
+  to {
     opacity: 1;
   }
-  85% {
+}
+
+@keyframes introOut {
+  from {
     opacity: 1;
   }
-  100% {
+  to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+@keyframes titleIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bootLine {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -1529,9 +1694,7 @@ legend {
   }
 
   .game-panel {
-    min-height: 58vh;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+    min-height: 0;
   }
 
   .sidebar {
@@ -1601,6 +1764,11 @@ legend {
     grid-template-columns: 1fr;
   }
 
+  .help-columns {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
   .save-slot {
     align-items: stretch;
     flex-direction: column;
@@ -1619,9 +1787,5 @@ legend {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  .intro {
-    display: none;
   }
 }

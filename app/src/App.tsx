@@ -21,10 +21,10 @@ import {
   type MapState,
   type MoveDirection,
 } from './map';
-import { MapPanel } from './components/MapPanel';
+import { MapModal } from './components/MapModal';
 import { InventoryDrawer } from './components/InventoryDrawer';
 import { SaveSlotsModal } from './components/SaveSlotsModal';
-import { TutorialCard } from './components/TutorialCard';
+import { HelpModal } from './components/HelpModal';
 
 const DEFAULT_CONFIG: AppConfig = {
   llm: {
@@ -85,24 +85,11 @@ const HIDDEN_PREFIXES = [
   'Release 1 / Serial number',
 ];
 
-const QUICK_ACTIONS = [
-  '看',
-  '物品栏',
-  '重复',
-  '得分',
-  '北',
-  '南',
-  '东',
-  '西',
-  '上',
-  '下',
-  '点灯',
-  '存档',
-  '读档',
-  '拿…',
-  '放…',
-  '开…',
-  '关…',
+const GUIDE_LINES = [
+  '指令指引：',
+  '输入「看」观察四周；输入「北」「南」「东」「西」移动。',
+  '输入「地图」查看已探索地图；输入「物品栏」查看携带物。',
+  '输入「存档」「读档」管理进度；输入「帮助」查看全部指令与快捷键。',
 ];
 
 export default function App() {
@@ -118,14 +105,11 @@ export default function App() {
   const [exited, setExited] = useState(false);
   const [chatMode, setChatMode] = useState(false);
   const [nluStatus, setNluStatus] = useState<NluStatus | null>(null);
-  const [debug, setDebug] = useState<{
-    command?: string;
-    source?: string;
-    confidence?: number;
-    warning?: string;
-  }>({});
   const [introVisible, setIntroVisible] = useState(true);
+  const [introClosing, setIntroClosing] = useState(false);
   const [map, setMap] = useState<MapState>(() => loadMap());
+  const [mapOpen, setMapOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [inventoryOpen, setInventoryOpen] = useState(false);
   const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([]);
   const [inventoryLoading, setInventoryLoading] = useState(false);
@@ -137,8 +121,6 @@ export default function App() {
   const [saveSlots, setSaveSlots] = useState<SaveSlot[]>([]);
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveError, setSaveError] = useState('');
-  const [tutorialOpen, setTutorialOpen] = useState(false);
-  const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const messageId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -151,6 +133,7 @@ export default function App() {
   const historyDraft = useRef('');
   const inventoryLoaded = useRef(false);
   const inventoryDirty = useRef(true);
+  const guideShown = useRef(false);
 
   const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
     setMessages((previous) =>
@@ -199,6 +182,12 @@ export default function App() {
     }
 
     if (snapshot.reset) {
+      if (!guideShown.current) {
+        guideShown.current = true;
+        for (const text of GUIDE_LINES) {
+          next.push({ id: messageId.current++, role: 'system', text });
+        }
+      }
       setMessages(trimMessages(next));
       setExited(false);
       pendingMove.current = null;
@@ -244,6 +233,10 @@ export default function App() {
         specialRef.current = key;
         setSaveMode(snapshot.special.filemode === 'write' ? 'save' : 'restore');
         setSaveError('');
+        setMapOpen(false);
+        setHelpOpen(false);
+        setInventoryOpen(false);
+        setSettingsOpen(false);
         setSaveModalOpen(true);
         void refreshSaves();
       }
@@ -304,8 +297,19 @@ export default function App() {
   }, [config.ui.theme]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroVisible(false), 3600);
-    const dismiss = () => setIntroVisible(false);
+    if (!introVisible) return;
+    let timer = 0;
+    let done = false;
+    const dismiss = () => {
+      if (done) return;
+      done = true;
+      setIntroClosing(true);
+      timer = window.setTimeout(() => {
+        setIntroVisible(false);
+        setIntroClosing(false);
+        inputRef.current?.focus();
+      }, 220);
+    };
     window.addEventListener('pointerdown', dismiss, { once: true });
     window.addEventListener('keydown', dismiss, { once: true });
     return () => {
@@ -313,7 +317,7 @@ export default function App() {
       window.removeEventListener('pointerdown', dismiss);
       window.removeEventListener('keydown', dismiss);
     };
-  }, []);
+  }, [introVisible]);
 
   useEffect(() => {
     if (settingsOpen) {
@@ -326,31 +330,84 @@ export default function App() {
     saveMap(map);
   }, [map]);
 
-  useEffect(() => {
-    if (introVisible || !status.room || tutorialOpen) return;
-    try {
-      if (localStorage.getItem('zork1-cn-tutorial-v1')) return;
-    } catch {
-      return;
+  function closeSoftPanels() {
+    setMapOpen(false);
+    setHelpOpen(false);
+    setInventoryOpen(false);
+    setSettingsOpen(false);
+  }
+
+  function closeAllPanels() {
+    closeSoftPanels();
+    if (saveModalOpen) void respondSpecial({ action: 'cancel' });
+  }
+
+  function showGuide() {
+    for (const line of GUIDE_LINES) append('system', line);
+  }
+
+  function uiActionFor(text: string): (() => void) | null {
+    const key = text.trim().toLowerCase().replace(/[\s。.!！?？]/g, '');
+    if (['地图', 'map'].includes(key)) {
+      return () => {
+        closeSoftPanels();
+        setMapOpen(true);
+      };
     }
-    setTutorialOpen(true);
-  }, [introVisible, status.room, tutorialOpen]);
+    if (['物品栏', '物品', 'inventory'].includes(key)) {
+      return () => {
+        closeSoftPanels();
+        void openInventory();
+      };
+    }
+    if (['帮助', '快捷键', 'help', '?'].includes(key)) {
+      return () => {
+        closeSoftPanels();
+        setHelpOpen(true);
+      };
+    }
+    if (['设置', 'settings'].includes(key)) {
+      return () => {
+        closeSoftPanels();
+        setSettingsOpen(true);
+      };
+    }
+    if (['新手引导', '引导', 'tutorial', 'guide'].includes(key)) return showGuide;
+    if (['自由对话', '对话', 'chat'].includes(key)) {
+      return () => {
+        if (!config.nlu.freeChat) {
+          append('system', '自由对话未开启，请先在设置中启用。');
+          return;
+        }
+        setChatMode(true);
+      };
+    }
+    if (['游戏命令', '命令模式', 'command'].includes(key)) return () => setChatMode(false);
+    if (['新游戏', '重新开始', 'restart'].includes(key)) return () => void newGame();
+    if (['关闭', 'close'].includes(key)) return closeAllPanels;
+    return null;
+  }
 
   const send = async (text: string, mode: 'command' | 'chat' = chatMode ? 'chat' : 'command') => {
     const utterance = text.trim();
     if (!utterance || busy || exited) return;
+    if (mode === 'command') {
+      historyRef.current = [...historyRef.current, utterance].slice(-50);
+      historyIndex.current = -1;
+      historyDraft.current = '';
+    }
+    const action = uiActionFor(utterance);
+    if (action) {
+      append('user', utterance);
+      setInput('');
+      action();
+      return;
+    }
     if (mode === 'chat' && !config.nlu.freeChat) {
       append('system', '自由对话未开启，请先在设置中启用。');
       return;
     }
     const roomBefore = status.room;
-    if (mode === 'command') {
-      const nextHistory = [...historyRef.current, utterance].slice(-50);
-      historyRef.current = nextHistory;
-      setCommandHistory(nextHistory);
-      historyIndex.current = -1;
-      historyDraft.current = '';
-    }
     append('user', utterance);
     setInput('');
     setBusy(true);
@@ -370,12 +427,6 @@ export default function App() {
       }
       const response: CommandResponse = await window.api.sendCommand(utterance);
       if (response.ok) {
-        setDebug({
-          command: response.command,
-          source: response.source,
-          confidence: response.confidence,
-          warning: response.warning,
-        });
         if (response.source !== 'rules') lastWarning.current = '';
         const direction = directionFromCommand(response.command);
         if (direction && roomBefore) {
@@ -390,10 +441,6 @@ export default function App() {
         }
         showWarning(response.warning);
       } else {
-        setDebug({
-          source: response.source,
-          warning: response.warning,
-        });
         append(
           'system',
           response.clarify || '我没理解这句话。可以换成更直接的说法，例如：看 / 往北走 / 拿灯笼。'
@@ -438,33 +485,12 @@ export default function App() {
 
   async function openInventory() {
     if (exitedRef.current || busy) return;
+    closeSoftPanels();
     setInventoryOpen(true);
     await loadInventory();
   }
 
-  const quick = (action: string) => {
-    if (action === '物品栏') {
-      void openInventory();
-      return;
-    }
-    if (action === '重复') {
-      repeatLast();
-      return;
-    }
-    if (action.endsWith('…')) {
-      setInput(action.replace('…', ' '));
-      inputRef.current?.focus();
-      return;
-    }
-    void send(action, 'command');
-  };
-
-  const repeatLast = () => {
-    const last = historyRef.current[historyRef.current.length - 1];
-    if (last) void send(last, 'command');
-  };
-
-  const newGame = async () => {
+  async function newGame() {
     if (exitedRef.current) {
       await window.api.relaunchApp();
       return;
@@ -475,14 +501,13 @@ export default function App() {
         append('system', result.error || '现在不能重新开始。');
         return;
       }
-      setDebug({});
       exitedRef.current = false;
       setExited(false);
       append('system', '正在重新开始…');
     } catch (error) {
       append('system', `重新开始失败：${(error as Error).message}`);
     }
-  };
+  }
 
   async function respondSpecial(response: SpecialResponse) {
     setSaveBusy(true);
@@ -541,15 +566,6 @@ export default function App() {
     append('system', '已清除已探索地图。');
   }
 
-  function dismissTutorial() {
-    try {
-      localStorage.setItem('zork1-cn-tutorial-v1', '1');
-    } catch {
-      // Best-effort persistence.
-    }
-    setTutorialOpen(false);
-  }
-
   const handleInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowUp') {
       event.preventDefault();
@@ -578,10 +594,54 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'i') {
+      if (introVisible) return;
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.isContentEditable === true;
+      const commandKey = event.ctrlKey || event.metaKey;
+
+      if (commandKey && event.key.toLowerCase() === 'm') {
+        event.preventDefault();
+        closeSoftPanels();
+        setMapOpen(true);
+        return;
+      }
+      if (commandKey && event.key.toLowerCase() === 'i') {
         if (saveModalOpen || settingsOpen) return;
         event.preventDefault();
         void openInventory();
+        return;
+      }
+      if (commandKey && event.key.toLowerCase() === 's') {
+        if (saveModalOpen || settingsOpen || inventoryOpen || mapOpen || helpOpen) return;
+        event.preventDefault();
+        void send('存档', 'command');
+        return;
+      }
+      if (commandKey && event.key.toLowerCase() === 'o') {
+        if (saveModalOpen || settingsOpen || inventoryOpen || mapOpen || helpOpen) return;
+        event.preventDefault();
+        void send('读档', 'command');
+        return;
+      }
+      if (commandKey && event.key === ',') {
+        event.preventDefault();
+        closeSoftPanels();
+        setSettingsOpen(true);
+        return;
+      }
+      if ((commandKey && event.key === '/') || event.key === 'F1') {
+        event.preventDefault();
+        closeSoftPanels();
+        setHelpOpen(true);
+        return;
+      }
+      if (!typing && event.key === '?') {
+        event.preventDefault();
+        closeSoftPanels();
+        setHelpOpen(true);
         return;
       }
       if (event.key === 'Escape') {
@@ -593,8 +653,12 @@ export default function App() {
           setInventoryOpen(false);
           return;
         }
-        if (tutorialOpen) {
-          dismissTutorial();
+        if (mapOpen) {
+          setMapOpen(false);
+          return;
+        }
+        if (helpOpen) {
+          setHelpOpen(false);
           return;
         }
         if (settingsOpen) setSettingsOpen(false);
@@ -602,19 +666,17 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [saveModalOpen, inventoryOpen, tutorialOpen, settingsOpen, busy, exited]);
-
-  const toggleTheme = async () => {
-    const theme: AppConfig['ui']['theme'] = config.ui.theme === 'dark' ? 'light' : 'dark';
-    const next = { ...config, ui: { ...config.ui, theme } };
-    setConfig(next);
-    setDraft(next);
-    try {
-      await window.api.setConfig(next);
-    } catch {
-      // Theme still applies for this session even if persistence fails.
-    }
-  };
+  }, [
+    introVisible,
+    saveModalOpen,
+    inventoryOpen,
+    mapOpen,
+    helpOpen,
+    settingsOpen,
+    busy,
+    exited,
+    send,
+  ]);
 
   const saveSettings = async () => {
     try {
@@ -656,13 +718,6 @@ export default function App() {
     }));
   };
 
-  const tmLabel = startInfo ? `${startInfo.tmSize} 条` : '—';
-  const sourceLabel = (source?: string) => {
-    if (source === 'local') return '本地 Qwen3-0.6B';
-    if (source === 'cloud') return '云端 API';
-    if (source === 'llm') return '模型';
-    return '规则映射';
-  };
   const engineState = nluStatus?.state ?? 'warming';
   const engineLabel =
     !nluStatus
@@ -672,21 +727,7 @@ export default function App() {
         : engineState === 'warming'
           ? '预热中…'
           : '规则模式';
-  const nluLabel =
-    !nluStatus
-      ? '检测中…'
-      : engineState === 'ready'
-        ? `${nluStatus.label}${nluStatus.model ? ` · ${nluStatus.model}` : ''}`
-        : engineState === 'warming'
-          ? '模型预热中…'
-          : '规则模式';
   const nluDetail = nluStatus?.detail ?? '正在检测理解引擎…';
-  const modeLabel =
-    config.translation.mode === 'tm'
-      ? '翻译记忆'
-      : config.translation.mode === 'tm+llm'
-        ? '翻译记忆 + 本地模型'
-        : '仅英文';
   const currentSummary = `${status.room || '未知地点'} · ${status.score} 分 · ${status.turns} 步`;
   const saveDefaultName = status.room
     ? `${status.room} · ${new Date().toLocaleString('zh-CN', {
@@ -726,38 +767,6 @@ export default function App() {
             <small>ENGINE</small>
             <strong>{engineLabel}</strong>
           </span>
-        </div>
-        <div className="top-actions">
-          <button
-            className="theme-toggle"
-            onClick={() => void toggleTheme()}
-            title={config.ui.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
-            aria-label={config.ui.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
-          >
-            {config.ui.theme === 'dark' ? '浅色' : '深色'}
-          </button>
-          <button
-            className={chatMode ? 'active' : ''}
-            onClick={() => setChatMode((value) => !value)}
-            disabled={!config.nlu.freeChat}
-            title={
-              config.nlu.freeChat
-                ? '在游戏命令和自由对话之间切换'
-                : '请先在设置中启用自由对话'
-            }
-          >
-            {chatMode ? '游戏命令' : '自由对话'}
-          </button>
-          <button
-            className={inventoryOpen ? 'active' : ''}
-            onClick={() => void openInventory()}
-            disabled={busy || exited}
-            title="打开物品栏（Ctrl+I）"
-          >
-            物品
-          </button>
-          <button onClick={() => void newGame()}>新游戏</button>
-          <button onClick={() => setSettingsOpen(true)}>设置</button>
         </div>
       </header>
 
@@ -833,8 +842,7 @@ export default function App() {
                   ? '自由对话：可以问规则、攻略、背景故事…'
                   : '用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼 / 这里太黑了'
               }
-              disabled={busy || exited}
-              autoFocus
+              disabled={busy || exited || introVisible}
             />
             <button type="submit" disabled={busy || exited || !input.trim()}>
               {busy ? (chatMode ? '思考中…' : '理解中…') : chatMode ? '对话' : '发送'}
@@ -842,140 +850,16 @@ export default function App() {
           </form>
           <div className={`composer-hint engine-${engineState}`}>
             {chatMode
-              ? '自由对话不会执行游戏命令 · 点击右上角“游戏命令”切回'
+              ? '自由对话中 · 输入「游戏命令」切回 · 输入「帮助」查看指令与快捷键'
               : engineState === 'warming'
-                ? '正在预热本地模型，首次命令可能稍慢 · 常用命令会直接走规则映射'
+                ? '正在预热本地模型，首次命令可能稍慢 · 输入「帮助」查看指令与快捷键'
                 : engineState === 'unavailable'
-                  ? '当前为规则模式：模型未连接，常用命令仍可执行 · Enter 发送'
+                  ? '当前为规则模式：模型未连接，常用命令仍可执行 · 输入「帮助」查看指令与快捷键'
                   : engineState === 'rules'
-                    ? '当前为规则模式：未配置模型 · Enter 发送 · 中文自然语言'
-                    : 'Enter 发送 · 中文自然语言 · 原版 Zork I 解析器保持不动'}
+                    ? '当前为规则模式：未配置模型 · 输入「帮助」查看指令与快捷键'
+                    : 'Enter 发送 · 中文自然语言 · 输入「帮助」查看指令与快捷键'}
           </div>
         </section>
-
-        <aside className="sidebar">
-          <section className="card">
-            <h3>状态</h3>
-            <dl className="facts">
-              <div>
-                <dt>位置</dt>
-                <dd>{status.room || '—'}</dd>
-              </div>
-              <div>
-                <dt>分数</dt>
-                <dd>{status.score}</dd>
-              </div>
-              <div>
-                <dt>步数</dt>
-                <dd>{status.turns}</dd>
-              </div>
-              <div>
-                <dt>翻译记忆</dt>
-                <dd>{tmLabel}</dd>
-              </div>
-              <div>
-                <dt>翻译模式</dt>
-                <dd>{modeLabel}</dd>
-              </div>
-              <div>
-                <dt>理解引擎</dt>
-                <dd
-                  className={engineState === 'ready' ? 'mono' : 'engine-fallback'}
-                  title={nluDetail}
-                >
-                  {nluLabel}
-                </dd>
-              </div>
-              <div>
-                <dt>自由对话</dt>
-                <dd>{config.nlu.freeChat ? (chatMode ? '已开启 · 当前模式' : '已开启') : '未开启'}</dd>
-              </div>
-            </dl>
-            {nluStatus && engineState !== 'ready' && (
-              <p className={`engine-note engine-${engineState}`}>{nluDetail}</p>
-            )}
-          </section>
-
-          <MapPanel map={map} currentRoom={status.room} onClear={clearExploredMap} />
-
-          <section className="card">
-            <h3>快捷动作</h3>
-            <div className="quick-grid">
-              {QUICK_ACTIONS.map((action) => (
-                <button key={action} onClick={() => quick(action)} disabled={busy || exited}>
-                  {action}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="card history-card">
-            <h3>最近命令</h3>
-            {commandHistory.length ? (
-              <div className="history-list">
-                {commandHistory
-                  .slice(-5)
-                  .reverse()
-                  .map((command, index) => (
-                    <button
-                      key={`${command}-${index}`}
-                      type="button"
-                      title="填入输入框"
-                      onClick={() => {
-                        setInput(command);
-                        historyIndex.current = -1;
-                        inputRef.current?.focus();
-                      }}
-                    >
-                      {command}
-                    </button>
-                  ))}
-              </div>
-            ) : (
-              <p className="history-empty">还没有输入过命令。</p>
-            )}
-            <button
-              type="button"
-              className="history-repeat"
-              onClick={repeatLast}
-              disabled={!commandHistory.length || busy || exited}
-            >
-              重复上一条
-            </button>
-          </section>
-
-          <section className="card">
-            <h3>调试</h3>
-            <dl className="facts">
-              <div>
-                <dt>英文命令</dt>
-                <dd className="mono">{debug.command || '—'}</dd>
-              </div>
-              <div>
-                <dt>来源</dt>
-                <dd>{debug.source ? sourceLabel(debug.source) : '—'}</dd>
-              </div>
-              <div>
-                <dt>置信度</dt>
-                <dd>{debug.confidence != null ? debug.confidence.toFixed(2) : '—'}</dd>
-              </div>
-            </dl>
-            {debug.warning && <p className="warning">{debug.warning}</p>}
-          </section>
-
-          <section className="card hints">
-            <h3>提示</h3>
-            <p>“看看邮箱” → open mailbox</p>
-            <p>“往北走” → north</p>
-            <p>“用剑砍巨魔” → attack troll with sword</p>
-            <p>自由对话可问规则、攻略和背景，不会执行游戏命令。</p>
-            <p>模型未连接时状态栏会显示「规则模式」，不是游戏卡住。</p>
-            <p>↑ / ↓ 回溯命令，Ctrl+I 打开物品栏，Esc 关闭浮层。</p>
-            <p>地图只记录走过的房间；存档可命名、覆盖和删除。</p>
-            <p>首次启动会预热模型；片头可点击或按键跳过。</p>
-            <p>右上角太阳/月亮切换深色/浅色主题。</p>
-          </section>
-        </aside>
       </main>
 
       <InventoryDrawer
@@ -1005,22 +889,15 @@ export default function App() {
         onCancel={() => void respondSpecial({ action: 'cancel' })}
       />
 
-      <TutorialCard
-        open={tutorialOpen}
-        onLook={() => {
-          dismissTutorial();
-          void send('看', 'command');
-        }}
-        onInventory={() => {
-          dismissTutorial();
-          void openInventory();
-        }}
-        onNorth={() => {
-          dismissTutorial();
-          void send('北', 'command');
-        }}
-        onDismiss={dismissTutorial}
+      <MapModal
+        open={mapOpen}
+        map={map}
+        currentRoom={status.room}
+        onClear={clearExploredMap}
+        onClose={() => setMapOpen(false)}
       />
+
+      <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
 
       {settingsOpen && (
         <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
@@ -1345,16 +1222,11 @@ export default function App() {
                 type="button"
                 className="modal-inline-button"
                 onClick={() => {
-                  try {
-                    localStorage.removeItem('zork1-cn-tutorial-v1');
-                  } catch {
-                    // Best-effort persistence.
-                  }
                   setSettingsOpen(false);
-                  setTutorialOpen(true);
+                  showGuide();
                 }}
               >
-                重新显示新手提示
+                在对话区显示指令指引
               </button>
             </fieldset>
 
@@ -1374,13 +1246,29 @@ export default function App() {
       )}
 
       {introVisible && (
-        <div className="intro" role="presentation">
-          <div className="intro-frame">
-            <h1 className="intro-title" aria-label="ZORK I">ZORK I</h1>
+        <div
+          className={`intro${introClosing ? ' intro-closing' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="进入 ZORK I"
+        >
+          <div className="intro-screen">
+            <h1 className="intro-title" aria-label="ZORK I">
+              ZORK I
+            </h1>
             <p className="intro-subtitle">THE GREAT UNDERGROUND EMPIRE</p>
-            <div className="intro-rule" />
             <p className="intro-cn">中文版</p>
-            <p className="intro-hint">点击或按任意键开始</p>
+            <div className="intro-boot" aria-hidden="true">
+              <p style={{ animationDelay: '0.25s' }}>&gt; 载入原版解析器 ......... OK</p>
+              <p style={{ animationDelay: '0.5s' }}>
+                &gt; 载入翻译记忆 ......... {startInfo ? `${startInfo.tmSize} 条` : '读取中'}
+              </p>
+              <p style={{ animationDelay: '0.75s' }} title={nluDetail}>
+                &gt; 检测理解引擎 ......... {engineLabel}
+              </p>
+              <p style={{ animationDelay: '1s' }}>&gt; 地下帝国已就绪</p>
+            </div>
+            <p className="intro-hint">按任意键或点击进入</p>
           </div>
         </div>
       )}
