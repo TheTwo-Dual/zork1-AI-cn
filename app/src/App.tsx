@@ -45,6 +45,7 @@ const DEFAULT_CONFIG: AppConfig = {
   },
   ui: {
     fontSize: 16,
+    theme: 'dark',
   },
 };
 
@@ -66,6 +67,40 @@ const HIDDEN_PREFIXES = [
   'ZORK is a registered trademark',
   'Release 1 / Serial number',
 ];
+
+const ATMOSPHERE: Record<string, string> = {
+  '白房子西侧': '木板门在风里发出干涩的轻响，邮箱的铁皮边缘已经起了锈。',
+  '白房子北侧': '窗板把屋里的光挡得严严实实，只有风从木板缝里穿过。',
+  '白房子南侧': '屋影落在草地上，南边的小路安静得有些过分。',
+  '屋后': '厨房的窗透出一点暖光，门缝里飘来旧木头的气味。',
+  '森林': '枝叶在头顶合拢，脚步声被厚厚的落叶吞掉。',
+  '森林小径': '小径在树干之间蜿蜒，远处偶尔传来一声鸟鸣。',
+  '树上': '风从枝桠间穿过，鸟巢就在伸手可及的地方。',
+  '林间空地': '空地中央的草丛被踩出一条浅浅的痕迹。',
+  '客厅': '壁炉里的灰早已冷透，奖杯柜在昏暗中泛着微光。',
+  '厨房': '灶台冰冷，窗外的光落在剥落的墙纸上。',
+  '阁楼': '屋梁低矮，灰尘在从缝隙漏下的光柱里缓慢浮动。',
+  '地窖': '石壁渗着凉意，远处传来看不见的水声。',
+  '石冢': '石堆沉默地立在荒野里，入口像一道黑色的伤口。',
+  '巨魔房间': '空气里有铁锈和霉味，石壁被什么东西抓出深深的痕。',
+};
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" />
+    </svg>
+  );
+}
 
 const QUICK_ACTIONS = [
   '看',
@@ -105,6 +140,7 @@ export default function App() {
     confidence?: number;
     warning?: string;
   }>({});
+  const [introVisible, setIntroVisible] = useState(true);
   const messageId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -147,7 +183,7 @@ export default function App() {
         text,
         original: line.original,
         translated: line.translated,
-        style: line.style,
+        style: text.trim() === snapshot.room ? 'room-title' : line.style,
       });
     }
 
@@ -219,6 +255,23 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.setProperty('--game-font-size', `${config.ui.fontSize}px`);
   }, [config.ui.fontSize]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = config.ui.theme;
+    document.documentElement.style.colorScheme = config.ui.theme;
+  }, [config.ui.theme]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroVisible(false), 3600);
+    const dismiss = () => setIntroVisible(false);
+    window.addEventListener('pointerdown', dismiss, { once: true });
+    window.addEventListener('keydown', dismiss, { once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', dismiss);
+      window.removeEventListener('keydown', dismiss);
+    };
+  }, []);
 
   useEffect(() => {
     if (settingsOpen) {
@@ -306,6 +359,18 @@ export default function App() {
     }
   };
 
+  const toggleTheme = async () => {
+    const theme: AppConfig['ui']['theme'] = config.ui.theme === 'dark' ? 'light' : 'dark';
+    const next = { ...config, ui: { ...config.ui, theme } };
+    setConfig(next);
+    setDraft(next);
+    try {
+      await window.api.setConfig(next);
+    } catch {
+      // Theme still applies for this session even if persistence fails.
+    }
+  };
+
   const saveSettings = async () => {
     try {
       const saved = await window.api.setConfig(draft);
@@ -368,15 +433,35 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand">
-          ZORK I <span>中文版</span>
+        <div className="brand-lockup">
+          <div className="brand">
+            ZORK I <span>中文版</span>
+          </div>
+          <div className="brand-sub">THE GREAT UNDERGROUND EMPIRE</div>
         </div>
         <div className="statusbar">
-          <span className="room">{status.room || '等待游戏开始…'}</span>
-          <span>分数 {status.score}</span>
-          <span>步数 {status.turns}</span>
+          <span className="status-item status-room">
+            <small>LOCATION</small>
+            <strong>{status.room || '等待游戏开始…'}</strong>
+          </span>
+          <span className="status-item">
+            <small>SCORE</small>
+            <strong>{status.score}</strong>
+          </span>
+          <span className="status-item">
+            <small>TURNS</small>
+            <strong>{status.turns}</strong>
+          </span>
         </div>
         <div className="top-actions">
+          <button
+            className="icon-button theme-toggle"
+            onClick={() => void toggleTheme()}
+            title={config.ui.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+            aria-label={config.ui.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+          >
+            {config.ui.theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
           <button
             className={chatMode ? 'active' : ''}
             onClick={() => setChatMode((value) => !value)}
@@ -396,6 +481,14 @@ export default function App() {
 
       <main className="main">
         <section className="game-panel">
+          {status.room && (
+            <div className="scene-strip" key={status.room}>
+              <span className="scene-label">
+                <span className="scene-glyph">✦</span> SCENE NOTE
+              </span>
+              <p>{ATMOSPHERE[status.room] ?? '光线在此处安静下来，远处传来石头与水的回声。'}</p>
+            </div>
+          )}
           <div className="transcript" ref={scrollRef}>
             {messages.map((message) => {
               if (message.role === 'user') {
@@ -834,6 +927,28 @@ export default function App() {
                 />
                 同时显示英文原文
               </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>界面</legend>
+              <label>
+                主题
+                <select
+                  value={draft.ui.theme}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      ui: {
+                        ...draft.ui,
+                        theme: event.target.value as AppConfig['ui']['theme'],
+                      },
+                    })
+                  }
+                >
+                  <option value="dark">夜幕 · 深色</option>
+                  <option value="light">纸页 · 浅色</option>
+                </select>
+              </label>
               <label>
                 字号：{draft.ui.fontSize}px
                 <input
@@ -862,6 +977,31 @@ export default function App() {
                 保存
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {introVisible && (
+        <div className="intro" role="presentation">
+          <div className="intro-grain" />
+          <div className="intro-glow" />
+          <div className="intro-letterbox intro-letterbox-top" />
+          <div className="intro-letterbox intro-letterbox-bottom" />
+          <div className="intro-frame">
+            <span className="intro-kicker">INFOCOM PRESENTS</span>
+            <h1 className="intro-title" aria-label="ZORK I">
+              <span>Z</span>
+              <span>O</span>
+              <span>R</span>
+              <span>K</span>
+              <em>I</em>
+            </h1>
+            <p className="intro-subtitle">THE GREAT UNDERGROUND EMPIRE</p>
+            <div className="intro-rule">
+              <i />
+            </div>
+            <p className="intro-cn">地下帝国 · 中文版</p>
+            <p className="intro-hint">点击任意处进入</p>
           </div>
         </div>
       )}

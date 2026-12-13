@@ -17,8 +17,11 @@ export interface TranslationConfig {
   showOriginal: boolean;
 }
 
+export type ThemeMode = 'dark' | 'light';
+
 export interface UiConfig {
   fontSize: number;
+  theme: ThemeMode;
 }
 
 export interface AppConfig {
@@ -66,6 +69,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   },
   ui: {
     fontSize: 16,
+    theme: 'dark',
   },
 };
 

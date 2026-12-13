@@ -52,7 +52,7 @@ export interface AppConfig {
   llm: LlmConfig;
   nlu: NluConfig;
   translation: TranslationConfig;
-  ui: { fontSize: number };
+  ui: { fontSize: number; theme: 'dark' | 'light' };
 }
 
 export interface CommandResponse {
