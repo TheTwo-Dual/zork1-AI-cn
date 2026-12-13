@@ -11,12 +11,6 @@ const NODE_WIDTH = 84;
 const NODE_HEIGHT = 44;
 const PADDING = 22;
 
-function rotationFor(name: string) {
-  let value = 0;
-  for (const character of name) value = (value * 31 + character.charCodeAt(0)) % 100;
-  return ((value % 7) - 3) * 0.55;
-}
-
 export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const entries = Object.entries(map.rooms);
   if (!entries.length) {
@@ -84,7 +78,6 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   top: position.y - NODE_HEIGHT / 2,
                   width: NODE_WIDTH,
                   minHeight: NODE_HEIGHT,
-                  transform: `rotate(${rotationFor(name)}deg)`,
                 }}
                 title={`${name} · 到访 ${room.visits} 次`}
               >

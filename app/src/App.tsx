@@ -11,7 +11,6 @@ import type {
   SpecialResponse,
   StartResponse,
 } from './types';
-import { atmosphereFor } from './atmosphere';
 import { trimMessages } from './message-limit';
 import {
   clearMap,
@@ -85,23 +84,6 @@ const HIDDEN_PREFIXES = [
   'ZORK is a registered trademark',
   'Release 1 / Serial number',
 ];
-
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2" />
-      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" />
-    </svg>
-  );
-}
 
 const QUICK_ACTIONS = [
   '看',
@@ -747,12 +729,12 @@ export default function App() {
         </div>
         <div className="top-actions">
           <button
-            className="icon-button theme-toggle"
+            className="theme-toggle"
             onClick={() => void toggleTheme()}
             title={config.ui.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
             aria-label={config.ui.theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
           >
-            {config.ui.theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            {config.ui.theme === 'dark' ? '浅色' : '深色'}
           </button>
           <button
             className={chatMode ? 'active' : ''}
@@ -781,14 +763,6 @@ export default function App() {
 
       <main className="main">
         <section className="game-panel">
-          {status.room && (
-            <div className="scene-strip" key={status.room}>
-              <span className="scene-label">
-                <span className="scene-glyph">✦</span> SCENE NOTE
-              </span>
-              <p>{atmosphereFor(status.room)}</p>
-            </div>
-          )}
           <div className="transcript" ref={scrollRef}>
             {messages.map((message) => {
               if (message.role === 'user') {
@@ -1401,25 +1375,12 @@ export default function App() {
 
       {introVisible && (
         <div className="intro" role="presentation">
-          <div className="intro-grain" />
-          <div className="intro-glow" />
-          <div className="intro-letterbox intro-letterbox-top" />
-          <div className="intro-letterbox intro-letterbox-bottom" />
           <div className="intro-frame">
-            <span className="intro-kicker">INFOCOM PRESENTS</span>
-            <h1 className="intro-title" aria-label="ZORK I">
-              <span>Z</span>
-              <span>O</span>
-              <span>R</span>
-              <span>K</span>
-              <em>I</em>
-            </h1>
+            <h1 className="intro-title" aria-label="ZORK I">ZORK I</h1>
             <p className="intro-subtitle">THE GREAT UNDERGROUND EMPIRE</p>
-            <div className="intro-rule">
-              <i />
-            </div>
-            <p className="intro-cn">地下帝国 · 中文版</p>
-            <p className="intro-hint">点击任意处进入</p>
+            <div className="intro-rule" />
+            <p className="intro-cn">中文版</p>
+            <p className="intro-hint">点击或按任意键开始</p>
           </div>
         </div>
       )}
