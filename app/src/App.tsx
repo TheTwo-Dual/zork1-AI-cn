@@ -141,7 +141,10 @@ export default function App() {
   useFocusTrap(settingsOpen, settingsRef);
 
   useEffect(() => {
-    void window.api.appVersion().then(setAppVersion).catch(() => undefined);
+    void window.api
+      .appVersion()
+      .then((version) => setAppVersion(/^\d+\.\d+\.\d+$/.test(version) ? `${version}.0` : version))
+      .catch(() => undefined);
   }, []);
 
   const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
@@ -1264,7 +1267,7 @@ export default function App() {
                 在对话区显示指令指引
               </button>
               <div className="modal-note">
-                当前版本 {appVersion || '2.3.0'} · 自动更新尚未启用 ·{' '}
+                当前版本 {appVersion || '2.5.0.0'} · 自动更新尚未启用 ·{' '}
                 <button
                   type="button"
                   className="modal-inline-button"
