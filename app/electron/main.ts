@@ -12,12 +12,14 @@ import {
   type GlossaryEntry,
 } from './llm';
 import { NluService } from './nlu';
+import type { NluStatus } from './nlu/types';
 import { Translator, type TranslatedLine } from './translation';
 
 let mainWindow: BrowserWindow | null = null;
 let session: GameSession | null = null;
 let translator: Translator | null = null;
 let nlu: NluService | null = null;
+let nluConfigKey = '';
 let glossary: GlossaryEntry[] = [];
 let vocabulary = new Set<string>();
 let config: AppConfig = loadConfig();
@@ -172,7 +174,14 @@ function reloadTranslator() {
   glossary = loadGlossary(docsPath('glossary-starter.csv'));
   vocabulary = loadVocabulary(docsPath('vocabulary.csv'));
   translator = new Translator(tmPath(), glossary);
-  nlu = new NluService(config.nlu, glossary, vocabulary);
+  const nextNluKey = JSON.stringify(config.nlu);
+  if (!nlu || nextNluKey !== nluConfigKey) {
+    nlu = new NluService(config.nlu, glossary, vocabulary);
+    nluConfigKey = nextNluKey;
+    warmupNlu();
+  } else {
+    broadcastNluStatus();
+  }
 }
 
 function localizedRoom(): string {
@@ -181,24 +190,57 @@ function localizedRoom(): string {
   return translator.translateTerm(room);
 }
 
+function currentNluStatus(): NluStatus {
+  if (nlu) return nlu.status;
+  return {
+    backend: 'rules',
+    label: '规则模式',
+    model: '',
+    freeChat: config.nlu.freeChat,
+    state: 'rules',
+    detail: '未配置模型，仅使用规则映射',
+  };
+}
+
+function broadcastNluStatus() {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('nlu:status', currentNluStatus());
+  }
+}
+
+function warmupNlu() {
+  const current = nlu;
+  if (!current) {
+    broadcastNluStatus();
+    return;
+  }
+  void current.warmup().then(() => {
+    if (nlu === current) broadcastNluStatus();
+  });
+}
+
 function registerIpc() {
   ipcMain.handle('config:get', () => config);
   ipcMain.handle('config:set', (_event, next: AppConfig) => {
+    const previousNlu = JSON.stringify(config.nlu);
     config = saveConfig(next);
-    nlu = new NluService(config.nlu, glossary, vocabulary);
+    if (!nlu || previousNlu !== JSON.stringify(config.nlu)) {
+      nlu = new NluService(config.nlu, glossary, vocabulary);
+      nluConfigKey = JSON.stringify(config.nlu);
+      warmupNlu();
+    } else {
+      broadcastNluStatus();
+    }
     return config;
   });
   ipcMain.handle('llm:test', () => testLlm(config));
-  ipcMain.handle('nlu:test', () => {
+  ipcMain.handle('nlu:test', async () => {
     if (!nlu) reloadTranslator();
-    return nlu?.test() ?? { ok: false, message: 'NLU 尚未初始化。' };
+    const result = await nlu?.test();
+    broadcastNluStatus();
+    return result ?? { ok: false, message: 'NLU 尚未初始化。' };
   });
-  ipcMain.handle('nlu:status', () => ({
-    backend: nlu?.backend ?? 'rules',
-    label: nlu?.label ?? '规则映射',
-    model: nlu?.model ?? '',
-    freeChat: config.nlu.freeChat,
-  }));
+  ipcMain.handle('nlu:status', () => currentNluStatus());
   ipcMain.handle('app:relaunch', () => {
     app.relaunch();
     app.exit(0);
@@ -225,6 +267,7 @@ function registerIpc() {
     };
     if (!nlu) reloadTranslator();
     const result = await nlu!.interpret(utterance, context);
+    broadcastNluStatus();
     if (!result.command) {
       return {
         ok: false,
@@ -278,7 +321,9 @@ function registerIpc() {
             )
             .slice(-8)
         : [];
-      return nlu!.chat(utterance, context, safeHistory);
+      const result = await nlu!.chat(utterance, context, safeHistory);
+      broadcastNluStatus();
+      return result;
     }
   );
 

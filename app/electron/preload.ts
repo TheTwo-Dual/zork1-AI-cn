@@ -2,9 +2,11 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 type SnapshotHandler = (snapshot: any) => void;
 type ErrorHandler = (message: string) => void;
+type NluStatusHandler = (status: any) => void;
 
 let snapshotHandler: ((_event: unknown, snapshot: any) => void) | null = null;
 let errorHandler: ((_event: unknown, message: string) => void) | null = null;
+let nluStatusHandler: ((_event: unknown, status: any) => void) | null = null;
 
 contextBridge.exposeInMainWorld('api', {
   startGame: () => ipcRenderer.invoke('game:start'),
@@ -17,6 +19,17 @@ contextBridge.exposeInMainWorld('api', {
   testLlm: () => ipcRenderer.invoke('llm:test'),
   testNlu: () => ipcRenderer.invoke('nlu:test'),
   nluStatus: () => ipcRenderer.invoke('nlu:status'),
+  onNluStatus: (handler: NluStatusHandler) => {
+    if (nluStatusHandler) ipcRenderer.removeListener('nlu:status', nluStatusHandler);
+    nluStatusHandler = (_event, status) => handler(status);
+    ipcRenderer.on('nlu:status', nluStatusHandler);
+  },
+  offNluStatus: () => {
+    if (nluStatusHandler) {
+      ipcRenderer.removeListener('nlu:status', nluStatusHandler);
+      nluStatusHandler = null;
+    }
+  },
   relaunchApp: () => ipcRenderer.invoke('app:relaunch'),
   reloadTranslation: () => ipcRenderer.invoke('translation:reload'),
   translateTerm: (term: string) => ipcRenderer.invoke('translation:term', term),

@@ -8,6 +8,8 @@ import type {
   NluStatus,
   StartResponse,
 } from './types';
+import { atmosphereFor } from './atmosphere';
+import { trimMessages } from './message-limit';
 
 const DEFAULT_CONFIG: AppConfig = {
   llm: {
@@ -67,23 +69,6 @@ const HIDDEN_PREFIXES = [
   'ZORK is a registered trademark',
   'Release 1 / Serial number',
 ];
-
-const ATMOSPHERE: Record<string, string> = {
-  '白房子西侧': '木板门在风里发出干涩的轻响，邮箱的铁皮边缘已经起了锈。',
-  '白房子北侧': '窗板把屋里的光挡得严严实实，只有风从木板缝里穿过。',
-  '白房子南侧': '屋影落在草地上，南边的小路安静得有些过分。',
-  '屋后': '厨房的窗透出一点暖光，门缝里飘来旧木头的气味。',
-  '森林': '枝叶在头顶合拢，脚步声被厚厚的落叶吞掉。',
-  '森林小径': '小径在树干之间蜿蜒，远处偶尔传来一声鸟鸣。',
-  '树上': '风从枝桠间穿过，鸟巢就在伸手可及的地方。',
-  '林间空地': '空地中央的草丛被踩出一条浅浅的痕迹。',
-  '客厅': '壁炉里的灰早已冷透，奖杯柜在昏暗中泛着微光。',
-  '厨房': '灶台冰冷，窗外的光落在剥落的墙纸上。',
-  '阁楼': '屋梁低矮，灰尘在从缝隙漏下的光柱里缓慢浮动。',
-  '地窖': '石壁渗着凉意，远处传来看不见的水声。',
-  '石冢': '石堆沉默地立在荒野里，入口像一道黑色的伤口。',
-  '巨魔房间': '空气里有铁锈和霉味，石壁被什么东西抓出深深的痕。',
-};
 
 function SunIcon() {
   return (
@@ -149,10 +134,9 @@ export default function App() {
   const lastWarning = useRef('');
 
   const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
-    setMessages((previous) => [
-      ...previous,
-      { id: messageId.current++, role, text, ...extra },
-    ]);
+    setMessages((previous) =>
+      trimMessages([...previous, { id: messageId.current++, role, text, ...extra }])
+    );
   };
 
   const showWarning = (warning?: string) => {
@@ -188,10 +172,10 @@ export default function App() {
     }
 
     if (snapshot.reset) {
-      setMessages(next);
+      setMessages(trimMessages(next));
       setExited(false);
     } else if (next.length) {
-      setMessages((previous) => [...previous, ...next]);
+      setMessages((previous) => trimMessages([...previous, ...next]));
     }
 
     setStatus({
@@ -216,6 +200,7 @@ export default function App() {
   useEffect(() => {
     window.api.onSnapshot(handleSnapshot);
     window.api.onError((message) => append('system', `游戏错误：${message}`));
+    window.api.onNluStatus((next) => setNluStatus(next));
     window.api
       .getConfig()
       .then((loaded) => {
@@ -242,6 +227,7 @@ export default function App() {
     return () => {
       window.api.offSnapshot();
       window.api.offError();
+      window.api.offNluStatus();
     };
   }, []);
 
@@ -319,7 +305,10 @@ export default function App() {
           source: response.source,
           warning: response.warning,
         });
-        append('system', response.clarify || '我没理解这句话，可以换一种说法。');
+        append(
+          'system',
+          response.clarify || '我没理解这句话。可以换成更直接的说法，例如：看 / 往北走 / 拿灯笼。'
+        );
         showWarning(response.warning);
       }
     } catch (error) {
@@ -418,11 +407,24 @@ export default function App() {
     if (source === 'llm') return '模型';
     return '规则映射';
   };
-  const nluLabel = nluStatus
-    ? nluStatus.backend === 'rules'
-      ? '规则映射'
-      : `${nluStatus.label}${nluStatus.model ? ` · ${nluStatus.model}` : ''}`
-    : '加载中…';
+  const engineState = nluStatus?.state ?? 'warming';
+  const engineLabel =
+    !nluStatus
+      ? '检测中…'
+      : engineState === 'ready'
+        ? '模型就绪'
+        : engineState === 'warming'
+          ? '预热中…'
+          : '规则模式';
+  const nluLabel =
+    !nluStatus
+      ? '检测中…'
+      : engineState === 'ready'
+        ? `${nluStatus.label}${nluStatus.model ? ` · ${nluStatus.model}` : ''}`
+        : engineState === 'warming'
+          ? '模型预热中…'
+          : '规则模式';
+  const nluDetail = nluStatus?.detail ?? '正在检测理解引擎…';
   const modeLabel =
     config.translation.mode === 'tm'
       ? '翻译记忆'
@@ -451,6 +453,13 @@ export default function App() {
           <span className="status-item">
             <small>TURNS</small>
             <strong>{status.turns}</strong>
+          </span>
+          <span
+            className={`status-item status-engine engine-${engineState}`}
+            title={nluDetail}
+          >
+            <small>ENGINE</small>
+            <strong>{engineLabel}</strong>
           </span>
         </div>
         <div className="top-actions">
@@ -486,7 +495,7 @@ export default function App() {
               <span className="scene-label">
                 <span className="scene-glyph">✦</span> SCENE NOTE
               </span>
-              <p>{ATMOSPHERE[status.room] ?? '光线在此处安静下来，远处传来石头与水的回声。'}</p>
+              <p>{atmosphereFor(status.room)}</p>
             </div>
           )}
           <div className="transcript" ref={scrollRef}>
@@ -553,7 +562,7 @@ export default function App() {
               placeholder={
                 chatMode
                   ? '自由对话：可以问规则、攻略、背景故事…'
-                  : '用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼'
+                  : '用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼 / 这里太黑了'
               }
               disabled={busy || exited}
               autoFocus
@@ -562,10 +571,16 @@ export default function App() {
               {busy ? (chatMode ? '思考中…' : '理解中…') : chatMode ? '对话' : '发送'}
             </button>
           </form>
-          <div className="composer-hint">
+          <div className={`composer-hint engine-${engineState}`}>
             {chatMode
               ? '自由对话不会执行游戏命令 · 点击右上角“游戏命令”切回'
-              : 'Enter 发送 · 中文自然语言 · 原版 Zork I 解析器保持不动'}
+              : engineState === 'warming'
+                ? '正在预热本地模型，首次命令可能稍慢 · 常用命令会直接走规则映射'
+                : engineState === 'unavailable'
+                  ? '当前为规则模式：模型未连接，常用命令仍可执行 · Enter 发送'
+                  : engineState === 'rules'
+                    ? '当前为规则模式：未配置模型 · Enter 发送 · 中文自然语言'
+                    : 'Enter 发送 · 中文自然语言 · 原版 Zork I 解析器保持不动'}
           </div>
         </section>
 
@@ -595,13 +610,21 @@ export default function App() {
               </div>
               <div>
                 <dt>理解引擎</dt>
-                <dd>{nluLabel}</dd>
+                <dd
+                  className={engineState === 'ready' ? 'mono' : 'engine-fallback'}
+                  title={nluDetail}
+                >
+                  {nluLabel}
+                </dd>
               </div>
               <div>
                 <dt>自由对话</dt>
                 <dd>{config.nlu.freeChat ? (chatMode ? '已开启 · 当前模式' : '已开启') : '未开启'}</dd>
               </div>
             </dl>
+            {nluStatus && engineState !== 'ready' && (
+              <p className={`engine-note engine-${engineState}`}>{nluDetail}</p>
+            )}
           </section>
 
           <section className="card">
@@ -640,7 +663,10 @@ export default function App() {
             <p>“往北走” → north</p>
             <p>“用剑砍巨魔” → attack troll with sword</p>
             <p>自由对话可问规则、攻略和背景，不会执行游戏命令。</p>
-            <p>模型不可用时会自动退回规则映射，游戏不会卡住。</p>
+            <p>模型未连接时状态栏会显示「规则模式」，不是游戏卡住。</p>
+            <p>首次启动会预热模型；片头可点击或按键跳过。</p>
+            <p>右上角太阳/月亮切换深色/浅色主题。</p>
+            <p>场景卡只描绘氛围，不改变游戏状态。</p>
           </section>
         </aside>
       </main>

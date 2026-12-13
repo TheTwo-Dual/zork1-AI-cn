@@ -75,6 +75,8 @@ export interface NluStatus {
   label: string;
   model: string;
   freeChat: boolean;
+  state: 'rules' | 'warming' | 'ready' | 'unavailable';
+  detail: string;
 }
 
 export interface StartResponse {
@@ -98,6 +100,8 @@ export interface Api {
   testLlm(): Promise<{ ok: boolean; message: string }>;
   testNlu(): Promise<{ ok: boolean; message: string }>;
   nluStatus(): Promise<NluStatus>;
+  onNluStatus(handler: (status: NluStatus) => void): void;
+  offNluStatus(): void;
   relaunchApp(): Promise<void>;
   reloadTranslation(): Promise<{ tmSize: number }>;
   translateTerm(term: string): Promise<string>;

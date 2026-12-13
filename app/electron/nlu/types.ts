@@ -1,5 +1,6 @@
 export type NluBackend = 'rules' | 'local' | 'cloud';
 export type NluSource = NluBackend;
+export type NluState = 'rules' | 'warming' | 'ready' | 'unavailable';
 
 export interface ModelEndpoint {
   enabled: boolean;
@@ -23,6 +24,15 @@ export interface NluContext {
   score: number;
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
+}
+
+export interface NluStatus {
+  backend: NluBackend;
+  label: string;
+  model: string;
+  freeChat: boolean;
+  state: NluState;
+  detail: string;
 }
 
 export interface NluResult {

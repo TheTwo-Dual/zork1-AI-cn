@@ -98,8 +98,34 @@ const noChat = new NluService({ ...cloudConfig, freeChat: false }, glossary, voc
 const blocked = await noChat.chat('你好', context, []);
 assert(blocked.source === 'rules' && blocked.reply.includes('未开启'), '未开启自由对话时拒绝对话');
 
-  assert(requests === 2, '只发起了命令与对话两次模型请求');
-  server.close();
+const localConfig: NluConfig = {
+  ...cloudConfig,
+  backend: 'local',
+  local: { ...cloudConfig.cloud, enabled: true },
+};
+const local = new NluService(localConfig, glossary, vocabulary);
+const warmed = await local.warmup();
+assert(warmed.state === 'ready', '本地模型预热后状态就绪');
+assert(warmed.backend === 'local', '预热后来源为本地模型');
+assert(requests === 3, '预热、命令与对话共发起三次模型请求');
+
+const offlineConfig: NluConfig = {
+  ...localConfig,
+  local: {
+    ...localConfig.local,
+    baseUrl: 'http://127.0.0.1:1/v1',
+    timeoutMs: 300,
+  },
+};
+const offline = new NluService(offlineConfig, glossary, vocabulary);
+const offlineStatus = await offline.warmup();
+assert(offlineStatus.state === 'unavailable', '模型不可用时状态为 unavailable');
+assert(offlineStatus.backend === 'rules', '模型不可用时显示规则模式');
+const offlineResult = await offline.interpret('这里黑得伸手不见五指', context);
+assert(offlineResult.source === 'rules', '模型不可用时自动回退规则模式');
+assert(Boolean(offlineResult.warning?.includes('规则模式')), '回退时提示规则模式');
+
+server.close();
   console.log('NLU_OK');
 }
 

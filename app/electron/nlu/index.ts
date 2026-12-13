@@ -13,6 +13,8 @@ import type {
   NluContext,
   NluResult,
   NluSource,
+  NluState,
+  NluStatus,
 } from './types';
 
 interface ResolvedEndpoint {
@@ -52,6 +54,9 @@ function resolveEndpoint(config: NluConfig): ResolvedEndpoint | null {
 
 export class NluService {
   private cooldownUntil = 0;
+  private state: NluState = 'rules';
+  private detail = '仅使用规则映射';
+  private warmupPromise: Promise<void> | null = null;
   private readonly resolved: ResolvedEndpoint | null;
 
   constructor(
@@ -60,6 +65,68 @@ export class NluService {
     private readonly vocabulary: Set<string>
   ) {
     this.resolved = resolveEndpoint(config);
+    if (this.resolved) {
+      this.state = 'warming';
+      this.detail = `正在预热${this.resolved.label}…`;
+    } else {
+      this.detail = '未配置模型，仅使用规则映射';
+    }
+  }
+
+  get status(): NluStatus {
+    const active =
+      this.resolved != null && this.state !== 'unavailable' && this.state !== 'rules';
+    return {
+      backend: active ? this.resolved!.source : 'rules',
+      label: active ? this.resolved!.label : '规则模式',
+      model: active ? this.resolved!.endpoint.model : '',
+      freeChat: this.config.freeChat,
+      state: this.state,
+      detail: this.detail,
+    };
+  }
+
+  private markReady() {
+    this.state = 'ready';
+    this.detail = this.resolved ? `${this.resolved.label}已就绪` : '仅使用规则映射';
+    this.cooldownUntil = 0;
+  }
+
+  private markUnavailable() {
+    this.state = 'unavailable';
+    this.detail = this.resolved
+      ? `${this.resolved.label}未连接，当前使用规则模式`
+      : '仅使用规则映射';
+    this.cooldownUntil = Date.now() + 15000;
+  }
+
+  async warmup(): Promise<NluStatus> {
+    if (!this.resolved) {
+      this.state = 'rules';
+      this.detail = '未配置模型，仅使用规则映射';
+      return this.status;
+    }
+    if (this.warmupPromise) {
+      await this.warmupPromise;
+      return this.status;
+    }
+    this.state = 'warming';
+    this.detail = `正在预热${this.resolved.label}…`;
+    this.warmupPromise = (async () => {
+      try {
+        if (this.resolved!.source === 'cloud') {
+          this.state = 'ready';
+          this.detail = '云端模型已配置';
+          return;
+        }
+        await this.resolved!.client.test();
+        this.markReady();
+      } catch {
+        this.markUnavailable();
+      }
+    })();
+    await this.warmupPromise;
+    return this.status;
   }
 
   get backend(): NluSource {
@@ -89,7 +156,7 @@ export class NluService {
     if (!this.resolved) return this.fallback(rule);
     if (rule.command && rule.confidence >= 0.85) return this.fallback(rule);
     if (Date.now() < this.cooldownUntil) {
-      return this.fallback(rule, `${this.resolved.label}暂不可用，已使用规则映射。`);
+      return this.fallback(rule, `${this.resolved.label}暂不可用，已切换到规则模式。`);
     }
 
     try {
@@ -97,6 +164,7 @@ export class NluService {
         commandMessages(utterance, context, this.glossary),
         320
       );
+      this.markReady();
       const parsed = parseCommandResponse(content);
       const command = parsed.command
         ? parsed.command
@@ -113,12 +181,13 @@ export class NluService {
         return {
           command: null,
           confidence: Math.min(parsed.confidence, 0.4),
-          clarify: parsed.clarify || '我不确定这个词在游戏里怎么表达，可以换一种说法吗？',
+          clarify:
+            parsed.clarify ||
+            '我不确定这个词在游戏里怎么表达。可以换成：看 / 往北走 / 拿灯笼。',
           source: this.resolved.source,
           warning,
         };
       }
-      this.cooldownUntil = 0;
       if (command) {
         return {
           command,
@@ -136,10 +205,10 @@ export class NluService {
       };
     } catch (error) {
       console.warn('NLU mapping failed:', (error as Error).message);
-      this.cooldownUntil = Date.now() + 15000;
+      this.markUnavailable();
       return this.fallback(
         rule,
-        `${this.resolved.label}未连接，已使用规则映射。`
+        `${this.resolved.label}未连接，已切换到规则模式。`
       );
     }
   }
@@ -170,32 +239,38 @@ export class NluService {
       );
       const reply = parseChatResponse(content);
       if (!reply) throw new Error('模型返回了空回复');
-      this.cooldownUntil = 0;
+      this.markReady();
       return { reply, source: this.resolved.source };
     } catch (error) {
       console.warn('NLU chat failed:', (error as Error).message);
-      this.cooldownUntil = Date.now() + 15000;
+      this.markUnavailable();
       return {
         reply: '对话模型暂时不可用。你仍然可以用“游戏命令”模式继续游戏。',
         source: 'rules',
-        warning: `${this.resolved.label}未连接。`,
+        warning: `${this.resolved.label}未连接，已切换到规则模式。`,
       };
     }
   }
 
   async test(): Promise<{ ok: boolean; message: string }> {
     if (!this.resolved) {
+      this.state = 'rules';
+      this.detail = '未配置模型，仅使用规则映射';
       return {
         ok: false,
-        message: '当前为规则映射，没有可测试的模型端点。',
+        message: '当前为规则模式，没有可测试的模型端点。',
       };
     }
     try {
       const message = await this.resolved.client.test();
-      this.cooldownUntil = 0;
+      this.markReady();
       return { ok: true, message: `${this.resolved.label}：${message}` };
     } catch (error) {
-      return { ok: false, message: (error as Error).message };
+      this.markUnavailable();
+      return {
+        ok: false,
+        message: `${(error as Error).message}（当前使用规则模式）`,
+      };
     }
   }
 }
