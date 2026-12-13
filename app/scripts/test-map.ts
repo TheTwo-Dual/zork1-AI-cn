@@ -1,4 +1,5 @@
 import { directionFromCommand, emptyMap, recordVisit } from '../src/map';
+import { collectBuildings, objectKinds, roomPoint, terrainPatches } from '../src/map-world';
 
 function check(condition: unknown, message: string) {
   if (!condition) throw new Error(message);
@@ -46,9 +47,51 @@ check(
 );
 
 check(directionFromCommand('north') === 'north', '识别单词方向 north');
+check(directionFromCommand('北') === 'north', '识别中文方向 北');
+check(directionFromCommand('往北走') === 'north', '识别中文方向 往北走');
+check(directionFromCommand('朝东走') === 'east', '识别中文方向 朝东走');
 check(directionFromCommand('go east') === 'east', '识别 go east');
 check(directionFromCommand('walk down') === 'down', '识别 walk down');
 check(directionFromCommand('put down sword') === null, '不会把 put down 误判为移动');
 check(directionFromCommand('inventory') === null, '非移动命令不产生地图出口');
+
+const house = recordVisit(
+  recordVisit(
+    recordVisit(emptyMap(), 'West of House'),
+    'North of House',
+    'West of House',
+    'north'
+  ),
+  'Behind House',
+  'North of House',
+  'east'
+);
+const buildings = collectBuildings(house);
+check(buildings.length === 1 && buildings[0].label === '白房子', '白房子周边地点会生成建筑轮廓');
+const houseBounds = buildings[0].bounds;
+const outsideHouse = Object.keys(house.rooms).every((name) => {
+  const point = roomPoint(house.rooms[name]);
+  return (
+    point.x < houseBounds.x ||
+    point.x > houseBounds.x + houseBounds.width ||
+    point.y < houseBounds.y ||
+    point.y > houseBounds.y + houseBounds.height
+  );
+});
+check(outsideHouse, '建筑轮廓不会把周边到达点包在屋内');
+check(
+  terrainPatches('林间空地', '', { x: 0, y: 0 }, 1).some((patch) => patch.kind === 'forest'),
+  '林间空地会生成树林简笔'
+);
+check(
+  terrainPatches('峡谷远眺', '', { x: 0, y: 0 }, 1).some((patch) => patch.kind === 'cliff'),
+  '峡谷地点会生成断崖简笔'
+);
+const kitchenObjects = objectKinds('厨房', '这里有桌子、烟囱、楼梯和窗户。');
+check(
+  ['table', 'chimney', 'stairs'].every((kind) => kitchenObjects.includes(kind as never)),
+  '厨房会记录桌子、烟囱和楼梯'
+);
+check(!kitchenObjects.includes('window'), '建筑窗户由建筑轮廓表达，不重复画');
 
 console.log('MAP_OK');

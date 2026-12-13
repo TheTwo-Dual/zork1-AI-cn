@@ -91,7 +91,7 @@ const HIDDEN_PREFIXES = [
 const GUIDE_LINES = [
   '指令指引：',
   '输入「看」观察四周；输入「北」「南」「东」「西」移动。',
-  '输入「地图」查看已探索地图；输入「物品栏」查看携带物。',
+  '输入「地图」查看已探索地图，可拖动，点击记录点看场景；输入「物品栏」查看携带物。',
   '输入「存档」「读档」管理进度；输入「帮助」查看全部指令与快捷键。',
 ];
 
@@ -156,6 +156,7 @@ export default function App() {
   const lastWarning = useRef('');
   const specialRef = useRef<string | null>(null);
   const pendingMove = useRef<{ from: string; direction: MoveDirection } | null>(null);
+  const lastRoom = useRef('');
   const historyRef = useRef<string[]>([]);
   const historyIndex = useRef(-1);
   const historyDraft = useRef('');
@@ -242,6 +243,7 @@ export default function App() {
       setMessages((previous) => trimMessages([...previous, ...next]));
     }
 
+    lastRoom.current = snapshot.room;
     setStatus({
       room: snapshot.room,
       score: snapshot.score,
@@ -454,7 +456,11 @@ export default function App() {
       append('system', '自由对话未开启，请先在设置中启用。');
       return;
     }
-    const roomBefore = status.room;
+    const roomBefore = lastRoom.current || status.room;
+    const utteranceDirection = directionFromCommand(utterance);
+    if (utteranceDirection && roomBefore) {
+      pendingMove.current = { from: roomBefore, direction: utteranceDirection };
+    }
     append('user', utterance);
     setInput('');
     setBusy(true);
@@ -475,7 +481,7 @@ export default function App() {
       const response: CommandResponse = await window.api.sendCommand(utterance);
       if (response.ok) {
         if (response.source !== 'rules') lastWarning.current = '';
-        const direction = directionFromCommand(response.command);
+        const direction = directionFromCommand(response.command) || utteranceDirection;
         if (direction && roomBefore) {
           pendingMove.current = { from: roomBefore, direction };
         }
@@ -1379,7 +1385,7 @@ export default function App() {
                 <path d="M52 64 L68 64 L66 199 L60 231 L54 199 Z" />
               </svg>
             </div>
-            <p className="intro-reset">——中文版重置</p>
+            <p className="intro-reset">中文重置版</p>
             <p className="intro-hint">按任意键进入游戏</p>
           </div>
         </div>

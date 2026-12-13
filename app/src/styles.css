@@ -435,61 +435,193 @@ button:disabled {
 /* Map */
 
 .map-viewport {
-  max-height: 46vh;
+  position: relative;
+  height: min(58vh, 620px);
   overflow: auto;
   border: 1px solid var(--border);
+  cursor: grab;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-viewport.dragging {
+  cursor: grabbing;
 }
 
 .map-canvas {
   position: relative;
-  min-width: 100%;
-  min-height: 120px;
 }
 
-.map-lines {
-  position: absolute;
-  inset: 0;
+.map-world {
+  display: block;
   pointer-events: none;
 }
 
-.map-path {
+.map-paper {
+  fill: var(--bg);
+}
+
+.map-grid-line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 0.5;
+  opacity: 0.55;
+}
+
+.map-road {
   stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.map-tree path,
+.map-tree line,
+.map-cliff path,
+.map-water path,
+.map-grass path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-object path,
+.map-object line,
+.map-object rect {
+  fill: none;
+  stroke: var(--faint);
   stroke-width: 1;
-  stroke-linecap: square;
 }
 
-.map-node {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid var(--muted);
-  background: var(--bg);
-  color: var(--muted);
+.map-building-fill {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.map-building-inner {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.map-building-gap {
+  stroke: var(--bg);
+  stroke-width: 4;
+}
+
+.map-building-door {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.map-building-window {
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.map-building-label {
+  fill: var(--muted);
   font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1;
+  font-size: 10px;
+  letter-spacing: 0.1em;
 }
 
-.map-node:hover {
-  border-color: var(--text);
-  color: var(--text);
+.map-compass path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
 }
 
-.map-node.current {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
+.map-compass text {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
 }
 
-.map-node.selected {
-  outline: 1px solid var(--text);
-  outline-offset: 3px;
+.map-record {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  transform: translate(-50%, -50%);
 }
 
-.map-dot {
+.map-record-dot {
+  position: relative;
   display: block;
-  transform: translateY(-1px);
+  width: 28px;
+  height: 28px;
+}
+
+.map-record-dot::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.map-record-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.map-record-label {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--faint);
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.1s linear;
+}
+
+.map-record:hover,
+.map-record:hover .map-record-label,
+.map-record.current .map-record-label,
+.map-record.selected .map-record-label {
+  color: var(--text);
+  opacity: 1;
+}
+
+.map-record.current .map-record-dot {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.map-record.current::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+}
+
+.map-record.selected {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.map-record.selected .map-record-label {
+  color: var(--text);
 }
 
 .map-detail {
@@ -682,7 +814,7 @@ button:disabled {
 }
 
 .map-modal {
-  width: min(780px, 100%);
+  width: min(1040px, 100%);
 }
 
 .map-modal .modal-body {
@@ -706,7 +838,8 @@ button:disabled {
 }
 
 .map-modal .map-viewport {
-  max-height: 46vh;
+  height: min(58vh, 620px);
+  max-height: none;
 }
 
 .help-modal {

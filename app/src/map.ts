@@ -72,12 +72,31 @@ const COMMANDS: Record<string, MoveDirection> = {
   in: 'in',
   exit: 'out',
   out: 'out',
+  北: 'north',
+  南: 'south',
+  东: 'east',
+  西: 'west',
+  东北: 'northeast',
+  西北: 'northwest',
+  东南: 'southeast',
+  西南: 'southwest',
+  上: 'up',
+  下: 'down',
+  进入: 'in',
+  进去: 'in',
+  离开: 'out',
+  出去: 'out',
 };
 
 export function directionFromCommand(command?: string): MoveDirection | null {
   if (!command) return null;
   const words = command.trim().toLowerCase().split(/\s+/);
-  if (words.length === 1) return COMMANDS[words[0]] ?? null;
+  if (words.length === 1) {
+    const direct = COMMANDS[words[0]];
+    if (direct) return direct;
+    const stripped = words[0].replace(/^(往|向|朝)/, '').replace(/走$/, '');
+    return COMMANDS[stripped] ?? null;
+  }
   if (['go', 'walk', 'run', 'move'].includes(words[0])) {
     return COMMANDS[words[1]] ?? null;
   }
