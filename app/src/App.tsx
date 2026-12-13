@@ -26,6 +26,7 @@ import { InventoryDrawer } from './components/InventoryDrawer';
 import { SaveSlotsModal } from './components/SaveSlotsModal';
 import { HelpModal } from './components/HelpModal';
 import { useFocusTrap } from './useFocusTrap';
+import { COMMAND_NAMES } from './commands';
 
 const DEFAULT_CONFIG: AppConfig = {
   llm: {
@@ -571,6 +572,22 @@ export default function App() {
   }
 
   const handleInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (
+      event.key === 'Tab' &&
+      !event.shiftKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
+      const query = input.trim();
+      if (!query) return;
+      const match = COMMAND_NAMES.find((command) => command.startsWith(query));
+      if (!match) return;
+      event.preventDefault();
+      historyIndex.current = -1;
+      setInput(match);
+      return;
+    }
     if (event.key === 'ArrowUp') {
       event.preventDefault();
       if (!historyRef.current.length) return;

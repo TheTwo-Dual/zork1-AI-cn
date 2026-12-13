@@ -1,25 +1,11 @@
 import { useRef } from 'react';
 import { useFocusTrap } from '../useFocusTrap';
+import { COMMAND_HELP } from '../commands';
 
 interface HelpModalProps {
   open: boolean;
   onClose: () => void;
 }
-
-const COMMANDS = [
-  ['看', '观察四周'],
-  ['北 / 南 / 东 / 西', '移动'],
-  ['地图', '打开已探索地图'],
-  ['物品栏', '打开物品栏'],
-  ['存档', '打开存档槽'],
-  ['读档', '打开读档槽'],
-  ['设置', '打开设置'],
-  ['自由对话', '切换到自由对话'],
-  ['游戏命令', '切回游戏命令'],
-  ['新手引导', '重新显示入门指引'],
-  ['新游戏', '重新开始'],
-  ['帮助', '显示本页'],
-];
 
 const SHORTCUTS = [
   ['Ctrl + M', '地图'],
@@ -29,6 +15,7 @@ const SHORTCUTS = [
   ['Ctrl + ,', '设置'],
   ['Ctrl + /', '帮助'],
   ['↑ / ↓', '历史命令'],
+  ['Tab', '补全命令'],
   ['Esc', '关闭面板'],
 ];
 
@@ -60,7 +47,7 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
             <section>
               <h3>指令</h3>
               <dl className="help-list">
-                {COMMANDS.map(([command, description]) => (
+                {COMMAND_HELP.map(([command, description]) => (
                   <div key={command}>
                     <dt>{command}</dt>
                     <dd>{description}</dd>

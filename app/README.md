@@ -120,6 +120,7 @@ npm run test:restart
 npm run test:nlu
 npm run test:messages
 npm run test:map
+npm run test:commands
 npm run sbom           # 生成 release/sbom.cdx.json（CycloneDX）
 ```
 
