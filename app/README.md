@@ -7,12 +7,12 @@
 Linux 发行包：
 
 ```bash
-chmod +x Zork-I-CN-0.1.0.AppImage
-./Zork-I-CN-0.1.0.AppImage
+chmod +x Zork-I-CN-*.AppImage
+./Zork-I-CN-*.AppImage
 ```
 
 > 在容器/CI 中以 root 运行时，Electron 可能要求加 `--no-sandbox`。普通桌面用户不需要。
-> 如果系统没有 FUSE，运行 `./Zork-I-CN-0.1.0.AppImage --appimage-extract-and-run`。
+> 如果系统没有 FUSE，运行 `./Zork-I-CN-*.AppImage --appimage-extract-and-run`。
 
 ## 功能
 
@@ -20,17 +20,18 @@ chmod +x Zork-I-CN-0.1.0.AppImage
 - 规则映射兜底：没有本地模型时也能玩；界面会提示「模型未连接，已使用规则映射。」
 - 本地模型增强：默认使用 Qwen3-0.6B，兼容 llama.cpp、Ollama、LM Studio 等 OpenAI 兼容接口。
 - 云端 API：可切换到任意 OpenAI 兼容云端服务；API Key 只保存在本机配置文件中。
-- 自由对话：可问规则、攻略、背景故事，不会执行游戏命令；与「游戏命令」模式一键切换。
+- 自由对话：可问规则、攻略、背景故事，不会执行游戏命令；输入「自由对话」切换，输入「游戏命令」切回。
 - 翻译记忆：优先使用 `tm.json`；可切换「翻译记忆 + 本地模型」对未翻译文本做机翻。
 - 英文原文对照：设置里可开启「同时显示英文原文」。
 - 游戏内「新游戏」：自动确认 Zork 的重开提示，不需要手动输入 `yes`。
-- 存档槽位：在应用内命名、覆盖、读取和删除存档，显示时间、房间、分数与步数，不再弹出系统文件对话框。
-- 已探索地图：侧栏只绘制走过的房间和出口，不显示未探索方向；可清除重画。
-- 物品栏抽屉：点开物品查看本地描述，不占用主对话区；可手动刷新。
-- 命令历史：↑/↓ 回溯输入，侧栏保留最近命令并支持「重复上一条」。
-- 新手引导：首次进入时提示「看 / 物品栏 / 北」，可在设置中重新显示。
-- 键盘快捷键：Ctrl+I 打开物品栏，Esc 关闭浮层。
-- 内置中文字体：Noto Sans SC / Noto Serif SC，Linux 上不装中文字体也不会出现方框。
+- 近乎终端的默认界面：不显示常驻侧栏、快捷按钮和浮层，只保留游戏文本、输入行和状态行。
+- 已探索地图：输入「地图」或按 `Ctrl+M` 打开；只绘制走过的房间和出口。
+- 物品栏抽屉：输入「物品栏」或按 `Ctrl+I` 打开；可查看本地物品描述并刷新。
+- 存档槽位：输入「存档」/「读档」或按 `Ctrl+S` / `Ctrl+O` 打开；支持命名、覆盖、读取和删除。
+- 命令历史：输入框内用 ↑/↓ 回溯历史命令。
+- 新手引导：首次进入时在对话区输出指令指引；输入「新手引导」可再次显示。
+- 快捷键：`Ctrl+M` 地图、`Ctrl+I` 物品栏、`Ctrl+S` 存档、`Ctrl+O` 读档、`Ctrl+,` 设置、`Ctrl+/` 帮助、`Esc` 关闭面板。
+- 内置中文字体：Noto Sans SC，Linux 上不装中文字体也不会出现方框。
 
 ## 自然语言理解（Qwen3-0.6B）
 
@@ -100,9 +101,14 @@ npm run dev
 构建：
 
 ```bash
-npm run build        # 只编译，不打包
-npm run dist:linux   # 生成 AppImage
+npm run build          # 只编译，不打包
+npm run dist:linux     # 生成 AppImage
+npm run dist:win       # 生成 Windows NSIS 安装包（有证书环境变量时自动签名）
+npm run sign:check     # 检查 Windows 签名证书是否已配置
+npm run dist:win:signed # 强制要求证书，缺少时构建前失败
 ```
+
+Windows 签名需要受信任的 PFX/P12 证书或 Microsoft Trusted Signing，详见 [../docs/code-signing.md](../docs/code-signing.md)。当前公开 Release 仍未签名。
 
 测试脚本：
 

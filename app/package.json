@@ -5,6 +5,10 @@
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheTwo-Dual/zork1-AI-cn.git"
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -12,6 +16,8 @@
     "test:session": "tsx scripts/test-session.ts",
     "dist:linux": "electron-vite build && electron-builder --linux AppImage --publish never",
     "dist:win": "electron-vite build && electron-builder --win nsis --publish never",
+    "dist:win:signed": "node scripts/check-signing-env.mjs && electron-vite build && electron-builder --win nsis --publish never",
+    "sign:check": "node scripts/check-signing-env.mjs",
     "dist:mac": "electron-vite build && electron-builder --mac dmg --publish never",
     "test:translation": "tsx scripts/test-translation.ts",
     "test:restart": "tsx scripts/test-restart.ts",
@@ -81,7 +87,14 @@
     "win": {
       "target": [
         "nsis"
-      ]
+      ],
+      "signtoolOptions": {
+        "signingHashAlgorithms": [
+          "sha256"
+        ],
+        "rfc3161TimeStampServer": "http://timestamp.digicert.com",
+        "timeStampServer": "http://timestamp.digicert.com"
+      }
     },
     "mac": {
       "target": [
@@ -93,9 +106,9 @@
     "artifactName": "Zork-I-CN-${version}.${ext}",
     "publish": [
       {
-        "provider": "generic",
-        "url": "https://example.invalid/zork1-cn",
-        "channel": "latest"
+        "provider": "github",
+        "owner": "TheTwo-Dual",
+        "repo": "zork1-AI-cn"
       }
     ]
   },
