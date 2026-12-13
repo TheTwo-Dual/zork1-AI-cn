@@ -16,7 +16,8 @@
     "test:translation": "tsx scripts/test-translation.ts",
     "test:restart": "tsx scripts/test-restart.ts",
     "test:nlu": "tsx scripts/test-nlu.ts",
-    "test:messages": "tsx scripts/test-message-limit.ts"
+    "test:messages": "tsx scripts/test-message-limit.ts",
+    "test:map": "tsx scripts/test-map.ts"
   },
   "dependencies": {
     "glkote-term": "^0.4.0",

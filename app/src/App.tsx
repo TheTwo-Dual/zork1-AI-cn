@@ -1,15 +1,31 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type {
   AppConfig,
   ChatResponse,
   CommandResponse,
   GameLine,
   GameSnapshot,
+  InventoryItem,
   NluStatus,
+  SaveSlot,
+  SpecialResponse,
   StartResponse,
 } from './types';
 import { atmosphereFor } from './atmosphere';
 import { trimMessages } from './message-limit';
+import {
+  clearMap,
+  directionFromCommand,
+  loadMap,
+  recordVisit,
+  saveMap,
+  type MapState,
+  type MoveDirection,
+} from './map';
+import { MapPanel } from './components/MapPanel';
+import { InventoryDrawer } from './components/InventoryDrawer';
+import { SaveSlotsModal } from './components/SaveSlotsModal';
+import { TutorialCard } from './components/TutorialCard';
 
 const DEFAULT_CONFIG: AppConfig = {
   llm: {
@@ -90,6 +106,7 @@ function MoonIcon() {
 const QUICK_ACTIONS = [
   '看',
   '物品栏',
+  '重复',
   '得分',
   '北',
   '南',
@@ -126,12 +143,32 @@ export default function App() {
     warning?: string;
   }>({});
   const [introVisible, setIntroVisible] = useState(true);
+  const [map, setMap] = useState<MapState>(() => loadMap());
+  const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([]);
+  const [inventoryLoading, setInventoryLoading] = useState(false);
+  const [inventoryError, setInventoryError] = useState('');
+  const [inventoryMessage, setInventoryMessage] = useState('');
+  const [inventorySelected, setInventorySelected] = useState<string | null>(null);
+  const [saveModalOpen, setSaveModalOpen] = useState(false);
+  const [saveMode, setSaveMode] = useState<'save' | 'restore'>('save');
+  const [saveSlots, setSaveSlots] = useState<SaveSlot[]>([]);
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const messageId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const specialNotice = useRef(false);
   const exitedRef = useRef(false);
   const lastWarning = useRef('');
+  const specialRef = useRef<string | null>(null);
+  const pendingMove = useRef<{ from: string; direction: MoveDirection } | null>(null);
+  const historyRef = useRef<string[]>([]);
+  const historyIndex = useRef(-1);
+  const historyDraft = useRef('');
+  const inventoryLoaded = useRef(false);
+  const inventoryDirty = useRef(true);
 
   const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
     setMessages((previous) =>
@@ -144,6 +181,14 @@ export default function App() {
     lastWarning.current = warning;
     append('system', warning);
   };
+
+  async function refreshSaves() {
+    try {
+      setSaveSlots(await window.api.listSaves());
+    } catch (error) {
+      setSaveError(`读取存档列表失败：${(error as Error).message}`);
+    }
+  }
 
   const handleSnapshot = (snapshot: GameSnapshot) => {
     const next: Message[] = [];
@@ -174,6 +219,12 @@ export default function App() {
     if (snapshot.reset) {
       setMessages(trimMessages(next));
       setExited(false);
+      pendingMove.current = null;
+      inventoryLoaded.current = false;
+      inventoryDirty.current = true;
+      if (snapshot.room) {
+        setMap((previous) => recordVisit(previous, snapshot.room));
+      }
     } else if (next.length) {
       setMessages((previous) => trimMessages([...previous, ...next]));
     }
@@ -184,17 +235,40 @@ export default function App() {
       turns: snapshot.turns,
     });
 
+    if (!snapshot.reset && snapshot.room) {
+      const move = pendingMove.current;
+      if (move && snapshot.room !== move.from) {
+        setMap((previous) =>
+          recordVisit(previous, snapshot.room, move.from, move.direction)
+        );
+        pendingMove.current = null;
+      } else {
+        setMap((previous) =>
+          previous.rooms[snapshot.room] ? previous : recordVisit(previous, snapshot.room)
+        );
+        if (move && snapshot.input) pendingMove.current = null;
+      }
+    }
+
     if (snapshot.exited && !exitedRef.current) {
       exitedRef.current = true;
       setExited(true);
       append('system', '游戏结束。点击“新游戏”重新开始。');
     }
 
-    if (snapshot.special && !specialNotice.current) {
-      specialNotice.current = true;
-      append('system', '请在系统窗口中选择存档文件。');
+    if (snapshot.special) {
+      const key = `${snapshot.special.filemode}:${snapshot.special.filetype}:${snapshot.special.gameid}`;
+      if (specialRef.current !== key) {
+        specialRef.current = key;
+        setSaveMode(snapshot.special.filemode === 'write' ? 'save' : 'restore');
+        setSaveError('');
+        setSaveModalOpen(true);
+        void refreshSaves();
+      }
+    } else if (specialRef.current) {
+      specialRef.current = null;
+      setSaveModalOpen(false);
     }
-    if (!snapshot.special) specialNotice.current = false;
   };
 
   useEffect(() => {
@@ -266,12 +340,34 @@ export default function App() {
     }
   }, [settingsOpen, config]);
 
+  useEffect(() => {
+    saveMap(map);
+  }, [map]);
+
+  useEffect(() => {
+    if (introVisible || !status.room || tutorialOpen) return;
+    try {
+      if (localStorage.getItem('zork1-cn-tutorial-v1')) return;
+    } catch {
+      return;
+    }
+    setTutorialOpen(true);
+  }, [introVisible, status.room, tutorialOpen]);
+
   const send = async (text: string, mode: 'command' | 'chat' = chatMode ? 'chat' : 'command') => {
     const utterance = text.trim();
     if (!utterance || busy || exited) return;
     if (mode === 'chat' && !config.nlu.freeChat) {
       append('system', '自由对话未开启，请先在设置中启用。');
       return;
+    }
+    const roomBefore = status.room;
+    if (mode === 'command') {
+      const nextHistory = [...historyRef.current, utterance].slice(-50);
+      historyRef.current = nextHistory;
+      setCommandHistory(nextHistory);
+      historyIndex.current = -1;
+      historyDraft.current = '';
     }
     append('user', utterance);
     setInput('');
@@ -299,6 +395,17 @@ export default function App() {
           warning: response.warning,
         });
         if (response.source !== 'rules') lastWarning.current = '';
+        const direction = directionFromCommand(response.command);
+        if (direction && roomBefore) {
+          pendingMove.current = { from: roomBefore, direction };
+        }
+        if (
+          /^(take|drop|open|close|put|remove|wear|eat|drink|fill|empty|give|throw|attack|kill|unlock|lock|tie|untie|again)\b/.test(
+            response.command || ''
+          )
+        ) {
+          inventoryDirty.current = true;
+        }
         showWarning(response.warning);
       } else {
         setDebug({
@@ -319,13 +426,60 @@ export default function App() {
     }
   };
 
+  async function loadInventory(force = false) {
+    if (exitedRef.current || busy) return;
+    if (!force && inventoryLoaded.current && !inventoryDirty.current) return;
+    setInventoryLoading(true);
+    setInventoryError('');
+    setInventoryMessage('');
+    try {
+      const result = await window.api.inventory();
+      if (!result.ok) {
+        setInventoryError(result.error || '读取物品栏失败。');
+        return;
+      }
+      setInventoryItems(result.items);
+      setInventoryMessage(result.message || '');
+      setInventorySelected((current) =>
+        result.items.some((item) => item.id === current)
+          ? current
+          : (result.items[0]?.id ?? null)
+      );
+      inventoryLoaded.current = true;
+      inventoryDirty.current = false;
+    } catch (error) {
+      setInventoryError(`读取物品栏失败：${(error as Error).message}`);
+    } finally {
+      setInventoryLoading(false);
+    }
+  }
+
+  async function openInventory() {
+    if (exitedRef.current || busy) return;
+    setInventoryOpen(true);
+    await loadInventory();
+  }
+
   const quick = (action: string) => {
+    if (action === '物品栏') {
+      void openInventory();
+      return;
+    }
+    if (action === '重复') {
+      repeatLast();
+      return;
+    }
     if (action.endsWith('…')) {
       setInput(action.replace('…', ' '));
       inputRef.current?.focus();
       return;
     }
     void send(action, 'command');
+  };
+
+  const repeatLast = () => {
+    const last = historyRef.current[historyRef.current.length - 1];
+    if (last) void send(last, 'command');
   };
 
   const newGame = async () => {
@@ -347,6 +501,126 @@ export default function App() {
       append('system', `重新开始失败：${(error as Error).message}`);
     }
   };
+
+  async function respondSpecial(response: SpecialResponse) {
+    setSaveBusy(true);
+    setSaveError('');
+    try {
+      const result = await window.api.respondSpecial(response);
+      if (!result.ok) {
+        setSaveError(result.error || '存档操作失败。');
+        return;
+      }
+      setSaveModalOpen(false);
+      specialRef.current = null;
+      if (response.action === 'save') {
+        append('system', `已保存到「${response.name}」。`);
+        window.setTimeout(() => void refreshSaves(), 700);
+      } else if (response.action === 'restore') {
+        append('system', '正在读取存档…');
+        inventoryDirty.current = true;
+      }
+    } catch (error) {
+      setSaveError(`存档操作失败：${(error as Error).message}`);
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  function saveGame(name: string, slotId?: string) {
+    void respondSpecial({ action: 'save', name, slotId });
+  }
+
+  function restoreGame(slotId: string) {
+    void respondSpecial({ action: 'restore', slotId });
+  }
+
+  async function deleteSave(slotId: string) {
+    setSaveBusy(true);
+    setSaveError('');
+    try {
+      const result = await window.api.deleteSave(slotId);
+      if (!result.ok) {
+        setSaveError(result.error || '删除存档失败。');
+        return;
+      }
+      await refreshSaves();
+    } catch (error) {
+      setSaveError(`删除存档失败：${(error as Error).message}`);
+    } finally {
+      setSaveBusy(false);
+    }
+  }
+
+  function clearExploredMap() {
+    if (!window.confirm('清除已探索地图？存档不会受到影响。')) return;
+    const next = clearMap();
+    setMap(status.room ? recordVisit(next, status.room) : next);
+    append('system', '已清除已探索地图。');
+  }
+
+  function dismissTutorial() {
+    try {
+      localStorage.setItem('zork1-cn-tutorial-v1', '1');
+    } catch {
+      // Best-effort persistence.
+    }
+    setTutorialOpen(false);
+  }
+
+  const handleInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (!historyRef.current.length) return;
+      if (historyIndex.current === -1) {
+        historyDraft.current = input;
+        historyIndex.current = historyRef.current.length - 1;
+      } else {
+        historyIndex.current = Math.max(0, historyIndex.current - 1);
+      }
+      setInput(historyRef.current[historyIndex.current]);
+      return;
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (historyIndex.current === -1) return;
+      if (historyIndex.current < historyRef.current.length - 1) {
+        historyIndex.current += 1;
+        setInput(historyRef.current[historyIndex.current]);
+      } else {
+        historyIndex.current = -1;
+        setInput(historyDraft.current);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'i') {
+        if (saveModalOpen || settingsOpen) return;
+        event.preventDefault();
+        void openInventory();
+        return;
+      }
+      if (event.key === 'Escape') {
+        if (saveModalOpen) {
+          void respondSpecial({ action: 'cancel' });
+          return;
+        }
+        if (inventoryOpen) {
+          setInventoryOpen(false);
+          return;
+        }
+        if (tutorialOpen) {
+          dismissTutorial();
+          return;
+        }
+        if (settingsOpen) setSettingsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [saveModalOpen, inventoryOpen, tutorialOpen, settingsOpen, busy, exited]);
 
   const toggleTheme = async () => {
     const theme: AppConfig['ui']['theme'] = config.ui.theme === 'dark' ? 'light' : 'dark';
@@ -431,6 +705,15 @@ export default function App() {
       : config.translation.mode === 'tm+llm'
         ? '翻译记忆 + 本地模型'
         : '仅英文';
+  const currentSummary = `${status.room || '未知地点'} · ${status.score} 分 · ${status.turns} 步`;
+  const saveDefaultName = status.room
+    ? `${status.room} · ${new Date().toLocaleString('zh-CN', {
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      })}`
+    : '未命名存档';
 
   return (
     <div className="app">
@@ -482,6 +765,14 @@ export default function App() {
             }
           >
             {chatMode ? '游戏命令' : '自由对话'}
+          </button>
+          <button
+            className={inventoryOpen ? 'active' : ''}
+            onClick={() => void openInventory()}
+            disabled={busy || exited}
+            title="打开物品栏（Ctrl+I）"
+          >
+            物品
           </button>
           <button onClick={() => void newGame()}>新游戏</button>
           <button onClick={() => setSettingsOpen(true)}>设置</button>
@@ -558,7 +849,11 @@ export default function App() {
             <input
               ref={inputRef}
               value={input}
-              onChange={(event) => setInput(event.target.value)}
+              onChange={(event) => {
+                setInput(event.target.value);
+                historyIndex.current = -1;
+              }}
+              onKeyDown={handleInputKeyDown}
               placeholder={
                 chatMode
                   ? '自由对话：可以问规则、攻略、背景故事…'
@@ -627,6 +922,8 @@ export default function App() {
             )}
           </section>
 
+          <MapPanel map={map} currentRoom={status.room} onClear={clearExploredMap} />
+
           <section className="card">
             <h3>快捷动作</h3>
             <div className="quick-grid">
@@ -636,6 +933,41 @@ export default function App() {
                 </button>
               ))}
             </div>
+          </section>
+
+          <section className="card history-card">
+            <h3>最近命令</h3>
+            {commandHistory.length ? (
+              <div className="history-list">
+                {commandHistory
+                  .slice(-5)
+                  .reverse()
+                  .map((command, index) => (
+                    <button
+                      key={`${command}-${index}`}
+                      type="button"
+                      title="填入输入框"
+                      onClick={() => {
+                        setInput(command);
+                        historyIndex.current = -1;
+                        inputRef.current?.focus();
+                      }}
+                    >
+                      {command}
+                    </button>
+                  ))}
+              </div>
+            ) : (
+              <p className="history-empty">还没有输入过命令。</p>
+            )}
+            <button
+              type="button"
+              className="history-repeat"
+              onClick={repeatLast}
+              disabled={!commandHistory.length || busy || exited}
+            >
+              重复上一条
+            </button>
           </section>
 
           <section className="card">
@@ -664,12 +996,57 @@ export default function App() {
             <p>“用剑砍巨魔” → attack troll with sword</p>
             <p>自由对话可问规则、攻略和背景，不会执行游戏命令。</p>
             <p>模型未连接时状态栏会显示「规则模式」，不是游戏卡住。</p>
+            <p>↑ / ↓ 回溯命令，Ctrl+I 打开物品栏，Esc 关闭浮层。</p>
+            <p>地图只记录走过的房间；存档可命名、覆盖和删除。</p>
             <p>首次启动会预热模型；片头可点击或按键跳过。</p>
             <p>右上角太阳/月亮切换深色/浅色主题。</p>
-            <p>场景卡只描绘氛围，不改变游戏状态。</p>
           </section>
         </aside>
       </main>
+
+      <InventoryDrawer
+        open={inventoryOpen}
+        items={inventoryItems}
+        loading={inventoryLoading}
+        error={inventoryError}
+        message={inventoryMessage}
+        selectedId={inventorySelected}
+        onSelect={setInventorySelected}
+        onRefresh={() => void loadInventory(true)}
+        onClose={() => setInventoryOpen(false)}
+      />
+
+      <SaveSlotsModal
+        open={saveModalOpen}
+        mode={saveMode}
+        slots={saveSlots}
+        defaultName={saveDefaultName}
+        currentSummary={currentSummary}
+        busy={saveBusy}
+        error={saveError}
+        onSave={saveGame}
+        onRestore={restoreGame}
+        onDelete={(slotId) => void deleteSave(slotId)}
+        onRefresh={() => void refreshSaves()}
+        onCancel={() => void respondSpecial({ action: 'cancel' })}
+      />
+
+      <TutorialCard
+        open={tutorialOpen}
+        onLook={() => {
+          dismissTutorial();
+          void send('看', 'command');
+        }}
+        onInventory={() => {
+          dismissTutorial();
+          void openInventory();
+        }}
+        onNorth={() => {
+          dismissTutorial();
+          void send('北', 'command');
+        }}
+        onDismiss={dismissTutorial}
+      />
 
       {settingsOpen && (
         <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
@@ -990,6 +1367,21 @@ export default function App() {
                   }
                 />
               </label>
+              <button
+                type="button"
+                className="modal-inline-button"
+                onClick={() => {
+                  try {
+                    localStorage.removeItem('zork1-cn-tutorial-v1');
+                  } catch {
+                    // Best-effort persistence.
+                  }
+                  setSettingsOpen(false);
+                  setTutorialOpen(true);
+                }}
+              >
+                重新显示新手提示
+              </button>
             </fieldset>
 
               {testResult && <p className="test-result">{testResult}</p>}

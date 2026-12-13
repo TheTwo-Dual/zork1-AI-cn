@@ -19,6 +19,10 @@ contextBridge.exposeInMainWorld('api', {
   testLlm: () => ipcRenderer.invoke('llm:test'),
   testNlu: () => ipcRenderer.invoke('nlu:test'),
   nluStatus: () => ipcRenderer.invoke('nlu:status'),
+  inventory: () => ipcRenderer.invoke('game:inventory'),
+  listSaves: () => ipcRenderer.invoke('saves:list'),
+  respondSpecial: (response: any) => ipcRenderer.invoke('special:respond', response),
+  deleteSave: (slotId: string) => ipcRenderer.invoke('saves:delete', slotId),
   onNluStatus: (handler: NluStatusHandler) => {
     if (nluStatusHandler) ipcRenderer.removeListener('nlu:status', nluStatusHandler);
     nluStatusHandler = (_event, status) => handler(status);

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, BrowserWindow, Menu, ipcMain, shell } from 'electron';
-import { GameSession, type GameSnapshot } from './game-session';
+import { GameSession, type GameLine, type GameSnapshot } from './game-session';
 import { ElectronDialog } from './dialog';
 import { loadConfig, saveConfig, type AppConfig } from './config';
 import {
@@ -14,6 +14,15 @@ import {
 import { NluService } from './nlu';
 import type { NluStatus } from './nlu/types';
 import { Translator, type TranslatedLine } from './translation';
+import {
+  createSaveSlot,
+  deleteSaveSlot,
+  listSaveSlots,
+  saveSlotPath,
+  updateSaveSlot,
+  type SaveMeta,
+} from './saves';
+import { itemDescription } from './items';
 
 let mainWindow: BrowserWindow | null = null;
 let session: GameSession | null = null;
@@ -26,7 +35,26 @@ let config: AppConfig = loadConfig();
 let lastSnapshot: GameSnapshot | null = null;
 let recent: Array<{ zh: string; en: string; result?: string }> = [];
 let handlingSpecial = false;
+let pendingSpecial: GameSnapshot['special'] = null;
 let translationQueue: Promise<void> = Promise.resolve();
+
+interface PeekCapture {
+  rawLines: GameLine[];
+  lines: TranslatedLine[];
+  resolve: (result: PeekResult) => void;
+}
+
+interface PeekResult {
+  ok: boolean;
+  rawLines: GameLine[];
+  lines: TranslatedLine[];
+  room: string;
+  score: number;
+  turns: number;
+  error?: string;
+}
+
+let peekCapture: PeekCapture | null = null;
 
 function dataRoot() {
   return app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), '..');
@@ -104,6 +132,47 @@ async function sendSnapshot(snapshot: GameSnapshot) {
     config.translation.mode === 'off'
       ? snapshot.room
       : translator.translateTerm(snapshot.room);
+
+  const capture = peekCapture;
+  if (capture) {
+    capture.rawLines.push(...visibleLines);
+    capture.lines.push(...lines);
+    if (snapshot.special || snapshot.exited) {
+      peekCapture = null;
+      capture.resolve({
+        ok: false,
+        rawLines: capture.rawLines,
+        lines: capture.lines,
+        room,
+        score: snapshot.score,
+        turns: snapshot.turns,
+        error: snapshot.special ? '游戏正在请求文件输入。' : '游戏已经结束。',
+      });
+    } else if (snapshot.input) {
+      peekCapture = null;
+      if (!mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('game:snapshot', {
+          ...snapshot,
+          reset: false,
+          lines: [],
+          special: null,
+          room,
+        });
+      }
+      capture.resolve({
+        ok: true,
+        rawLines: capture.rawLines,
+        lines: capture.lines,
+        room,
+        score: snapshot.score,
+        turns: snapshot.turns,
+      });
+      return;
+    } else {
+      return;
+    }
+  }
+
   if (!mainWindow.isDestroyed()) {
     mainWindow.webContents.send('game:snapshot', {
       ...snapshot,
@@ -119,21 +188,79 @@ async function sendSnapshot(snapshot: GameSnapshot) {
 function handleSpecial(special: GameSnapshot['special']) {
   if (!special || !session || handlingSpecial) return;
   handlingSpecial = true;
-  const dialog = new ElectronDialog();
-  dialog.open(
-    special.filemode === 'write',
-    special.filetype,
-    special.gameid,
-    (ref) => {
-      handlingSpecial = false;
-      if (!session) return;
-      if (ref) {
-        session.sendSpecialResponse({ filename: ref.filename, usage: ref.usage });
-      } else {
-        session.cancelSpecial();
-      }
+  pendingSpecial = special;
+}
+
+function emptyPeek(error: string): PeekResult {
+  return { ok: false, rawLines: [], lines: [], room: '', score: 0, turns: 0, error };
+}
+
+function runPeek(command: string): Promise<PeekResult> {
+  if (!session) return Promise.resolve(emptyPeek('游戏还没有开始。'));
+  if (peekCapture) return Promise.resolve(emptyPeek('正在读取游戏信息，请稍候。'));
+  return new Promise((resolve) => {
+    peekCapture = { rawLines: [], lines: [], resolve };
+    const sent = session!.sendCommand(command);
+    if (!sent.ok) {
+      peekCapture = null;
+      resolve(emptyPeek(sent.error || '无法读取游戏信息。'));
     }
-  );
+  });
+}
+
+function currentSaveMeta(): SaveMeta {
+  return {
+    room: localizedRoom() || lastSnapshot?.room || '未知地点',
+    score: lastSnapshot?.score ?? 0,
+    turns: lastSnapshot?.turns ?? 0,
+  };
+}
+
+function finalizeSaveSlot(
+  file: string,
+  slotId: string,
+  isNew: boolean,
+  meta: SaveMeta,
+  attempt = 0
+) {
+  if (fs.existsSync(file)) {
+    updateSaveSlot(slotId, meta);
+    return;
+  }
+  if (attempt >= 30) {
+    if (isNew) deleteSaveSlot(slotId);
+    return;
+  }
+  setTimeout(() => finalizeSaveSlot(file, slotId, isNew, meta, attempt + 1), 100);
+}
+
+function parseInventory(rawLines: GameLine[]) {
+  const items: Array<{
+    id: string;
+    name: string;
+    original: string;
+    description: string;
+    note?: string;
+  }> = [];
+  const seen = new Set<string>();
+  for (const line of rawLines) {
+    const match = line.text.match(/^\s+(?:A|An|The)\s+(.+?)\s*$/i);
+    if (!match) continue;
+    const raw = match[1].trim();
+    const noteMatch = raw.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    const original = (noteMatch?.[1] ?? raw).trim();
+    const id = original.toLowerCase();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    items.push({
+      id,
+      name: translator?.translateTerm(original) ?? original,
+      original,
+      description: itemDescription(original),
+      note: noteMatch?.[2],
+    });
+  }
+  return items;
 }
 
 function startGame() {
@@ -141,6 +268,11 @@ function startGame() {
   lastSnapshot = null;
   recent = [];
   handlingSpecial = false;
+  pendingSpecial = null;
+  if (peekCapture) {
+    peekCapture.resolve(emptyPeek('游戏已经重新开始。'));
+    peekCapture = null;
+  }
   translationQueue = Promise.resolve();
 
   const file = storyPath();
@@ -241,6 +373,95 @@ function registerIpc() {
     return result ?? { ok: false, message: 'NLU 尚未初始化。' };
   });
   ipcMain.handle('nlu:status', () => currentNluStatus());
+  ipcMain.handle('game:inventory', async () => {
+    if (pendingSpecial) {
+      return { ok: false, items: [], error: '请先完成存档或读档操作。' };
+    }
+    const result = await runPeek('inventory');
+    if (!result.ok) {
+      return { ok: false, items: [], error: result.error || '无法读取物品栏。' };
+    }
+    const items = parseInventory(result.rawLines);
+    const rawText = result.rawLines.map((line) => line.text).join('\n');
+    if (!items.length && /empty-handed/i.test(rawText)) {
+      return { ok: true, items: [], message: '你身上没有携带任何东西。' };
+    }
+    if (!items.length) {
+      return {
+        ok: true,
+        items: [],
+        message: '物品栏是空的，或者游戏没有返回可识别的物品。',
+      };
+    }
+    return { ok: true, items };
+  });
+  ipcMain.handle('saves:list', () => listSaveSlots());
+  ipcMain.handle('saves:delete', (_event, id: string) => {
+    const removed = deleteSaveSlot(String(id || ''));
+    return removed
+      ? { ok: true }
+      : { ok: false, error: '找不到这个存档槽位。' };
+  });
+  ipcMain.handle('special:respond', (_event, response: any) => {
+    if (!session || !pendingSpecial) {
+      return { ok: false, error: '没有待处理的存档请求。' };
+    }
+    const special = pendingSpecial;
+    const finish = (filename: string | null) => {
+      handlingSpecial = false;
+      pendingSpecial = null;
+      if (filename) {
+        session!.sendSpecialResponse({
+          filename,
+          usage: special.filetype || 'save',
+        });
+      } else {
+        session!.cancelSpecial();
+      }
+    };
+
+    if (!response || response.action === 'cancel') {
+      finish(null);
+      return { ok: true };
+    }
+
+    if (response.action === 'save') {
+      if (special.filemode !== 'write') {
+        return { ok: false, error: '当前不是存档请求。' };
+      }
+      const meta = currentSaveMeta();
+      let slot = null as ReturnType<typeof createSaveSlot> | null;
+      if (response.slotId) {
+        slot = listSaveSlots().find((entry) => entry.id === response.slotId) ?? null;
+        if (!slot) return { ok: false, error: '找不到要覆盖的存档槽位。' };
+      } else {
+        slot = createSaveSlot(
+          typeof response.name === 'string' ? response.name : '',
+          meta
+        );
+      }
+      const file = saveSlotPath(slot.id);
+      if (!file) return { ok: false, error: '无法创建存档文件。' };
+      const isNew = !response.slotId;
+      finish(file);
+      setTimeout(() => finalizeSaveSlot(file, slot!.id, isNew, meta), 120);
+      return { ok: true };
+    }
+
+    if (response.action === 'restore') {
+      if (special.filemode === 'write') {
+        return { ok: false, error: '当前不是读档请求。' };
+      }
+      const file = saveSlotPath(String(response.slotId || ''));
+      if (!file || !fs.existsSync(file)) {
+        return { ok: false, error: '存档文件不存在，可能已被删除。' };
+      }
+      finish(file);
+      return { ok: true };
+    }
+
+    return { ok: false, error: '未知的存档操作。' };
+  });
   ipcMain.handle('app:relaunch', () => {
     app.relaunch();
     app.exit(0);
@@ -253,11 +474,14 @@ function registerIpc() {
 
   ipcMain.handle('game:restart', () => {
     if (!session) return { ok: false, error: '游戏还没有开始。' };
+    if (peekCapture) return { ok: false, error: '正在读取物品栏，请稍候。' };
+    if (pendingSpecial) return { ok: false, error: '请先完成存档或读档操作。' };
     return session.restart();
   });
 
   ipcMain.handle('game:command', async (_event, utterance: string) => {
     if (!session) return { ok: false, clarify: '游戏还没有开始。' };
+    if (peekCapture) return { ok: false, clarify: '正在读取物品栏，请稍候。' };
     const snapshot = lastSnapshot;
     const context: CommandContext = {
       room: localizedRoom(),

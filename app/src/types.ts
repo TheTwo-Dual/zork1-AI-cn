@@ -5,6 +5,13 @@ export interface GameLine {
   translated?: boolean;
 }
 
+export interface SpecialRequest {
+  type: string;
+  filetype: string;
+  filemode: string;
+  gameid: string;
+}
+
 export interface GameSnapshot {
   reset: boolean;
   lines: GameLine[];
@@ -13,9 +20,40 @@ export interface GameSnapshot {
   score: number;
   turns: number;
   input: { id: number; gen: number; maxlen: number } | null;
-  special: { type: string; filetype: string; filemode: string; gameid: string } | null;
+  special: SpecialRequest | null;
   exited: boolean;
 }
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  original: string;
+  description: string;
+  note?: string;
+}
+
+export interface InventoryResponse {
+  ok: boolean;
+  items: InventoryItem[];
+  message?: string;
+  error?: string;
+}
+
+export interface SaveSlot {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  room: string;
+  score: number;
+  turns: number;
+  summary: string;
+}
+
+export type SpecialResponse =
+  | { action: 'save'; name: string; slotId?: string }
+  | { action: 'restore'; slotId: string }
+  | { action: 'cancel' };
 
 export interface LlmConfig {
   enabled: boolean;
@@ -100,6 +138,10 @@ export interface Api {
   testLlm(): Promise<{ ok: boolean; message: string }>;
   testNlu(): Promise<{ ok: boolean; message: string }>;
   nluStatus(): Promise<NluStatus>;
+  inventory(): Promise<InventoryResponse>;
+  listSaves(): Promise<SaveSlot[]>;
+  respondSpecial(response: SpecialResponse): Promise<{ ok: boolean; error?: string }>;
+  deleteSave(slotId: string): Promise<{ ok: boolean; error?: string }>;
   onNluStatus(handler: (status: NluStatus) => void): void;
   offNluStatus(): void;
   relaunchApp(): Promise<void>;

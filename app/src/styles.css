@@ -777,7 +777,7 @@ button {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 30;
   display: grid;
   place-items: center;
   padding: 20px;
@@ -1255,6 +1255,593 @@ legend {
   }
 }
 
+.map-card h3::after {
+  display: none;
+}
+
+.map-count {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.map-clear {
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--faint);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.map-clear:hover {
+  color: var(--gold);
+}
+
+.map-viewport {
+  max-height: 250px;
+  overflow: auto;
+  border: 1px dashed color-mix(in srgb, var(--border-strong) 70%, transparent);
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, transparent 49%, color-mix(in srgb, var(--border) 35%, transparent) 50%, transparent 51%),
+    linear-gradient(transparent 49%, color-mix(in srgb, var(--border) 35%, transparent) 50%, transparent 51%),
+    color-mix(in srgb, var(--panel-2) 72%, transparent);
+  background-size: 22px 22px;
+}
+
+.map-canvas {
+  position: relative;
+  min-width: 100%;
+}
+
+.map-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-edge {
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 5;
+  opacity: 0.82;
+}
+
+.map-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 5px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px 7px 11px 8px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--bg-deep) 50%, transparent);
+}
+
+.map-node span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.map-node.current {
+  z-index: 2;
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 20%, transparent), 1px 2px 0 var(--bg-deep);
+}
+
+.map-note,
+.map-empty {
+  margin: 9px 0 0;
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.history-list button {
+  overflow: hidden;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--text) 2%, transparent);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-list button:hover {
+  border-color: color-mix(in srgb, var(--gold) 52%, transparent);
+  color: var(--gold);
+}
+
+.history-repeat {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.history-repeat:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.history-empty {
+  margin: 0 0 8px;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  background: color-mix(in srgb, var(--backdrop) 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.inventory-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 94vw);
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  box-shadow: -24px 0 80px rgba(0, 0, 0, 0.36);
+  animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-header,
+.save-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.drawer-header h2,
+.save-heading h2 {
+  margin: 3px 0 0;
+  color: var(--gold);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.drawer-kicker {
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.24em;
+}
+
+.drawer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.drawer-header-actions button,
+.drawer-close {
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.drawer-header-actions button:hover,
+.drawer-close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.drawer-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.inventory-layout {
+  display: grid;
+  grid-template-columns: 154px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+  margin-top: 18px;
+}
+
+.inventory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.inventory-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 2%, transparent);
+  color: var(--text);
+  text-align: left;
+}
+
+.inventory-item small {
+  overflow: hidden;
+  color: var(--faint);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inventory-item.active {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+}
+
+.inventory-detail {
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 100% 0, var(--gold-soft), transparent 58%),
+    color-mix(in srgb, var(--panel-2) 74%, transparent);
+}
+
+.detail-kicker {
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.inventory-detail h3 {
+  margin: 5px 0 2px;
+  color: var(--gold-bright);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 19px;
+}
+
+.detail-original {
+  margin: 0 0 12px;
+  color: var(--faint);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+}
+
+.inventory-detail p {
+  color: var(--muted);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.detail-note {
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  color: var(--faint) !important;
+  font-family: "Noto Sans SC", sans-serif !important;
+  font-size: 11px !important;
+}
+
+.drawer-empty,
+.drawer-error {
+  margin: 22px 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.drawer-error {
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  color: var(--danger);
+}
+
+.drawer-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.save-modal {
+  width: min(700px, 100%);
+}
+
+.save-context {
+  margin: 12px 0 16px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.save-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+
+.save-primary button,
+.save-slot-actions button {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.save-primary button:hover,
+.save-slot-actions button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.save-primary button.primary,
+.save-slot-actions button.primary {
+  border-color: color-mix(in srgb, var(--gold) 58%, transparent);
+  background: var(--gold);
+  color: var(--bg-deep);
+  font-weight: 700;
+}
+
+.save-primary button:disabled,
+.save-slot-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.save-section-title {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.save-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.save-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 2%, transparent);
+}
+
+.save-slot-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.save-slot-main strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.save-slot-main span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.save-slot-main small {
+  color: var(--faint);
+  font-size: 9px;
+}
+
+.save-slot-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.save-slot-actions .danger {
+  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+  color: var(--danger);
+}
+
+.save-error {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  color: var(--danger);
+  font-size: 11px;
+}
+
+.save-empty {
+  margin: 14px 0;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.modal-inline-button {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.modal-inline-button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.tutorial-card {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  z-index: 15;
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+  border-radius: 14px;
+  background: var(--panel-glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  transform: translateX(-50%);
+  animation: tutorialIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tutorial-card h3 {
+  margin: 4px 0 4px;
+  color: var(--gold-bright);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 19px;
+}
+
+.tutorial-card > p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tutorial-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.tutorial-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 2%, transparent);
+  color: var(--text);
+  text-align: left;
+}
+
+.tutorial-actions button:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.tutorial-actions kbd {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--input-bg);
+  color: var(--gold);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10px;
+}
+
+.tutorial-actions span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.tutorial-dismiss {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.tutorial-dismiss:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes tutorialIn {
+  from {
+    transform: translate(-50%, 12px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 980px) {
   .topbar {
     flex-wrap: wrap;
@@ -1349,6 +1936,32 @@ legend {
 
   .modal .row {
     grid-template-columns: 1fr;
+  }
+
+  .inventory-drawer {
+    width: 100vw;
+    padding: 14px;
+  }
+
+  .inventory-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-list {
+    max-height: 160px;
+  }
+
+  .tutorial-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .save-slot {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .save-slot-actions {
+    justify-content: flex-end;
   }
 
   .intro-letterbox {

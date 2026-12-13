@@ -24,7 +24,12 @@ chmod +x Zork-I-CN-0.1.0.AppImage
 - 翻译记忆：优先使用 `tm.json`；可切换「翻译记忆 + 本地模型」对未翻译文本做机翻。
 - 英文原文对照：设置里可开启「同时显示英文原文」。
 - 游戏内「新游戏」：自动确认 Zork 的重开提示，不需要手动输入 `yes`。
-- 存档/读档：使用系统文件对话框，存档文件由游戏自己写入。
+- 存档槽位：在应用内命名、覆盖、读取和删除存档，显示时间、房间、分数与步数，不再弹出系统文件对话框。
+- 已探索地图：侧栏只绘制走过的房间和出口，不显示未探索方向；可清除重画。
+- 物品栏抽屉：点开物品查看本地描述，不占用主对话区；可手动刷新。
+- 命令历史：↑/↓ 回溯输入，侧栏保留最近命令并支持「重复上一条」。
+- 新手引导：首次进入时提示「看 / 物品栏 / 北」，可在设置中重新显示。
+- 键盘快捷键：Ctrl+I 打开物品栏，Esc 关闭浮层。
 - 内置中文字体：Noto Sans SC / Noto Serif SC，Linux 上不装中文字体也不会出现方框。
 
 ## 自然语言理解（Qwen3-0.6B）
@@ -106,13 +111,15 @@ npm run test:session
 npm run test:translation
 npm run test:restart
 npm run test:nlu
+npm run test:messages
+npm run test:map
 ```
 
 ## 目录
 
 ```
 app/
-  electron/          主进程：游戏会话、NLU、翻译、配置、存档对话框
+  electron/          主进程：游戏会话、NLU、翻译、配置、存档槽位
   electron/nlu/      自然语言理解库：规则、Qwen3-0.6B、云端 API、自由对话
   src/               渲染进程：React UI
   src/assets/        内置中文字体（WOFF2 子集）
