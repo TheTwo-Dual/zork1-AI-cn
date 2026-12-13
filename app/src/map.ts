@@ -100,6 +100,8 @@ export function directionFromCommand(command?: string): MoveDirection | null {
   if (['go', 'walk', 'run', 'move'].includes(words[0])) {
     return COMMANDS[words[1]] ?? null;
   }
+  if (['enter', 'in'].includes(words[0])) return 'in';
+  if (['exit', 'leave', 'out'].includes(words[0])) return 'out';
   return null;
 }
 

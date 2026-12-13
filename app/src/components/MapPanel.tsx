@@ -38,12 +38,12 @@ const TREE_OFFSETS: Array<[number, number, number]> = [
 ];
 
 const OBJECT_OFFSETS: Record<ObjectKind, Point> = {
-  mailbox: { x: -34, y: 8 },
-  table: { x: 28, y: 2 },
-  chimney: { x: 30, y: -24 },
-  stairs: { x: 24, y: 26 },
-  window: { x: -24, y: -18 },
-  door: { x: 24, y: 16 },
+  mailbox: { x: -32, y: 10 },
+  table: { x: 24, y: 8 },
+  chimney: { x: 30, y: -20 },
+  stairs: { x: 24, y: 24 },
+  window: { x: -26, y: -16 },
+  door: { x: 26, y: 16 },
 };
 
 const DIRECTION_LABEL: Record<string, string> = {
@@ -193,6 +193,25 @@ function BuildingShape({ building }: { building: Building }) {
         width={width - 12}
         height={height - 12}
       />
+      {building.rooms.map((room) => (
+        <g key={room.name} className="map-room">
+          <rect
+            className="map-room-fill"
+            x={room.bounds.x}
+            y={room.bounds.y}
+            width={room.bounds.width}
+            height={room.bounds.height}
+          />
+          <text
+            className="map-room-label"
+            x={room.bounds.x + 6}
+            y={room.bounds.y + 13}
+            textAnchor="start"
+          >
+            {room.name}
+          </text>
+        </g>
+      ))}
       <line
         className="map-building-gap"
         x1={verticalDoor ? doorX : doorX - 12}
@@ -208,10 +227,12 @@ function BuildingShape({ building }: { building: Building }) {
             : `M ${doorX - 10} ${doorY} Q ${doorX} ${doorY + (door === 'north' ? 16 : -16)} ${doorX + 10} ${doorY}`
         }
       />
-      <path
-        className="map-building-window"
-        d={`M ${x + width * 0.28} ${y} l0 6 M ${x + width * 0.72} ${y} l0 6`}
-      />
+      {!building.interior && (
+        <path
+          className="map-building-window"
+          d={`M ${x + width * 0.28} ${y} l0 6 M ${x + width * 0.72} ${y} l0 6`}
+        />
+      )}
       <text className="map-building-label" x={centerX} y={y - 10} textAnchor="middle">
         {building.label}
       </text>
@@ -264,18 +285,29 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
 
   const selectedName = map.rooms[selected] ? selected : entries[0][0];
   const selectedRoom = map.rooms[selectedName];
-  const selectedPoint = roomPoint(selectedRoom);
   const buildings = collectBuildings(map);
+  const buildingPoints = new Map<string, Point>();
+  for (const building of buildings) {
+    for (const room of building.rooms) {
+      buildingPoints.set(room.name, {
+        x: room.bounds.x + room.bounds.width / 2,
+        y: room.bounds.y + room.bounds.height / 2,
+      });
+    }
+  }
+  const pointFor = (name: string) =>
+    buildingPoints.get(name) ?? roomPoint(map.rooms[name]);
+  const selectedPoint = pointFor(selectedName);
   const patches = entries.flatMap(([name, room]) => {
-    const point = roomPoint(room);
+    const point = pointFor(name);
     return terrainPatches(name, room.description || '', point, seedFrom(name));
   });
   const objects = entries.flatMap(([name, room]) =>
     objectKinds(name, room.description || '').map((kind) => ({
       kind,
       point: {
-        x: roomPoint(room).x + OBJECT_OFFSETS[kind].x,
-        y: roomPoint(room).y + OBJECT_OFFSETS[kind].y,
+        x: pointFor(name).x + OBJECT_OFFSETS[kind].x,
+        y: pointFor(name).y + OBJECT_OFFSETS[kind].y,
       },
     }))
   );
@@ -377,8 +409,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             <g className="map-roads">
               {map.edges.map((edge) => {
                 if (!map.rooms[edge.from] || !map.rooms[edge.to]) return null;
-                const from = roomPoint(map.rooms[edge.from]);
-                const to = roomPoint(map.rooms[edge.to]);
+                const from = pointFor(edge.from);
+                const to = pointFor(edge.to);
                 return (
                   <line
                     key={`${edge.from}-${edge.to}-${edge.direction}`}
@@ -404,12 +436,12 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             <g className="map-compass" transform={`translate(${MAP_WIDTH - 74} 74)`}>
               <path d="M0 -24 L8 12 L0 5 L-8 12 Z" />
               <text x="0" y="32" textAnchor="middle">
-                N
+                北
               </text>
             </g>
           </svg>
           {entries.map(([name, room]) => {
-            const point = roomPoint(room);
+            const point = pointFor(name);
             return (
               <button
                 key={name}

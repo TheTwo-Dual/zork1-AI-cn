@@ -52,6 +52,8 @@ check(directionFromCommand('往北走') === 'north', '识别中文方向 往北�
 check(directionFromCommand('朝东走') === 'east', '识别中文方向 朝东走');
 check(directionFromCommand('go east') === 'east', '识别 go east');
 check(directionFromCommand('walk down') === 'down', '识别 walk down');
+check(directionFromCommand('enter kitchen') === 'in', '识别 enter kitchen');
+check(directionFromCommand('exit house') === 'out', '识别 exit house');
 check(directionFromCommand('put down sword') === null, '不会把 put down 误判为移动');
 check(directionFromCommand('inventory') === null, '非移动命令不产生地图出口');
 
@@ -79,6 +81,18 @@ const outsideHouse = Object.keys(house.rooms).every((name) => {
   );
 });
 check(outsideHouse, '建筑轮廓不会把周边到达点包在屋内');
+const withKitchen = recordVisit(house, 'Kitchen', 'Behind House', 'in');
+const withLivingRoom = recordVisit(withKitchen, 'Living Room', 'Kitchen', 'west');
+const interiorHouse = collectBuildings(withLivingRoom)[0];
+check(interiorHouse.interior, '进入白房子后建筑变为室内布局');
+check(
+  interiorHouse.rooms.map((room) => room.name).join(',') === 'Kitchen,Living Room',
+  '白房子内部按房间划分布局'
+);
+check(
+  interiorHouse.bounds.width < 120 * 3 && interiorHouse.bounds.height < 120 * 2,
+  '室内建筑尺寸贴合房间网格，不会无限放大'
+);
 check(
   terrainPatches('林间空地', '', { x: 0, y: 0 }, 1).some((patch) => patch.kind === 'forest'),
   '林间空地会生成树林简笔'

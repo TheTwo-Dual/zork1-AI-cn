@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, Menu, ipcMain, session as electronSession, shell } from 'electron';
+import { app, BrowserWindow, Menu, ipcMain, dialog as electronDialog, session as electronSession, shell } from 'electron';
 import { GameSession, type GameLine, type GameSnapshot } from './game-session';
 import { ElectronDialog } from './dialog';
 import { DEFAULT_CONFIG, loadConfig, saveConfig, type AppConfig } from './config';
@@ -24,6 +24,7 @@ import {
   type SaveMeta,
 } from './saves';
 import { itemDescription } from './items';
+import { LocalModelRuntime, type ModelRuntimeStatus } from './model-runtime';
 
 const RELEASES_URL = 'https://github.com/TheTwo-Dual/zork1-AI-cn/releases/latest';
 
@@ -44,6 +45,7 @@ let autoSaveInProgress = false;
 let autoSaveTarget: string | null = null;
 let autoSaveTimer: ReturnType<typeof setTimeout> | null = null;
 let allowWindowClose = false;
+const modelRuntime = new LocalModelRuntime();
 
 interface PeekCapture {
   rawLines: GameLine[];
@@ -125,7 +127,7 @@ function createWindow() {
     height: 820,
     minWidth: 900,
     minHeight: 640,
-    title: 'Zork I 中文版',
+    title: 'ZORK I · 地下帝国 · 中文版',
     backgroundColor: '#101418',
     autoHideMenuBar: true,
     webPreferences: {
@@ -379,16 +381,21 @@ function parseInventory(rawLines: GameLine[]) {
     if (!match) continue;
     const raw = match[1].trim();
     const noteMatch = raw.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
-    const original = (noteMatch?.[1] ?? raw).trim();
+    const original = (noteMatch?.[1] ?? raw)
+      .replace(/\s+contains:\s*$/i, '')
+      .trim();
     const id = original.toLowerCase();
     if (!id || seen.has(id)) continue;
     seen.add(id);
+    const name = translator?.translateTerm(original) ?? original;
+    const rawNote = noteMatch?.[2]?.trim();
+    const note = rawNote ? translator?.translateTerm(rawNote) : undefined;
     items.push({
       id,
-      name: translator?.translateTerm(original) ?? original,
+      name,
       original,
-      description: itemDescription(original),
-      note: noteMatch?.[2],
+      description: itemDescription(original, name),
+      ...(note && note !== rawNote ? { note } : {}),
     });
   }
   return items;
@@ -453,16 +460,47 @@ function localizedRoom(): string {
   return translator.translateTerm(room);
 }
 
+async function prepareModelRuntime(target: AppConfig): Promise<ModelRuntimeStatus> {
+  const modelPath = target.nlu.local.modelPath.trim();
+  if (!modelPath) {
+    await modelRuntime.stop();
+    target.nlu.local.enabled = false;
+    return modelRuntime.status;
+  }
+  const status = await modelRuntime.start(modelPath);
+  if (status.state === 'ready') {
+    target.nlu.local.enabled = true;
+    target.nlu.local.baseUrl = status.baseUrl;
+    target.nlu.local.model = status.modelName;
+    target.llm.baseUrl = status.baseUrl;
+    target.llm.model = status.modelName;
+    target.llm.enabled = target.translation.mode === 'tm+llm';
+  } else {
+    target.nlu.local.enabled = false;
+  }
+  return status;
+}
+
 function currentNluStatus(): NluStatus {
-  if (nlu) return nlu.status;
-  return {
-    backend: 'rules',
-    label: '规则模式',
-    model: '',
-    freeChat: config.nlu.freeChat,
-    state: 'rules',
-    detail: '未配置模型，仅使用规则映射',
-  };
+  const base: NluStatus = nlu
+    ? nlu.status
+    : {
+        backend: 'rules',
+        label: '规则模式',
+        model: '',
+        freeChat: config.nlu.freeChat,
+        state: 'rules',
+        detail: '未导入模型，仅使用规则映射',
+      };
+  if (!config.nlu.local.modelPath) return base;
+  const runtime = modelRuntime.status;
+  if (runtime.state === 'starting') {
+    return { ...base, state: 'warming', detail: runtime.detail };
+  }
+  if (runtime.state === 'error') {
+    return { ...base, backend: 'rules', label: '规则模式', state: 'unavailable', detail: runtime.detail };
+  }
+  return base;
 }
 
 function broadcastNluStatus() {
@@ -486,7 +524,9 @@ function registerIpc() {
   ipcMain.handle('config:get', () => config);
   ipcMain.handle('config:set', async (_event, next: unknown) => {
     const previousNlu = JSON.stringify(config.nlu);
-    config = await saveConfig(next);
+    const saved = await saveConfig(next);
+    await prepareModelRuntime(saved);
+    config = await saveConfig(saved);
     if (!nlu || previousNlu !== JSON.stringify(config.nlu)) {
       nlu = new NluService(config.nlu, glossary, vocabulary);
       nluConfigKey = JSON.stringify(config.nlu);
@@ -496,8 +536,33 @@ function registerIpc() {
     }
     return config;
   });
+  ipcMain.handle('model:import', async () => {
+    if (!mainWindow) return { ok: false, error: '窗口尚未就绪。' };
+    const result = await electronDialog.showOpenDialog(mainWindow, {
+      title: '导入本地模型',
+      properties: ['openFile'],
+      filters: [{ name: 'GGUF 模型', extensions: ['gguf'] }],
+    });
+    if (result.canceled || !result.filePaths[0]) {
+      return { ok: false, canceled: true };
+    }
+    const file = result.filePaths[0];
+    try {
+      const stat = fs.statSync(file);
+      return {
+        ok: true,
+        path: file,
+        name: path.basename(file),
+        size: stat.size,
+      };
+    } catch (error) {
+      return { ok: false, error: `无法读取模型文件：${(error as Error).message}` };
+    }
+  });
+  ipcMain.handle('model:status', () => modelRuntime.status);
   ipcMain.handle('llm:test', () => testLlm(config));
   ipcMain.handle('nlu:test', async () => {
+    await prepareModelRuntime(config);
     if (!nlu) reloadTranslator();
     const result = await nlu?.test();
     broadcastNluStatus();
@@ -610,7 +675,8 @@ function registerIpc() {
     app.exit(0);
   });
 
-  ipcMain.handle('game:start', () => {
+  ipcMain.handle('game:start', async () => {
+    await prepareModelRuntime(config);
     reloadTranslator();
     return startGame();
   });
@@ -727,4 +793,5 @@ app.on('window-all-closed', () => {
 
 app.on('before-quit', () => {
   session?.destroy();
+  void modelRuntime.stop();
 });

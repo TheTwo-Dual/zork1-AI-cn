@@ -367,13 +367,28 @@ button:disabled {
   outline: none;
   background: transparent;
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: "Noto Sans SC", var(--font-mono);
   font-size: var(--game-font-size);
   caret-color: var(--text);
 }
 
 .composer input::placeholder {
   color: var(--faint);
+}
+
+.composer-send {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: "Noto Sans SC", var(--font-mono);
+  font-size: 10px;
+}
+
+.composer-send:hover:not(:disabled) {
+  border-color: var(--text);
+  color: var(--text);
 }
 
 .composer-hint {
@@ -523,11 +538,31 @@ button:disabled {
   stroke-width: 1.5;
 }
 
+.map-room-fill {
+  fill: var(--bg);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.map-room-label {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 2px;
+}
+
 .map-building-label {
   fill: var(--muted);
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
 }
 
 .map-compass path {
@@ -684,6 +719,8 @@ button:disabled {
   background: transparent;
   color: var(--muted);
   font-size: 10px;
+  text-align: left;
+  justify-self: start;
 }
 
 .modal-actions button::before,
@@ -873,6 +910,10 @@ button:disabled {
   margin-bottom: 0;
 }
 
+.settings-heading {
+  margin-bottom: 14px;
+}
+
 .help-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -935,11 +976,6 @@ legend {
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 0.1em;
-}
-
-legend::before {
-  content: "> ";
-  color: var(--faint);
 }
 
 .modal label {
@@ -1621,4 +1657,80 @@ legend::before {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Local model import */
+
+.model-import-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 4px;
+}
+
+.model-import-row button {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.model-import-row button:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.model-import-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-path {
+  overflow-wrap: anywhere;
+}
+
+.model-status {
+  margin: 8px 0 0;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.model-status.state-ready {
+  border-left-color: var(--text);
+  color: var(--text);
+}
+
+.model-status.state-error {
+  border-left-color: #b45f4d;
+  color: #c47a68;
+}
+
+.settings-advanced {
+  margin: 0 0 18px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.settings-advanced summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.settings-advanced summary::before {
+  content: "> ";
+  color: var(--faint);
 }

@@ -71,11 +71,11 @@ export function SaveSlotsModal({
         <div className="modal-body">
           <div className="save-heading">
             <div>
-              <span className="drawer-kicker">SAVE ROOM</span>
+              <span className="drawer-kicker">存档</span>
               <h2>{mode === 'save' ? '保存进度' : '读取进度'}</h2>
             </div>
             <button type="button" className="drawer-close" onClick={onCancel} aria-label="关闭">
-              x
+              ×
             </button>
           </div>
 

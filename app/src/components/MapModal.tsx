@@ -34,7 +34,7 @@ export function MapModal({ open, map, currentRoom, onClear, onClose }: MapModalP
             onClick={onClose}
             aria-label="关闭地图"
           >
-            x
+            ×
           </button>
           <MapPanel map={map} currentRoom={currentRoom} onClear={onClear} />
         </div>

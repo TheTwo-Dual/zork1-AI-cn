@@ -28,9 +28,9 @@ function resolveEndpoint(config: NluConfig): ResolvedEndpoint | null {
   if (config.backend === 'local' && config.local.enabled) {
     return {
       source: 'local',
-      label: '本地模型（Qwen3-0.6B）',
+      label: '本地模型',
       endpoint: config.local,
-      client: new OpenAICompatibleClient(config.local, '本地模型（Qwen3-0.6B）'),
+      client: new OpenAICompatibleClient(config.local, '本地模型'),
     };
   }
   if (config.backend === 'cloud' && config.cloud.enabled) {
@@ -151,9 +151,24 @@ export class NluService {
     };
   }
 
+  private windowFallback(utterance: string, context: NluContext): NluResult | null {
+    const text = utterance.trim().replace(/[，。！？、；：\s]/g, '');
+    if (!/^(?:进入|进|钻入|钻进)/.test(text) || !/(?:窗户|窗)/.test(text)) return null;
+    const canEnter = /屋后|behind house|厨房|kitchen/i.test(context.room);
+    return {
+      command: canEnter ? 'enter window' : 'examine window',
+      confidence: 0.9,
+      clarify: null,
+      source: 'rules',
+    };
+  }
+
   async interpret(utterance: string, context: NluContext): Promise<NluResult> {
+    const windowFallback = this.windowFallback(utterance, context);
+    if (windowFallback) return windowFallback;
     const rule = ruleBasedMap(utterance, this.glossary, this.vocabulary);
     if (!this.resolved) return this.fallback(rule);
+    if (!rule.command && rule.confidence >= 0.85) return this.fallback(rule);
     if (rule.command && rule.confidence >= 0.85) return this.fallback(rule);
     if (Date.now() < this.cooldownUntil) {
       return this.fallback(rule, `${this.resolved.label}暂不可用，已切换到规则模式。`);

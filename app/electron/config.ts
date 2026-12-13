@@ -7,6 +7,7 @@ export interface LlmConfig {
   enabled: boolean;
   baseUrl: string;
   model: string;
+  modelPath: string;
   apiKey: string;
   temperature: number;
   timeoutMs: number;
@@ -33,11 +34,12 @@ export interface AppConfig {
 }
 
 const DEFAULT_NLU: NluConfig = {
-  backend: 'local',
+  backend: 'rules',
   local: {
-    enabled: true,
+    enabled: false,
     baseUrl: 'http://127.0.0.1:8080/v1',
     model: 'qwen3-0.6b',
+    modelPath: '',
     apiKey: '',
     temperature: 0.1,
     timeoutMs: 12000,
@@ -46,6 +48,7 @@ const DEFAULT_NLU: NluConfig = {
     enabled: false,
     baseUrl: 'https://api.openai.com/v1',
     model: 'gpt-4o-mini',
+    modelPath: '',
     apiKey: '',
     temperature: 0.2,
     timeoutMs: 30000,
@@ -59,6 +62,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     enabled: true,
     baseUrl: 'http://127.0.0.1:11434/v1',
     model: 'qwen2.5:7b-instruct',
+    modelPath: '',
     apiKey: '',
     temperature: 0.2,
     timeoutMs: 60000,
@@ -111,6 +115,7 @@ function endpoint(value: unknown, fallback: ModelEndpoint): ModelEndpoint {
     enabled: flag(raw.enabled, fallback.enabled),
     baseUrl: text(raw.baseUrl, fallback.baseUrl).trim(),
     model: text(raw.model, fallback.model, 200).trim(),
+    modelPath: text(raw.modelPath, fallback.modelPath, 4096).trim(),
     apiKey: text(raw.apiKey, fallback.apiKey, 8192),
     temperature: numberIn(raw.temperature, fallback.temperature, 0, 2),
     timeoutMs: numberIn(raw.timeoutMs, fallback.timeoutMs, 1000, 120000),
@@ -129,6 +134,7 @@ export function normalizeConfig(value: unknown): AppConfig {
       enabled: flag(llm.enabled, DEFAULT_CONFIG.llm.enabled),
       baseUrl: text(llm.baseUrl, DEFAULT_CONFIG.llm.baseUrl).trim(),
       model: text(llm.model, DEFAULT_CONFIG.llm.model, 200).trim(),
+      modelPath: text(llm.modelPath, DEFAULT_CONFIG.llm.modelPath, 4096).trim(),
       apiKey: text(llm.apiKey, DEFAULT_CONFIG.llm.apiKey, 8192),
       temperature: numberIn(llm.temperature, DEFAULT_CONFIG.llm.temperature, 0, 2),
       timeoutMs: numberIn(llm.timeoutMs, DEFAULT_CONFIG.llm.timeoutMs, 1000, 120000),

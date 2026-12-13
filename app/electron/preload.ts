@@ -16,6 +16,8 @@ contextBridge.exposeInMainWorld('api', {
     ipcRenderer.invoke('nlu:chat', utterance, history),
   getConfig: () => ipcRenderer.invoke('config:get'),
   setConfig: (config: any) => ipcRenderer.invoke('config:set', config),
+  importModel: () => ipcRenderer.invoke('model:import'),
+  modelStatus: () => ipcRenderer.invoke('model:status'),
   testLlm: () => ipcRenderer.invoke('llm:test'),
   testNlu: () => ipcRenderer.invoke('nlu:test'),
   nluStatus: () => ipcRenderer.invoke('nlu:status'),

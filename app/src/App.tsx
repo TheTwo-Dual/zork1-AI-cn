@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type {
   AppConfig,
-  ChatResponse,
   CommandResponse,
   GameLine,
   GameSnapshot,
@@ -33,16 +32,18 @@ const DEFAULT_CONFIG: AppConfig = {
     enabled: true,
     baseUrl: 'http://127.0.0.1:11434/v1',
     model: 'qwen2.5:7b-instruct',
+    modelPath: '',
     apiKey: '',
     temperature: 0.2,
     timeoutMs: 60000,
   },
   nlu: {
-    backend: 'local',
+    backend: 'rules',
     local: {
-      enabled: true,
+      enabled: false,
       baseUrl: 'http://127.0.0.1:8080/v1',
       model: 'qwen3-0.6b',
+      modelPath: '',
       apiKey: '',
       temperature: 0.1,
       timeoutMs: 12000,
@@ -51,6 +52,7 @@ const DEFAULT_CONFIG: AppConfig = {
       enabled: false,
       baseUrl: 'https://api.openai.com/v1',
       model: 'gpt-4o-mini',
+      modelPath: '',
       apiKey: '',
       temperature: 0.2,
       timeoutMs: 30000,
@@ -128,8 +130,8 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [draft, setDraft] = useState<AppConfig>(DEFAULT_CONFIG);
   const [testResult, setTestResult] = useState<string | null>(null);
+  const [settingsBusy, setSettingsBusy] = useState(false);
   const [exited, setExited] = useState(false);
-  const [chatMode, setChatMode] = useState(false);
   const [nluStatus, setNluStatus] = useState<NluStatus | null>(null);
   const [introVisible, setIntroVisible] = useState(true);
   const [introClosing, setIntroClosing] = useState(false);
@@ -163,6 +165,7 @@ export default function App() {
   const inventoryLoaded = useRef(false);
   const inventoryDirty = useRef(true);
   const guideShown = useRef(false);
+  const busyToken = useRef(0);
 
   useFocusTrap(settingsOpen, settingsRef);
 
@@ -180,8 +183,10 @@ export default function App() {
   };
 
   const showWarning = (warning?: string) => {
-    if (!warning || warning === lastWarning.current) return;
-    lastWarning.current = warning;
+    if (!warning) return;
+    const key = warning.replace(/暂不可用|未连接/g, '不可用');
+    if (key === lastWarning.current) return;
+    lastWarning.current = key;
     append('system', warning);
   };
 
@@ -243,6 +248,8 @@ export default function App() {
       setMessages((previous) => trimMessages([...previous, ...next]));
     }
 
+    busyToken.current += 1;
+    setBusy(false);
     lastRoom.current = snapshot.room;
     setStatus({
       room: snapshot.room,
@@ -304,7 +311,6 @@ export default function App() {
       .then((loaded) => {
         setConfig(loaded);
         setDraft(loaded);
-        if (!loaded.nlu.freeChat) setChatMode(false);
         void window.api.nluStatus().then(setNluStatus).catch(() => undefined);
       })
       .catch(() => undefined);
@@ -336,8 +342,9 @@ export default function App() {
   }, [messages, busy]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--game-font-size', `${config.ui.fontSize}px`);
-  }, [config.ui.fontSize]);
+    const fontSize = settingsOpen ? draft.ui.fontSize : config.ui.fontSize;
+    document.documentElement.style.setProperty('--game-font-size', `${fontSize}px`);
+  }, [config.ui.fontSize, draft.ui.fontSize, settingsOpen]);
 
   useEffect(() => {
     const theme = settingsOpen ? draft.ui.theme : config.ui.theme;
@@ -367,6 +374,13 @@ export default function App() {
       window.removeEventListener('keydown', dismiss);
     };
   }, [introVisible]);
+
+  useEffect(() => {
+    const panelOpen = mapOpen || helpOpen || inventoryOpen || settingsOpen || saveModalOpen;
+    if (!introVisible && !busy && !exited && !panelOpen) {
+      inputRef.current?.focus();
+    }
+  }, [introVisible, busy, exited, mapOpen, helpOpen, inventoryOpen, settingsOpen, saveModalOpen]);
 
   useEffect(() => {
     if (settingsOpen) {
@@ -422,38 +436,22 @@ export default function App() {
       };
     }
     if (['新手引导', '引导', 'tutorial', 'guide'].includes(key)) return showGuide;
-    if (['自由对话', '对话', 'chat'].includes(key)) {
-      return () => {
-        if (!config.nlu.freeChat) {
-          append('system', '自由对话未开启，请先在设置中启用。');
-          return;
-        }
-        setChatMode(true);
-      };
-    }
-    if (['游戏命令', '命令模式', 'command'].includes(key)) return () => setChatMode(false);
     if (['新游戏', '重新开始', 'restart'].includes(key)) return () => void newGame();
     if (['关闭', 'close'].includes(key)) return closeAllPanels;
     return null;
   }
 
-  const send = async (text: string, mode: 'command' | 'chat' = chatMode ? 'chat' : 'command') => {
+  const send = async (text: string) => {
     const utterance = text.trim();
     if (!utterance || busy || exited) return;
-    if (mode === 'command') {
-      historyRef.current = [...historyRef.current, utterance].slice(-50);
-      historyIndex.current = -1;
-      historyDraft.current = '';
-    }
+    historyRef.current = [...historyRef.current, utterance].slice(-50);
+    historyIndex.current = -1;
+    historyDraft.current = '';
     const action = uiActionFor(utterance);
     if (action) {
       append('user', utterance);
       setInput('');
       action();
-      return;
-    }
-    if (mode === 'chat' && !config.nlu.freeChat) {
-      append('system', '自由对话未开启，请先在设置中启用。');
       return;
     }
     const roomBefore = lastRoom.current || status.room;
@@ -464,22 +462,12 @@ export default function App() {
     append('user', utterance);
     setInput('');
     setBusy(true);
+    const token = ++busyToken.current;
+    let awaitingSnapshot = false;
     try {
-      if (mode === 'chat') {
-        const history = messages
-          .filter(
-            (message): message is Message & { role: 'user' | 'assistant' } =>
-              message.role === 'user' || message.role === 'assistant'
-          )
-          .slice(-8)
-          .map((message) => ({ role: message.role, content: message.text }));
-        const response: ChatResponse = await window.api.nluChat(utterance, history);
-        append('assistant', response.reply);
-        showWarning(response.warning);
-        return;
-      }
       const response: CommandResponse = await window.api.sendCommand(utterance);
       if (response.ok) {
+        awaitingSnapshot = true;
         if (response.source !== 'rules') lastWarning.current = '';
         const direction = directionFromCommand(response.command) || utteranceDirection;
         if (direction && roomBefore) {
@@ -501,9 +489,15 @@ export default function App() {
         showWarning(response.warning);
       }
     } catch (error) {
-      append('system', `${mode === 'chat' ? '对话' : '命令'}失败：${(error as Error).message}`);
+      append('system', `命令失败：${(error as Error).message}`);
     } finally {
-      setBusy(false);
+      if (awaitingSnapshot) {
+        window.setTimeout(() => {
+          if (busyToken.current === token) setBusy(false);
+        }, 8000);
+      } else {
+        setBusy(false);
+      }
       inputRef.current?.focus();
     }
   };
@@ -686,13 +680,13 @@ export default function App() {
       if (commandKey && event.key.toLowerCase() === 's') {
         if (saveModalOpen || settingsOpen || inventoryOpen || mapOpen || helpOpen) return;
         event.preventDefault();
-        void send('存档', 'command');
+        void send('存档');
         return;
       }
       if (commandKey && event.key.toLowerCase() === 'o') {
         if (saveModalOpen || settingsOpen || inventoryOpen || mapOpen || helpOpen) return;
         event.preventDefault();
-        void send('读档', 'command');
+        void send('读档');
         return;
       }
       if (commandKey && event.key === ',') {
@@ -747,27 +741,68 @@ export default function App() {
     send,
   ]);
 
+  const importModel = async () => {
+    setTestResult('正在打开模型文件…');
+    try {
+      const result = await window.api.importModel();
+      if (result.canceled) {
+        setTestResult(null);
+        return;
+      }
+      if (!result.ok || !result.path) {
+        setTestResult(result.error || '导入模型失败。');
+        return;
+      }
+      const name = result.name || '本地模型';
+      setDraft((current) => ({
+        ...current,
+        nlu: {
+          ...current.nlu,
+          backend: 'local',
+          local: {
+            ...current.nlu.local,
+            enabled: true,
+            modelPath: result.path!,
+            model: name.replace(/\.gguf$/i, ''),
+          },
+        },
+      }));
+      setTestResult(`已选择 ${name}，点击“保存”后加载。`);
+    } catch (error) {
+      setTestResult(`导入模型失败：${(error as Error).message}`);
+    }
+  };
+
   const saveSettings = async () => {
+    if (settingsBusy) return;
+    setSettingsBusy(true);
+    setTestResult(draft.nlu.local.modelPath ? '正在保存并加载模型…' : '正在保存…');
     try {
       const saved = await window.api.setConfig(draft);
       setConfig(saved);
-      if (!saved.nlu.freeChat) setChatMode(false);
       void window.api.nluStatus().then(setNluStatus).catch(() => undefined);
       setSettingsOpen(false);
     } catch (error) {
       setTestResult(`保存失败：${(error as Error).message}`);
+    } finally {
+      setSettingsBusy(false);
     }
   };
 
   const testConnection = async () => {
-    setTestResult('测试中…');
+    if (settingsBusy) return;
+    setSettingsBusy(true);
+    setTestResult(draft.nlu.local.modelPath ? '正在加载模型并测试…' : '测试中…');
     try {
-      await window.api.setConfig(draft);
-      setConfig(draft);
+      const saved = await window.api.setConfig(draft);
+      setConfig(saved);
+      setDraft(saved);
       const result = await window.api.testNlu();
       setTestResult(result.ok ? `连接成功：${result.message}` : `连接失败：${result.message}`);
     } catch (error) {
       setTestResult(`连接失败：${(error as Error).message}`);
+    } finally {
+      setSettingsBusy(false);
     }
   };
 
@@ -811,7 +846,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          ZORK I<span>中文版</span>
+          ZORK I<span>地下帝国 · 中文版</span>
         </div>
         <div className="statusbar" aria-label="游戏状态">
           <span className="status-item status-room">{status.room || '未开始'}</span>
@@ -891,7 +926,7 @@ export default function App() {
             })}
             {busy && (
               <div className="system-row thinking">
-                <span className="dot" /> {chatMode ? '正在思考…' : '正在理解…'}
+                <span className="dot" /> 正在理解…
               </div>
             )}
           </div>
@@ -911,23 +946,28 @@ export default function App() {
                 historyIndex.current = -1;
               }}
               onKeyDown={handleInputKeyDown}
-              aria-label={chatMode ? '自由对话输入' : '游戏命令输入'}
+              aria-label="游戏命令输入"
               autoComplete="off"
               spellCheck={false}
               enterKeyHint="send"
               disabled={busy || exited || introVisible}
             />
+            <button
+              type="submit"
+              className="composer-send"
+              disabled={busy || exited || introVisible || !input.trim()}
+            >
+              发送
+            </button>
           </form>
           <div className={`composer-hint engine-${engineState}`}>
-            {chatMode
-              ? '自由对话中 · 输入「游戏命令」切回 · 输入「帮助」查看指令与快捷键'
-              : engineState === 'warming'
-                ? '正在预热本地模型，首次命令可能稍慢 · 输入「帮助」查看指令与快捷键'
-                : engineState === 'unavailable'
-                  ? '当前为规则模式：模型未连接，常用命令仍可执行 · 输入「帮助」查看指令与快捷键'
-                  : engineState === 'rules'
-                    ? '当前为规则模式：未配置模型 · 输入「帮助」查看指令与快捷键'
-                    : 'Enter 执行 · 中文自然语言 · 输入「帮助」查看指令与快捷键'}
+            {engineState === 'warming'
+              ? '正在加载本地模型，首次命令可能稍慢 · 例：看 / 往北走 · 输入「帮助」查看全部指令'
+              : engineState === 'unavailable'
+                ? '当前为规则模式：模型未连接，常用命令仍可执行 · 例：看 / 往北走 · 输入「帮助」查看全部指令'
+                : engineState === 'rules'
+                  ? '当前为规则模式：未导入模型 · 例：看 / 往北走 / 拿灯笼 · 输入「帮助」查看全部指令'
+                  : 'Enter 执行 · 中文自然语言 · 例：看 / 往北走 · 输入「帮助」查看全部指令'}
           </div>
         </section>
       </main>
@@ -939,6 +979,7 @@ export default function App() {
         error={inventoryError}
         message={inventoryMessage}
         selectedId={inventorySelected}
+        showOriginal={config.translation.showOriginal}
         onSelect={setInventorySelected}
         onRefresh={() => void loadInventory(true)}
         onClose={() => setInventoryOpen(false)}
@@ -970,7 +1011,7 @@ export default function App() {
       <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
 
       {settingsOpen && (
-        <div className="modal-backdrop" onClick={() => setSettingsOpen(false)}>
+        <div className="modal-backdrop" onClick={() => !settingsBusy && setSettingsOpen(false)}>
           <div
             ref={settingsRef}
             tabIndex={-1}
@@ -978,12 +1019,138 @@ export default function App() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="modal-body">
-              <h2>设置</h2>
+              <div className="panel-heading settings-heading">
+                <h2>设置</h2>
+                <button
+                  type="button"
+                  className="drawer-close"
+                  onClick={() => setSettingsOpen(false)}
+                  disabled={settingsBusy}
+                  aria-label="关闭设置"
+                >
+                  ×
+                </button>
+              </div>
 
             <fieldset>
-              <legend>自然语言理解</legend>
+              <legend>界面</legend>
+              <div className="theme-field">
+                <span className="theme-label">主题</span>
+                <div className="theme-switch" role="radiogroup" aria-label="主题">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={draft.ui.theme === 'dark'}
+                    className={draft.ui.theme === 'dark' ? 'active' : ''}
+                    onClick={() => setDraft({ ...draft, ui: { ...draft.ui, theme: 'dark' } })}
+                  >
+                    黑底白字
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={draft.ui.theme === 'light'}
+                    className={draft.ui.theme === 'light' ? 'active' : ''}
+                    onClick={() => setDraft({ ...draft, ui: { ...draft.ui, theme: 'light' } })}
+                  >
+                    白底黑字
+                  </button>
+                </div>
+              </div>
               <label>
-                后端
+                字号：{draft.ui.fontSize}px
+                <input
+                  type="range"
+                  min={13}
+                  max={24}
+                  value={draft.ui.fontSize}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      ui: { ...draft.ui, fontSize: Number(event.target.value) },
+                    })
+                  }
+                />
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.ui.autoSaveOnQuit}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      ui: { ...draft.ui, autoSaveOnQuit: event.target.checked },
+                    })
+                  }
+                />
+                退出时自动存档（覆盖「自动存档」槽）
+              </label>
+              <div className="row">
+                <button
+                  type="button"
+                  className="modal-inline-button"
+                  onClick={() => {
+                    setSettingsOpen(false);
+                    showGuide();
+                  }}
+                >
+                  在对话区显示指令指引
+                </button>
+                <button
+                  type="button"
+                  className="modal-inline-button"
+                  onClick={() => {
+                    clearExploredMap();
+                  }}
+                >
+                  清除已探索地图
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>阅读</legend>
+              <label>
+                翻译模式
+                <select
+                  value={draft.translation.mode}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      translation: {
+                        ...draft.translation,
+                        mode: event.target.value as AppConfig['translation']['mode'],
+                      },
+                    })
+                  }
+                >
+                  <option value="tm">仅翻译记忆（推荐）</option>
+                  <option value="tm+llm">翻译记忆 + 本地模型补译</option>
+                  <option value="off">仅英文</option>
+                </select>
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.translation.showOriginal}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      translation: {
+                        ...draft.translation,
+                        showOriginal: event.target.checked,
+                      },
+                    })
+                  }
+                />
+                同时显示英文原文（物品栏也会显示）
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>本地模型</legend>
+              <label>
+                中文命令理解
                 <select
                   value={draft.nlu.backend}
                   onChange={(event) =>
@@ -992,92 +1159,35 @@ export default function App() {
                     })
                   }
                 >
-                  <option value="rules">仅规则映射（最快）</option>
-                  <option value="local">本地 Qwen3-0.6B</option>
-                  <option value="cloud">云端 OpenAI 兼容 API</option>
+                  <option value="rules">仅规则映射（无需模型）</option>
+                  <option value="local">导入的本地模型</option>
+                  <option value="cloud">云端 OpenAI 兼容接口</option>
                 </select>
               </label>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.nlu.freeChat}
-                  onChange={(event) => setNlu({ freeChat: event.target.checked })}
-                />
-                启用自由对话（不执行游戏命令）
-              </label>
-
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.nlu.local.enabled}
-                  onChange={(event) =>
-                    setNluEndpoint('local', { enabled: event.target.checked })
-                  }
-                />
-                本地模型（llama.cpp / Ollama / LM Studio）
-              </label>
-              <label>
-                本地地址
-                <input
-                  value={draft.nlu.local.baseUrl}
-                  onChange={(event) =>
-                    setNluEndpoint('local', { baseUrl: event.target.value })
-                  }
-                  placeholder="http://127.0.0.1:8080/v1"
-                />
-              </label>
-              <label>
-                本地模型名
-                <input
-                  value={draft.nlu.local.model}
-                  onChange={(event) =>
-                    setNluEndpoint('local', { model: event.target.value })
-                  }
-                  placeholder="qwen3-0.6b"
-                />
-              </label>
-              <label>
-                本地 API Key（可选）
-                <input
-                  type="password"
-                  value={draft.nlu.local.apiKey}
-                  onChange={(event) =>
-                    setNluEndpoint('local', { apiKey: event.target.value })
-                  }
-                />
-              </label>
-              <div className="row">
-                <label>
-                  本地温度
-                  <input
-                    type="number"
-                    min={0}
-                    max={2}
-                    step={0.1}
-                    value={draft.nlu.local.temperature}
-                    onChange={(event) =>
-                      setNluEndpoint('local', {
-                        temperature: Number(event.target.value),
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  本地超时（毫秒）
-                  <input
-                    type="number"
-                    min={1000}
-                    step={1000}
-                    value={draft.nlu.local.timeoutMs}
-                    onChange={(event) =>
-                      setNluEndpoint('local', {
-                        timeoutMs: Number(event.target.value),
-                      })
-                    }
-                  />
-                </label>
+              <div className="model-import-row">
+                <button type="button" onClick={() => void importModel()}>
+                  导入 GGUF 模型
+                </button>
+                <span className="model-import-name">
+                  {draft.nlu.local.modelPath
+                    ? draft.nlu.local.modelPath.split(/[\\/]/).pop()
+                    : '尚未导入模型'}
+                </span>
               </div>
+              {draft.nlu.local.modelPath && (
+                <p className="modal-note model-path">{draft.nlu.local.modelPath}</p>
+              )}
+              <p className={`model-status state-${nluStatus?.state ?? 'warming'}`}>
+                {nluStatus?.detail || '保存后会在本机加载模型。'}
+              </p>
+              <p className="modal-note">
+                模型由应用内置的推理引擎在本机运行，不上传文件，也不需要填写服务地址。
+                导入后点击“保存”或“保存并测试”开始加载。
+              </p>
+            </fieldset>
 
+            <details className="settings-advanced">
+              <summary>云端 API（可选）</summary>
               <label className="check">
                 <input
                   type="checkbox"
@@ -1086,7 +1196,7 @@ export default function App() {
                     setNluEndpoint('cloud', { enabled: event.target.checked })
                   }
                 />
-                云端 API（OpenAI 兼容）
+                启用云端模型
               </label>
               <label>
                 云端地址
@@ -1119,214 +1229,14 @@ export default function App() {
                 />
               </label>
               <p className="modal-note">
-                Qwen3-0.6B 可用 llama.cpp 启动：
-                <code>llama-server -m Qwen3-0.6B-Q4_K_M.gguf --port 8080</code>，
-                地址填 <code>http://127.0.0.1:8080/v1</code>。
-                云端模式会把输入发送到所填服务；模型不可用时自动退回规则映射。
+                云端模式会把输入发送到所填服务；网络或额度不可用时自动退回规则映射。
               </p>
-            </fieldset>
+            </details>
 
             <fieldset>
-              <legend>翻译模型（可选）</legend>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.llm.enabled}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      llm: { ...draft.llm, enabled: event.target.checked },
-                    })
-                  }
-                />
-                启用本地模型命令映射
-              </label>
-              <label>
-                OpenAI 兼容地址
-                <input
-                  value={draft.llm.baseUrl}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      llm: { ...draft.llm, baseUrl: event.target.value },
-                    })
-                  }
-                  placeholder="http://127.0.0.1:11434/v1"
-                />
-              </label>
-              <label>
-                模型名
-                <input
-                  value={draft.llm.model}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      llm: { ...draft.llm, model: event.target.value },
-                    })
-                  }
-                  placeholder="qwen2.5:7b-instruct"
-                />
-              </label>
-              <label>
-                API Key（本地通常留空）
-                <input
-                  type="password"
-                  value={draft.llm.apiKey}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      llm: { ...draft.llm, apiKey: event.target.value },
-                    })
-                  }
-                />
-              </label>
-              <div className="row">
-                <label>
-                  温度
-                  <input
-                    type="number"
-                    min={0}
-                    max={2}
-                    step={0.1}
-                    value={draft.llm.temperature}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        llm: { ...draft.llm, temperature: Number(event.target.value) },
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  超时（毫秒）
-                  <input
-                    type="number"
-                    min={1000}
-                    step={1000}
-                    value={draft.llm.timeoutMs}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        llm: { ...draft.llm, timeoutMs: Number(event.target.value) },
-                      })
-                    }
-                  />
-                </label>
-              </div>
-              <p className="modal-note">
-                支持 Ollama、llama.cpp server、LM Studio 等 OpenAI 兼容本地服务。
-                未启动时自动退回规则映射。
-              </p>
-            </fieldset>
-
-            <fieldset>
-              <legend>翻译</legend>
-              <label>
-                模式
-                <select
-                  value={draft.translation.mode}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      translation: {
-                        ...draft.translation,
-                        mode: event.target.value as AppConfig['translation']['mode'],
-                      },
-                    })
-                  }
-                >
-                  <option value="tm">仅翻译记忆（推荐）</option>
-                  <option value="tm+llm">翻译记忆 + 本地模型兜底</option>
-                  <option value="off">仅英文</option>
-                </select>
-              </label>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.translation.showOriginal}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      translation: {
-                        ...draft.translation,
-                        showOriginal: event.target.checked,
-                      },
-                    })
-                  }
-                />
-                同时显示英文原文
-              </label>
-            </fieldset>
-
-            <fieldset>
-              <legend>界面</legend>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.ui.autoSaveOnQuit}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      ui: { ...draft.ui, autoSaveOnQuit: event.target.checked },
-                    })
-                  }
-                />
-                退出时自动存档（覆盖「自动存档」槽）
-              </label>
-              <div className="theme-field">
-                <span className="theme-label">主题</span>
-                <div className="theme-switch" role="radiogroup" aria-label="主题">
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={draft.ui.theme === 'dark'}
-                    className={draft.ui.theme === 'dark' ? 'active' : ''}
-                    onClick={() =>
-                      setDraft({ ...draft, ui: { ...draft.ui, theme: 'dark' } })
-                    }
-                  >
-                    黑底白字
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={draft.ui.theme === 'light'}
-                    className={draft.ui.theme === 'light' ? 'active' : ''}
-                    onClick={() =>
-                      setDraft({ ...draft, ui: { ...draft.ui, theme: 'light' } })
-                    }
-                  >
-                    白底黑字
-                  </button>
-                </div>
-              </div>
-              <label>
-                字号：{draft.ui.fontSize}px
-                <input
-                  type="range"
-                  min={13}
-                  max={24}
-                  value={draft.ui.fontSize}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      ui: { ...draft.ui, fontSize: Number(event.target.value) },
-                    })
-                  }
-                />
-              </label>
-              <button
-                type="button"
-                className="modal-inline-button"
-                onClick={() => {
-                  setSettingsOpen(false);
-                  showGuide();
-                }}
-              >
-                在对话区显示指令指引
-              </button>
+              <legend>关于</legend>
               <div className="modal-note">
-                当前版本 {appVersion || '2.5.0.0'} · 自动更新尚未启用 ·{' '}
+                当前版本 {appVersion || '2.5.1.0'} · 自动更新尚未启用 ·{' '}
                 <button
                   type="button"
                   className="modal-inline-button"
@@ -1349,11 +1259,19 @@ export default function App() {
             </div>
 
             <div className="modal-actions">
-              <button onClick={() => void testConnection()}>测试理解模型</button>
+              <button disabled={settingsBusy} onClick={() => void testConnection()}>
+                {settingsBusy ? '处理中…' : '保存并测试'}
+              </button>
               <span className="spacer" />
-              <button onClick={() => setSettingsOpen(false)}>取消</button>
-              <button className="primary" onClick={() => void saveSettings()}>
-                保存
+              <button disabled={settingsBusy} onClick={() => setSettingsOpen(false)}>
+                取消
+              </button>
+              <button
+                className="primary"
+                disabled={settingsBusy}
+                onClick={() => void saveSettings()}
+              >
+                {settingsBusy ? '保存中…' : '保存'}
               </button>
             </div>
           </div>
@@ -1385,7 +1303,7 @@ export default function App() {
                 <path d="M52 64 L68 64 L66 199 L60 231 L54 199 Z" />
               </svg>
             </div>
-            <p className="intro-reset">中文重置版</p>
+            <p className="intro-reset">地下帝国 · 中文版</p>
             <p className="intro-hint">按任意键进入游戏</p>
           </div>
         </div>

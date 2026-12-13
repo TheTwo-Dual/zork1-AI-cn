@@ -9,6 +9,7 @@ interface InventoryDrawerProps {
   error: string;
   message: string;
   selectedId: string | null;
+  showOriginal: boolean;
   onSelect: (id: string) => void;
   onRefresh: () => void;
   onClose: () => void;
@@ -21,6 +22,7 @@ export function InventoryDrawer({
   error,
   message,
   selectedId,
+  showOriginal,
   onSelect,
   onRefresh,
   onClose,
@@ -43,7 +45,7 @@ export function InventoryDrawer({
       >
         <header className="drawer-header">
           <div>
-            <span className="drawer-kicker">INVENTORY</span>
+            <span className="drawer-kicker">物品</span>
             <h2>物品栏</h2>
           </div>
           <div className="drawer-header-actions">
@@ -51,7 +53,7 @@ export function InventoryDrawer({
               {loading ? '读取中…' : '刷新'}
             </button>
             <button type="button" className="drawer-close" onClick={onClose} aria-label="关闭物品栏">
-              x
+              ×
             </button>
           </div>
         </header>
@@ -74,16 +76,16 @@ export function InventoryDrawer({
                   onClick={() => onSelect(item.id)}
                 >
                   <span>{item.name}</span>
-                  <small>{item.original}</small>
+                  {showOriginal && <small>{item.original}</small>}
                 </button>
               ))}
             </div>
             <div className="inventory-detail">
               {selected ? (
                 <>
-                  <span className="detail-kicker">EXAMINE</span>
+                  <span className="detail-kicker">查看</span>
                   <h3>{selected.name}</h3>
-                  <p className="detail-original">{selected.original}</p>
+                  {showOriginal && <p className="detail-original">{selected.original}</p>}
                   <p>{selected.description}</p>
                   {selected.note && <p className="detail-note">{selected.note}</p>}
                 </>

@@ -6,6 +6,7 @@ export interface ModelEndpoint {
   enabled: boolean;
   baseUrl: string;
   model: string;
+  modelPath: string;
   apiKey: string;
   temperature: number;
   timeoutMs: number;

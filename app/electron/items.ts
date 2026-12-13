@@ -52,14 +52,15 @@ const ITEM_DESCRIPTIONS: Record<string, string> = {
   'ivory torch': '一支象牙色的火炬，做工精细，像是仪式用品。',
   'jade figurine': '一尊小小的玉雕像，眉眼模糊，却有种说不出的神气。',
   water: '一瓶清水，水面在瓶里轻轻晃动。',
+  'quantity of water': '一些清水，装在随身的容器里。',
   sandwich: '一个三明治，面包已经有点干。',
   'blue crystal': '一块蓝色水晶，内部似乎有光在缓慢流动。',
 };
 
-export function itemDescription(name: string): string {
+export function itemDescription(name: string, label = name): string {
   const key = name.trim().toLowerCase();
   return (
     ITEM_DESCRIPTIONS[key] ??
-    `你随身带着${name}。它看起来没有什么特别之处，但也许在某些地方能派上用场。`
+    `你随身带着${label}。它看起来没有什么特别之处，但也许在某些地方能派上用场。`
   );
 }

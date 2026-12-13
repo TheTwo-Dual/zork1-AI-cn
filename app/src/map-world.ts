@@ -1,4 +1,4 @@
-import type { MapRoom, MapState } from './map';
+import type { MapRoom, MapState, MoveDirection } from './map';
 
 export const MAP_WIDTH = 2000;
 export const MAP_HEIGHT = 1400;
@@ -27,13 +27,18 @@ export interface TerrainPatch {
   seed: number;
 }
 
+export interface BuildingRoom {
+  name: string;
+  bounds: Bounds;
+}
+
 export interface Building {
   id: string;
   label: string;
   bounds: Bounds;
   interior: boolean;
   doorSide: 'west' | 'east' | 'north' | 'south';
-  rooms: string[];
+  rooms: BuildingRoom[];
 }
 
 interface BuildingRule {
@@ -82,6 +87,21 @@ export const OBJECT_LABEL: Record<ObjectKind, string> = {
   stairs: '楼梯',
   window: '窗户',
   door: '门',
+};
+
+const DIRECTION_VECTOR: Record<MoveDirection, Point> = {
+  north: { x: 0, y: -1 },
+  south: { x: 0, y: 1 },
+  east: { x: 1, y: 0 },
+  west: { x: -1, y: 0 },
+  northeast: { x: 1, y: -1 },
+  northwest: { x: -1, y: -1 },
+  southeast: { x: 1, y: 1 },
+  southwest: { x: -1, y: 1 },
+  up: { x: 0, y: -1 },
+  down: { x: 0, y: 1 },
+  in: { x: 0, y: 1 },
+  out: { x: 0, y: -1 },
 };
 
 const TERRAIN_PATTERNS: Array<[TerrainKind, RegExp]> = [
@@ -156,43 +176,129 @@ export function collectBuildings(state: MapState): Building[] {
 
   return Array.from(groups.values()).map(({ rule, rooms }) => {
     const interiorRooms = rooms.filter((room) => room.interior);
-    let center: Point;
-    let width: number;
-    let height: number;
-    if (interiorRooms.length) {
-      center = average(interiorRooms.map((room) => room.point));
-      const xs = interiorRooms.map((room) => room.point.x);
-      const ys = interiorRooms.map((room) => room.point.y);
-      width = Math.max(MAP_CELL * 1.9, Math.max(...xs) - Math.min(...xs) + MAP_CELL * 1.3);
-      height = Math.max(MAP_CELL * 1.5, Math.max(...ys) - Math.min(...ys) + MAP_CELL * 1.1);
-    } else if (rooms.length === 1) {
-      center = exteriorAnchor(rooms[0].name, rooms[0].point);
-      width = MAP_CELL * 1.4;
-      height = MAP_CELL * 1.3;
-    } else {
+    if (!interiorRooms.length) {
       const xs = rooms.map((room) => room.point.x);
       const ys = rooms.map((room) => room.point.y);
-      const minX = Math.min(...xs);
-      const maxX = Math.max(...xs);
-      const minY = Math.min(...ys);
-      const maxY = Math.max(...ys);
-      center = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
-      width = Math.max(MAP_CELL * 0.55, maxX - minX - MAP_CELL * 0.4);
-      height = Math.max(MAP_CELL * 0.55, maxY - minY - MAP_CELL * 0.4);
+      const center =
+        rooms.length === 1
+          ? exteriorAnchor(rooms[0].name, rooms[0].point)
+          : average(rooms.map((room) => room.point));
+      const width =
+        rooms.length === 1
+          ? MAP_CELL * 1.4
+          : Math.max(MAP_CELL * 0.55, Math.max(...xs) - Math.min(...xs) - MAP_CELL * 0.4);
+      const height =
+        rooms.length === 1
+          ? MAP_CELL * 1.3
+          : Math.max(MAP_CELL * 0.55, Math.max(...ys) - Math.min(...ys) - MAP_CELL * 0.4);
+      return {
+        id: rule.id,
+        label: rule.label,
+        bounds: { x: center.x - width / 2, y: center.y - height / 2, width, height },
+        interior: false,
+        doorSide: rule.doorSide,
+        rooms: [],
+      };
     }
 
+    const padding = 14;
+    const cellWidth = MAP_CELL * 0.92;
+    const cellHeight = MAP_CELL * 0.72;
+    const interiorNames = new Set(interiorRooms.map((room) => room.name));
+    const relative = new Map<string, Point>();
+    const queue: string[] = [];
+    const neighbours = new Map<string, Array<{ name: string; dx: number; dy: number }>>();
+    for (const edge of state.edges) {
+      if (!interiorNames.has(edge.from) || !interiorNames.has(edge.to)) continue;
+      const vector = DIRECTION_VECTOR[edge.direction];
+      if (!vector) continue;
+      const forward = neighbours.get(edge.from) ?? [];
+      forward.push({ name: edge.to, dx: vector.x, dy: vector.y });
+      neighbours.set(edge.from, forward);
+      const backward = neighbours.get(edge.to) ?? [];
+      backward.push({ name: edge.from, dx: -vector.x, dy: -vector.y });
+      neighbours.set(edge.to, backward);
+    }
+    for (const room of interiorRooms) {
+      if (relative.has(room.name)) continue;
+      const placed = [...relative.values()];
+      const start = placed.length
+        ? { x: Math.max(...placed.map((point) => point.x)) + 1, y: 0 }
+        : { x: 0, y: 0 };
+      relative.set(room.name, start);
+      queue.push(room.name);
+      while (queue.length) {
+        const current = queue.shift()!;
+        const base = relative.get(current)!;
+        for (const next of neighbours.get(current) ?? []) {
+          if (relative.has(next.name)) continue;
+          relative.set(next.name, { x: base.x + next.dx, y: base.y + next.dy });
+          queue.push(next.name);
+        }
+      }
+    }
+
+    const minRelX = Math.min(...[...relative.values()].map((point) => point.x));
+    const minRelY = Math.min(...[...relative.values()].map((point) => point.y));
+    const maxRelX = Math.max(...[...relative.values()].map((point) => point.x));
+    const maxRelY = Math.max(...[...relative.values()].map((point) => point.y));
+    const layoutWidth = (maxRelX - minRelX + 1) * cellWidth;
+    const layoutHeight = (maxRelY - minRelY + 1) * cellHeight;
+    const interiorCenter = average(interiorRooms.map((room) => room.point));
+    const exteriorPoints = rooms
+      .filter((room) => !room.interior)
+      .map((room) => room.point);
+    const containsExterior = (center: Point) =>
+      exteriorPoints.some(
+        (point) =>
+          point.x > center.x - layoutWidth / 2 - 8 &&
+          point.x < center.x + layoutWidth / 2 + 8 &&
+          point.y > center.y - layoutHeight / 2 - 8 &&
+          point.y < center.y + layoutHeight / 2 + 8
+      );
+    let center = interiorCenter;
+    let bestDistance = Number.POSITIVE_INFINITY;
+    for (let dy = -4; dy <= 4; dy += 1) {
+      for (let dx = -4; dx <= 4; dx += 1) {
+        const candidate = {
+          x: interiorCenter.x + dx * cellWidth * 0.5,
+          y: interiorCenter.y + dy * cellHeight * 0.5,
+        };
+        const distance = Math.abs(dx) + Math.abs(dy);
+        if (distance >= bestDistance || containsExterior(candidate)) continue;
+        bestDistance = distance;
+        center = candidate;
+      }
+    }
+
+    const roomCells = interiorRooms.map((room) => {
+      const rel = relative.get(room.name)!;
+      return {
+        name: room.name,
+        bounds: {
+          x: center.x - layoutWidth / 2 + (rel.x - minRelX) * cellWidth,
+          y: center.y - layoutHeight / 2 + (rel.y - minRelY) * cellHeight,
+          width: cellWidth,
+          height: cellHeight,
+        },
+      };
+    });
+    const minX = Math.min(...roomCells.map((room) => room.bounds.x));
+    const maxX = Math.max(...roomCells.map((room) => room.bounds.x + room.bounds.width));
+    const minY = Math.min(...roomCells.map((room) => room.bounds.y));
+    const maxY = Math.max(...roomCells.map((room) => room.bounds.y + room.bounds.height));
     return {
       id: rule.id,
       label: rule.label,
       bounds: {
-        x: center.x - width / 2,
-        y: center.y - height / 2,
-        width,
-        height,
+        x: minX - padding,
+        y: minY - padding,
+        width: maxX - minX + padding * 2,
+        height: maxY - minY + padding * 2,
       },
-      interior: interiorRooms.length > 0,
+      interior: true,
       doorSide: rule.doorSide,
-      rooms: rooms.map((room) => room.name),
+      rooms: roomCells,
     };
   });
 }

@@ -1,6 +1,6 @@
 {
   "name": "zork1-cn-desktop",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",
@@ -27,7 +27,8 @@
     "test:messages": "tsx scripts/test-message-limit.ts",
     "test:map": "tsx scripts/test-map.ts",
     "test:commands": "tsx scripts/test-commands.ts",
-    "test:coverage": "tsx scripts/test-translation-coverage.ts"
+    "test:coverage": "tsx scripts/test-translation-coverage.ts",
+    "fetch:runtime": "node scripts/fetch-runtime.mjs"
   },
   "dependencies": {
     "glkote-term": "^0.4.0",
@@ -84,6 +85,10 @@
       {
         "from": "resources/FONT-LICENSE.txt",
         "to": "FONT-LICENSE.txt"
+      },
+      {
+        "from": "runtime",
+        "to": "runtime"
       }
     ],
     "linux": {

@@ -59,6 +59,7 @@ export interface LlmConfig {
   enabled: boolean;
   baseUrl: string;
   model: string;
+  modelPath: string;
   apiKey: string;
   temperature: number;
   timeoutMs: number;
@@ -68,6 +69,7 @@ export interface ModelEndpoint {
   enabled: boolean;
   baseUrl: string;
   model: string;
+  modelPath: string;
   apiKey: string;
   temperature: number;
   timeoutMs: number;
@@ -91,6 +93,23 @@ export interface AppConfig {
   nlu: NluConfig;
   translation: TranslationConfig;
   ui: { fontSize: number; theme: 'dark' | 'light'; autoSaveOnQuit: boolean };
+}
+
+export interface ModelImportResponse {
+  ok: boolean;
+  path?: string;
+  name?: string;
+  size?: number;
+  canceled?: boolean;
+  error?: string;
+}
+
+export interface ModelRuntimeStatus {
+  state: 'idle' | 'starting' | 'ready' | 'error';
+  detail: string;
+  modelPath: string;
+  modelName: string;
+  baseUrl: string;
 }
 
 export interface CommandResponse {
@@ -135,6 +154,8 @@ export interface Api {
   ): Promise<ChatResponse>;
   getConfig(): Promise<AppConfig>;
   setConfig(config: AppConfig): Promise<AppConfig>;
+  importModel(): Promise<ModelImportResponse>;
+  modelStatus(): Promise<ModelRuntimeStatus>;
   testLlm(): Promise<{ ok: boolean; message: string }>;
   testNlu(): Promise<{ ok: boolean; message: string }>;
   nluStatus(): Promise<NluStatus>;

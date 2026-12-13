@@ -70,7 +70,9 @@ const META_RULES: Array<[RegExp, string]> = [
   [/灭灯|关灯|熄灭/, 'turn off lamp'],
   [/^(是|是的|对|好)$/, 'yes'],
   [/^(不|否|不要)$/, 'no'],
-  [/^(看|看看|环顾|观察)$/, 'look'],
+  [/^(看|看看|查看|观察|环顾)$/, 'look'],
+  [/^(?:看|看看|查看)?(?:周围|四周|附近|四下)$/, 'look'],
+  [/^(?:环顾|观察)(?:四周|周围)$/, 'look'],
   [/^(跳|跳起)$/, 'jump'],
   [/^(听|听听)$/, 'listen'],
   [/^(游泳|游)$/, 'swim'],
@@ -86,6 +88,8 @@ const VERB_PATTERNS: Array<[RegExp, string]> = [
   [/给(.+?)(?:给)?(.+)/, 'give'],
   [/(?:打开|开启|开)(.+)/, 'open'],
   [/(?:关闭|关上|关)(.+)/, 'close'],
+  [/^(?:进入|进|钻入|钻进)(?:那个|这个|那扇|这扇|一扇|小|大)*(窗户|窗)(?:里面|里边)?$/, 'examine'],
+  [/(?:进入|进|钻入|钻进)(.+)/, 'enter'],
   [/(?:查看|检查|观察|看看|看一下|看)(.+)/, 'examine'],
   [/(?:拿|取|捡|拿起)(.+)/, 'take'],
   [/(?:放下|扔下|丢下|扔掉)(.+)/, 'drop'],
@@ -110,6 +114,7 @@ const VERB_EN: Record<string, string> = {
   take: 'take',
   drop: 'drop',
   'put-in': 'put',
+  enter: 'enter',
   give: 'give',
   open: 'open',
   close: 'close',
@@ -272,6 +277,58 @@ export function validateCommand(command: string, vocabulary: Set<string>): boole
     .every((word) => vocabulary.has(word) || SPECIAL_WORDS.has(word));
 }
 
+function helpResult(): CommandResult {
+  return {
+    command: null,
+    confidence: 0.9,
+    clarify:
+      '这是玩法问题，不是游戏指令。可以输入「看」观察四周、「往北走」移动、「拿灯笼」拾取；输入「帮助」查看全部指令。',
+    source: 'rules',
+  };
+}
+
+function englishIntent(text: string): CommandResult | null {
+  const normalized = normalizeCommand(text.replace(/[?!.,;:]+$/g, '').replace(/['’]/g, ''));
+  if (
+    /^(?:help|commands?|instructions?|how (?:do|to) (?:i )?play|what (?:can|should) i do(?: next)?|what do i do(?: now)?|what i do|i do|what now|what next|i need help|can you help(?: me)?)$/.test(
+      normalized
+    )
+  ) {
+    return helpResult();
+  }
+  if (/^(?:where am i|what is this(?: place)?|whats this(?: place)?|look around)$/.test(normalized)) {
+    return { command: 'look', confidence: 0.9, clarify: null, source: 'rules' };
+  }
+  return null;
+}
+
+function chineseIntent(text: string): CommandResult | null {
+  const normalized = text.replace(/[，。！？、；：\s]/g, '');
+  if (
+    /^(?:我能做什么|我能干什么|我可以做什么|我可以干什么|我该做什么|我该干什么|我要做什么|我要干什么|接下来做什么|接下来干什么|接下来干嘛|现在该做什么|现在该干什么|现在能做什么|现在能干什么|我该怎么办|怎么办|怎么玩|如何玩|玩法|游戏怎么玩|新手怎么玩|这游戏怎么玩)$/.test(
+      normalized
+    )
+  ) {
+    return helpResult();
+  }
+  if (/^(?:我在哪|我在哪里|这是什么地方|这是哪|这里是什么地方)$/.test(normalized)) {
+    return { command: 'look', confidence: 0.9, clarify: null, source: 'rules' };
+  }
+  return null;
+}
+
+function englishCommand(text: string, vocabulary: Set<string>): string | null {
+  const normalized = normalizeCommand(text);
+  const transformed = [
+    normalized.replace(/^look at\s+/, 'examine '),
+    normalized.replace(/^go (?:to )?/, ''),
+    normalized.replace(/^walk (?:to )?/, ''),
+    normalized.replace(/^pick up\s+/, 'take '),
+    normalized.replace(/^put down\s+/, 'drop '),
+  ].filter((candidate) => candidate !== normalized);
+  return [...transformed, normalized].find((candidate) => validateCommand(candidate, vocabulary)) ?? null;
+}
+
 export function ruleBasedMap(
   utterance: string,
   glossary: GlossaryEntry[],
@@ -290,15 +347,25 @@ export function ruleBasedMap(
     };
   }
 
-  if (/^[a-z0-9 #-]+$/i.test(text)) {
-    const command = normalizeCommand(text);
+  const englishOnly = /[A-Za-z]/.test(text) && !/[\u3400-\u9fff]/.test(text);
+  if (englishOnly) {
+    const command = englishCommand(text, vocabulary);
+    if (command) {
+      return { command, confidence: 0.9, clarify: null, source: 'rules' };
+    }
+    const intent = englishIntent(text);
+    if (intent) return intent;
     return {
-      command,
-      confidence: validateCommand(command, vocabulary) ? 0.9 : 0.5,
-      clarify: null,
+      command: null,
+      confidence: 0,
+      clarify:
+        '这是英文输入，但不像可执行的游戏命令。请用中文说：看 / 往北走 / 拿灯笼；输入「帮助」查看玩法。',
       source: 'rules',
     };
   }
+
+  const chinese = chineseIntent(text);
+  if (chinese) return chinese;
 
   for (const [pattern, command] of META_RULES) {
     if (pattern.test(text)) {
@@ -401,7 +468,7 @@ export function ruleBasedMap(
   return {
     command: null,
     confidence: 0,
-    clarify: '我没理解这句话。可以换一种说法，或直接输入英文命令。',
+    clarify: '我没理解这句话。可以换一种说法，例如：看 / 往北走 / 拿灯笼；输入「帮助」查看玩法。',
     source: 'rules',
   };
 }

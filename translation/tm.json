@@ -13651,6 +13651,14 @@
       "category": "pattern",
       "contexts": "runtime:pattern"
     },
+    "P0052a": {
+      "id": "P0052a",
+      "source": "You'll have to open the {obj} first.",
+      "translation": "你得先打开{obj}。",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
     "P0052": {
       "id": "P0052",
       "source": "You'll have to open the {obj}.",

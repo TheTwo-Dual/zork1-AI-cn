@@ -21,6 +21,7 @@ const rulesConfig: NluConfig = {
     enabled: false,
     baseUrl: '',
     model: '',
+    modelPath: '',
     apiKey: '',
     temperature: 0,
     timeoutMs: 1000,
@@ -29,6 +30,7 @@ const rulesConfig: NluConfig = {
     enabled: false,
     baseUrl: '',
     model: '',
+    modelPath: '',
     apiKey: '',
     temperature: 0,
     timeoutMs: 1000,
@@ -42,6 +44,17 @@ async function main() {
   const ruleResult = await rules.interpret('看看邮箱', context);
   assert(ruleResult.command === 'examine mailbox', '规则解析：看看邮箱 -> examine mailbox');
   assert(ruleResult.source === 'rules', '规则模式来源正确');
+
+  const windowLook = await rules.interpret('进入窗户', { ...context, room: '白房子北侧' });
+  assert(windowLook.command === 'examine window', '普通窗户：进入窗户回退为查看');
+  const windowEnter = await rules.interpret('进入窗户', { ...context, room: '屋后' });
+  assert(windowEnter.command === 'enter window', '屋后窗户：进入窗户保留进入');
+
+  const englishHelp = await rules.interpret('what can i do next', context);
+  assert(englishHelp.command === null, '英文提问不直接发送给游戏');
+  assert(Boolean(englishHelp.clarify?.includes('玩法')), '英文提问返回中文玩法提示');
+  const englishNoise = await rules.interpret('bad game', context);
+  assert(englishNoise.command === null, '无效英文不会变成 Zork 命令');
 
   let requests = 0;
 const server = http.createServer((request, response) => {
@@ -78,6 +91,7 @@ const cloudConfig: NluConfig = {
     enabled: true,
     baseUrl,
     model: 'test-model',
+    modelPath: '',
     apiKey: '',
     temperature: 0.1,
     timeoutMs: 5000,
