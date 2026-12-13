@@ -53,7 +53,7 @@ base64 -w0 zork-signing.pfx
 - `WIN_CSC_LINK`：PFX 文件 base64，或证书下载地址（electron-builder 支持的形式）
 - `WIN_CSC_KEY_PASSWORD`：证书密码
 
-仓库已提供手动触发的 [Windows signed build](../.github/workflows/windows-signed.yml) 工作流。添加上述两个 Secret 后，在 Actions 页面运行它即可；`release_tag` 留空只上传构建产物，填入已有标签则会把安装包上传到该 Release。
+仓库提供了可复制的工作流模板 [windows-signed-workflow.yml](windows-signed-workflow.yml)。把它复制到 `.github/workflows/windows-signed.yml`（需要带 `workflow` 权限的 token 才能推送这个路径）。添加上述两个 Secret 后，在 Actions 页面手动运行即可；`release_tag` 留空只上传构建产物，填入已有标签则会把安装包上传到该 Release。
 
 工作流会在 `windows-latest` 上运行类型检查、测试、签名构建，并用 `Get-AuthenticodeSignature` 检查 `Status` 必须为 `Valid`。Windows runner 使用 `signtool.exe`，不依赖 Linux 上的 `osslsigncode` 兼容层，是推荐的正式签名环境。
 

@@ -1,0 +1,90 @@
+# 复制到 .github/workflows/windows-signed.yml 后使用
+name: Windows signed build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 已有 Release 标签；留空只上传构建产物
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+
+      - name: Check signing certificate
+        shell: pwsh
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_LINK)) {
+            throw 'Missing WIN_CSC_LINK secret. See docs/code-signing.md.'
+          }
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_KEY_PASSWORD)) {
+            throw 'Missing WIN_CSC_KEY_PASSWORD secret. See docs/code-signing.md.'
+          }
+
+      - name: Test
+        run: |
+          npx tsc --noEmit
+          npm run test:map
+          npm run test:messages
+          npm run test:translation
+          npm run test:nlu
+          npm run test:session
+          npm run test:restart
+
+      - name: Build signed installer
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: npm run dist:win:signed
+
+      - name: Verify Authenticode signature
+        shell: pwsh
+        run: |
+          $installers = Get-ChildItem release/*.exe | Where-Object { $_.Name -notmatch 'uninstall' }
+          if (-not $installers) { throw 'No Windows installer found.' }
+          foreach ($file in $installers) {
+            $signature = Get-AuthenticodeSignature $file.FullName
+            Write-Host "$($file.Name): $($signature.Status) / $($signature.SignerCertificate.Subject)"
+            if ($signature.Status -ne 'Valid') {
+              throw "Invalid signature: $($file.Name) $($signature.StatusMessage)"
+            }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-signed
+          path: |
+            app/release/*.exe
+            app/release/*.blockmap
+            app/release/latest.yml
+
+      - name: Upload to existing release
+        if: ${{ inputs.release_tag != '' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Get-ChildItem release -File |
+            Where-Object { $_.Extension -in '.exe', '.blockmap', '.yml' } |
+            ForEach-Object { gh release upload "${{ inputs.release_tag }}" $_.FullName --clobber }
