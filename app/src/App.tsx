@@ -17,6 +17,7 @@ import {
   loadMap,
   recordVisit,
   saveMap,
+  setRoomDescription,
   type MapState,
   type MoveDirection,
 } from './map';
@@ -94,6 +95,30 @@ const GUIDE_LINES = [
   '输入「存档」「读档」管理进度；输入「帮助」查看全部指令与快捷键。',
 ];
 
+function roomDescription(lines: GameLine[], room: string): string | undefined {
+  const visible = lines
+    .filter((line) => line.style !== 'input')
+    .map((line) => (line.text ?? '').trim())
+    .filter(
+      (text) =>
+        text && text !== '>' && !HIDDEN_PREFIXES.some((prefix) => text.startsWith(prefix))
+    );
+  const start = visible.findIndex((text) => text === room || text.startsWith(`${room} `));
+  if (start < 0) return undefined;
+  const description: string[] = [];
+  for (let index = start + 1; index < visible.length; index += 1) {
+    const text = visible[index];
+    if (!text) {
+      if (description.length) break;
+      continue;
+    }
+    if (text.startsWith('>')) break;
+    description.push(text);
+    if (description.length >= 4) break;
+  }
+  return description.join('\n') || undefined;
+}
+
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [status, setStatus] = useState({ room: '', score: 0, turns: 0 });
@@ -169,6 +194,9 @@ export default function App() {
 
   const handleSnapshot = (snapshot: GameSnapshot) => {
     const next: Message[] = [];
+    const description = snapshot.room
+      ? roomDescription(snapshot.lines as GameLine[], snapshot.room)
+      : undefined;
     let lastBlank = false;
     for (const line of snapshot.lines as GameLine[]) {
       if (line.style === 'input') continue;
@@ -206,7 +234,9 @@ export default function App() {
       inventoryLoaded.current = false;
       inventoryDirty.current = true;
       if (snapshot.room) {
-        setMap((previous) => recordVisit(previous, snapshot.room));
+        setMap((previous) =>
+          recordVisit(previous, snapshot.room, undefined, undefined, description)
+        );
       }
     } else if (next.length) {
       setMessages((previous) => trimMessages([...previous, ...next]));
@@ -222,13 +252,18 @@ export default function App() {
       const move = pendingMove.current;
       if (move && snapshot.room !== move.from) {
         setMap((previous) =>
-          recordVisit(previous, snapshot.room, move.from, move.direction)
+          recordVisit(previous, snapshot.room, move.from, move.direction, description)
         );
         pendingMove.current = null;
       } else {
-        setMap((previous) =>
-          previous.rooms[snapshot.room] ? previous : recordVisit(previous, snapshot.room)
-        );
+        setMap((previous) => {
+          if (!previous.rooms[snapshot.room]) {
+            return recordVisit(previous, snapshot.room, undefined, undefined, description);
+          }
+          return description
+            ? setRoomDescription(previous, snapshot.room, description)
+            : previous;
+        });
         if (move && snapshot.input) pendingMove.current = null;
       }
     }
@@ -303,9 +338,10 @@ export default function App() {
   }, [config.ui.fontSize]);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = config.ui.theme;
-    document.documentElement.style.colorScheme = config.ui.theme;
-  }, [config.ui.theme]);
+    const theme = settingsOpen ? draft.ui.theme : config.ui.theme;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [config.ui.theme, draft.ui.theme, settingsOpen]);
 
   useEffect(() => {
     if (!introVisible) return;
@@ -781,6 +817,18 @@ export default function App() {
           >
             {engineLabel}
           </span>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={() => {
+              closeSoftPanels();
+              setSettingsOpen(true);
+            }}
+            aria-label="打开设置"
+            title="设置 (Ctrl+,)"
+          >
+            设置
+          </button>
         </div>
       </header>
 
@@ -857,16 +905,12 @@ export default function App() {
                 historyIndex.current = -1;
               }}
               onKeyDown={handleInputKeyDown}
-              placeholder={
-                chatMode
-                  ? '自由对话：可以问规则、攻略、背景故事…'
-                  : '用中文输入，例如：看看邮箱 / 往北走 / 拿灯笼 / 这里太黑了'
-              }
+              aria-label={chatMode ? '自由对话输入' : '游戏命令输入'}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="send"
               disabled={busy || exited || introVisible}
             />
-            <button type="submit" disabled={busy || exited || !input.trim()}>
-              {busy ? (chatMode ? '思考中…' : '理解中…') : chatMode ? '对话' : '发送'}
-            </button>
           </form>
           <div className={`composer-hint engine-${engineState}`}>
             {chatMode
@@ -877,7 +921,7 @@ export default function App() {
                   ? '当前为规则模式：模型未连接，常用命令仍可执行 · 输入「帮助」查看指令与快捷键'
                   : engineState === 'rules'
                     ? '当前为规则模式：未配置模型 · 输入「帮助」查看指令与快捷键'
-                    : 'Enter 发送 · 中文自然语言 · 输入「帮助」查看指令与快捷键'}
+                    : 'Enter 执行 · 中文自然语言 · 输入「帮助」查看指令与快捷键'}
           </div>
         </section>
       </main>
@@ -1223,24 +1267,33 @@ export default function App() {
                 />
                 退出时自动存档（覆盖「自动存档」槽）
               </label>
-              <label>
-                主题
-                <select
-                  value={draft.ui.theme}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      ui: {
-                        ...draft.ui,
-                        theme: event.target.value as AppConfig['ui']['theme'],
-                      },
-                    })
-                  }
-                >
-                  <option value="dark">夜幕 · 深色</option>
-                  <option value="light">纸页 · 浅色</option>
-                </select>
-              </label>
+              <div className="theme-field">
+                <span className="theme-label">主题</span>
+                <div className="theme-switch" role="radiogroup" aria-label="主题">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={draft.ui.theme === 'dark'}
+                    className={draft.ui.theme === 'dark' ? 'active' : ''}
+                    onClick={() =>
+                      setDraft({ ...draft, ui: { ...draft.ui, theme: 'dark' } })
+                    }
+                  >
+                    黑底白字
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={draft.ui.theme === 'light'}
+                    className={draft.ui.theme === 'light' ? 'active' : ''}
+                    onClick={() =>
+                      setDraft({ ...draft, ui: { ...draft.ui, theme: 'light' } })
+                    }
+                  >
+                    白底黑字
+                  </button>
+                </div>
+              </div>
               <label>
                 字号：{draft.ui.fontSize}px
                 <input
@@ -1314,9 +1367,17 @@ export default function App() {
                 <span className="intro-zo">Zo</span>
                 <span className="intro-rk">rk</span>
               </span>
-              <span className="intro-sword" aria-hidden="true">
-                <span className="intro-blade" />
-              </span>
+              <svg
+                className="intro-sword"
+                viewBox="0 0 120 240"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M60 3 L71 15 L65 31 L55 31 L49 15 Z" />
+                <path d="M54 27 L66 27 L65 56 L55 56 Z" />
+                <path d="M8 55 L112 55 L116 59 L112 64 L8 64 L4 59 Z" />
+                <path d="M52 64 L68 64 L66 199 L60 231 L54 199 Z" />
+              </svg>
             </div>
             <p className="intro-reset">——中文版重置</p>
             <p className="intro-hint">按任意键进入游戏</p>

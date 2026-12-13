@@ -16,6 +16,7 @@ export interface MapRoom {
   x: number;
   y: number;
   visits: number;
+  description?: string;
 }
 
 export interface MapEdge {
@@ -100,6 +101,9 @@ export function loadMap(): MapState {
         x: Number(value.x),
         y: Number(value.y),
         visits: Number.isFinite(value.visits) ? Number(value.visits) : 1,
+        ...(typeof value.description === 'string' && value.description.trim()
+          ? { description: value.description.trim() }
+          : {}),
       };
     }
     const edges = (parsed.edges as any[]).filter(
@@ -121,6 +125,12 @@ export function saveMap(state: MapState) {
   } catch {
     // Map persistence is best-effort.
   }
+}
+
+function preferredDescription(current?: string, next?: string) {
+  if (!next) return current;
+  if (!current) return next;
+  return next.length > current.length ? next : current;
 }
 
 function occupied(state: MapState, x: number, y: number, except?: string) {
@@ -146,12 +156,15 @@ export function recordVisit(
   state: MapState,
   room: string,
   from?: string,
-  direction?: MoveDirection | null
+  direction?: MoveDirection | null,
+  description?: string
 ): MapState {
   if (!room) return state;
   const rooms = { ...state.rooms };
   const edges = state.edges.slice();
 
+  const trimmedDescription = description?.trim();
+  const nextDescription = preferredDescription(rooms[room]?.description, trimmedDescription);
   if (!rooms[room]) {
     const anchor = from ? rooms[from] : undefined;
     const vector = direction ? VECTORS[direction] : null;
@@ -160,9 +173,17 @@ export function recordVisit(
       anchor && vector ? anchor.x + vector.x : 0,
       anchor && vector ? anchor.y + vector.y : 0
     );
-    rooms[room] = { ...position, visits: 1 };
+    rooms[room] = {
+      ...position,
+      visits: 1,
+      ...(nextDescription ? { description: nextDescription } : {}),
+    };
   } else {
-    rooms[room] = { ...rooms[room], visits: rooms[room].visits + 1 };
+    rooms[room] = {
+      ...rooms[room],
+      visits: rooms[room].visits + 1,
+      ...(nextDescription ? { description: nextDescription } : {}),
+    };
   }
 
   if (from && direction && from !== room) {
@@ -174,6 +195,25 @@ export function recordVisit(
   }
 
   return { rooms, edges };
+}
+
+export function setRoomDescription(
+  state: MapState,
+  room: string,
+  description?: string
+): MapState {
+  const trimmed = description?.trim();
+  const next = preferredDescription(state.rooms[room]?.description, trimmed);
+  if (!room || !next || !state.rooms[room] || state.rooms[room].description === next) {
+    return state;
+  }
+  return {
+    ...state,
+    rooms: {
+      ...state.rooms,
+      [room]: { ...state.rooms[room], description: next },
+    },
+  };
 }
 
 export function clearMap(): MapState {

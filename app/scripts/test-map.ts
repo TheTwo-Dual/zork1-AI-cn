@@ -22,6 +22,29 @@ check(again.rooms['North of House']?.visits === 2, '重复到访会增加访问�
 const blocked = recordVisit(again, 'North of House', 'North of House', 'north');
 check(blocked.edges.length === 1, '原地未移动不会新增出口');
 
+const described = recordVisit(
+  emptyMap(),
+  'West of House',
+  undefined,
+  undefined,
+  '你站在白房子西侧的一片空地上。\n这里有一个小邮箱。'
+);
+check(
+  described.rooms['West of House']?.description?.includes('小邮箱'),
+  '首次到访会记录场景描述'
+);
+const revisited = recordVisit(
+  described,
+  'West of House',
+  undefined,
+  undefined,
+  '这里有一个小邮箱。'
+);
+check(
+  revisited.rooms['West of House']?.description?.includes('一片空地'),
+  '再次到访的短描述不会覆盖完整描述'
+);
+
 check(directionFromCommand('north') === 'north', '识别单词方向 north');
 check(directionFromCommand('go east') === 'east', '识别 go east');
 check(directionFromCommand('walk down') === 'down', '识别 walk down');
