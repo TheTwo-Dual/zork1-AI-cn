@@ -51,7 +51,7 @@ export function InventoryDrawer({
               {loading ? '读取中…' : '刷新'}
             </button>
             <button type="button" className="drawer-close" onClick={onClose} aria-label="关闭物品栏">
-              ×
+              x
             </button>
           </div>
         </header>

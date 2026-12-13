@@ -9,7 +9,6 @@ import type {
   NluStatus,
   SaveSlot,
   SpecialResponse,
-  StartResponse,
 } from './types';
 import { trimMessages } from './message-limit';
 import {
@@ -104,7 +103,6 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [draft, setDraft] = useState<AppConfig>(DEFAULT_CONFIG);
   const [testResult, setTestResult] = useState<string | null>(null);
-  const [startInfo, setStartInfo] = useState<StartResponse | null>(null);
   const [exited, setExited] = useState(false);
   const [chatMode, setChatMode] = useState(false);
   const [nluStatus, setNluStatus] = useState<NluStatus | null>(null);
@@ -273,7 +271,6 @@ export default function App() {
     window.api
       .startGame()
       .then((info) => {
-        setStartInfo(info);
         void window.api.nluStatus().then(setNluStatus).catch(() => undefined);
         if (info.tmSize === 0) {
           append(
@@ -768,31 +765,18 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand-lockup">
-          <div className="brand">
-            ZORK I <span>中文版</span>
-          </div>
-          <div className="brand-sub">THE GREAT UNDERGROUND EMPIRE</div>
+        <div className="brand">
+          ZORK I<span>中文版</span>
         </div>
-        <div className="statusbar">
-          <span className="status-item status-room">
-            <small>LOCATION</small>
-            <strong>{status.room || '等待游戏开始…'}</strong>
-          </span>
-          <span className="status-item">
-            <small>SCORE</small>
-            <strong>{status.score}</strong>
-          </span>
-          <span className="status-item">
-            <small>TURNS</small>
-            <strong>{status.turns}</strong>
-          </span>
+        <div className="statusbar" aria-label="游戏状态">
+          <span className="status-item status-room">{status.room || '未开始'}</span>
+          <span className="status-item">{status.score} 分</span>
+          <span className="status-item">{status.turns} 步</span>
           <span
             className={`status-item status-engine engine-${engineState}`}
             title={nluDetail}
           >
-            <small>ENGINE</small>
-            <strong>{engineLabel}</strong>
+            {engineLabel}
           </span>
         </div>
       </header>
@@ -1322,22 +1306,17 @@ export default function App() {
           aria-label="进入 ZORK I"
         >
           <div className="intro-screen">
-            <h1 className="intro-title" aria-label="ZORK I">
-              ZORK I
-            </h1>
-            <p className="intro-subtitle">THE GREAT UNDERGROUND EMPIRE</p>
-            <p className="intro-cn">中文版</p>
-            <div className="intro-boot" aria-hidden="true">
-              <p style={{ animationDelay: '0.25s' }}>&gt; 载入原版解析器 ......... OK</p>
-              <p style={{ animationDelay: '0.5s' }}>
-                &gt; 载入翻译记忆 ......... {startInfo ? `${startInfo.tmSize} 条` : '读取中'}
-              </p>
-              <p style={{ animationDelay: '0.75s' }} title={nluDetail}>
-                &gt; 检测理解引擎 ......... {engineLabel}
-              </p>
-              <p style={{ animationDelay: '1s' }}>&gt; 地下帝国已就绪</p>
+            <div className="intro-logo" role="img" aria-label="Zork I">
+              <span className="intro-word">
+                <span className="intro-zo">Zo</span>
+                <span className="intro-rk">rk</span>
+              </span>
+              <span className="intro-sword" aria-hidden="true">
+                <span className="intro-blade" />
+              </span>
             </div>
-            <p className="intro-hint">按任意键或点击进入</p>
+            <p className="intro-reset">——中文版重置</p>
+            <p className="intro-hint">按任意键进入游戏</p>
           </div>
         </div>
       )}

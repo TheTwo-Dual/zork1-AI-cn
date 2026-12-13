@@ -39,7 +39,7 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
           <div className="panel-heading">
             <h2>指令与快捷键</h2>
             <button type="button" className="drawer-close" onClick={onClose} aria-label="关闭">
-              ×
+              x
             </button>
           </div>
 

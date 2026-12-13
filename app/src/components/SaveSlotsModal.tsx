@@ -75,7 +75,7 @@ export function SaveSlotsModal({
               <h2>{mode === 'save' ? '保存进度' : '读取进度'}</h2>
             </div>
             <button type="button" className="drawer-close" onClick={onCancel} aria-label="关闭">
-              ×
+              x
             </button>
           </div>
 
