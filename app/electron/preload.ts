@@ -35,6 +35,9 @@ contextBridge.exposeInMainWorld('api', {
     }
   },
   relaunchApp: () => ipcRenderer.invoke('app:relaunch'),
+  appVersion: () => ipcRenderer.invoke('app:version'),
+  openReleases: () => ipcRenderer.invoke('app:releases'),
+  quitApp: () => ipcRenderer.invoke('app:quit'),
   reloadTranslation: () => ipcRenderer.invoke('translation:reload'),
   translateTerm: (term: string) => ipcRenderer.invoke('translation:term', term),
   onSnapshot: (handler: SnapshotHandler) => {

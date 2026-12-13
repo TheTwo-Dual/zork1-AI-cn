@@ -122,6 +122,35 @@ export function createSaveSlot(name: string, meta: SaveMeta): SaveSlot {
   return slot;
 }
 
+export function ensureAutosaveSlot(meta: SaveMeta): SaveSlot {
+  const id = 'autosave';
+  const slots = readSlots();
+  const existing = slots.find((slot) => slot.id === id);
+  const now = new Date().toISOString();
+  if (existing) {
+    existing.updatedAt = now;
+    existing.room = meta.room;
+    existing.score = meta.score;
+    existing.turns = meta.turns;
+    existing.summary = summaryOf(meta);
+    writeSlots(slots);
+    return existing;
+  }
+  const slot: SaveSlot = {
+    id,
+    name: '自动存档',
+    createdAt: now,
+    updatedAt: now,
+    room: meta.room,
+    score: meta.score,
+    turns: meta.turns,
+    summary: summaryOf(meta),
+  };
+  slots.push(slot);
+  writeSlots(slots);
+  return slot;
+}
+
 export function updateSaveSlot(id: string, meta: SaveMeta): SaveSlot | null {
   const slots = readSlots();
   const slot = slots.find((entry) => entry.id === id);

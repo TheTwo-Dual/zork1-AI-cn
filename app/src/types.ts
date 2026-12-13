@@ -90,7 +90,7 @@ export interface AppConfig {
   llm: LlmConfig;
   nlu: NluConfig;
   translation: TranslationConfig;
-  ui: { fontSize: number; theme: 'dark' | 'light' };
+  ui: { fontSize: number; theme: 'dark' | 'light'; autoSaveOnQuit: boolean };
 }
 
 export interface CommandResponse {
@@ -145,6 +145,9 @@ export interface Api {
   onNluStatus(handler: (status: NluStatus) => void): void;
   offNluStatus(): void;
   relaunchApp(): Promise<void>;
+  appVersion(): Promise<string>;
+  openReleases(): Promise<void>;
+  quitApp(): Promise<void>;
   reloadTranslation(): Promise<{ tmSize: number }>;
   translateTerm(term: string): Promise<string>;
   onSnapshot(handler: (snapshot: GameSnapshot) => void): void;

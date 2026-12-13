@@ -161,6 +161,8 @@ macOS 需要 Apple Developer ID Application 证书，并使用 `notarytool` 公�
 2. `npm run sign:check` 通过。
 3. `npm run dist:win:signed` 成功。
 4. `Get-AuthenticodeSignature` 显示 `Valid`，签名者和时间戳正确。
-5. 重新生成 `SHA256SUMS.txt`。
-6. 上传新资产后再更新 Release 说明，不要把未签名包和已签名包混在同一个版本里。
-7. 确认 PFX、密码和 Azure Secret 没有进入 git 历史或构建日志。
+5. `npm run sbom` 生成 `release/sbom.cdx.json`。
+6. CI 生成构建证明后，用 `gh attestation verify <文件> --repo <owner>/<repo>` 校验。
+7. 重新生成 `SHA256SUMS.txt`。
+8. 上传新资产后再更新 Release 说明，不要把未签名包和已签名包混在同一个版本里。
+9. 确认 PFX、密码和 Azure Secret 没有进入 git 历史或构建日志。

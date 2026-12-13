@@ -22,6 +22,7 @@ export type ThemeMode = 'dark' | 'light';
 export interface UiConfig {
   fontSize: number;
   theme: ThemeMode;
+  autoSaveOnQuit: boolean;
 }
 
 export interface AppConfig {
@@ -70,6 +71,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   ui: {
     fontSize: 16,
     theme: 'dark',
+    autoSaveOnQuit: true,
   },
 };
 
@@ -145,6 +147,7 @@ export function normalizeConfig(value: unknown): AppConfig {
     ui: {
       fontSize: numberIn(ui.fontSize, DEFAULT_CONFIG.ui.fontSize, 12, 24),
       theme: oneOf(ui.theme, ['dark', 'light'] as const, DEFAULT_CONFIG.ui.theme),
+      autoSaveOnQuit: flag(ui.autoSaveOnQuit, DEFAULT_CONFIG.ui.autoSaveOnQuit),
     },
   };
 }

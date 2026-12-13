@@ -65,6 +65,7 @@ const DEFAULT_CONFIG: AppConfig = {
   ui: {
     fontSize: 16,
     theme: 'dark',
+    autoSaveOnQuit: true,
   },
 };
 
@@ -123,6 +124,7 @@ export default function App() {
   const [saveSlots, setSaveSlots] = useState<SaveSlot[]>([]);
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [appVersion, setAppVersion] = useState('');
   const messageId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
@@ -139,6 +141,10 @@ export default function App() {
   const guideShown = useRef(false);
 
   useFocusTrap(settingsOpen, settingsRef);
+
+  useEffect(() => {
+    void window.api.appVersion().then(setAppVersion).catch(() => undefined);
+  }, []);
 
   const append = (role: Role, text: string, extra: Partial<Message> = {}) => {
     setMessages((previous) =>
@@ -1217,6 +1223,19 @@ export default function App() {
 
             <fieldset>
               <legend>界面</legend>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={draft.ui.autoSaveOnQuit}
+                  onChange={(event) =>
+                    setDraft({
+                      ...draft,
+                      ui: { ...draft.ui, autoSaveOnQuit: event.target.checked },
+                    })
+                  }
+                />
+                退出时自动存档（覆盖「自动存档」槽）
+              </label>
               <label>
                 主题
                 <select
@@ -1260,6 +1279,24 @@ export default function App() {
               >
                 在对话区显示指令指引
               </button>
+              <div className="modal-note">
+                当前版本 {appVersion || '2.3.0'} · 自动更新尚未启用 ·{' '}
+                <button
+                  type="button"
+                  className="modal-inline-button"
+                  onClick={() => void window.api.openReleases()}
+                >
+                  查看发布页
+                </button>
+                {' · '}
+                <button
+                  type="button"
+                  className="modal-inline-button"
+                  onClick={() => void window.api.quitApp()}
+                >
+                  退出应用
+                </button>
+              </div>
             </fieldset>
 
               {testResult && <p className="test-result">{testResult}</p>}

@@ -121,6 +121,7 @@ npm run test:nlu
 npm run test:messages
 npm run test:map
 npm run test:commands
+npm run test:coverage
 npm run sbom           # 生成 release/sbom.cdx.json（CycloneDX）
 ```
 
@@ -147,3 +148,11 @@ app/
 - API Key 使用 Electron `safeStorage` 加密后写入本机配置；Linux 上是否使用系统密钥环取决于桌面环境。
 - 渲染进程启用 `sandbox`、`contextIsolation`，生产构建带 CSP；外部链接只允许 `http/https`。
 - 存档索引带版本号，旧版数组格式会自动读取并在下次写入时迁移。
+- 默认在退出时写入「自动存档」槽；可在设置中关闭，自动存档也能像普通存档一样读取。
+
+## 性能取舍
+
+- 内置 Noto Sans SC 约 6.1 MB，保留完整常用汉字，避免自由对话出现缺字；未做字体子集裁剪。
+- transcript 最多保留 600 条消息（`src/message-limit.ts`），因此暂不引入虚拟滚动。
+- 弹窗组件体积较小，暂未拆分懒加载；优先保持交互即时性。
+- 自动更新尚未启用；设置页显示当前版本、发布页链接和退出按钮，签名流程稳定后再评估 `electron-updater`。

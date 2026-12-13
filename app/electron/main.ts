@@ -17,12 +17,15 @@ import { Translator, type TranslatedLine } from './translation';
 import {
   createSaveSlot,
   deleteSaveSlot,
+  ensureAutosaveSlot,
   listSaveSlots,
   saveSlotPath,
   updateSaveSlot,
   type SaveMeta,
 } from './saves';
 import { itemDescription } from './items';
+
+const RELEASES_URL = 'https://github.com/TheTwo-Dual/zork1-AI-cn/releases/latest';
 
 let mainWindow: BrowserWindow | null = null;
 let session: GameSession | null = null;
@@ -37,6 +40,10 @@ let recent: Array<{ zh: string; en: string; result?: string }> = [];
 let handlingSpecial = false;
 let pendingSpecial: GameSnapshot['special'] = null;
 let translationQueue: Promise<void> = Promise.resolve();
+let autoSaveInProgress = false;
+let autoSaveTarget: string | null = null;
+let autoSaveTimer: ReturnType<typeof setTimeout> | null = null;
+let allowWindowClose = false;
 
 interface PeekCapture {
   rawLines: GameLine[];
@@ -145,6 +152,18 @@ function createWindow() {
     mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
   }
 
+  mainWindow.on('close', (event) => {
+    if (allowWindowClose) return;
+    if (autoSaveInProgress) {
+      event.preventDefault();
+      return;
+    }
+    if (!config.ui.autoSaveOnQuit) return;
+    if (!session || !lastSnapshot?.input || handlingSpecial || pendingSpecial) return;
+    event.preventDefault();
+    beginAutoSaveAndClose();
+  });
+
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
@@ -160,6 +179,10 @@ const HIDDEN_PREFIXES = [
 
 async function sendSnapshot(snapshot: GameSnapshot) {
   lastSnapshot = snapshot;
+  if (autoSaveInProgress && snapshot.special) {
+    handleAutoSaveSpecial(snapshot.special);
+    return;
+  }
   if (!translator || !mainWindow) return;
   const visibleLines = snapshot.lines.filter(
     (line) => !HIDDEN_PREFIXES.some((prefix) => line.text.startsWith(prefix))
@@ -230,6 +253,73 @@ function handleSpecial(special: GameSnapshot['special']) {
   if (!special || !session || handlingSpecial) return;
   handlingSpecial = true;
   pendingSpecial = special;
+}
+
+function finishAutoSaveQuit() {
+  if (autoSaveTimer) {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = null;
+  }
+  const file = autoSaveTarget;
+  autoSaveTarget = null;
+  autoSaveInProgress = false;
+  if (file && fs.existsSync(file)) {
+    updateSaveSlot('autosave', currentSaveMeta());
+  } else if (file) {
+    deleteSaveSlot('autosave');
+  }
+  allowWindowClose = true;
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.close();
+  app.quit();
+}
+
+function waitForAutoSaveFile(file: string, attempt = 0) {
+  if (fs.existsSync(file)) {
+    finishAutoSaveQuit();
+    return;
+  }
+  if (attempt >= 30) {
+    finishAutoSaveQuit();
+    return;
+  }
+  setTimeout(() => waitForAutoSaveFile(file, attempt + 1), 100);
+}
+
+function handleAutoSaveSpecial(special: GameSnapshot['special']) {
+  if (!session || special?.filemode !== 'write') {
+    finishAutoSaveQuit();
+    return;
+  }
+  const file = autoSaveTarget;
+  if (!file) {
+    finishAutoSaveQuit();
+    return;
+  }
+  handlingSpecial = true;
+  pendingSpecial = null;
+  session.sendSpecialResponse({ filename: file, usage: special.filetype || 'save' });
+  waitForAutoSaveFile(file);
+}
+
+function beginAutoSaveAndClose() {
+  if (!session || !lastSnapshot?.input || handlingSpecial || pendingSpecial) {
+    finishAutoSaveQuit();
+    return;
+  }
+  const slot = ensureAutosaveSlot(currentSaveMeta());
+  const file = saveSlotPath(slot.id);
+  if (!file) {
+    finishAutoSaveQuit();
+    return;
+  }
+  autoSaveTarget = file;
+  autoSaveInProgress = true;
+  const sent = session.sendCommand('save');
+  if (!sent.ok) {
+    finishAutoSaveQuit();
+    return;
+  }
+  autoSaveTimer = setTimeout(finishAutoSaveQuit, 6000);
 }
 
 function emptyPeek(error: string): PeekResult {
@@ -505,6 +595,16 @@ function registerIpc() {
 
     return { ok: false, error: '未知的存档操作。' };
   });
+  ipcMain.handle('app:version', () => app.getVersion());
+
+  ipcMain.handle('app:releases', () => {
+    openExternalUrl(RELEASES_URL);
+  });
+
+  ipcMain.handle('app:quit', () => {
+    mainWindow?.close();
+  });
+
   ipcMain.handle('app:relaunch', () => {
     app.relaunch();
     app.exit(0);
