@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-`v2.5.1.2` 的 Windows 安装包和便携包仍是**未签名**的。仓库和 GitHub Actions 中都没有代码签名证书或私钥。
+`v2.5.1.3` 的 Windows 安装包和便携包仍是**未签名**的。仓库和 GitHub Actions 中都没有代码签名证书或私钥。
 
 代码签名不是只改构建脚本就能完成：Windows 要消除 SmartScreen 的“未知发布者”提示，必须使用 **受公开信任的代码签名证书**，或者使用 **Microsoft Trusted Signing / Azure Trusted Signing**。这两者都需要账号、身份验证和付费/审批，无法在本地凭空生成。
 
@@ -145,8 +145,8 @@ AppImage 不使用 Authenticode。可以在发布目录额外生成 GPG 分离�
 
 ```bash
 gpg --armor --detach-sign \
-  --output Zork-I-CN-v2.5.1.2.AppImage.asc \
-  Zork-I-CN-v2.5.1.2.AppImage
+  --output Zork-I-CN-v2.5.1.3.AppImage.asc \
+  Zork-I-CN-v2.5.1.3.AppImage
 ```
 
 同时公布公钥指纹，用户才能验证签名。GPG 签名不会影响 Windows SmartScreen。

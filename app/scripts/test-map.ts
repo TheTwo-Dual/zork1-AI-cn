@@ -89,6 +89,16 @@ const outsideHouse = Object.keys(house.rooms).every((name) => {
   );
 });
 check(outsideHouse, '建筑轮廓不会把周边到达点包在屋内');
+const northExterior = buildings[0].exteriorPoints['North of House'];
+const westExterior = buildings[0].exteriorPoints['West of House'];
+check(
+  northExterior.x > westExterior.x,
+  '白房子北侧记录点位于西侧记录点的东边'
+);
+check(
+  northExterior.y < westExterior.y,
+  '白房子北侧记录点位于西侧记录点的北边'
+);
 const withKitchen = recordVisit(house, 'Kitchen', 'Behind House', 'in');
 const withLivingRoom = recordVisit(withKitchen, 'Living Room', 'Kitchen', 'west');
 const interiorHouse = collectBuildings(withLivingRoom)[0];
@@ -149,6 +159,40 @@ check(
   roomLabel(duplicates, forests[0].id) === 'Forest' &&
     roomLabel(duplicates, forests[1].id) === 'Forest（2）',
   '同名地点标签可区分'
+);
+
+let repeatedForests = recordVisit(emptyMap(), 'Clearing');
+repeatedForests = recordVisit(
+  repeatedForests,
+  '森林',
+  'Clearing',
+  'east',
+  '这里是一片光线昏暗的森林。',
+  'Clearing',
+  'Forest'
+);
+repeatedForests = recordVisit(
+  repeatedForests,
+  '森林',
+  '森林',
+  'east',
+  '林木渐渐稀疏，露出无法翻越的群山。',
+  '森林',
+  'Forest'
+);
+const repeated = Object.values(repeatedForests.rooms).filter((room) => room.name === '森林');
+check(repeated.length === 2, '连续向东进入同名森林会保留两个记录点');
+check(
+  repeated.map((room) => room.step).join(',') === '1,2',
+  '同名记录点会记录连续步数'
+);
+check(
+  repeated.every((room) => room.direction === 'east'),
+  '同名记录点会记录行走方向'
+);
+check(
+  repeatedForests.edges.map((edge) => edge.step).join(',') === '1,2',
+  '道路会记录每一步的步数'
 );
 check(
   duplicates.edges.length === 2 &&

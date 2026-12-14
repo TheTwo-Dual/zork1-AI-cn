@@ -64,7 +64,7 @@ __桌面版（中文，离线）__
 cd app
 npm install
 npm run dev          # 开发
-npm run dist:linux   # 生成 release/Zork-I-CN-v2.5.1.2.AppImage
+npm run dist:linux   # 生成 release/Zork-I-CN-v2.5.1.3.AppImage
 ```
 
 详见 [app/README.md](app/README.md)。

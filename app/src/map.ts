@@ -21,6 +21,8 @@ export interface MapRoom {
   floor: number;
   visits: number;
   description?: string;
+  step?: number;
+  direction?: MoveDirection;
 }
 
 export interface MapBlockedMove {
@@ -33,6 +35,8 @@ export interface MapEdge {
   from: string;
   to: string;
   direction: MoveDirection;
+  step?: number;
+  count?: number;
 }
 
 export interface MapState {
@@ -40,6 +44,7 @@ export interface MapState {
   edges: MapEdge[];
   currentRoomId?: string;
   blockedMoves?: MapBlockedMove[];
+  stepCount?: number;
 }
 
 const STORAGE_KEY = 'zork1-cn-map-v1';
@@ -191,6 +196,8 @@ export function loadMap(): MapState {
         ...(typeof value.description === 'string' && value.description.trim()
           ? { description: value.description.trim() }
           : {}),
+        ...(Number.isFinite(value.step) ? { step: Math.max(0, Number(value.step)) } : {}),
+        ...(validDirections.has(value.direction) ? { direction: value.direction } : {}),
       };
       if (!legacyIds.has(key)) legacyIds.set(key, id);
       if (!legacyIds.has(name)) legacyIds.set(name, id);
@@ -206,7 +213,13 @@ export function loadMap(): MapState {
       const key = `${from}\u0000${to}\u0000${edge.direction}`;
       if (edgeKeys.has(key)) continue;
       edgeKeys.add(key);
-      edges.push({ from, to, direction: edge.direction as MoveDirection });
+      edges.push({
+        from,
+        to,
+        direction: edge.direction as MoveDirection,
+        ...(Number.isFinite(edge.step) ? { step: Math.max(0, Number(edge.step)) } : {}),
+        ...(Number.isFinite(edge.count) ? { count: Math.max(1, Number(edge.count)) } : {}),
+      });
     }
 
     const blockedMoves: MapBlockedMove[] = [];
@@ -233,11 +246,15 @@ export function loadMap(): MapState {
       typeof parsed.currentRoomId === 'string' && rooms[parsed.currentRoomId]
         ? parsed.currentRoomId
         : undefined;
+    const stepCount = Number.isFinite(parsed.stepCount)
+      ? Math.max(0, Number(parsed.stepCount))
+      : Math.max(0, ...Object.values(rooms).map((room) => room.step ?? 0));
     return {
       rooms,
       edges,
       ...(currentRoomId ? { currentRoomId } : {}),
       ...(blockedMoves.length ? { blockedMoves } : {}),
+      ...(stepCount ? { stepCount } : {}),
     };
   } catch {
     return emptyMap();
@@ -283,6 +300,13 @@ function findFreeCell(state: MapState, x: number, y: number, floor: number) {
   return { x, y };
 }
 
+function latestStep(state: MapState) {
+  return Math.max(
+    Number.isFinite(state.stepCount) ? state.stepCount! : 0,
+    ...Object.values(state.rooms).map((room) => room.step ?? 0)
+  );
+}
+
 function nextRoomId(state: MapState, name: string) {
   if (!state.rooms[name]) return name;
   let suffix = 2;
@@ -305,6 +329,7 @@ export function recordVisit(
   const trimmedDescription = description?.trim();
   const sourceKey = source?.trim();
   const fromRoom = resolveRoom(state, from, fromId);
+  const step = fromRoom && direction ? latestStep(state) + 1 : undefined;
   const vertical = direction === 'up' || direction === 'down';
   const floorDelta = direction === 'up' ? 1 : direction === 'down' ? -1 : 0;
   const vector = direction ? VECTORS[direction] : null;
@@ -353,11 +378,18 @@ export function recordVisit(
         item.y === targetY
     );
   }
-  if (!target && fromRoom && direction && sourceKey) {
+  if (!target && fromRoom && direction && sourceKey && room !== fromRoom.name) {
     const sameSource = Object.values(rooms).filter(
       (item) => item.source === sourceKey && item.floor === targetFloor
     );
-    if (sameSource.length === 1) target = sameSource[0];
+    if (sameSource.length === 1) {
+      target = sameSource[0];
+    } else if (trimmedDescription) {
+      const sameDescription = sameSource.filter(
+        (item) => item.description === trimmedDescription
+      );
+      if (sameDescription.length === 1) target = sameDescription[0];
+    }
   }
   if (!target && fromRoom && !direction && fromRoom.name === room) {
     target = fromRoom;
@@ -400,6 +432,7 @@ export function recordVisit(
       floor,
       visits: 1,
       ...(trimmedDescription ? { description: trimmedDescription } : {}),
+      ...(step !== undefined ? { step, direction: direction! } : {}),
     };
     rooms[target.id] = target;
   } else {
@@ -412,15 +445,32 @@ export function recordVisit(
         : {}),
       visits: target.visits + 1,
       ...(nextDescription ? { description: nextDescription } : {}),
+      ...(target.step === undefined && step !== undefined
+        ? { step, direction: direction! }
+        : {}),
     };
   }
 
   if (fromRoom && direction && fromRoom.id !== target.id) {
-    const exists = edges.some(
+    const edgeIndex = edges.findIndex(
       (edge) =>
         edge.from === fromRoom.id && edge.to === target.id && edge.direction === direction
     );
-    if (!exists) edges.push({ from: fromRoom.id, to: target.id, direction });
+    if (edgeIndex >= 0) {
+      edges[edgeIndex] = {
+        ...edges[edgeIndex],
+        ...(step !== undefined ? { step } : {}),
+        count: (edges[edgeIndex].count ?? 1) + 1,
+      };
+    } else {
+      edges.push({
+        from: fromRoom.id,
+        to: target.id,
+        direction,
+        ...(step !== undefined ? { step } : {}),
+        count: 1,
+      });
+    }
   }
 
   const blockedMoves = state.blockedMoves?.filter(
@@ -431,6 +481,7 @@ export function recordVisit(
     rooms,
     edges,
     currentRoomId: target.id,
+    ...(step !== undefined ? { stepCount: step } : {}),
     ...(blockedMoves?.length ? { blockedMoves } : {}),
   };
 }

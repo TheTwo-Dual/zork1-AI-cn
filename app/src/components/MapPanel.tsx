@@ -38,7 +38,7 @@ const TREE_OFFSETS: Array<[number, number, number]> = [
 ];
 
 const OBJECT_OFFSETS: Record<ObjectKind, Point> = {
-  mailbox: { x: -32, y: 10 },
+  mailbox: { x: -24, y: 12 },
   table: { x: 24, y: 8 },
   chimney: { x: 30, y: -20 },
   stairs: { x: 24, y: 24 },
@@ -151,9 +151,9 @@ function ObjectShape({ kind, point }: { kind: ObjectKind; point: Point }) {
   if (kind === 'mailbox') {
     return (
       <g className="map-object" transform={`translate(${x} ${y})`}>
-        <line x1="0" y1="4" x2="0" y2="22" />
-        <path d="M-12 -10 L10 -10 L12 -3 L10 4 L-12 4 Z" />
-        <path d="M12 -7 L20 -7 L20 1" />
+        <line x1="0" y1="2" x2="0" y2="14" />
+        <path d="M-7 -6 L6 -6 L8 -2 L6 3 L-7 3 Z" />
+        <path d="M8 -4 L13 -4 L13 0" />
       </g>
     );
   }
@@ -299,6 +299,8 @@ function BuildingShape({ building }: { building: Building }) {
 
 function pointForId(map: MapState, buildings: Building[], id: string): Point {
   for (const building of buildings) {
+    const exterior = building.exteriorPoints?.[id];
+    if (exterior) return exterior;
     const room = building.rooms.find((item) => item.id === id);
     if (room) {
       return {
@@ -360,8 +362,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const pointFor = (id: string) => pointForId(map, visibleBuildings, id);
 
   const buildingByRoom = new Map<string, Building>();
+  const exteriorRoomIds = new Set<string>();
   for (const building of allBuildings) {
     for (const room of building.rooms) buildingByRoom.set(room.id, building);
+    for (const id of building.exteriorRoomIds) exteriorRoomIds.add(id);
   }
   const visibleEntries = Object.entries(map.rooms).filter(([id, room]) => {
     const building = buildingByRoom.get(id);
@@ -543,15 +547,27 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 }
                 const from = pointFor(edge.from);
                 const to = pointFor(edge.to);
+                const buildingRoad =
+                  exteriorRoomIds.has(edge.from) && exteriorRoomIds.has(edge.to);
                 return (
-                  <line
-                    key={`${edge.from}-${edge.to}-${edge.direction}`}
-                    className="map-road"
-                    x1={from.x}
-                    y1={from.y}
-                    x2={to.x}
-                    y2={to.y}
-                  />
+                  <g key={`${edge.from}-${edge.to}-${edge.direction}`}>
+                    <line
+                      className={`map-road${buildingRoad ? ' map-road-building' : ''}`}
+                      x1={from.x}
+                      y1={from.y}
+                      x2={to.x}
+                      y2={to.y}
+                    />
+                    <text
+                      className="map-road-label"
+                      x={(from.x + to.x) / 2}
+                      y={(from.y + to.y) / 2 - 5}
+                      textAnchor="middle"
+                    >
+                      {DIRECTION_LABEL[edge.direction]}
+                      {edge.step !== undefined ? `${edge.step}步` : ''}
+                    </text>
+                  </g>
                 );
               })}
             </g>
@@ -612,22 +628,33 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               const label = DIRECTION_LABEL[item.direction] || item.direction;
               const room = map.rooms[item.roomId];
               return (
-                <span
+                <button
                   key={`${item.roomId}-${item.direction}`}
+                  type="button"
                   className="map-blocked"
                   style={{ left: point.x + offset.x, top: point.y + offset.y }}
                   title={`${roomLabel(map, item.roomId)}：向${label}走受阻${
                     item.count > 1 ? `（${item.count} 次）` : ''
                   }`}
                   aria-label={`${room?.name || ''} 向${label}走受阻`}
-                />
+                  onClick={() => setSelected(item.roomId)}
+                >
+                  <span className="map-blocked-tip">
+                    向{label}走受阻{item.count > 1 ? ` · ${item.count} 次` : ''}
+                  </span>
+                </button>
               );
             })}
           {visibleEntries.map(([id, room]) => {
             const point = pointFor(id);
-            const label = roomLabel(map, id);
+            const baseLabel = roomLabel(map, id);
             const duplicate =
               Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
+            const route =
+              room.direction && room.step !== undefined
+                ? `${DIRECTION_LABEL[room.direction]}${room.step}步`
+                : '';
+            const label = duplicate && route ? `${baseLabel} · ${route}` : baseLabel;
             return (
               <button
                 key={id}
@@ -659,6 +686,11 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         <p className="map-description">
           {selectedRoom.description || '尚未记录场景描述；再次进入该地点后会补全。'}
         </p>
+        {selectedRoom.step !== undefined && selectedRoom.direction && (
+          <p className="map-exits">
+            到达：向{DIRECTION_LABEL[selectedRoom.direction]} · 第 {selectedRoom.step} 步
+          </p>
+        )}
         {exits.length > 0 && <p className="map-exits">通路：{exits.join(' / ')}</p>}
         {blockedHere.length > 0 && (
           <p className="map-exits">
@@ -675,7 +707,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       </div>
       <p className="map-note">
         拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
-        · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
+        · 道路上的小字表示方向和步数 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
       </p>
     </section>
   );

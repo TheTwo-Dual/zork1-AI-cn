@@ -490,6 +490,20 @@ button:disabled {
   stroke-linecap: round;
 }
 
+.map-road-building {
+  stroke: var(--faint);
+  stroke-dasharray: 3 5;
+}
+
+.map-road-label {
+  fill: var(--faint);
+  stroke: var(--bg);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
 .map-tree path,
 .map-tree line,
 .map-cliff path,
@@ -672,6 +686,7 @@ button:disabled {
   z-index: 2;
   width: 10px;
   height: 10px;
+  padding: 0;
   border: 1px solid var(--faint);
   border-radius: 50%;
   background: var(--bg);
@@ -680,8 +695,31 @@ button:disabled {
   font-size: 8px;
   line-height: 8px;
   text-align: center;
-  pointer-events: none;
+  cursor: help;
   transform: translate(-50%, -50%);
+}
+
+.map-blocked-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 10;
+  padding: 3px 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 9px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.1s linear;
+}
+
+.map-blocked:hover .map-blocked-tip,
+.map-blocked:focus-visible .map-blocked-tip {
+  opacity: 1;
 }
 
 .map-blocked::after {
@@ -1757,6 +1795,36 @@ legend {
 }
 
 /* Settings cards */
+.settings-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-tabs button {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.settings-tabs button:hover {
+  color: var(--text);
+}
+
+.settings-tabs button.active {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
 .settings-cards {
   display: grid;
   gap: 12px;

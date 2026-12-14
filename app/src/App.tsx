@@ -145,6 +145,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<'basic' | 'model' | 'shortcuts'>('basic');
   const [draft, setDraft] = useState<AppConfig>(DEFAULT_CONFIG);
   const [testResult, setTestResult] = useState<string | null>(null);
   const [settingsBusy, setSettingsBusy] = useState(false);
@@ -1153,7 +1154,29 @@ export default function App() {
                 </button>
               </div>
 
+            <div className="settings-tabs" role="tablist" aria-label="设置分类">
+              {(
+                [
+                  ['basic', '基础'],
+                  ['model', '模型'],
+                  ['shortcuts', '快捷键'],
+                ] as const
+              ).map(([tab, label]) => (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={settingsTab === tab}
+                  className={settingsTab === tab ? 'active' : ''}
+                  onClick={() => setSettingsTab(tab)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
             <div className="settings-cards">
+              {settingsTab === 'basic' && (
               <section className="settings-card">
                 <h3>基础</h3>
                 <label>
@@ -1241,7 +1264,9 @@ export default function App() {
                   </button>
                 </div>
               </section>
+              )}
 
+              {settingsTab === 'model' && (
               <section className="settings-card">
                 <h3>模型</h3>
                 <label>
@@ -1326,7 +1351,9 @@ export default function App() {
                   </p>
                 </details>
               </section>
+              )}
 
+              {settingsTab === 'shortcuts' && (
               <section className="settings-card">
                 <h3>快捷键</h3>
                 <dl className="settings-shortcuts">
@@ -1343,10 +1370,11 @@ export default function App() {
                   主题切换在顶栏「设置」左侧，用太阳/月亮图标切换黑底白字与白底黑字。
                 </p>
               </section>
+              )}
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.5.1.2'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.5.1.3'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"

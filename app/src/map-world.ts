@@ -45,6 +45,8 @@ export interface Building {
   rooms: BuildingRoom[];
   floor: number;
   floors: number[];
+  exteriorRoomIds: string[];
+  exteriorPoints: Record<string, Point>;
 }
 
 interface BuildingRule {
@@ -184,6 +186,21 @@ function average(points: Point[]): Point {
   };
 }
 
+function exteriorLayout(rooms: GroupedRoom[], center: Point) {
+  const offset = MAP_CELL * 1.15;
+  const exteriorRoomIds: string[] = [];
+  const exteriorPoints: Record<string, Point> = {};
+  for (const item of rooms) {
+    const side = exteriorSide(item.room.name, item.room.source);
+    exteriorRoomIds.push(item.room.id);
+    exteriorPoints[item.room.id] =
+      side.x || side.y
+        ? { x: center.x - side.x * offset, y: center.y - side.y * offset }
+        : item.point;
+  }
+  return { exteriorRoomIds, exteriorPoints };
+}
+
 interface GroupedRoom {
   room: MapRoom;
   point: Point;
@@ -266,6 +283,7 @@ export function collectBuildings(state: MapState): Building[] {
         if (floor !== 0) continue;
         const width = MAP_CELL * 0.95;
         const height = MAP_CELL * 0.75;
+        const exterior = exteriorLayout(floor0Exterior, sharedCenter);
         buildings.push({
           id: `${rule.id}@${floor}`,
           baseId: rule.id,
@@ -281,6 +299,7 @@ export function collectBuildings(state: MapState): Building[] {
           rooms: [],
           floor,
           floors,
+          ...exterior,
         });
         continue;
       }
@@ -345,6 +364,7 @@ export function collectBuildings(state: MapState): Building[] {
       const maxX = Math.max(...roomCells.map((room) => room.bounds.x + room.bounds.width));
       const minY = Math.min(...roomCells.map((room) => room.bounds.y));
       const maxY = Math.max(...roomCells.map((room) => room.bounds.y + room.bounds.height));
+      const exterior = exteriorLayout(floor === 0 ? floor0Exterior : [], center);
       buildings.push({
         id: `${rule.id}@${floor}`,
         baseId: rule.id,
@@ -360,6 +380,7 @@ export function collectBuildings(state: MapState): Building[] {
         rooms: roomCells,
         floor,
         floors,
+        ...exterior,
       });
     }
   }
