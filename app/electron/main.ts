@@ -3,7 +3,7 @@ import path from 'node:path';
 import { app, BrowserWindow, Menu, ipcMain, dialog as electronDialog, session as electronSession, shell } from 'electron';
 import { GameSession, type GameLine, type GameSnapshot } from './game-session';
 import { ElectronDialog } from './dialog';
-import { DEFAULT_CONFIG, loadConfig, saveConfig, type AppConfig } from './config';
+import { DEFAULT_CONFIG, RELEASE_VERSION, loadConfig, saveConfig, type AppConfig } from './config';
 import {
   loadGlossary,
   loadVocabulary,
@@ -660,7 +660,7 @@ function registerIpc() {
 
     return { ok: false, error: '未知的存档操作。' };
   });
-  ipcMain.handle('app:version', () => app.getVersion());
+  ipcMain.handle('app:version', () => RELEASE_VERSION);
 
   ipcMain.handle('app:releases', () => {
     openExternalUrl(RELEASES_URL);

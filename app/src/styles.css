@@ -631,7 +631,8 @@ button:disabled {
 .map-record:hover,
 .map-record:hover .map-record-label,
 .map-record.current .map-record-label,
-.map-record.selected .map-record-label {
+.map-record.selected .map-record-label,
+.map-record.duplicate .map-record-label {
   color: var(--text);
   opacity: 1;
 }
@@ -781,46 +782,6 @@ button:disabled {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* Theme */
-
-.theme-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 10px 0;
-}
-
-.theme-label {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.theme-switch {
-  display: flex;
-  gap: 8px;
-}
-
-.theme-switch button {
-  flex: 1;
-  padding: 8px 6px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
-.theme-switch button:hover {
-  border-color: var(--text);
-  color: var(--text);
-}
-
-.theme-switch button.active {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
 }
 
 /* Modals */
@@ -1733,4 +1694,135 @@ legend {
 .settings-advanced summary::before {
   content: "> ";
   color: var(--faint);
+}
+
+/* Theme toggle in the top bar */
+.topbar-theme {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.topbar-theme svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.topbar-theme:hover {
+  color: var(--text);
+}
+
+/* Settings cards */
+.settings-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-card {
+  padding: 12px;
+  border: 1px solid var(--border);
+}
+
+.settings-card h3 {
+  margin: 0 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.settings-card label:first-of-type {
+  margin-top: 0;
+}
+
+.settings-shortcuts {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+
+.settings-shortcuts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.settings-shortcuts dt {
+  flex: 0 0 92px;
+}
+
+.settings-shortcuts dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.settings-shortcuts kbd {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.settings-about {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--faint);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* Multi-floor switch beside a building */
+.map-floor-switch {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+}
+
+.map-floor-label {
+  padding: 0 2px 2px;
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.map-floor-switch button {
+  min-width: 28px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.map-floor-switch button:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.map-floor-switch button.active {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }

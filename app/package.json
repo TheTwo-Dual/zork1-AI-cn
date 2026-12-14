@@ -117,7 +117,7 @@
       "category": "public.app-category.games"
     },
     "icon": "resources/icon.png",
-    "artifactName": "Zork-I-CN-v${version}.0.${ext}",
+    "artifactName": "Zork-I-CN-v${version}.1.${ext}",
     "publish": [
       {
         "provider": "github",

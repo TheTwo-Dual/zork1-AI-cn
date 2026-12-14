@@ -23,7 +23,7 @@ import {
 import { MapModal } from './components/MapModal';
 import { InventoryDrawer } from './components/InventoryDrawer';
 import { SaveSlotsModal } from './components/SaveSlotsModal';
-import { HelpModal } from './components/HelpModal';
+import { HelpModal, SHORTCUTS } from './components/HelpModal';
 import { useFocusTrap } from './useFocusTrap';
 import { COMMAND_NAMES } from './commands';
 
@@ -121,6 +121,22 @@ function roomDescription(lines: GameLine[], room: string): string | undefined {
   return description.join('\n') || undefined;
 }
 
+function ThemeIcon({ theme }: { theme: 'dark' | 'light' }) {
+  if (theme === 'dark') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [status, setStatus] = useState({ room: '', score: 0, turns: 0 });
@@ -157,8 +173,9 @@ export default function App() {
   const exitedRef = useRef(false);
   const lastWarning = useRef('');
   const specialRef = useRef<string | null>(null);
-  const pendingMove = useRef<{ from: string; direction: MoveDirection } | null>(null);
+  const pendingMove = useRef<{ from: string; fromId: string; direction: MoveDirection } | null>(null);
   const lastRoom = useRef('');
+  const mapRef = useRef(map);
   const historyRef = useRef<string[]>([]);
   const historyIndex = useRef(-1);
   const historyDraft = useRef('');
@@ -261,12 +278,22 @@ export default function App() {
       const move = pendingMove.current;
       if (move && snapshot.room !== move.from) {
         setMap((previous) =>
-          recordVisit(previous, snapshot.room, move.from, move.direction, description)
+          recordVisit(
+            previous,
+            snapshot.room,
+            move.from,
+            move.direction,
+            description,
+            move.fromId
+          )
         );
         pendingMove.current = null;
       } else {
         setMap((previous) => {
-          if (!previous.rooms[snapshot.room]) {
+          const known = Object.values(previous.rooms).some(
+            (room) => room.name === snapshot.room
+          );
+          if (!known) {
             return recordVisit(previous, snapshot.room, undefined, undefined, description);
           }
           return description
@@ -390,6 +417,7 @@ export default function App() {
   }, [settingsOpen, config]);
 
   useEffect(() => {
+    mapRef.current = map;
     saveMap(map);
   }, [map]);
 
@@ -455,9 +483,10 @@ export default function App() {
       return;
     }
     const roomBefore = lastRoom.current || status.room;
+    const roomIdBefore = mapRef.current.currentRoomId || '';
     const utteranceDirection = directionFromCommand(utterance);
     if (utteranceDirection && roomBefore) {
-      pendingMove.current = { from: roomBefore, direction: utteranceDirection };
+      pendingMove.current = { from: roomBefore, fromId: roomIdBefore, direction: utteranceDirection };
     }
     append('user', utterance);
     setInput('');
@@ -471,7 +500,7 @@ export default function App() {
         if (response.source !== 'rules') lastWarning.current = '';
         const direction = directionFromCommand(response.command) || utteranceDirection;
         if (direction && roomBefore) {
-          pendingMove.current = { from: roomBefore, direction };
+          pendingMove.current = { from: roomBefore, fromId: roomIdBefore, direction };
         }
         if (
           /^(take|drop|open|close|put|remove|wear|eat|drink|fill|empty|give|throw|attack|kill|unlock|lock|tie|untie|again)\b/.test(
@@ -773,6 +802,17 @@ export default function App() {
     }
   };
 
+  const toggleTheme = () => {
+    const theme: 'dark' | 'light' = config.ui.theme === 'dark' ? 'light' : 'dark';
+    const next = { ...config, ui: { ...config.ui, theme } };
+    setConfig(next);
+    setDraft((current) => ({ ...current, ui: { ...current.ui, theme } }));
+    void window.api
+      .setConfig(next)
+      .then((saved) => setConfig(saved))
+      .catch((error) => append('system', `主题保存失败：${(error as Error).message}`));
+  };
+
   const saveSettings = async () => {
     if (settingsBusy) return;
     setSettingsBusy(true);
@@ -858,6 +898,15 @@ export default function App() {
           >
             {engineLabel}
           </span>
+          <button
+            type="button"
+            className="topbar-theme"
+            onClick={toggleTheme}
+            aria-label={config.ui.theme === 'dark' ? '切换为白底黑字' : '切换为黑底白字'}
+            title={config.ui.theme === 'dark' ? '切换为白底黑字' : '切换为黑底白字'}
+          >
+            <ThemeIcon theme={config.ui.theme} />
+          </button>
           <button
             type="button"
             className="topbar-settings"
@@ -1032,228 +1081,216 @@ export default function App() {
                 </button>
               </div>
 
-            <fieldset>
-              <legend>界面</legend>
-              <div className="theme-field">
-                <span className="theme-label">主题</span>
-                <div className="theme-switch" role="radiogroup" aria-label="主题">
+            <div className="settings-cards">
+              <section className="settings-card">
+                <h3>基础</h3>
+                <label>
+                  字号：{draft.ui.fontSize}px
+                  <input
+                    type="range"
+                    min={13}
+                    max={24}
+                    value={draft.ui.fontSize}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        ui: { ...draft.ui, fontSize: Number(event.target.value) },
+                      })
+                    }
+                  />
+                </label>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={draft.ui.autoSaveOnQuit}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        ui: { ...draft.ui, autoSaveOnQuit: event.target.checked },
+                      })
+                    }
+                  />
+                  退出时自动存档（覆盖「自动存档」槽）
+                </label>
+                <label>
+                  翻译模式
+                  <select
+                    value={draft.translation.mode}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        translation: {
+                          ...draft.translation,
+                          mode: event.target.value as AppConfig['translation']['mode'],
+                        },
+                      })
+                    }
+                  >
+                    <option value="tm">仅翻译记忆（推荐）</option>
+                    <option value="tm+llm">翻译记忆 + 本地模型补译</option>
+                    <option value="off">仅英文</option>
+                  </select>
+                </label>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={draft.translation.showOriginal}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        translation: {
+                          ...draft.translation,
+                          showOriginal: event.target.checked,
+                        },
+                      })
+                    }
+                  />
+                  同时显示英文原文（物品栏也会显示）
+                </label>
+                <div className="row">
                   <button
                     type="button"
-                    role="radio"
-                    aria-checked={draft.ui.theme === 'dark'}
-                    className={draft.ui.theme === 'dark' ? 'active' : ''}
-                    onClick={() => setDraft({ ...draft, ui: { ...draft.ui, theme: 'dark' } })}
+                    className="modal-inline-button"
+                    onClick={() => {
+                      setSettingsOpen(false);
+                      showGuide();
+                    }}
                   >
-                    黑底白字
+                    在对话区显示指令指引
                   </button>
                   <button
                     type="button"
-                    role="radio"
-                    aria-checked={draft.ui.theme === 'light'}
-                    className={draft.ui.theme === 'light' ? 'active' : ''}
-                    onClick={() => setDraft({ ...draft, ui: { ...draft.ui, theme: 'light' } })}
+                    className="modal-inline-button"
+                    onClick={() => {
+                      clearExploredMap();
+                    }}
                   >
-                    白底黑字
+                    清除已探索地图
                   </button>
                 </div>
-              </div>
-              <label>
-                字号：{draft.ui.fontSize}px
-                <input
-                  type="range"
-                  min={13}
-                  max={24}
-                  value={draft.ui.fontSize}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      ui: { ...draft.ui, fontSize: Number(event.target.value) },
-                    })
-                  }
-                />
-              </label>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.ui.autoSaveOnQuit}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      ui: { ...draft.ui, autoSaveOnQuit: event.target.checked },
-                    })
-                  }
-                />
-                退出时自动存档（覆盖「自动存档」槽）
-              </label>
-              <div className="row">
-                <button
-                  type="button"
-                  className="modal-inline-button"
-                  onClick={() => {
-                    setSettingsOpen(false);
-                    showGuide();
-                  }}
-                >
-                  在对话区显示指令指引
-                </button>
-                <button
-                  type="button"
-                  className="modal-inline-button"
-                  onClick={() => {
-                    clearExploredMap();
-                  }}
-                >
-                  清除已探索地图
-                </button>
-              </div>
-            </fieldset>
+              </section>
 
-            <fieldset>
-              <legend>阅读</legend>
-              <label>
-                翻译模式
-                <select
-                  value={draft.translation.mode}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      translation: {
-                        ...draft.translation,
-                        mode: event.target.value as AppConfig['translation']['mode'],
-                      },
-                    })
-                  }
-                >
-                  <option value="tm">仅翻译记忆（推荐）</option>
-                  <option value="tm+llm">翻译记忆 + 本地模型补译</option>
-                  <option value="off">仅英文</option>
-                </select>
-              </label>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.translation.showOriginal}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      translation: {
-                        ...draft.translation,
-                        showOriginal: event.target.checked,
-                      },
-                    })
-                  }
-                />
-                同时显示英文原文（物品栏也会显示）
-              </label>
-            </fieldset>
+              <section className="settings-card">
+                <h3>模型</h3>
+                <label>
+                  中文命令理解
+                  <select
+                    value={draft.nlu.backend}
+                    onChange={(event) =>
+                      setNlu({
+                        backend: event.target.value as AppConfig['nlu']['backend'],
+                      })
+                    }
+                  >
+                    <option value="rules">仅规则映射（无需模型）</option>
+                    <option value="local">导入的本地模型</option>
+                    <option value="cloud">云端 OpenAI 兼容接口</option>
+                  </select>
+                </label>
+                <div className="model-import-row">
+                  <button type="button" onClick={() => void importModel()}>
+                    导入 GGUF 模型
+                  </button>
+                  <span className="model-import-name">
+                    {draft.nlu.local.modelPath
+                      ? draft.nlu.local.modelPath.split(/[\\/]/).pop()
+                      : '尚未导入模型'}
+                  </span>
+                </div>
+                {draft.nlu.local.modelPath && (
+                  <p className="modal-note model-path">{draft.nlu.local.modelPath}</p>
+                )}
+                <p className={`model-status state-${nluStatus?.state ?? 'warming'}`}>
+                  {nluStatus?.detail || '保存后会在本机加载模型。'}
+                </p>
+                <p className="modal-note">
+                  模型由应用内置的推理引擎在本机运行，不上传文件，也不需要填写服务地址。
+                  导入后点击“保存”或“保存并测试”开始加载。
+                </p>
+                <details className="settings-advanced">
+                  <summary>云端 API（可选）</summary>
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={draft.nlu.cloud.enabled}
+                      onChange={(event) =>
+                        setNluEndpoint('cloud', { enabled: event.target.checked })
+                      }
+                    />
+                    启用云端模型
+                  </label>
+                  <label>
+                    云端地址
+                    <input
+                      value={draft.nlu.cloud.baseUrl}
+                      onChange={(event) =>
+                        setNluEndpoint('cloud', { baseUrl: event.target.value })
+                      }
+                      placeholder="https://api.openai.com/v1"
+                    />
+                  </label>
+                  <label>
+                    云端模型名
+                    <input
+                      value={draft.nlu.cloud.model}
+                      onChange={(event) =>
+                        setNluEndpoint('cloud', { model: event.target.value })
+                      }
+                      placeholder="gpt-4o-mini"
+                    />
+                  </label>
+                  <label>
+                    云端 API Key
+                    <input
+                      type="password"
+                      value={draft.nlu.cloud.apiKey}
+                      onChange={(event) =>
+                        setNluEndpoint('cloud', { apiKey: event.target.value })
+                      }
+                    />
+                  </label>
+                  <p className="modal-note">
+                    云端模式会把输入发送到所填服务；网络或额度不可用时自动退回规则映射。
+                  </p>
+                </details>
+              </section>
 
-            <fieldset>
-              <legend>本地模型</legend>
-              <label>
-                中文命令理解
-                <select
-                  value={draft.nlu.backend}
-                  onChange={(event) =>
-                    setNlu({
-                      backend: event.target.value as AppConfig['nlu']['backend'],
-                    })
-                  }
-                >
-                  <option value="rules">仅规则映射（无需模型）</option>
-                  <option value="local">导入的本地模型</option>
-                  <option value="cloud">云端 OpenAI 兼容接口</option>
-                </select>
-              </label>
-              <div className="model-import-row">
-                <button type="button" onClick={() => void importModel()}>
-                  导入 GGUF 模型
-                </button>
-                <span className="model-import-name">
-                  {draft.nlu.local.modelPath
-                    ? draft.nlu.local.modelPath.split(/[\\/]/).pop()
-                    : '尚未导入模型'}
-                </span>
-              </div>
-              {draft.nlu.local.modelPath && (
-                <p className="modal-note model-path">{draft.nlu.local.modelPath}</p>
-              )}
-              <p className={`model-status state-${nluStatus?.state ?? 'warming'}`}>
-                {nluStatus?.detail || '保存后会在本机加载模型。'}
-              </p>
-              <p className="modal-note">
-                模型由应用内置的推理引擎在本机运行，不上传文件，也不需要填写服务地址。
-                导入后点击“保存”或“保存并测试”开始加载。
-              </p>
-            </fieldset>
+              <section className="settings-card">
+                <h3>快捷键</h3>
+                <dl className="settings-shortcuts">
+                  {SHORTCUTS.map(([keys, description]) => (
+                    <div key={keys}>
+                      <dt>
+                        <kbd>{keys}</kbd>
+                      </dt>
+                      <dd>{description}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="modal-note">
+                  主题切换在顶栏「设置」左侧，用太阳/月亮图标切换黑底白字与白底黑字。
+                </p>
+              </section>
+            </div>
 
-            <details className="settings-advanced">
-              <summary>云端 API（可选）</summary>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={draft.nlu.cloud.enabled}
-                  onChange={(event) =>
-                    setNluEndpoint('cloud', { enabled: event.target.checked })
-                  }
-                />
-                启用云端模型
-              </label>
-              <label>
-                云端地址
-                <input
-                  value={draft.nlu.cloud.baseUrl}
-                  onChange={(event) =>
-                    setNluEndpoint('cloud', { baseUrl: event.target.value })
-                  }
-                  placeholder="https://api.openai.com/v1"
-                />
-              </label>
-              <label>
-                云端模型名
-                <input
-                  value={draft.nlu.cloud.model}
-                  onChange={(event) =>
-                    setNluEndpoint('cloud', { model: event.target.value })
-                  }
-                  placeholder="gpt-4o-mini"
-                />
-              </label>
-              <label>
-                云端 API Key
-                <input
-                  type="password"
-                  value={draft.nlu.cloud.apiKey}
-                  onChange={(event) =>
-                    setNluEndpoint('cloud', { apiKey: event.target.value })
-                  }
-                />
-              </label>
-              <p className="modal-note">
-                云端模式会把输入发送到所填服务；网络或额度不可用时自动退回规则映射。
-              </p>
-            </details>
-
-            <fieldset>
-              <legend>关于</legend>
-              <div className="modal-note">
-                当前版本 {appVersion || '2.5.1.0'} · 自动更新尚未启用 ·{' '}
-                <button
-                  type="button"
-                  className="modal-inline-button"
-                  onClick={() => void window.api.openReleases()}
-                >
-                  查看发布页
-                </button>
-                {' · '}
-                <button
-                  type="button"
-                  className="modal-inline-button"
-                  onClick={() => void window.api.quitApp()}
-                >
-                  退出应用
-                </button>
-              </div>
-            </fieldset>
+            <div className="settings-about">
+              当前版本 {appVersion || '2.5.1.1'} · 自动更新尚未启用 ·{' '}
+              <button
+                type="button"
+                className="modal-inline-button"
+                onClick={() => void window.api.openReleases()}
+              >
+                查看发布页
+              </button>
+              {' · '}
+              <button
+                type="button"
+                className="modal-inline-button"
+                onClick={() => void window.api.quitApp()}
+              >
+                退出应用
+              </button>
+            </div>
 
               {testResult && <p className="test-result">{testResult}</p>}
             </div>

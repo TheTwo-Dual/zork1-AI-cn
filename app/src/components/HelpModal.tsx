@@ -7,7 +7,7 @@ interface HelpModalProps {
   onClose: () => void;
 }
 
-const SHORTCUTS = [
+export const SHORTCUTS = [
   ['Ctrl + M', '地图'],
   ['Ctrl + I', '物品栏'],
   ['Ctrl + S', '存档'],

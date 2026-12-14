@@ -13,8 +13,11 @@ export type MoveDirection =
   | 'out';
 
 export interface MapRoom {
+  id: string;
+  name: string;
   x: number;
   y: number;
+  floor: number;
   visits: number;
   description?: string;
 }
@@ -28,6 +31,7 @@ export interface MapEdge {
 export interface MapState {
   rooms: Record<string, MapRoom>;
   edges: MapEdge[];
+  currentRoomId?: string;
 }
 
 const STORAGE_KEY = 'zork1-cn-map-v1';
@@ -41,8 +45,8 @@ const VECTORS: Record<MoveDirection, { x: number; y: number }> = {
   northwest: { x: -1, y: -1 },
   southeast: { x: 1, y: 1 },
   southwest: { x: -1, y: 1 },
-  up: { x: 0, y: -1 },
-  down: { x: 0, y: 1 },
+  up: { x: 0, y: 0 },
+  down: { x: 0, y: 0 },
   in: { x: 0, y: 1 },
   out: { x: 0, y: -1 },
 };
@@ -105,8 +109,45 @@ export function directionFromCommand(command?: string): MoveDirection | null {
   return null;
 }
 
+export function floorFromName(name: string): number {
+  if (/阁楼|楼上|upstairs|attic/i.test(name)) return 1;
+  if (/地窖|地下室|cellar|basement/i.test(name)) return -1;
+  return 0;
+}
+
 export function emptyMap(): MapState {
   return { rooms: {}, edges: [] };
+}
+
+export function edgeIsAligned(state: MapState, edge: MapEdge): boolean {
+  const from = state.rooms[edge.from];
+  const to = state.rooms[edge.to];
+  if (!from || !to) return false;
+  if (edge.direction === 'up' || edge.direction === 'down') return true;
+  if (edge.direction === 'in' || edge.direction === 'out') return true;
+  const vector = VECTORS[edge.direction];
+  return Boolean(vector) && to.x === from.x + vector.x && to.y === from.y + vector.y;
+}
+
+function resolveRoom(state: MapState, key?: string, preferredId?: string): MapRoom | undefined {
+  if (!key) return undefined;
+  if (preferredId && state.rooms[preferredId]?.name === key) {
+    return state.rooms[preferredId];
+  }
+  if (state.currentRoomId && state.rooms[state.currentRoomId]?.name === key) {
+    return state.rooms[state.currentRoomId];
+  }
+  if (state.rooms[key]) return state.rooms[key];
+  return Object.values(state.rooms).find((room) => room.name === key);
+}
+
+export function roomLabel(state: MapState, id: string): string {
+  const room = state.rooms[id];
+  if (!room) return '';
+  const siblings = Object.values(state.rooms).filter((item) => item.name === room.name);
+  if (siblings.length < 2) return room.name;
+  const index = siblings.findIndex((item) => item.id === id);
+  return index === 0 ? room.name : `${room.name}（${index + 1}）`;
 }
 
 export function loadMap(): MapState {
@@ -115,26 +156,52 @@ export function loadMap(): MapState {
     if (!parsed || typeof parsed !== 'object' || !parsed.rooms || !Array.isArray(parsed.edges)) {
       return emptyMap();
     }
+
     const rooms: Record<string, MapRoom> = {};
-    for (const [name, value] of Object.entries(parsed.rooms as Record<string, any>)) {
+    const legacyIds = new Map<string, string>();
+    for (const [key, value] of Object.entries(parsed.rooms as Record<string, any>)) {
       if (!value || !Number.isFinite(value.x) || !Number.isFinite(value.y)) continue;
-      rooms[name] = {
+      const name =
+        typeof value.name === 'string' && value.name.trim() ? value.name.trim() : key;
+      let id = typeof value.id === 'string' && value.id.trim() ? value.id.trim() : key;
+      if (rooms[id]) {
+        let suffix = 2;
+        while (rooms[`${id}#${suffix}`]) suffix += 1;
+        id = `${id}#${suffix}`;
+      }
+      rooms[id] = {
+        id,
+        name,
         x: Number(value.x),
         y: Number(value.y),
+        floor: Number.isFinite(value.floor) ? Number(value.floor) : floorFromName(name),
         visits: Number.isFinite(value.visits) ? Number(value.visits) : 1,
         ...(typeof value.description === 'string' && value.description.trim()
           ? { description: value.description.trim() }
           : {}),
       };
+      if (!legacyIds.has(key)) legacyIds.set(key, id);
+      if (!legacyIds.has(name)) legacyIds.set(name, id);
     }
-    const edges = (parsed.edges as any[]).filter(
-      (edge): edge is MapEdge =>
-        Boolean(edge) &&
-        typeof edge.from === 'string' &&
-        typeof edge.to === 'string' &&
-        typeof edge.direction === 'string'
-    );
-    return { rooms, edges };
+
+    const edgeKeys = new Set<string>();
+    const edges: MapEdge[] = [];
+    for (const edge of parsed.edges as any[]) {
+      if (!edge || typeof edge.from !== 'string' || typeof edge.to !== 'string') continue;
+      const from = legacyIds.get(edge.from) ?? edge.from;
+      const to = legacyIds.get(edge.to) ?? edge.to;
+      if (!rooms[from] || !rooms[to] || typeof edge.direction !== 'string') continue;
+      const key = `${from}\u0000${to}\u0000${edge.direction}`;
+      if (edgeKeys.has(key)) continue;
+      edgeKeys.add(key);
+      edges.push({ from, to, direction: edge.direction as MoveDirection });
+    }
+
+    const currentRoomId =
+      typeof parsed.currentRoomId === 'string' && rooms[parsed.currentRoomId]
+        ? parsed.currentRoomId
+        : undefined;
+    return { rooms, edges, ...(currentRoomId ? { currentRoomId } : {}) };
   } catch {
     return emptyMap();
   }
@@ -154,23 +221,30 @@ function preferredDescription(current?: string, next?: string) {
   return next.length > current.length ? next : current;
 }
 
-function occupied(state: MapState, x: number, y: number, except?: string) {
-  return Object.entries(state.rooms).some(
-    ([name, room]) => name !== except && room.x === x && room.y === y
+function occupied(state: MapState, x: number, y: number, floor: number, except?: string) {
+  return Object.values(state.rooms).some(
+    (room) => room.id !== except && room.floor === floor && room.x === x && room.y === y
   );
 }
 
-function findFreeCell(state: MapState, x: number, y: number) {
-  if (!occupied(state, x, y)) return { x, y };
+function findFreeCell(state: MapState, x: number, y: number, floor: number) {
+  if (!occupied(state, x, y, floor)) return { x, y };
   for (let radius = 1; radius < 20; radius += 1) {
     for (let dy = -radius; dy <= radius; dy += 1) {
       for (let dx = -radius; dx <= radius; dx += 1) {
         if (Math.abs(dx) !== radius && Math.abs(dy) !== radius) continue;
-        if (!occupied(state, x + dx, y + dy)) return { x: x + dx, y: y + dy };
+        if (!occupied(state, x + dx, y + dy, floor)) return { x: x + dx, y: y + dy };
       }
     }
   }
   return { x, y };
+}
+
+function nextRoomId(state: MapState, name: string) {
+  if (!state.rooms[name]) return name;
+  let suffix = 2;
+  while (state.rooms[`${name}#${suffix}`]) suffix += 1;
+  return `${name}#${suffix}`;
 }
 
 export function recordVisit(
@@ -178,44 +252,91 @@ export function recordVisit(
   room: string,
   from?: string,
   direction?: MoveDirection | null,
-  description?: string
+  description?: string,
+  fromId?: string
 ): MapState {
   if (!room) return state;
   const rooms = { ...state.rooms };
   const edges = state.edges.slice();
-
   const trimmedDescription = description?.trim();
-  const nextDescription = preferredDescription(rooms[room]?.description, trimmedDescription);
-  if (!rooms[room]) {
-    const anchor = from ? rooms[from] : undefined;
-    const vector = direction ? VECTORS[direction] : null;
-    const position = findFreeCell(
-      state,
-      anchor && vector ? anchor.x + vector.x : 0,
-      anchor && vector ? anchor.y + vector.y : 0
+  const fromRoom = resolveRoom(state, from, fromId);
+  const vertical = direction === 'up' || direction === 'down';
+  const floorDelta = direction === 'up' ? 1 : direction === 'down' ? -1 : 0;
+  const vector = direction ? VECTORS[direction] : null;
+
+  let target: MapRoom | undefined;
+  if (fromRoom && direction && fromRoom.name === room) {
+    target = fromRoom;
+  }
+  if (!target && fromRoom && direction) {
+    const edge = edges.find(
+      (item) =>
+        item.from === fromRoom.id &&
+        item.direction === direction &&
+        rooms[item.to]?.name === room
     );
-    rooms[room] = {
+    if (edge) target = rooms[edge.to];
+  }
+  if (!target && fromRoom && direction) {
+    const floor = vertical ? fromRoom.floor + floorDelta : fromRoom.floor;
+    const x = vertical ? fromRoom.x : fromRoom.x + (vector?.x ?? 0);
+    const y = vertical ? fromRoom.y : fromRoom.y + (vector?.y ?? 0);
+    target = Object.values(rooms).find(
+      (item) => item.name === room && item.floor === floor && item.x === x && item.y === y
+    );
+  }
+  if (!target && fromRoom && !direction && fromRoom.name === room) {
+    target = fromRoom;
+  }
+  if (!target && !fromRoom) {
+    if (state.currentRoomId && rooms[state.currentRoomId]?.name === room) {
+      target = rooms[state.currentRoomId];
+    } else {
+      const candidates = Object.values(rooms).filter((item) => item.name === room);
+      if (candidates.length === 1) target = candidates[0];
+    }
+  }
+
+  if (!target) {
+    const floor = fromRoom
+      ? vertical
+        ? fromRoom.floor + floorDelta
+        : fromRoom.floor
+      : floorFromName(room);
+    const position =
+      fromRoom && direction
+        ? {
+            x: vertical ? fromRoom.x : fromRoom.x + (vector?.x ?? 0),
+            y: vertical ? fromRoom.y : fromRoom.y + (vector?.y ?? 0),
+          }
+        : findFreeCell(state, 0, 0, floor);
+    target = {
+      id: nextRoomId(state, room),
+      name: room,
       ...position,
+      floor,
       visits: 1,
-      ...(nextDescription ? { description: nextDescription } : {}),
+      ...(trimmedDescription ? { description: trimmedDescription } : {}),
     };
+    rooms[target.id] = target;
   } else {
-    rooms[room] = {
-      ...rooms[room],
-      visits: rooms[room].visits + 1,
+    const nextDescription = preferredDescription(target.description, trimmedDescription);
+    rooms[target.id] = {
+      ...target,
+      visits: target.visits + 1,
       ...(nextDescription ? { description: nextDescription } : {}),
     };
   }
 
-  if (from && direction && from !== room) {
+  if (fromRoom && direction && fromRoom.id !== target.id) {
     const exists = edges.some(
       (edge) =>
-        edge.from === from && edge.to === room && edge.direction === direction
+        edge.from === fromRoom.id && edge.to === target.id && edge.direction === direction
     );
-    if (!exists) edges.push({ from, to: room, direction });
+    if (!exists) edges.push({ from: fromRoom.id, to: target.id, direction });
   }
 
-  return { rooms, edges };
+  return { rooms, edges, currentRoomId: target.id };
 }
 
 export function setRoomDescription(
@@ -224,15 +345,15 @@ export function setRoomDescription(
   description?: string
 ): MapState {
   const trimmed = description?.trim();
-  const next = preferredDescription(state.rooms[room]?.description, trimmed);
-  if (!room || !next || !state.rooms[room] || state.rooms[room].description === next) {
-    return state;
-  }
+  const target = resolveRoom(state, room, state.currentRoomId);
+  if (!target || !trimmed) return state;
+  const next = preferredDescription(target.description, trimmed);
+  if (!next || target.description === next) return state;
   return {
     ...state,
     rooms: {
       ...state.rooms,
-      [room]: { ...state.rooms[room], description: next },
+      [target.id]: { ...target, description: next },
     },
   };
 }

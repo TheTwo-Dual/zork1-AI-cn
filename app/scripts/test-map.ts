@@ -1,4 +1,4 @@
-import { directionFromCommand, emptyMap, recordVisit } from '../src/map';
+import { directionFromCommand, edgeIsAligned, emptyMap, recordVisit, roomLabel } from '../src/map';
 import { collectBuildings, objectKinds, roomPoint, terrainPatches } from '../src/map-world';
 
 function check(condition: unknown, message: string) {
@@ -107,5 +107,82 @@ check(
   '厨房会记录桌子、烟囱和楼梯'
 );
 check(!kitchenObjects.includes('window'), '建筑窗户由建筑轮廓表达，不重复画');
+
+const eastStart = recordVisit(emptyMap(), 'A');
+const eastRoom = recordVisit(eastStart, 'B', 'A', 'east');
+check(eastRoom.rooms['B']?.x === 1, '向东移动时房间画在右侧');
+check(eastRoom.rooms['B']?.y === 0, '向东移动不会改变纵坐标');
+
+const southRoom = recordVisit(eastStart, '南边', 'A', 'south');
+const westRoom = recordVisit(eastStart, '西边', 'A', 'west');
+check(southRoom.rooms['南边']?.y === 1, '向南移动时房间画在下方');
+check(westRoom.rooms['西边']?.x === -1, '向西移动时房间画在左侧');
+
+check(
+  edgeIsAligned(eastRoom, { from: 'A', to: 'B', direction: 'east' }),
+  '方向与坐标一致的真实道路会被保留'
+);
+check(
+  !edgeIsAligned(eastRoom, { from: 'A', to: 'B', direction: 'north' }),
+  '方向与坐标不一致的虚假道路不会被绘制'
+);
+
+let duplicates = recordVisit(emptyMap(), 'Clearing');
+duplicates = recordVisit(duplicates, 'Forest', 'Clearing', 'north');
+duplicates = recordVisit(duplicates, 'Forest', 'Clearing', 'east');
+const forests = Object.values(duplicates.rooms).filter((room) => room.name === 'Forest');
+check(forests.length === 2, '同名不同地点会生成两个独立记录点');
+check(forests[0].id !== forests[1].id, '同名地点的记录点 ID 不同');
+check(
+  new Set(forests.map((room) => `${room.x},${room.y}`)).size === 2,
+  '同名地点按实际方向落在不同坐标'
+);
+check(
+  roomLabel(duplicates, forests[0].id) === 'Forest' &&
+    roomLabel(duplicates, forests[1].id) === 'Forest（2）',
+  '同名地点标签可区分'
+);
+check(
+  duplicates.edges.length === 2 &&
+    !duplicates.edges.some(
+      (edge) => edge.from === forests[0].id && edge.to === forests[1].id
+    ),
+  '同名地点之间不会自动连出虚假道路'
+);
+
+const secondForest = forests.find((room) => room.id === 'Forest#2')!;
+const beyondSecond = recordVisit(
+  duplicates,
+  '森林深处',
+  'Forest',
+  'north',
+  undefined,
+  secondForest.id
+);
+check(
+  beyondSecond.rooms['森林深处']?.x === secondForest.x &&
+    beyondSecond.rooms['森林深处']?.y === secondForest.y - 1,
+  '从同名地点移动时使用当前记录点，而不是第一个同名地点'
+);
+
+let floors = recordVisit(emptyMap(), 'Living Room');
+floors = recordVisit(floors, 'Attic', 'Living Room', 'up');
+floors = recordVisit(floors, 'Cellar', 'Living Room', 'down');
+const attic = Object.values(floors.rooms).find((room) => room.name === 'Attic');
+const cellar = Object.values(floors.rooms).find((room) => room.name === 'Cellar');
+check(attic?.floor === 1 && cellar?.floor === -1, '上下楼会记录不同楼层');
+check(
+  attic?.x === cellar?.x && attic?.y === cellar?.y,
+  '上下楼不改变平面坐标，楼层由切换按钮表达'
+);
+const floorBuildings = collectBuildings(floors);
+check(
+  floorBuildings.some((building) => building.baseId === 'white-house' && building.floor === 1),
+  '白房子二层会生成独立楼层布局'
+);
+check(
+  floorBuildings.find((building) => building.baseId === 'white-house')?.floors.length === 3,
+  '楼层切换器包含地下、一层和二层'
+);
 
 console.log('MAP_OK');

@@ -4,7 +4,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import type { MapState } from '../map';
+import { edgeIsAligned, roomLabel, type MapState } from '../map';
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -75,6 +75,10 @@ const OPPOSITE: Record<string, string> = {
   in: 'out',
   out: 'in',
 };
+
+function floorLabel(floor: number) {
+  return floor < 0 ? `B${Math.abs(floor)}` : `${floor + 1}F`;
+}
 
 function Tree({ x, y, scale = 1 }: Point & { scale?: number }) {
   return (
@@ -184,7 +188,7 @@ function BuildingShape({ building }: { building: Building }) {
   const doorY = door === 'north' ? y : door === 'south' ? y + height : centerY;
   const verticalDoor = door === 'west' || door === 'east';
   return (
-    <g className={`map-building map-building-${building.id}`}>
+    <g className={`map-building map-building-${building.baseId}`}>
       <rect className="map-building-fill" x={x} y={y} width={width} height={height} />
       <rect
         className="map-building-inner"
@@ -194,7 +198,7 @@ function BuildingShape({ building }: { building: Building }) {
         height={height - 12}
       />
       {building.rooms.map((room) => (
-        <g key={room.name} className="map-room">
+        <g key={room.id} className="map-room">
           <rect
             className="map-room-fill"
             x={room.bounds.x}
@@ -208,7 +212,7 @@ function BuildingShape({ building }: { building: Building }) {
             y={room.bounds.y + 13}
             textAnchor="start"
           >
-            {room.name}
+            {room.label}
           </text>
         </g>
       ))}
@@ -234,14 +238,36 @@ function BuildingShape({ building }: { building: Building }) {
         />
       )}
       <text className="map-building-label" x={centerX} y={y - 10} textAnchor="middle">
-        {building.label}
+        {building.floors.length > 1
+          ? `${building.label} · ${floorLabel(building.floor)}`
+          : building.label}
       </text>
     </g>
   );
 }
 
+function pointForId(map: MapState, buildings: Building[], id: string): Point {
+  for (const building of buildings) {
+    const room = building.rooms.find((item) => item.id === id);
+    if (room) {
+      return {
+        x: room.bounds.x + room.bounds.width / 2,
+        y: room.bounds.y + room.bounds.height / 2,
+      };
+    }
+  }
+  const room = map.rooms[id];
+  return room ? roomPoint(room) : { x: MAP_WIDTH / 2, y: MAP_HEIGHT / 2 };
+}
+
 export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
-  const [selected, setSelected] = useState(currentRoom);
+  const currentId =
+    (map.currentRoomId && map.rooms[map.currentRoomId] && map.currentRoomId) ||
+    Object.values(map.rooms).find((room) => room.name === currentRoom)?.id ||
+    Object.keys(map.rooms)[0] ||
+    '';
+  const [selected, setSelected] = useState(currentId);
+  const [floorByBase, setFloorByBase] = useState<Record<string, number>>({});
   const [dragging, setDragging] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
@@ -252,11 +278,70 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     top: number;
   } | null>(null);
 
+  const allBuildings = collectBuildings(map);
+  const floorGroups = new Map<string, { label: string; floors: number[] }>();
+  for (const building of allBuildings) {
+    const group = floorGroups.get(building.baseId) ?? {
+      label: building.label,
+      floors: building.floors,
+    };
+    group.floors = Array.from(new Set([...group.floors, ...building.floors])).sort(
+      (a, b) => a - b
+    );
+    floorGroups.set(building.baseId, group);
+  }
+
+  const currentBuilding = allBuildings.find((building) =>
+    building.rooms.some((room) => room.id === currentId)
+  );
+  const activeFloorFor = (baseId: string, floors: number[]) => {
+    const override = floorByBase[baseId];
+    if (override !== undefined && floors.includes(override)) return override;
+    if (currentBuilding?.baseId === baseId && floors.includes(currentBuilding.floor)) {
+      return currentBuilding.floor;
+    }
+    return floors.includes(0) ? 0 : floors[0];
+  };
+
+  const visibleBuildings = allBuildings.filter(
+    (building) => building.floor === activeFloorFor(building.baseId, building.floors)
+  );
+  const pointFor = (id: string) => pointForId(map, visibleBuildings, id);
+
+  const buildingByRoom = new Map<string, Building>();
+  for (const building of allBuildings) {
+    for (const room of building.rooms) buildingByRoom.set(room.id, building);
+  }
+  const visibleEntries = Object.entries(map.rooms).filter(([id, room]) => {
+    const building = buildingByRoom.get(id);
+    if (!building) return true;
+    return activeFloorFor(building.baseId, building.floors) === room.floor;
+  });
+  const visibleIds = new Set(visibleEntries.map(([id]) => id));
+  const selectedId = visibleIds.has(selected)
+    ? selected
+    : visibleIds.has(currentId)
+      ? currentId
+      : visibleEntries[0]?.[0] ?? '';
+  const selectedRoom = map.rooms[selectedId];
+
+  useEffect(() => {
+    if (currentId) setSelected(currentId);
+  }, [currentId]);
+
+  useEffect(() => {
+    if (!currentBuilding || currentBuilding.floors.length < 2) return;
+    setFloorByBase((previous) =>
+      previous[currentBuilding.baseId] === currentBuilding.floor
+        ? previous
+        : { ...previous, [currentBuilding.baseId]: currentBuilding.floor }
+    );
+  }, [currentBuilding?.baseId, currentBuilding?.floor, currentBuilding?.floors.length]);
+
   useEffect(() => {
     const viewport = viewportRef.current;
-    const room = map.rooms[currentRoom];
-    if (!viewport || !room) return;
-    const point = roomPoint(room);
+    if (!viewport || !currentId) return;
+    const point = pointForId(map, allBuildings, currentId);
     const center = () => {
       viewport.scrollLeft = Math.max(0, point.x - viewport.clientWidth / 2);
       viewport.scrollTop = Math.max(0, point.y - viewport.clientHeight / 2);
@@ -267,14 +352,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [currentRoom]);
+  }, [currentId, map]);
 
-  useEffect(() => {
-    if (map.rooms[currentRoom]) setSelected(currentRoom);
-  }, [currentRoom]);
-
-  const entries = Object.entries(map.rooms);
-  if (!entries.length) {
+  if (!visibleEntries.length || !selectedRoom) {
     return (
       <section className="card map-card">
         <h3>地图</h3>
@@ -283,43 +363,29 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     );
   }
 
-  const selectedName = map.rooms[selected] ? selected : entries[0][0];
-  const selectedRoom = map.rooms[selectedName];
-  const buildings = collectBuildings(map);
-  const buildingPoints = new Map<string, Point>();
-  for (const building of buildings) {
-    for (const room of building.rooms) {
-      buildingPoints.set(room.name, {
-        x: room.bounds.x + room.bounds.width / 2,
-        y: room.bounds.y + room.bounds.height / 2,
-      });
-    }
-  }
-  const pointFor = (name: string) =>
-    buildingPoints.get(name) ?? roomPoint(map.rooms[name]);
-  const selectedPoint = pointFor(selectedName);
-  const patches = entries.flatMap(([name, room]) => {
-    const point = pointFor(name);
-    return terrainPatches(name, room.description || '', point, seedFrom(name));
+  const selectedPoint = pointFor(selectedId);
+  const patches = visibleEntries.flatMap(([id, room]) => {
+    const point = pointFor(id);
+    return terrainPatches(room.name, room.description || '', point, seedFrom(id));
   });
-  const objects = entries.flatMap(([name, room]) =>
-    objectKinds(name, room.description || '').map((kind) => ({
+  const objects = visibleEntries.flatMap(([id, room]) =>
+    objectKinds(room.name, room.description || '').map((kind) => ({
       kind,
       point: {
-        x: pointFor(name).x + OBJECT_OFFSETS[kind].x,
-        y: pointFor(name).y + OBJECT_OFFSETS[kind].y,
+        x: pointFor(id).x + OBJECT_OFFSETS[kind].x,
+        y: pointFor(id).y + OBJECT_OFFSETS[kind].y,
       },
     }))
   );
   const nearby = Array.from(
     new Set([
       ...terrainPatches(
-        selectedName,
+        selectedRoom.name,
         selectedRoom.description || '',
         selectedPoint,
-        seedFrom(selectedName)
+        seedFrom(selectedId)
       ).map((patch) => TERRAIN_LABEL[patch.kind]),
-      ...objectKinds(selectedName, selectedRoom.description || '').map(
+      ...objectKinds(selectedRoom.name, selectedRoom.description || '').map(
         (kind) => OBJECT_LABEL[kind]
       ),
     ])
@@ -327,8 +393,12 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const exits = Array.from(
     new Set(
       map.edges.flatMap((edge) => {
-        if (edge.from === selectedName) return [DIRECTION_LABEL[edge.direction]];
-        if (edge.to === selectedName) return [DIRECTION_LABEL[OPPOSITE[edge.direction]]];
+        if (edge.from === selectedId && visibleIds.has(edge.to)) {
+          return [DIRECTION_LABEL[edge.direction]];
+        }
+        if (edge.to === selectedId && visibleIds.has(edge.from)) {
+          return [DIRECTION_LABEL[OPPOSITE[edge.direction]]];
+        }
         return [];
       })
     )
@@ -371,7 +441,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     <section className="card map-card">
       <h3>
         探索地图
-        <span className="map-count">{entries.length} 个地点</span>
+        <span className="map-count">{Object.keys(map.rooms).length} 个地点</span>
         <button className="map-clear" type="button" onClick={onClear} title="清除已探索地图">
           清除
         </button>
@@ -408,7 +478,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             </g>
             <g className="map-roads">
               {map.edges.map((edge) => {
-                if (!map.rooms[edge.from] || !map.rooms[edge.to]) return null;
+                if (!visibleIds.has(edge.from) || !visibleIds.has(edge.to)) return null;
+                if (edge.direction === 'up' || edge.direction === 'down') return null;
+                if (!edgeIsAligned(map, edge)) return null;
                 const from = pointFor(edge.from);
                 const to = pointFor(edge.to);
                 return (
@@ -424,7 +496,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               })}
             </g>
             <g className="map-buildings">
-              {buildings.map((building) => (
+              {visibleBuildings.map((building) => (
                 <BuildingShape key={building.id} building={building} />
               ))}
             </g>
@@ -440,22 +512,57 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               </text>
             </g>
           </svg>
-          {entries.map(([name, room]) => {
-            const point = pointFor(name);
+          {Array.from(floorGroups.entries()).map(([baseId, group]) => {
+            if (group.floors.length < 2) return null;
+            const active = visibleBuildings.find((building) => building.baseId === baseId);
+            if (!active) return null;
+            const activeFloor = activeFloorFor(baseId, group.floors);
+            return (
+              <div
+                key={baseId}
+                className="map-floor-switch"
+                style={{
+                  left: active.bounds.x + active.bounds.width + 10,
+                  top: active.bounds.y,
+                }}
+                onPointerDown={(event) => event.stopPropagation()}
+              >
+                <span className="map-floor-label">{group.label}</span>
+                {group.floors.map((floor) => (
+                  <button
+                    key={floor}
+                    type="button"
+                    className={floor === activeFloor ? 'active' : ''}
+                    onClick={() =>
+                      setFloorByBase((previous) => ({ ...previous, [baseId]: floor }))
+                    }
+                    aria-label={`${group.label} ${floorLabel(floor)}`}
+                  >
+                    {floorLabel(floor)}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+          {visibleEntries.map(([id, room]) => {
+            const point = pointFor(id);
+            const label = roomLabel(map, id);
+            const duplicate =
+              Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
             return (
               <button
-                key={name}
+                key={id}
                 type="button"
-                className={`map-record${name === currentRoom ? ' current' : ''}${
-                  name === selectedName ? ' selected' : ''
-                }`}
+                className={`map-record${id === currentId ? ' current' : ''}${
+                  id === selectedId ? ' selected' : ''
+                }${duplicate ? ' duplicate' : ''}`}
                 style={{ left: point.x, top: point.y }}
-                onClick={() => setSelected(name)}
-                title={name}
-                aria-label={`${name}，到访 ${room.visits} 次`}
+                onClick={() => setSelected(id)}
+                title={label}
+                aria-label={`${label}，到访 ${room.visits} 次`}
               >
                 <span className="map-record-dot" aria-hidden="true" />
-                <span className="map-record-label">{name}</span>
+                <span className="map-record-label">{label}</span>
               </button>
             );
           })}
@@ -463,9 +570,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       </div>
       <div className="map-detail" aria-live="polite">
         <div className="map-detail-head">
-          <strong>{selectedName}</strong>
+          <strong>{roomLabel(map, selectedId)}</strong>
           <span>
-            {selectedName === currentRoom ? '当前 · ' : ''}
+            {selectedId === currentId ? '当前 · ' : ''}
+            {selectedRoom.floor !== 0 ? `${floorLabel(selectedRoom.floor)} · ` : ''}
             到访 {selectedRoom.visits} 次
           </span>
         </div>
@@ -476,7 +584,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         {nearby.length > 0 && <p className="map-exits">周边：{nearby.join(' / ')}</p>}
       </div>
       <p className="map-note">
-        拖动地图查看 · 点击记录点查看场景 · 方框为建筑轮廓 · 折线为断崖 · 波浪为水流
+        拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
       </p>
     </section>
   );
