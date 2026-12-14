@@ -8,15 +8,15 @@ interface HelpModalProps {
 }
 
 export const SHORTCUTS = [
-  ['Ctrl + M', '地图'],
-  ['Ctrl + I', '物品栏'],
-  ['Ctrl + S', '存档'],
-  ['Ctrl + O', '读档'],
-  ['Ctrl + ,', '设置'],
-  ['Ctrl + /', '帮助'],
+  ['控制键 + M', '地图'],
+  ['控制键 + I', '物品栏'],
+  ['控制键 + S', '存档'],
+  ['控制键 + O', '读档'],
+  ['控制键 + ,', '设置'],
+  ['控制键 + /', '帮助'],
   ['↑ / ↓', '历史命令'],
-  ['Tab', '补全命令'],
-  ['Esc', '关闭面板'],
+  ['制表键', '补全命令'],
+  ['退出键', '关闭面板'],
 ];
 
 export function HelpModal({ open, onClose }: HelpModalProps) {

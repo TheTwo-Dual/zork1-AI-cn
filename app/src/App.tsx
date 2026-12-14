@@ -14,6 +14,7 @@ import {
   clearMap,
   directionFromCommand,
   loadMap,
+  recordBlockedMove,
   recordVisit,
   saveMap,
   setRoomDescription,
@@ -173,8 +174,14 @@ export default function App() {
   const exitedRef = useRef(false);
   const lastWarning = useRef('');
   const specialRef = useRef<string | null>(null);
-  const pendingMove = useRef<{ from: string; fromId: string; direction: MoveDirection } | null>(null);
+  const pendingMove = useRef<{
+    from: string;
+    fromId: string;
+    fromSource: string;
+    direction: MoveDirection;
+  } | null>(null);
   const lastRoom = useRef('');
+  const lastRoomSource = useRef('');
   const mapRef = useRef(map);
   const historyRef = useRef<string[]>([]);
   const historyIndex = useRef(-1);
@@ -258,7 +265,15 @@ export default function App() {
       inventoryDirty.current = true;
       if (snapshot.room) {
         setMap((previous) =>
-          recordVisit(previous, snapshot.room, undefined, undefined, description)
+          recordVisit(
+            previous,
+            snapshot.room,
+            undefined,
+            undefined,
+            description,
+            undefined,
+            snapshot.roomOriginal
+          )
         );
       }
     } else if (next.length) {
@@ -268,6 +283,7 @@ export default function App() {
     busyToken.current += 1;
     setBusy(false);
     lastRoom.current = snapshot.room;
+    lastRoomSource.current = snapshot.roomOriginal || '';
     setStatus({
       room: snapshot.room,
       score: snapshot.score,
@@ -276,7 +292,27 @@ export default function App() {
 
     if (!snapshot.reset && snapshot.room) {
       const move = pendingMove.current;
-      if (move && snapshot.room !== move.from) {
+      const sameRoom =
+        move &&
+        snapshot.room === move.from &&
+        (!snapshot.roomOriginal ||
+          !move.fromSource ||
+          snapshot.roomOriginal === move.fromSource);
+      const blockedResponse =
+        sameRoom &&
+        snapshot.lines.some((line) =>
+          /不能往|无法穿越|无法通过|过不去|挡住了|钉死|太窄|够不着|can't go|cannot go|impenetrable|too narrow|blocked/i.test(
+            `${line.text} ${line.original || ''}`
+          )
+        );
+      const moved =
+        move &&
+        !blockedResponse &&
+        (snapshot.room !== move.from ||
+          (snapshot.roomOriginal && move.fromSource && snapshot.roomOriginal !== move.fromSource) ||
+          Boolean(description) ||
+          snapshot.lines.some((line) => line.text?.trim() === snapshot.room));
+      if (move && moved) {
         setMap((previous) =>
           recordVisit(
             previous,
@@ -284,7 +320,8 @@ export default function App() {
             move.from,
             move.direction,
             description,
-            move.fromId
+            move.fromId,
+            snapshot.roomOriginal
           )
         );
         pendingMove.current = null;
@@ -294,13 +331,26 @@ export default function App() {
             (room) => room.name === snapshot.room
           );
           if (!known) {
-            return recordVisit(previous, snapshot.room, undefined, undefined, description);
+            return recordVisit(
+              previous,
+              snapshot.room,
+              undefined,
+              undefined,
+              description,
+              undefined,
+              snapshot.roomOriginal
+            );
           }
           return description
             ? setRoomDescription(previous, snapshot.room, description)
             : previous;
         });
-        if (move && snapshot.input) pendingMove.current = null;
+        if (move && snapshot.input) {
+          setMap((previous) =>
+            recordBlockedMove(previous, move.from, move.direction, move.fromId)
+          );
+          pendingMove.current = null;
+        }
       }
     }
 
@@ -486,7 +536,12 @@ export default function App() {
     const roomIdBefore = mapRef.current.currentRoomId || '';
     const utteranceDirection = directionFromCommand(utterance);
     if (utteranceDirection && roomBefore) {
-      pendingMove.current = { from: roomBefore, fromId: roomIdBefore, direction: utteranceDirection };
+      pendingMove.current = {
+        from: roomBefore,
+        fromId: roomIdBefore,
+        fromSource: lastRoomSource.current,
+        direction: utteranceDirection,
+      };
     }
     append('user', utterance);
     setInput('');
@@ -500,7 +555,12 @@ export default function App() {
         if (response.source !== 'rules') lastWarning.current = '';
         const direction = directionFromCommand(response.command) || utteranceDirection;
         if (direction && roomBefore) {
-          pendingMove.current = { from: roomBefore, fromId: roomIdBefore, direction };
+          pendingMove.current = {
+            from: roomBefore,
+            fromId: roomIdBefore,
+            fromSource: lastRoomSource.current,
+            direction,
+          };
         }
         if (
           /^(take|drop|open|close|put|remove|wear|eat|drink|fill|empty|give|throw|attack|kill|unlock|lock|tie|untie|again)\b/.test(
@@ -638,7 +698,19 @@ export default function App() {
   function clearExploredMap() {
     if (!window.confirm('清除已探索地图？存档不会受到影响。')) return;
     const next = clearMap();
-    setMap(status.room ? recordVisit(next, status.room) : next);
+    setMap(
+      status.room
+        ? recordVisit(
+            next,
+            status.room,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            lastRoomSource.current
+          )
+        : next
+    );
     append('system', '已清除已探索地图。');
   }
 
@@ -1016,7 +1088,7 @@ export default function App() {
                 ? '当前为规则模式：模型未连接，常用命令仍可执行 · 例：看 / 往北走 · 输入「帮助」查看全部指令'
                 : engineState === 'rules'
                   ? '当前为规则模式：未导入模型 · 例：看 / 往北走 / 拿灯笼 · 输入「帮助」查看全部指令'
-                  : 'Enter 执行 · 中文自然语言 · 例：看 / 往北走 · 输入「帮助」查看全部指令'}
+                  : '回车执行 · 中文自然语言 · 例：看 / 往北走 · 输入「帮助」查看全部指令'}
           </div>
         </section>
       </main>
@@ -1085,7 +1157,7 @@ export default function App() {
               <section className="settings-card">
                 <h3>基础</h3>
                 <label>
-                  字号：{draft.ui.fontSize}px
+                  字号：{draft.ui.fontSize} 像素
                   <input
                     type="range"
                     min={13}
@@ -1184,12 +1256,12 @@ export default function App() {
                   >
                     <option value="rules">仅规则映射（无需模型）</option>
                     <option value="local">导入的本地模型</option>
-                    <option value="cloud">云端 OpenAI 兼容接口</option>
+                    <option value="cloud">云端模型接口（兼容开放协议）</option>
                   </select>
                 </label>
                 <div className="model-import-row">
                   <button type="button" onClick={() => void importModel()}>
-                    导入 GGUF 模型
+                    导入本地模型
                   </button>
                   <span className="model-import-name">
                     {draft.nlu.local.modelPath
@@ -1208,7 +1280,7 @@ export default function App() {
                   导入后点击“保存”或“保存并测试”开始加载。
                 </p>
                 <details className="settings-advanced">
-                  <summary>云端 API（可选）</summary>
+                  <summary>云端接口（可选）</summary>
                   <label className="check">
                     <input
                       type="checkbox"
@@ -1226,7 +1298,7 @@ export default function App() {
                       onChange={(event) =>
                         setNluEndpoint('cloud', { baseUrl: event.target.value })
                       }
-                      placeholder="https://api.openai.com/v1"
+                      placeholder="例如：https://你的服务地址/v1"
                     />
                   </label>
                   <label>
@@ -1236,11 +1308,11 @@ export default function App() {
                       onChange={(event) =>
                         setNluEndpoint('cloud', { model: event.target.value })
                       }
-                      placeholder="gpt-4o-mini"
+                      placeholder="例如：模型名称"
                     />
                   </label>
                   <label>
-                    云端 API Key
+                    云端接口密钥
                     <input
                       type="password"
                       value={draft.nlu.cloud.apiKey}
@@ -1274,7 +1346,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.5.1.1'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.5.1.2'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"
@@ -1320,10 +1392,10 @@ export default function App() {
           className={`intro${introClosing ? ' intro-closing' : ''}`}
           role="dialog"
           aria-modal="true"
-          aria-label="进入 ZORK I"
+          aria-label="进入游戏"
         >
           <div className="intro-screen">
-            <div className="intro-logo" role="img" aria-label="Zork I">
+            <div className="intro-logo" role="img" aria-label="Zork 游戏标志">
               <span className="intro-word">
                 <span className="intro-zo">Zo</span>
                 <span className="intro-rk">rk</span>

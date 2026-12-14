@@ -15,11 +15,18 @@ export type MoveDirection =
 export interface MapRoom {
   id: string;
   name: string;
+  source?: string;
   x: number;
   y: number;
   floor: number;
   visits: number;
   description?: string;
+}
+
+export interface MapBlockedMove {
+  roomId: string;
+  direction: MoveDirection;
+  count: number;
 }
 
 export interface MapEdge {
@@ -32,6 +39,7 @@ export interface MapState {
   rooms: Record<string, MapRoom>;
   edges: MapEdge[];
   currentRoomId?: string;
+  blockedMoves?: MapBlockedMove[];
 }
 
 const STORAGE_KEY = 'zork1-cn-map-v1';
@@ -159,6 +167,7 @@ export function loadMap(): MapState {
 
     const rooms: Record<string, MapRoom> = {};
     const legacyIds = new Map<string, string>();
+    const validDirections = new Set(Object.keys(VECTORS));
     for (const [key, value] of Object.entries(parsed.rooms as Record<string, any>)) {
       if (!value || !Number.isFinite(value.x) || !Number.isFinite(value.y)) continue;
       const name =
@@ -172,6 +181,9 @@ export function loadMap(): MapState {
       rooms[id] = {
         id,
         name,
+        ...(typeof value.source === 'string' && value.source.trim()
+          ? { source: value.source.trim() }
+          : {}),
         x: Number(value.x),
         y: Number(value.y),
         floor: Number.isFinite(value.floor) ? Number(value.floor) : floorFromName(name),
@@ -197,11 +209,36 @@ export function loadMap(): MapState {
       edges.push({ from, to, direction: edge.direction as MoveDirection });
     }
 
+    const blockedMoves: MapBlockedMove[] = [];
+    if (Array.isArray(parsed.blockedMoves)) {
+      for (const item of parsed.blockedMoves) {
+        if (
+          item &&
+          typeof item.roomId === 'string' &&
+          rooms[item.roomId] &&
+          typeof item.direction === 'string' &&
+          validDirections.has(item.direction)
+        ) {
+          const count = Number.isFinite(item.count) ? Math.max(1, Number(item.count)) : 1;
+          blockedMoves.push({
+            roomId: item.roomId,
+            direction: item.direction as MoveDirection,
+            count,
+          });
+        }
+      }
+    }
+
     const currentRoomId =
       typeof parsed.currentRoomId === 'string' && rooms[parsed.currentRoomId]
         ? parsed.currentRoomId
         : undefined;
-    return { rooms, edges, ...(currentRoomId ? { currentRoomId } : {}) };
+    return {
+      rooms,
+      edges,
+      ...(currentRoomId ? { currentRoomId } : {}),
+      ...(blockedMoves.length ? { blockedMoves } : {}),
+    };
   } catch {
     return emptyMap();
   }
@@ -219,6 +256,12 @@ function preferredDescription(current?: string, next?: string) {
   if (!next) return current;
   if (!current) return next;
   return next.length > current.length ? next : current;
+}
+
+function preferredName(current: string, next: string) {
+  if (!current) return next;
+  if (/[\u3400-\u9fff]/.test(next) && !/[\u3400-\u9fff]/.test(current)) return next;
+  return current;
 }
 
 function occupied(state: MapState, x: number, y: number, floor: number, except?: string) {
@@ -253,22 +296,37 @@ export function recordVisit(
   from?: string,
   direction?: MoveDirection | null,
   description?: string,
-  fromId?: string
+  fromId?: string,
+  source?: string
 ): MapState {
   if (!room) return state;
   const rooms = { ...state.rooms };
   const edges = state.edges.slice();
   const trimmedDescription = description?.trim();
+  const sourceKey = source?.trim();
   const fromRoom = resolveRoom(state, from, fromId);
   const vertical = direction === 'up' || direction === 'down';
   const floorDelta = direction === 'up' ? 1 : direction === 'down' ? -1 : 0;
   const vector = direction ? VECTORS[direction] : null;
 
+  const targetFloor = fromRoom
+    ? vertical
+      ? fromRoom.floor + floorDelta
+      : fromRoom.floor
+    : floorFromName(room);
+  const targetX = fromRoom
+    ? vertical
+      ? fromRoom.x
+      : fromRoom.x + (vector?.x ?? 0)
+    : 0;
+  const targetY = fromRoom
+    ? vertical
+      ? fromRoom.y
+      : fromRoom.y + (vector?.y ?? 0)
+    : 0;
+
   let target: MapRoom | undefined;
-  if (fromRoom && direction && fromRoom.name === room) {
-    target = fromRoom;
-  }
-  if (!target && fromRoom && direction) {
+  if (fromRoom && direction) {
     const edge = edges.find(
       (item) =>
         item.from === fromRoom.id &&
@@ -278,21 +336,45 @@ export function recordVisit(
     if (edge) target = rooms[edge.to];
   }
   if (!target && fromRoom && direction) {
-    const floor = vertical ? fromRoom.floor + floorDelta : fromRoom.floor;
-    const x = vertical ? fromRoom.x : fromRoom.x + (vector?.x ?? 0);
-    const y = vertical ? fromRoom.y : fromRoom.y + (vector?.y ?? 0);
     target = Object.values(rooms).find(
-      (item) => item.name === room && item.floor === floor && item.x === x && item.y === y
+      (item) =>
+        item.name === room &&
+        item.floor === targetFloor &&
+        item.x === targetX &&
+        item.y === targetY
     );
   }
+  if (!target && fromRoom && direction && sourceKey) {
+    target = Object.values(rooms).find(
+      (item) =>
+        item.source === sourceKey &&
+        item.floor === targetFloor &&
+        item.x === targetX &&
+        item.y === targetY
+    );
+  }
+  if (!target && fromRoom && direction && sourceKey) {
+    const sameSource = Object.values(rooms).filter(
+      (item) => item.source === sourceKey && item.floor === targetFloor
+    );
+    if (sameSource.length === 1) target = sameSource[0];
+  }
   if (!target && fromRoom && !direction && fromRoom.name === room) {
+    target = fromRoom;
+  }
+  if (!target && fromRoom && !direction && sourceKey && fromRoom.source === sourceKey) {
     target = fromRoom;
   }
   if (!target && !fromRoom) {
     if (state.currentRoomId && rooms[state.currentRoomId]?.name === room) {
       target = rooms[state.currentRoomId];
-    } else {
+    }
+    if (!target) {
       const candidates = Object.values(rooms).filter((item) => item.name === room);
+      if (candidates.length === 1) target = candidates[0];
+    }
+    if (!target && sourceKey) {
+      const candidates = Object.values(rooms).filter((item) => item.source === sourceKey);
       if (candidates.length === 1) target = candidates[0];
     }
   }
@@ -313,6 +395,7 @@ export function recordVisit(
     target = {
       id: nextRoomId(state, room),
       name: room,
+      ...(sourceKey ? { source: sourceKey } : {}),
       ...position,
       floor,
       visits: 1,
@@ -323,6 +406,10 @@ export function recordVisit(
     const nextDescription = preferredDescription(target.description, trimmedDescription);
     rooms[target.id] = {
       ...target,
+      name: preferredName(target.name, room),
+      ...(sourceKey && (!target.source || target.source === sourceKey)
+        ? { source: sourceKey }
+        : {}),
       visits: target.visits + 1,
       ...(nextDescription ? { description: nextDescription } : {}),
     };
@@ -336,7 +423,36 @@ export function recordVisit(
     if (!exists) edges.push({ from: fromRoom.id, to: target.id, direction });
   }
 
-  return { rooms, edges, currentRoomId: target.id };
+  const blockedMoves = state.blockedMoves?.filter(
+    (item) => !(item.roomId === fromRoom?.id && item.direction === direction)
+  );
+
+  return {
+    rooms,
+    edges,
+    currentRoomId: target.id,
+    ...(blockedMoves?.length ? { blockedMoves } : {}),
+  };
+}
+
+export function recordBlockedMove(
+  state: MapState,
+  room: string,
+  direction: MoveDirection,
+  roomId?: string
+): MapState {
+  const target = resolveRoom(state, room, roomId);
+  if (!target) return state;
+  const blockedMoves = (state.blockedMoves ?? []).map((item) => ({ ...item }));
+  const existing = blockedMoves.find(
+    (item) => item.roomId === target.id && item.direction === direction
+  );
+  if (existing) {
+    existing.count += 1;
+  } else {
+    blockedMoves.push({ roomId: target.id, direction, count: 1 });
+  }
+  return { ...state, blockedMoves };
 }
 
 export function setRoomDescription(

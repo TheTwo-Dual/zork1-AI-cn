@@ -530,12 +530,23 @@ button:disabled {
 .map-building-door {
   fill: none;
   stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.map-building-window rect,
+.map-building-window line {
+  fill: var(--bg);
+  stroke: var(--text);
   stroke-width: 1;
 }
 
-.map-building-window {
-  stroke: var(--text);
-  stroke-width: 1.5;
+.map-building-fixture-label {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 2px;
 }
 
 .map-room-fill {
@@ -579,8 +590,8 @@ button:disabled {
 
 .map-record {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -591,14 +602,14 @@ button:disabled {
 .map-record-dot {
   position: relative;
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
 }
 
 .map-record-dot::before {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 4px;
   border: 1px solid currentColor;
   border-radius: 50%;
 }
@@ -608,16 +619,16 @@ button:disabled {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 3px;
-  height: 3px;
-  margin: -1.5px 0 0 -1.5px;
+  width: 2px;
+  height: 2px;
+  margin: -1px 0 0 -1px;
   background: currentColor;
   border-radius: 50%;
 }
 
 .map-record-label {
   position: absolute;
-  top: 25px;
+  top: 15px;
   left: 50%;
   transform: translateX(-50%);
   color: var(--faint);
@@ -645,15 +656,36 @@ button:disabled {
 .map-record.current::before {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: -2px;
   border: 1px solid var(--text);
   border-radius: 50%;
 }
 
 .map-record.selected {
   outline: 1px solid var(--text);
-  outline-offset: 2px;
+  outline-offset: 1px;
   border-radius: 50%;
+}
+
+.map-blocked {
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--faint);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 8px;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.map-blocked::after {
+  content: "×";
 }
 
 .map-record.selected .map-record-label {
@@ -1807,7 +1839,7 @@ legend {
 }
 
 .map-floor-switch button {
-  min-width: 28px;
+  min-width: 34px;
   padding: 2px 4px;
   border: 1px solid var(--border);
   background: transparent;

@@ -145,16 +145,38 @@ function ruleForRoom(name: string) {
   return BUILDING_RULES.find((rule) => rule.pattern.test(name)) ?? null;
 }
 
-function exteriorAnchor(name: string, point: Point): Point {
-  const offset = MAP_CELL * 1.15;
-  if (/西侧|west of/i.test(name)) return { x: point.x + offset, y: point.y };
-  if (/东侧|east of/i.test(name)) return { x: point.x - offset, y: point.y };
-  if (/北侧|north of/i.test(name)) return { x: point.x, y: point.y + offset };
-  if (/南侧|south of/i.test(name)) return { x: point.x, y: point.y - offset };
-  if (/屋后|behind/i.test(name)) return { x: point.x - offset, y: point.y };
-  return point;
+function exteriorSide(name: string, source?: string): Point {
+  const text = `${name} ${source ?? ''}`;
+  if (/西侧|west of/i.test(text)) return { x: 1, y: 0 };
+  if (/东侧|east of/i.test(text)) return { x: -1, y: 0 };
+  if (/北侧|north of/i.test(text)) return { x: 0, y: 1 };
+  if (/南侧|south of/i.test(text)) return { x: 0, y: -1 };
+  if (/屋后|behind/i.test(text)) return { x: -1, y: 0 };
+  return { x: 0, y: 0 };
 }
 
+function exteriorCenter(rooms: GroupedRoom[]): Point {
+  const offset = MAP_CELL * 1.15;
+  const sides = rooms.map((room) => exteriorSide(room.room.name, room.room.source));
+  const averageCoord = (values: number[]) =>
+    values.reduce((sum, value) => sum + value, 0) / values.length;
+
+  const axis = (kind: 'x' | 'y') => {
+    const values = sides.map((side) => side[kind]).filter((value) => value !== 0);
+    const allCoords = rooms.map((room) => room.point[kind]);
+    const relevantCoords = rooms
+      .filter((_, index) => sides[index][kind] !== 0)
+      .map((room) => room.point[kind]);
+    if (values.some((value) => value > 0) && values.some((value) => value < 0)) {
+      return (Math.min(...allCoords) + Math.max(...allCoords)) / 2;
+    }
+    if (values.some((value) => value > 0)) return averageCoord(relevantCoords) + offset;
+    if (values.some((value) => value < 0)) return averageCoord(relevantCoords) - offset;
+    return averageCoord(allCoords);
+  };
+
+  return { x: axis('x'), y: axis('y') };
+}
 function average(points: Point[]): Point {
   return {
     x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
@@ -228,35 +250,32 @@ export function collectBuildings(state: MapState): Building[] {
     const floors = Array.from(new Set(rooms.map((room) => room.floor))).sort(
       (a, b) => a - b
     );
-    const interiorRooms = rooms.filter((room) => room.interior);
-    const baseCenter = average(
-      (interiorRooms.length ? interiorRooms : rooms).map((room) => room.point)
-    );
+    const floor0Rooms = rooms.filter((room) => room.floor === 0);
+    const floor0Interior = floor0Rooms.filter((room) => room.interior);
+    const floor0Exterior = floor0Rooms.filter((room) => !room.interior);
+    let sharedCenter = floor0Interior.length
+      ? floor0Exterior.length
+        ? exteriorCenter(floor0Exterior)
+        : average(floor0Interior.map((room) => room.point))
+      : exteriorCenter(floor0Rooms.length ? floor0Rooms : rooms);
 
     for (const floor of floors) {
       const floorRooms = rooms.filter((room) => room.floor === floor);
       const floorInterior = floorRooms.filter((room) => room.interior);
       if (!floorInterior.length) {
         if (floor !== 0) continue;
-        const xs = floorRooms.map((room) => room.point.x);
-        const ys = floorRooms.map((room) => room.point.y);
-        const center =
-          floorRooms.length === 1
-            ? exteriorAnchor(floorRooms[0].room.name, floorRooms[0].point)
-            : average(floorRooms.map((room) => room.point));
-        const width =
-          floorRooms.length === 1
-            ? MAP_CELL * 1.4
-            : Math.max(MAP_CELL * 0.55, Math.max(...xs) - Math.min(...xs) - MAP_CELL * 0.4);
-        const height =
-          floorRooms.length === 1
-            ? MAP_CELL * 1.3
-            : Math.max(MAP_CELL * 0.55, Math.max(...ys) - Math.min(...ys) - MAP_CELL * 0.4);
+        const width = MAP_CELL * 0.95;
+        const height = MAP_CELL * 0.75;
         buildings.push({
           id: `${rule.id}@${floor}`,
           baseId: rule.id,
           label: rule.label,
-          bounds: { x: center.x - width / 2, y: center.y - height / 2, width, height },
+          bounds: {
+            x: sharedCenter.x - width / 2,
+            y: sharedCenter.y - height / 2,
+            width,
+            height,
+          },
           interior: false,
           doorSide: rule.doorSide,
           rooms: [],
@@ -288,14 +307,15 @@ export function collectBuildings(state: MapState): Building[] {
             point.y > center.y - layoutHeight / 2 - 8 &&
             point.y < center.y + layoutHeight / 2 + 8
         );
-      let center = floor === 0 ? interiorCenter : baseCenter;
+      let center = sharedCenter;
       if (floor === 0) {
+        const searchBase = floor0Exterior.length ? sharedCenter : interiorCenter;
         let bestDistance = Number.POSITIVE_INFINITY;
         for (let dy = -4; dy <= 4; dy += 1) {
           for (let dx = -4; dx <= 4; dx += 1) {
             const candidate = {
-              x: interiorCenter.x + dx * cellWidth * 0.5,
-              y: interiorCenter.y + dy * cellHeight * 0.5,
+              x: searchBase.x + dx * cellWidth * 0.5,
+              y: searchBase.y + dy * cellHeight * 0.5,
             };
             const distance = Math.abs(dx) + Math.abs(dy);
             if (distance >= bestDistance || containsExterior(candidate)) continue;
@@ -303,6 +323,7 @@ export function collectBuildings(state: MapState): Building[] {
             center = candidate;
           }
         }
+        sharedCenter = center;
       }
 
       const roomCells = floorInterior.map((room) => {

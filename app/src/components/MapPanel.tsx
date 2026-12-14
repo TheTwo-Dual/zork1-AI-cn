@@ -4,7 +4,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { edgeIsAligned, roomLabel, type MapState } from '../map';
+import { roomLabel, type MapState } from '../map';
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -61,6 +61,21 @@ const DIRECTION_LABEL: Record<string, string> = {
   out: '离开',
 };
 
+const BLOCKED_OFFSET: Record<string, Point> = {
+  north: { x: 0, y: -30 },
+  south: { x: 0, y: 30 },
+  east: { x: 30, y: 0 },
+  west: { x: -30, y: 0 },
+  northeast: { x: 22, y: -22 },
+  northwest: { x: -22, y: -22 },
+  southeast: { x: 22, y: 22 },
+  southwest: { x: -22, y: 22 },
+  up: { x: 0, y: -30 },
+  down: { x: 0, y: 30 },
+  in: { x: 0, y: 30 },
+  out: { x: 0, y: -30 },
+};
+
 const OPPOSITE: Record<string, string> = {
   north: 'south',
   south: 'north',
@@ -76,8 +91,11 @@ const OPPOSITE: Record<string, string> = {
   out: 'in',
 };
 
+const FLOOR_NAMES = ['一层', '二层', '三层', '四层', '五层', '六层', '七层', '八层', '九层'];
+
 function floorLabel(floor: number) {
-  return floor < 0 ? `B${Math.abs(floor)}` : `${floor + 1}F`;
+  if (floor < 0) return `地下${FLOOR_NAMES[Math.abs(floor) - 1] || `${Math.abs(floor)}层`}`;
+  return FLOOR_NAMES[floor] || `${floor + 1}层`;
 }
 
 function Tree({ x, y, scale = 1 }: Point & { scale?: number }) {
@@ -187,6 +205,17 @@ function BuildingShape({ building }: { building: Building }) {
   const doorX = door === 'west' ? x : door === 'east' ? x + width : centerX;
   const doorY = door === 'north' ? y : door === 'south' ? y + height : centerY;
   const verticalDoor = door === 'west' || door === 'east';
+  const exterior = building.floor === 0;
+  const windowY = door === 'north' ? y + height : y;
+  const windowPositions = [x + width * 0.25, x + width * 0.75];
+  const doorLabel =
+    door === 'west'
+      ? { x: x - 8, y: centerY + 3, anchor: 'end' as const }
+      : door === 'east'
+        ? { x: x + width + 8, y: centerY + 3, anchor: 'start' as const }
+        : door === 'north'
+          ? { x: centerX, y: y - 8, anchor: 'middle' as const }
+          : { x: centerX, y: y + height + 14, anchor: 'middle' as const };
   return (
     <g className={`map-building map-building-${building.baseId}`}>
       <rect className="map-building-fill" x={x} y={y} width={width} height={height} />
@@ -216,28 +245,50 @@ function BuildingShape({ building }: { building: Building }) {
           </text>
         </g>
       ))}
-      <line
-        className="map-building-gap"
-        x1={verticalDoor ? doorX : doorX - 12}
-        y1={verticalDoor ? doorY - 10 : doorY}
-        x2={verticalDoor ? doorX : doorX + 12}
-        y2={verticalDoor ? doorY + 10 : doorY}
-      />
-      <path
-        className="map-building-door"
-        d={
-          verticalDoor
-            ? `M ${doorX} ${doorY - 10} Q ${doorX + (door === 'west' ? 16 : -16)} ${doorY} ${doorX} ${doorY + 10}`
-            : `M ${doorX - 10} ${doorY} Q ${doorX} ${doorY + (door === 'north' ? 16 : -16)} ${doorX + 10} ${doorY}`
-        }
-      />
-      {!building.interior && (
-        <path
-          className="map-building-window"
-          d={`M ${x + width * 0.28} ${y} l0 6 M ${x + width * 0.72} ${y} l0 6`}
-        />
+      {exterior && (
+        <>
+          <line
+            className="map-building-gap"
+            x1={verticalDoor ? doorX : doorX - 12}
+            y1={verticalDoor ? doorY - 10 : doorY}
+            x2={verticalDoor ? doorX : doorX + 12}
+            y2={verticalDoor ? doorY + 10 : doorY}
+          />
+          <path
+            className="map-building-door"
+            d={
+              verticalDoor
+                ? `M ${doorX} ${doorY - 10} Q ${doorX + (door === 'west' ? 16 : -16)} ${doorY} ${doorX} ${doorY + 10}`
+                : `M ${doorX - 10} ${doorY} Q ${doorX} ${doorY + (door === 'north' ? 16 : -16)} ${doorX + 10} ${doorY}`
+            }
+          />
+          <text
+            className="map-building-fixture-label"
+            x={doorLabel.x}
+            y={doorLabel.y}
+            textAnchor={doorLabel.anchor}
+          >
+            门
+          </text>
+          {windowPositions.map((windowX, index) => (
+            <g key={windowX} className="map-building-window">
+              <rect x={windowX - 8} y={windowY - 3} width={16} height={6} />
+              <line x1={windowX} y1={windowY - 3} x2={windowX} y2={windowY + 3} />
+              {index === 0 && (
+                <text
+                  className="map-building-fixture-label"
+                  x={windowX}
+                  y={windowY - 8}
+                  textAnchor="middle"
+                >
+                  窗
+                </text>
+              )}
+            </g>
+          ))}
+        </>
       )}
-      <text className="map-building-label" x={centerX} y={y - 10} textAnchor="middle">
+      <text className="map-building-label" x={centerX} y={building.doorSide === 'south' ? y - 18 : y + height + 18} textAnchor="middle">
         {building.floors.length > 1
           ? `${building.label} · ${floorLabel(building.floor)}`
           : building.label}
@@ -403,6 +454,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       })
     )
   );
+  const blockedHere = (map.blockedMoves ?? []).filter(
+    (item) => item.roomId === selectedId && visibleIds.has(item.roomId)
+  );
 
   const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
@@ -479,8 +533,14 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             <g className="map-roads">
               {map.edges.map((edge) => {
                 if (!visibleIds.has(edge.from) || !visibleIds.has(edge.to)) return null;
-                if (edge.direction === 'up' || edge.direction === 'down') return null;
-                if (!edgeIsAligned(map, edge)) return null;
+                if (
+                  edge.direction === 'up' ||
+                  edge.direction === 'down' ||
+                  edge.direction === 'in' ||
+                  edge.direction === 'out'
+                ) {
+                  return null;
+                }
                 const from = pointFor(edge.from);
                 const to = pointFor(edge.to);
                 return (
@@ -544,6 +604,25 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               </div>
             );
           })}
+          {(map.blockedMoves ?? [])
+            .filter((item) => visibleIds.has(item.roomId))
+            .map((item) => {
+              const point = pointFor(item.roomId);
+              const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
+              const label = DIRECTION_LABEL[item.direction] || item.direction;
+              const room = map.rooms[item.roomId];
+              return (
+                <span
+                  key={`${item.roomId}-${item.direction}`}
+                  className="map-blocked"
+                  style={{ left: point.x + offset.x, top: point.y + offset.y }}
+                  title={`${roomLabel(map, item.roomId)}：向${label}走受阻${
+                    item.count > 1 ? `（${item.count} 次）` : ''
+                  }`}
+                  aria-label={`${room?.name || ''} 向${label}走受阻`}
+                />
+              );
+            })}
           {visibleEntries.map(([id, room]) => {
             const point = pointFor(id);
             const label = roomLabel(map, id);
@@ -581,10 +660,22 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
           {selectedRoom.description || '尚未记录场景描述；再次进入该地点后会补全。'}
         </p>
         {exits.length > 0 && <p className="map-exits">通路：{exits.join(' / ')}</p>}
+        {blockedHere.length > 0 && (
+          <p className="map-exits">
+            受阻：
+            {blockedHere
+              .map(
+                (item) =>
+                  `${DIRECTION_LABEL[item.direction]}${item.count > 1 ? `（${item.count} 次）` : ''}`
+              )
+              .join(' / ')}
+          </p>
+        )}
         {nearby.length > 0 && <p className="map-exits">周边：{nearby.join(' / ')}</p>}
       </div>
       <p className="map-note">
         拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
+        · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
       </p>
     </section>
   );

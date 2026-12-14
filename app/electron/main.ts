@@ -223,6 +223,7 @@ async function sendSnapshot(snapshot: GameSnapshot) {
           lines: [],
           special: null,
           room,
+          roomOriginal: snapshot.room,
         });
       }
       capture.resolve({
@@ -243,6 +244,7 @@ async function sendSnapshot(snapshot: GameSnapshot) {
     mainWindow.webContents.send('game:snapshot', {
       ...snapshot,
       room,
+      roomOriginal: snapshot.room,
       lines,
     });
   }

@@ -1,4 +1,11 @@
-import { directionFromCommand, edgeIsAligned, emptyMap, recordVisit, roomLabel } from '../src/map';
+import {
+  directionFromCommand,
+  edgeIsAligned,
+  emptyMap,
+  recordBlockedMove,
+  recordVisit,
+  roomLabel,
+} from '../src/map';
 import { collectBuildings, objectKinds, roomPoint, terrainPatches } from '../src/map-world';
 
 function check(condition: unknown, message: string) {
@@ -20,8 +27,9 @@ const again = recordVisit(north, 'North of House', 'West of House', 'north');
 check(again.edges.length === 1, '重复走同一条路不会重复画线');
 check(again.rooms['North of House']?.visits === 2, '重复到访会增加访问次数');
 
-const blocked = recordVisit(again, 'North of House', 'North of House', 'north');
+const blocked = recordBlockedMove(again, 'North of House', 'north', 'North of House');
 check(blocked.edges.length === 1, '原地未移动不会新增出口');
+check(blocked.blockedMoves?.length === 1, '原地未移动会记录受阻行动');
 
 const described = recordVisit(
   emptyMap(),
@@ -150,6 +158,106 @@ check(
   '同名地点之间不会自动连出虚假道路'
 );
 
+let sourceNames = recordVisit(
+  emptyMap(),
+  '白房子北侧',
+  undefined,
+  undefined,
+  undefined,
+  undefined,
+  'North of House'
+);
+sourceNames = recordVisit(
+  sourceNames,
+  '白房子北面',
+  '白房子北侧',
+  undefined,
+  undefined,
+  undefined,
+  'North of House'
+);
+check(
+  Object.values(sourceNames.rooms).filter((room) => room.source === 'North of House').length === 1,
+  '同一原始房间的不同译名会合并为一个地点'
+);
+check(
+  Object.values(sourceNames.rooms).length === 1,
+  '不同译名不会生成重复记录点'
+);
+
+let sourceDifferent = recordVisit(
+  emptyMap(),
+  '森林',
+  undefined,
+  undefined,
+  undefined,
+  undefined,
+  'Forest 1'
+);
+sourceDifferent = recordVisit(
+  sourceDifferent,
+  '森林',
+  '森林',
+  'north',
+  undefined,
+  undefined,
+  'Forest 2'
+);
+check(
+  Object.values(sourceDifferent.rooms).length === 2,
+  '相同译名的不同原始房间会分别记录'
+);
+
+
+let forestLoop = recordVisit(emptyMap(), '林间空地', undefined, undefined, undefined, undefined, 'Clearing');
+forestLoop = recordVisit(
+  forestLoop,
+  '森林小径',
+  '林间空地',
+  'north',
+  undefined,
+  undefined,
+  'Forest Path'
+);
+forestLoop = recordVisit(
+  forestLoop,
+  '森林',
+  '林间空地',
+  'east',
+  undefined,
+  undefined,
+  'Forest'
+);
+forestLoop = recordVisit(
+  forestLoop,
+  '森林小径',
+  '森林',
+  'west',
+  undefined,
+  undefined,
+  'Forest Path'
+);
+check(
+  Object.values(forestLoop.rooms).filter((room) => room.source === 'Forest Path').length === 1,
+  '绕路返回同名原始房间时不会生成重复记录点'
+);
+check(
+  forestLoop.edges.some(
+    (edge) =>
+      forestLoop.rooms[edge.from]?.source === 'Forest' &&
+      forestLoop.rooms[edge.to]?.source === 'Forest Path'
+  ),
+  '绕路返回会保留真实通路'
+);
+
+let blockedMoves = recordVisit(emptyMap(), '林间空地');
+blockedMoves = recordBlockedMove(blockedMoves, '林间空地', 'north', '林间空地');
+blockedMoves = recordBlockedMove(blockedMoves, '林间空地', 'north', '林间空地');
+check(blockedMoves.blockedMoves?.length === 1, '受阻移动只保留一个记录点');
+check(blockedMoves.blockedMoves?.[0].count === 2, '重复受阻会累加次数');
+const afterBlockedMove = recordVisit(blockedMoves, '北边', '林间空地', 'north');
+check(!afterBlockedMove.blockedMoves?.length, '成功移动后会清除同方向的受阻记录');
+
 const secondForest = forests.find((room) => room.id === 'Forest#2')!;
 const beyondSecond = recordVisit(
   duplicates,
@@ -183,6 +291,20 @@ check(
 check(
   floorBuildings.find((building) => building.baseId === 'white-house')?.floors.length === 3,
   '楼层切换器包含地下、一层和二层'
+);
+const floor0Building = floorBuildings.find(
+  (building) => building.baseId === 'white-house' && building.floor === 0
+)!;
+const floor1Building = floorBuildings.find(
+  (building) => building.baseId === 'white-house' && building.floor === 1
+)!;
+check(
+  Math.abs(
+    floor0Building.bounds.x +
+      floor0Building.bounds.width / 2 -
+      (floor1Building.bounds.x + floor1Building.bounds.width / 2)
+  ) < 1,
+  '不同楼层的建筑轮廓保持同一中心'
 );
 
 console.log('MAP_OK');
