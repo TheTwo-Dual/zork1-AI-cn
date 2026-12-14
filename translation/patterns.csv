@@ -144,3 +144,4 @@ P0142,The water leaks out of the {obj} and evaporates immediately.,水从{obj}�
 P0143,You can't see any {obj} here!,你在这里看不到{obj}！,动态组合文本
 P0144,You can't see any {obj} here.,你在这里看不到{obj}。,动态组合文本
 P0145,A {obj},{obj},库存物品名去冠词
+P0146,"Release {release} / Serial number {serial}","版本 {release} / 序列号 {serial}",动态组合文本

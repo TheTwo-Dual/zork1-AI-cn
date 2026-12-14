@@ -2900,6 +2900,15 @@ R0055,The chimney doesn't lead downward.,烟囱并不通向下面。,RUNTIME,run
 R0056,A leaflet,一张传单,RUNTIME,runtime,runtime:generated
 R0057,You can't see any lamp here!,你在这里看不到灯！,RUNTIME,runtime,runtime:generated
 R0058,You can't see any lantern here!,你在这里看不到灯笼！,RUNTIME,runtime,runtime:generated
+R0059,"Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. All rights reserved.","版权所有 (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. 保留所有权利。",RUNTIME,runtime,runtime:generated
+R0061,WELCOME TO ZORK!,欢迎来到 ZORK！,RUNTIME,runtime,runtime:generated
+R0060,"ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!""",ZORK 是一场充满冒险、危险和狡黠的游戏。在游戏中，你将探索凡人见过的最神奇的一些地域。没有哪台计算机能缺少它！”,RUNTIME,runtime,runtime:generated
+R0062,front door,前门,RUNTIME,runtime,runtime:generated
+R0063,boarded front door,钉着木板的前门,RUNTIME,runtime,runtime:generated
+R0064,elvish sword,精灵剑,RUNTIME,runtime,runtime:generated
+R0065,nasty-looking knife,凶恶的刀,RUNTIME,runtime,runtime:generated
+R0066,battery-powered brass lantern,电池供电的黄铜灯笼,RUNTIME,runtime,runtime:generated
+R0067,small piece of paper,一小片纸,RUNTIME,runtime,runtime:generated
 P0001,"Your score is {score} (total of 350 points), in {moves} move.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
 P0002,"Your score is {score} (total of 350 points), in {moves} moves.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
 P0003,This gives you the rank of {rank}.,这使你获得称号：{rank}。,PATTERN,pattern,runtime:pattern
@@ -3045,3 +3054,4 @@ P0142,The water leaks out of the {obj} and evaporates immediately.,水从{obj}�
 P0143,You can't see any {obj} here!,你在这里看不到{obj}！,PATTERN,pattern,runtime:pattern
 P0144,You can't see any {obj} here.,你在这里看不到{obj}。,PATTERN,pattern,runtime:pattern
 P0145,A {obj},{obj},PATTERN,pattern,runtime:pattern
+P0146,Release {release} / Serial number {serial},版本 {release} / 序列号 {serial},PATTERN,pattern,runtime:pattern

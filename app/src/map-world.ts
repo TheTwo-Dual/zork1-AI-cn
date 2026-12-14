@@ -162,22 +162,43 @@ function exteriorCenter(rooms: GroupedRoom[]): Point {
   const sides = rooms.map((room) => exteriorSide(room.room.name, room.room.source));
   const averageCoord = (values: number[]) =>
     values.reduce((sum, value) => sum + value, 0) / values.length;
+  const coordsFor = (axis: 'x' | 'y', sideAxis: 'x' | 'y') =>
+    rooms
+      .filter((_, index) => sides[index][sideAxis] !== 0)
+      .map((room) => room.point[axis]);
 
-  const axis = (kind: 'x' | 'y') => {
-    const values = sides.map((side) => side[kind]).filter((value) => value !== 0);
-    const allCoords = rooms.map((room) => room.point[kind]);
-    const relevantCoords = rooms
-      .filter((_, index) => sides[index][kind] !== 0)
-      .map((room) => room.point[kind]);
-    if (values.some((value) => value > 0) && values.some((value) => value < 0)) {
-      return (Math.min(...allCoords) + Math.max(...allCoords)) / 2;
+  // North/south rooms share the building's x center; east/west rooms share its y center.
+  // Anchor on those coordinates so surrounding paths keep their relative alignment.
+  const centerXFromVerticals = coordsFor('x', 'y');
+  const centerYFromHorizontals = coordsFor('y', 'x');
+  const centerFromSides = (
+    axis: 'x' | 'y',
+    sideAxis: 'x' | 'y',
+    positive: number,
+    negative: number
+  ) => {
+    const positiveCoords = rooms
+      .filter((_, index) => sides[index][sideAxis] === positive)
+      .map((room) => room.point[axis]);
+    const negativeCoords = rooms
+      .filter((_, index) => sides[index][sideAxis] === negative)
+      .map((room) => room.point[axis]);
+    if (positiveCoords.length && negativeCoords.length) {
+      return (averageCoord(positiveCoords) + averageCoord(negativeCoords)) / 2;
     }
-    if (values.some((value) => value > 0)) return averageCoord(relevantCoords) + offset;
-    if (values.some((value) => value < 0)) return averageCoord(relevantCoords) - offset;
-    return averageCoord(allCoords);
+    if (positiveCoords.length) return averageCoord(positiveCoords) + offset;
+    if (negativeCoords.length) return averageCoord(negativeCoords) - offset;
+    return averageCoord(rooms.map((room) => room.point[axis]));
   };
 
-  return { x: axis('x'), y: axis('y') };
+  return {
+    x: centerXFromVerticals.length
+      ? averageCoord(centerXFromVerticals)
+      : centerFromSides('x', 'x', 1, -1),
+    y: centerYFromHorizontals.length
+      ? averageCoord(centerYFromHorizontals)
+      : centerFromSides('y', 'y', 1, -1),
+  };
 }
 function average(points: Point[]): Point {
   return {

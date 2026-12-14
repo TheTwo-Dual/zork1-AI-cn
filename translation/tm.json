@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-12T14:48:48.836794+00:00",
+  "generated": "2026-12-14T16:41:06.097153+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -13243,6 +13243,78 @@
       "category": "runtime",
       "contexts": "runtime:generated"
     },
+    "R0059": {
+      "id": "R0059",
+      "source": "Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. All rights reserved.",
+      "translation": "版权所有 (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. 保留所有权利。",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0061": {
+      "id": "R0061",
+      "source": "WELCOME TO ZORK!",
+      "translation": "欢迎来到 ZORK！",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0060": {
+      "id": "R0060",
+      "source": "ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!\"",
+      "translation": "ZORK 是一场充满冒险、危险和狡黠的游戏。在游戏中，你将探索凡人见过的最神奇的一些地域。没有哪台计算机能缺少它！”",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0062": {
+      "id": "R0062",
+      "source": "front door",
+      "translation": "前门",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0063": {
+      "id": "R0063",
+      "source": "boarded front door",
+      "translation": "钉着木板的前门",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0064": {
+      "id": "R0064",
+      "source": "elvish sword",
+      "translation": "精灵剑",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0065": {
+      "id": "R0065",
+      "source": "nasty-looking knife",
+      "translation": "凶恶的刀",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0066": {
+      "id": "R0066",
+      "source": "battery-powered brass lantern",
+      "translation": "电池供电的黄铜灯笼",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0067": {
+      "id": "R0067",
+      "source": "small piece of paper",
+      "translation": "一小片纸",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
     "P0001": {
       "id": "P0001",
       "source": "Your score is {score} (total of 350 points), in {moves} move.",
@@ -13647,14 +13719,6 @@
       "id": "P0051",
       "source": "You have to be holding the {obj} first.",
       "translation": "你得先拿着{obj}。",
-      "priority": "PATTERN",
-      "category": "pattern",
-      "contexts": "runtime:pattern"
-    },
-    "P0052a": {
-      "id": "P0052a",
-      "source": "You'll have to open the {obj} first.",
-      "translation": "你得先打开{obj}。",
       "priority": "PATTERN",
       "category": "pattern",
       "contexts": "runtime:pattern"
@@ -14407,6 +14471,14 @@
       "id": "P0145",
       "source": "A {obj}",
       "translation": "{obj}",
+      "priority": "PATTERN",
+      "category": "pattern",
+      "contexts": "runtime:pattern"
+    },
+    "P0146": {
+      "id": "P0146",
+      "source": "Release {release} / Serial number {serial}",
+      "translation": "版本 {release} / 序列号 {serial}",
       "priority": "PATTERN",
       "category": "pattern",
       "contexts": "runtime:pattern"

@@ -112,10 +112,14 @@ export class Translator {
 
   translateTerm(term: string): string {
     const key = term.trim().toLowerCase();
+    const withoutArticle = key.replace(/^(?:the|a|an)\s+/i, '');
     return (
       this.enToZh.get(key) ??
+      this.enToZh.get(withoutArticle) ??
       this.bySingle.get(normalizeKey(term)) ??
+      this.bySingle.get(normalizeKey(withoutArticle)) ??
       this.byLine.get(normalize(term)) ??
+      this.byLine.get(normalize(withoutArticle)) ??
       term
     );
   }

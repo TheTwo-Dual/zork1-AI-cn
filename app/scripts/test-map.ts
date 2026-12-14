@@ -99,6 +99,23 @@ check(
   northExterior.y < westExterior.y,
   '白房子北侧记录点位于西侧记录点的北边'
 );
+
+let alignedNorth = recordVisit(emptyMap(), '白房子西侧');
+alignedNorth = recordVisit(alignedNorth, '白房子北侧', '白房子西侧', 'north');
+alignedNorth = recordVisit(alignedNorth, '森林小径', '白房子北侧', 'north');
+const alignedBuilding = collectBuildings(alignedNorth)[0];
+const alignedWest = alignedBuilding.exteriorPoints['白房子西侧'];
+const alignedNorthRoom = alignedBuilding.exteriorPoints['白房子北侧'];
+const alignedPath = Object.values(alignedNorth.rooms).find((room) => room.name === '森林小径');
+check(
+  Boolean(alignedNorthRoom && alignedPath && alignedNorthRoom.x === roomPoint(alignedPath).x),
+  '继续向北的路径与建筑北侧保持同一列'
+);
+check(
+  Boolean(alignedWest && alignedNorthRoom && alignedNorthRoom.x > alignedWest.x),
+  '建筑北侧仍在西侧的东边'
+);
+
 const withKitchen = recordVisit(house, 'Kitchen', 'Behind House', 'in');
 const withLivingRoom = recordVisit(withKitchen, 'Living Room', 'Kitchen', 'west');
 const interiorHouse = collectBuildings(withLivingRoom)[0];

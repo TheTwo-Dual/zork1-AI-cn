@@ -1,4 +1,4 @@
-﻿id,source,translation,notes
+id,source,translation,notes
 R0001,There is a small mailbox here.,这里有一个小邮箱。,引擎根据 MAILBOX 的 DESC 自动生成，不在 ZIL 字符串清单中
 R0002,The small mailbox is closed.,小邮箱是关着的。,引擎自动生成
 R0003,The small mailbox is open.,小邮箱是开着的。,引擎自动生成
@@ -55,3 +55,12 @@ R0055,The chimney doesn't lead downward.,烟囱并不通向下面。,V-CLIMB-UP 
 R0056,A leaflet,一张传单,库存物品名
 R0057,You can't see any lamp here!,你在这里看不到灯！,NOT-HERE-OBJECT 组合描述
 R0058,You can't see any lantern here!,你在这里看不到灯笼！,NOT-HERE-OBJECT 组合描述
+R0059,"Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. All rights reserved.","版权所有 (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. 保留所有权利。",开场版权行
+R0061,WELCOME TO ZORK!,欢迎来到 ZORK！,开场欢迎语
+R0060,"ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!""",ZORK 是一场充满冒险、危险和狡黠的游戏。在游戏中，你将探索凡人见过的最神奇的一些地域。没有哪台计算机能缺少它！”,开场宣传语
+R0062,front door,前门,动态对象名
+R0063,boarded front door,钉着木板的前门,动态对象名
+R0064,elvish sword,精灵剑,动态对象名
+R0065,nasty-looking knife,凶恶的刀,动态对象名
+R0066,battery-powered brass lantern,电池供电的黄铜灯笼,动态对象名
+R0067,small piece of paper,一小片纸,动态对象名
