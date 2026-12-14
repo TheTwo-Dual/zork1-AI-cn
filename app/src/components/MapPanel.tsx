@@ -344,8 +344,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     floorGroups.set(building.baseId, group);
   }
 
-  const currentBuilding = allBuildings.find((building) =>
-    building.rooms.some((room) => room.id === currentId)
+  const currentBuilding = allBuildings.find(
+    (building) =>
+      building.rooms.some((room) => room.id === currentId) ||
+      building.exteriorRoomIds.includes(currentId)
   );
   const activeFloorFor = (baseId: string, floors: number[]) => {
     const override = floorByBase[baseId];
@@ -362,10 +364,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const pointFor = (id: string) => pointForId(map, visibleBuildings, id);
 
   const buildingByRoom = new Map<string, Building>();
-  const exteriorRoomIds = new Set<string>();
   for (const building of allBuildings) {
     for (const room of building.rooms) buildingByRoom.set(room.id, building);
-    for (const id of building.exteriorRoomIds) exteriorRoomIds.add(id);
+    for (const id of building.exteriorRoomIds) buildingByRoom.set(id, building);
   }
   const visibleEntries = Object.entries(map.rooms).filter(([id, room]) => {
     const building = buildingByRoom.get(id);
@@ -547,27 +548,24 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 }
                 const from = pointFor(edge.from);
                 const to = pointFor(edge.to);
-                const buildingRoad =
-                  exteriorRoomIds.has(edge.from) && exteriorRoomIds.has(edge.to);
+                const exteriorSide = (id: string) => {
+                  const room = map.rooms[id];
+                  if (!room) return false;
+                  if (buildingByRoom.get(id)?.exteriorRoomIds.includes(id)) return true;
+                  return /西侧|东侧|北侧|南侧|屋后|west of|east of|north of|south of|behind/i.test(
+                    `${room.name} ${room.source ?? ''}`
+                  );
+                };
+                if (exteriorSide(edge.from) || exteriorSide(edge.to)) return null;
                 return (
-                  <g key={`${edge.from}-${edge.to}-${edge.direction}`}>
-                    <line
-                      className={`map-road${buildingRoad ? ' map-road-building' : ''}`}
-                      x1={from.x}
-                      y1={from.y}
-                      x2={to.x}
-                      y2={to.y}
-                    />
-                    <text
-                      className="map-road-label"
-                      x={(from.x + to.x) / 2}
-                      y={(from.y + to.y) / 2 - 5}
-                      textAnchor="middle"
-                    >
-                      {DIRECTION_LABEL[edge.direction]}
-                      {edge.step !== undefined ? `${edge.step}步` : ''}
-                    </text>
-                  </g>
+                  <line
+                    key={`${edge.from}-${edge.to}-${edge.direction}`}
+                    className="map-road"
+                    x1={from.x}
+                    y1={from.y}
+                    x2={to.x}
+                    y2={to.y}
+                  />
                 );
               })}
             </g>
@@ -647,14 +645,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             })}
           {visibleEntries.map(([id, room]) => {
             const point = pointFor(id);
-            const baseLabel = roomLabel(map, id);
+            const label = roomLabel(map, id);
             const duplicate =
               Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
-            const route =
-              room.direction && room.step !== undefined
-                ? `${DIRECTION_LABEL[room.direction]}${room.step}步`
-                : '';
-            const label = duplicate && route ? `${baseLabel} · ${route}` : baseLabel;
             return (
               <button
                 key={id}
@@ -686,11 +679,6 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         <p className="map-description">
           {selectedRoom.description || '尚未记录场景描述；再次进入该地点后会补全。'}
         </p>
-        {selectedRoom.step !== undefined && selectedRoom.direction && (
-          <p className="map-exits">
-            到达：向{DIRECTION_LABEL[selectedRoom.direction]} · 第 {selectedRoom.step} 步
-          </p>
-        )}
         {exits.length > 0 && <p className="map-exits">通路：{exits.join(' / ')}</p>}
         {blockedHere.length > 0 && (
           <p className="map-exits">
@@ -707,7 +695,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       </div>
       <p className="map-note">
         拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
-        · 道路上的小字表示方向和步数 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
+        · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
       </p>
     </section>
   );

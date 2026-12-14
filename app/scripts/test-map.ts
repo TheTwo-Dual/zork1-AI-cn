@@ -294,6 +294,17 @@ check(
   '绕路返回会保留真实通路'
 );
 
+let collision = recordVisit(emptyMap(), 'A');
+collision = recordVisit(collision, 'B', 'A', 'east');
+collision = recordVisit(collision, 'C', 'B', 'north');
+collision = recordVisit(collision, 'D', 'C', 'west');
+collision = recordVisit(collision, 'E', 'A', 'north');
+check(
+  new Set(Object.values(collision.rooms).map((room) => `${room.floor}:${room.x},${room.y}`)).size ===
+    Object.values(collision.rooms).length,
+  '不同地点不会落在同一个地图格子上'
+);
+
 let blockedMoves = recordVisit(emptyMap(), '林间空地');
 blockedMoves = recordBlockedMove(blockedMoves, '林间空地', 'north', '林间空地');
 blockedMoves = recordBlockedMove(blockedMoves, '林间空地', 'north', '林间空地');

@@ -490,19 +490,6 @@ button:disabled {
   stroke-linecap: round;
 }
 
-.map-road-building {
-  stroke: var(--faint);
-  stroke-dasharray: 3 5;
-}
-
-.map-road-label {
-  fill: var(--faint);
-  stroke: var(--bg);
-  stroke-width: 3;
-  paint-order: stroke;
-  font-family: var(--font-mono);
-  font-size: 8px;
-}
 
 .map-tree path,
 .map-tree line,

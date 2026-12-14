@@ -417,13 +417,18 @@ export function recordVisit(
         ? fromRoom.floor + floorDelta
         : fromRoom.floor
       : floorFromName(room);
-    const position =
-      fromRoom && direction
-        ? {
-            x: vertical ? fromRoom.x : fromRoom.x + (vector?.x ?? 0),
-            y: vertical ? fromRoom.y : fromRoom.y + (vector?.y ?? 0),
-          }
-        : findFreeCell(state, 0, 0, floor);
+    let position: { x: number; y: number };
+    if (fromRoom && direction) {
+      const proposed = {
+        x: vertical ? fromRoom.x : fromRoom.x + (vector?.x ?? 0),
+        y: vertical ? fromRoom.y : fromRoom.y + (vector?.y ?? 0),
+      };
+      position = occupied(state, proposed.x, proposed.y, floor)
+        ? findFreeCell(state, proposed.x, proposed.y, floor)
+        : proposed;
+    } else {
+      position = findFreeCell(state, 0, 0, floor);
+    }
     target = {
       id: nextRoomId(state, room),
       name: room,
