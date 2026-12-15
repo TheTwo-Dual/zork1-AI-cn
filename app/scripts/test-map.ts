@@ -356,6 +356,87 @@ check(
   '同一房间的重复访问不会在错误坐标生成新节点'
 );
 
+let objectSameName = recordVisit(
+  emptyMap(),
+  '林间空地',
+  undefined,
+  undefined,
+  '林间空地，南边有小路。',
+  undefined,
+  'Clearing',
+  143
+);
+objectSameName = recordVisit(
+  objectSameName,
+  '森林',
+  '林间空地',
+  'east',
+  '光线昏暗的森林。',
+  undefined,
+  'Forest',
+  77
+);
+objectSameName = recordVisit(
+  objectSameName,
+  '森林',
+  '森林',
+  'east',
+  '森林渐渐稀疏，露出群山。',
+  '森林',
+  'Forest',
+  239
+);
+objectSameName = recordVisit(
+  objectSameName,
+  '森林',
+  '森林',
+  'south',
+  undefined,
+  '森林#2',
+  'Forest',
+  77
+);
+objectSameName = recordVisit(
+  objectSameName,
+  '林间空地',
+  '森林',
+  'south',
+  '一小块林间空地，小路向东西延伸。',
+  '森林',
+  'Clearing',
+  74
+);
+objectSameName = recordVisit(
+  objectSameName,
+  '森林',
+  '林间空地',
+  'south',
+  '光线昏暗的森林。',
+  '林间空地#2',
+  'Forest',
+  76
+);
+const sameNameRooms = Object.values(objectSameName.rooms);
+check(
+  sameNameRooms.length === 5,
+  '对象编号不同的同名林间空地和森林会分别记录'
+);
+check(
+  sameNameRooms.filter((room) => room.name === '林间空地').length === 2 &&
+    sameNameRooms.filter((room) => room.name === '森林').length === 3,
+  '同名房间按对象编号保留为多个地点'
+);
+check(
+  sameNameRooms.some((room) => room.objectId === 143) &&
+    sameNameRooms.some((room) => room.objectId === 74) &&
+    sameNameRooms.some((room) => room.objectId === 76),
+  '同名房间不会因为中文名或原始英文名相同而被错误合并'
+);
+check(
+  sameNameRooms.find((room) => room.objectId === 77)?.visits === 2,
+  '同一个对象编号绕回时仍会合并访问次数'
+);
+
 let collision = recordVisit(emptyMap(), 'A');
 collision = recordVisit(collision, 'B', 'A', 'east');
 collision = recordVisit(collision, 'C', 'B', 'north');

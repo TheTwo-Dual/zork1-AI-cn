@@ -637,11 +637,12 @@ button:disabled {
   top: 15px;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--faint);
-  font-size: 9px;
+  color: var(--muted);
+  font-size: 10px;
   line-height: 1.2;
   white-space: nowrap;
-  opacity: 0;
+  opacity: 1;
+  pointer-events: none;
   transition: opacity 0.1s linear;
 }
 

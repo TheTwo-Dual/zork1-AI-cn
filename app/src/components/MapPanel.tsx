@@ -559,15 +559,18 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 if (exteriorSide(edge.from) || exteriorSide(edge.to)) return null;
                 const key = `${edge.from}-${edge.to}-${edge.direction}`;
                 if (!edgeIsAligned(map, edge)) {
-                  const corner =
-                    edge.direction === 'north' || edge.direction === 'south'
-                      ? { x: from.x, y: to.y }
-                      : { x: to.x, y: from.y };
+                  const dx = to.x - from.x;
+                  const dy = to.y - from.y;
+                  const length = Math.hypot(dx, dy) || 1;
+                  const bend = 22;
+                  const controlX = (from.x + to.x) / 2 - (dy / length) * bend;
+                  const controlY = (from.y + to.y) / 2 + (dx / length) * bend;
                   return (
-                    <polyline
+                    <path
                       key={key}
                       className="map-road map-road-maze"
-                      points={`${from.x},${from.y} ${corner.x},${corner.y} ${to.x},${to.y}`}
+                      d={`M ${from.x} ${from.y} Q ${controlX} ${controlY} ${to.x} ${to.y}`}
+                      fill="none"
                     />
                   );
                 }

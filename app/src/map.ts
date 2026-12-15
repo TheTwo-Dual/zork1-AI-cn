@@ -48,7 +48,8 @@ export interface MapState {
   stepCount?: number;
 }
 
-const STORAGE_KEY = 'zork1-cn-map-v1';
+// v1 maps may contain same-named rooms merged without object ids; start clean.
+const STORAGE_KEY = 'zork1-cn-map-v2';
 
 const VECTORS: Record<MoveDirection, { x: number; y: number }> = {
   north: { x: 0, y: -1 },
@@ -356,66 +357,85 @@ export function recordVisit(
       : fromRoom.y + (vector?.y ?? 0)
     : 0;
 
-  let target: MapRoom | undefined = objectKey !== undefined
-    ? Object.values(rooms).find((item) => item.objectId === objectKey)
-    : undefined;
-  if (!target && fromRoom && direction) {
-    const edge = edges.find(
-      (item) =>
-        item.from === fromRoom.id &&
-        item.direction === direction &&
-        rooms[item.to]?.name === room
-    );
-    if (edge) target = rooms[edge.to];
-  }
-  if (!target && fromRoom && direction) {
-    target = Object.values(rooms).find(
-      (item) =>
-        item.name === room &&
-        item.floor === targetFloor &&
-        item.x === targetX &&
-        item.y === targetY
-    );
-  }
-  if (!target && fromRoom && direction && sourceKey) {
-    target = Object.values(rooms).find(
-      (item) =>
-        item.source === sourceKey &&
-        item.floor === targetFloor &&
-        item.x === targetX &&
-        item.y === targetY
-    );
-  }
-  if (!target && fromRoom && direction && sourceKey && room !== fromRoom.name) {
-    const sameSource = Object.values(rooms).filter(
-      (item) => item.source === sourceKey && item.floor === targetFloor
-    );
-    if (sameSource.length === 1) {
-      target = sameSource[0];
-    } else if (trimmedDescription) {
-      const sameDescription = sameSource.filter(
-        (item) => item.description === trimmedDescription
-      );
-      if (sameDescription.length === 1) target = sameDescription[0];
-    }
-  }
-  if (!target && fromRoom && !direction && fromRoom.name === room) {
-    target = fromRoom;
-  }
-  if (!target && fromRoom && !direction && sourceKey && fromRoom.source === sourceKey) {
-    target = fromRoom;
-  }
-  if (!target && !fromRoom) {
-    if (state.currentRoomId && rooms[state.currentRoomId]?.name === room) {
-      target = rooms[state.currentRoomId];
-    }
+  let target: MapRoom | undefined;
+  if (objectKey !== undefined) {
+    // Object ids are authoritative: different objects can share the same name
+    // (Forest/Clearing), and the same object can be reached from several sides.
+    target = Object.values(rooms).find((item) => item.objectId === objectKey);
     if (!target) {
-      const candidates = Object.values(rooms).filter((item) => item.name === room);
-      if (candidates.length === 1) target = candidates[0];
+      // Attach an object id to a pre-object-id map entry only when it is
+      // unambiguous and occupies the expected cell.
+      const legacy = Object.values(rooms).filter(
+        (item) =>
+          item.objectId === undefined &&
+          item.floor === targetFloor &&
+          item.x === targetX &&
+          item.y === targetY &&
+          (sourceKey
+            ? item.source === sourceKey || (!item.source && item.name === room)
+            : item.name === room)
+      );
+      if (legacy.length === 1) target = legacy[0];
     }
-    if (!target && sourceKey) {
-      const candidates = Object.values(rooms).filter((item) => item.source === sourceKey);
-      if (candidates.length === 1) target = candidates[0];
+  } else {
+    if (fromRoom && direction) {
+      const edge = edges.find(
+        (item) =>
+          item.from === fromRoom.id &&
+          item.direction === direction &&
+          rooms[item.to]?.name === room
+      );
+      if (edge) target = rooms[edge.to];
+    }
+    if (!target && fromRoom && direction) {
+      target = Object.values(rooms).find(
+        (item) =>
+          item.name === room &&
+          item.floor === targetFloor &&
+          item.x === targetX &&
+          item.y === targetY
+      );
+    }
+    if (!target && fromRoom && direction && sourceKey) {
+      target = Object.values(rooms).find(
+        (item) =>
+          item.source === sourceKey &&
+          item.floor === targetFloor &&
+          item.x === targetX &&
+          item.y === targetY
+      );
+    }
+    if (!target && fromRoom && direction && sourceKey && room !== fromRoom.name) {
+      const sameSource = Object.values(rooms).filter(
+        (item) => item.source === sourceKey && item.floor === targetFloor
+      );
+      if (sameSource.length === 1) {
+        target = sameSource[0];
+      } else if (trimmedDescription) {
+        const sameDescription = sameSource.filter(
+          (item) => item.description === trimmedDescription
+        );
+        if (sameDescription.length === 1) target = sameDescription[0];
+      }
+    }
+    if (!target && fromRoom && !direction && fromRoom.name === room) {
+      target = fromRoom;
+    }
+    if (!target && fromRoom && !direction && sourceKey && fromRoom.source === sourceKey) {
+      target = fromRoom;
+    }
+    if (!target && !fromRoom) {
+      if (state.currentRoomId && rooms[state.currentRoomId]?.name === room) {
+        target = rooms[state.currentRoomId];
+      }
+      if (!target) {
+        const candidates = Object.values(rooms).filter((item) => item.name === room);
+        if (candidates.length === 1) target = candidates[0];
+      }
+      if (!target && sourceKey) {
+        const candidates = Object.values(rooms).filter((item) => item.source === sourceKey);
+        if (candidates.length === 1) target = candidates[0];
+      }
     }
   }
 

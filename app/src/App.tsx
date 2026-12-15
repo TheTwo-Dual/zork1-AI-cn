@@ -1389,7 +1389,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.5.1.6'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.5.1.7'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"
