@@ -555,12 +555,14 @@ button:disabled {
 }
 
 .map-road-shadow {
+  fill: none;
   stroke: var(--map-paper);
   stroke-width: 6;
   stroke-linecap: round;
 }
 
 .map-road {
+  fill: none;
   stroke: var(--map-road);
   stroke-width: 2.2;
   stroke-linecap: round;

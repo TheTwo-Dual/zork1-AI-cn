@@ -92,6 +92,9 @@ const OPPOSITE: Record<string, string> = {
 };
 
 const FLOOR_NAMES = ['一层', '二层', '三层', '四层', '五层', '六层', '七层', '八层', '九层'];
+const VIEW_PADDING = 90;
+const MIN_VIEW_SCALE = 0.45;
+const MAX_VIEW_SCALE = 2.6;
 
 function floorLabel(floor: number) {
   if (floor < 0) return `地下${Math.abs(floor)}层`;
@@ -342,6 +345,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const [floorByBase, setFloorByBase] = useState<Record<string, number>>({});
   const [globalFloor, setGlobalFloor] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [viewportSize, setViewportSize] = useState({ width: 1000, height: 620 });
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     pointerId: number;
@@ -411,6 +415,50 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       : visibleEntries[0]?.[0] ?? '';
   const selectedRoom = map.rooms[selectedId];
 
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const update = () =>
+      setViewportSize({ width: viewport.clientWidth, height: viewport.clientHeight });
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
+
+  const viewportWidth = viewportSize.width || 1000;
+  const viewportHeight = viewportSize.height || 620;
+  const worldPoints = visibleEntries.map(([id]) => pointFor(id));
+  for (const building of visibleBuildings) {
+    worldPoints.push(
+      { x: building.bounds.x, y: building.bounds.y },
+      { x: building.bounds.x + building.bounds.width, y: building.bounds.y + building.bounds.height }
+    );
+  }
+  const worldMinX = Math.min(...worldPoints.map((point) => point.x)) - VIEW_PADDING;
+  const worldMinY = Math.min(...worldPoints.map((point) => point.y)) - VIEW_PADDING;
+  const worldMaxX = Math.max(...worldPoints.map((point) => point.x)) + VIEW_PADDING;
+  const worldMaxY = Math.max(...worldPoints.map((point) => point.y)) + VIEW_PADDING;
+  const worldWidth = Math.max(1, worldMaxX - worldMinX);
+  const worldHeight = Math.max(1, worldMaxY - worldMinY);
+  const viewScale = Math.max(
+    MIN_VIEW_SCALE,
+    Math.min(MAX_VIEW_SCALE, viewportWidth / worldWidth, viewportHeight / worldHeight)
+  );
+  const contentWidth = worldWidth * viewScale;
+  const contentHeight = worldHeight * viewScale;
+  const canvasWidth = Math.max(viewportWidth, Math.ceil(contentWidth));
+  const canvasHeight = Math.max(viewportHeight, Math.ceil(contentHeight));
+  const viewOffsetX = (canvasWidth - contentWidth) / 2;
+  const viewOffsetY = (canvasHeight - contentHeight) / 2;
+  const screenPoint = (point: Point): Point => ({
+    x: (point.x - worldMinX) * viewScale + viewOffsetX,
+    y: (point.y - worldMinY) * viewScale + viewOffsetY,
+  });
+  const worldTransform = `translate(${viewOffsetX - worldMinX * viewScale} ${
+    viewOffsetY - worldMinY * viewScale
+  }) scale(${viewScale})`;
+
   const selectFloor = (floor: number) => {
     setGlobalFloor(floor);
     setFloorByBase((previous) => {
@@ -450,7 +498,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport || !currentId) return;
-    const point = pointForId(map, allBuildings, currentId);
+    const point = screenPoint(pointForId(map, allBuildings, currentId));
     const center = () => {
       viewport.scrollLeft = Math.max(0, point.x - viewport.clientWidth / 2);
       viewport.scrollTop = Math.max(0, point.y - viewport.clientHeight / 2);
@@ -461,7 +509,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [currentId, map]);
+  }, [currentId, map, activeGlobalFloor, viewportSize.width, viewportSize.height]);
 
   if (!visibleEntries.length || !selectedRoom) {
     return (
@@ -599,12 +647,12 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <div className="map-canvas" style={{ width: MAP_WIDTH, height: MAP_HEIGHT }}>
+        <div className="map-canvas" style={{ width: canvasWidth, height: canvasHeight }}>
           <svg
             className="map-world"
-            width={MAP_WIDTH}
-            height={MAP_HEIGHT}
-            viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+            width={canvasWidth}
+            height={canvasHeight}
+            viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
             aria-hidden="true"
           >
             <defs>
@@ -622,8 +670,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 <path className="map-grid-line" d="M 40 0 L 0 0 0 40" />
               </pattern>
             </defs>
-            <rect className="map-paper" width={MAP_WIDTH} height={MAP_HEIGHT} />
-            <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="url(#map-grid)" />
+            <rect className="map-paper" width={canvasWidth} height={canvasHeight} />
+            <rect width={canvasWidth} height={canvasHeight} fill="url(#map-grid)" />
+            <g transform={worldTransform}>
             <g className="map-terrain">
               {patches.map((patch, index) => (
                 <TerrainShape key={`${patch.kind}-${index}`} patch={patch} />
@@ -657,28 +706,34 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 }
                 if (!edgeIsAligned(map, edge)) return null;
                 const key = `${edge.from}-${edge.to}-${edge.direction}`;
+                const dx = to.x - from.x;
+                const dy = to.y - from.y;
+                if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return null;
+                const direct = Math.abs(dx) < 0.5 || Math.abs(dy) < 0.5;
+                const bend = direct ? null : { x: to.x, y: from.y };
+                const roadPath = bend
+                  ? `M ${from.x} ${from.y} L ${bend.x} ${bend.y} L ${to.x} ${to.y}`
+                  : `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+                const horizontal = edge.direction === 'east' || edge.direction === 'west';
+                const arrowFrom = bend && !horizontal ? bend : from;
+                const arrowTo = bend && horizontal ? bend : to;
                 return (
                   <g key={key}>
-                    <line
-                      className="map-road-shadow"
-                      x1={from.x}
-                      y1={from.y}
-                      x2={to.x}
-                      y2={to.y}
-                    />
-                    <line
-                      className="map-road"
-                      x1={from.x}
-                      y1={from.y}
-                      x2={to.x}
-                      y2={to.y}
-                    />
+                    <path className="map-road-shadow" d={roadPath} />
+                    <path className="map-road" d={roadPath} />
                     <path
                       className="map-road-arrow"
                       d="M -4 -4 L 4 0 L -4 4"
-                      transform={`translate(${(from.x + to.x) / 2} ${
-                        (from.y + to.y) / 2
-                      }) rotate(${(Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI})`}
+                      transform={`translate(${(arrowFrom.x + arrowTo.x) / 2} ${
+                        (arrowFrom.y + arrowTo.y) / 2
+                      }) rotate(${
+                        (Math.atan2(
+                          arrowTo.y - arrowFrom.y,
+                          arrowTo.x - arrowFrom.x
+                        ) *
+                          180) /
+                        Math.PI
+                      })`}
                     />
                   </g>
                 );
@@ -694,7 +749,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 <ObjectShape key={`${object.kind}-${index}`} {...object} />
               ))}
             </g>
-            <g className="map-compass" transform={`translate(${MAP_WIDTH - 74} 74)`}>
+            </g>
+            <g className="map-compass" transform={`translate(${canvasWidth - 66} 66)`}>
               <circle className="map-compass-ring" cx="0" cy="0" r="29" />
               <path d="M0 -24 L8 12 L0 5 L-8 12 Z" />
               <text x="0" y="-34" textAnchor="middle">
@@ -721,8 +777,14 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 key={baseId}
                 className="map-floor-switch"
                 style={{
-                  left: active.bounds.x + active.bounds.width + 10,
-                  top: active.bounds.y,
+                  left: screenPoint({
+                    x: active.bounds.x + active.bounds.width + 10,
+                    y: active.bounds.y,
+                  }).x,
+                  top: screenPoint({
+                    x: active.bounds.x + active.bounds.width + 10,
+                    y: active.bounds.y,
+                  }).y,
                 }}
                 onPointerDown={(event) => event.stopPropagation()}
               >
@@ -749,7 +811,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 item.direction !== 'down'
             )
             .map((item) => {
-              const point = pointFor(item.roomId);
+              const point = screenPoint(pointFor(item.roomId));
               const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
               const label = DIRECTION_LABEL[item.direction] || item.direction;
               const room = map.rooms[item.roomId];
@@ -758,7 +820,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   key={`${item.roomId}-${item.direction}`}
                   type="button"
                   className="map-blocked"
-                  style={{ left: point.x + offset.x, top: point.y + offset.y }}
+                  style={{
+                    left: point.x + offset.x * viewScale,
+                    top: point.y + offset.y * viewScale,
+                  }}
                   title={`${roomLabel(map, item.roomId)}：向${label}走受阻${
                     item.count > 1 ? `（${item.count} 次）` : ''
                   }`}
@@ -772,7 +837,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               );
             })}
           {visibleEntries.map(([id, room]) => {
-            const point = pointFor(id);
+            const point = screenPoint(pointFor(id));
             const label = roomLabel(map, id);
             const duplicate =
               Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
@@ -822,7 +887,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         {nearby.length > 0 && <p className="map-exits">周边：{nearby.join(' / ')}</p>}
       </div>
       <p className="map-note">
-        拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 用「上」「下」切换总地图楼层
+        地图自动适配已探索区域 · 拖动查看更远区域 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 用「上」「下」切换总地图楼层
         · 只绘制横竖道路，西南等斜向通路只显示在详情里 · 更小的圆点表示受阻的移动（上下方向不显示） · 建筑上标出「门」「窗」
       </p>
     </section>
