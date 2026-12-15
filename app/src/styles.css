@@ -1349,12 +1349,7 @@ legend {
   overflow: hidden;
   background: #000000;
   color: #ffffff;
-  transition: opacity 0.18s linear;
   animation: introFlash 0.95s steps(1, end) 0.82s both;
-}
-
-.intro.intro-closing {
-  opacity: 0;
 }
 
 .intro-screen {

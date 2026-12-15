@@ -1,6 +1,6 @@
 {
   "name": "zork1-cn-desktop",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",
@@ -117,7 +117,7 @@
       "category": "public.app-category.games"
     },
     "icon": "resources/icon.png",
-    "artifactName": "Zork-I-CN-v${version}.10.${ext}",
+    "artifactName": "Zork-I-CN-v${version}.0.${ext}",
     "publish": [
       {
         "provider": "github",

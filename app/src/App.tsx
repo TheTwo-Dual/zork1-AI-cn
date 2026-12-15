@@ -154,7 +154,6 @@ export default function App() {
   const [exited, setExited] = useState(false);
   const [nluStatus, setNluStatus] = useState<NluStatus | null>(null);
   const [introVisible, setIntroVisible] = useState(true);
-  const [introClosing, setIntroClosing] = useState(false);
   const [map, setMap] = useState<MapState>(() => loadMap());
   const [mapOpen, setMapOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -461,22 +460,21 @@ export default function App() {
 
   useEffect(() => {
     if (!introVisible) return;
-    let timer = 0;
+    let fallback = 0;
     let done = false;
     const dismiss = () => {
       if (done) return;
       done = true;
-      setIntroClosing(true);
-      timer = window.setTimeout(() => {
-        setIntroVisible(false);
-        setIntroClosing(false);
-        inputRef.current?.focus();
-      }, 220);
+      window.clearTimeout(fallback);
+      setIntroVisible(false);
+      inputRef.current?.focus();
     };
     window.addEventListener('pointerdown', dismiss, { once: true });
     window.addEventListener('keydown', dismiss, { once: true });
+    // Never let a missed input event leave an invisible overlay blocking the game.
+    fallback = window.setTimeout(dismiss, 8000);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(fallback);
       window.removeEventListener('pointerdown', dismiss);
       window.removeEventListener('keydown', dismiss);
     };
@@ -1405,7 +1403,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.5.1.10'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.6.0.0'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"
@@ -1448,7 +1446,7 @@ export default function App() {
 
       {introVisible && (
         <div
-          className={`intro${introClosing ? ' intro-closing' : ''}`}
+          className="intro"
           role="dialog"
           aria-modal="true"
           aria-label="进入游戏"
