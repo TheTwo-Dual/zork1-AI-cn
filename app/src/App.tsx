@@ -13,6 +13,8 @@ import { trimMessages } from './message-limit';
 import {
   clearMap,
   directionFromCommand,
+  findRoomId,
+  isDisorientingLoop,
   loadMap,
   recordBlockedMove,
   recordVisit,
@@ -192,6 +194,7 @@ export default function App() {
   const inventoryLoaded = useRef(false);
   const inventoryDirty = useRef(true);
   const guideShown = useRef(false);
+  const disorientationKey = useRef('');
   const busyToken = useRef(0);
 
   useFocusTrap(settingsOpen, settingsRef);
@@ -264,6 +267,7 @@ export default function App() {
       setMessages(trimMessages(next));
       setExited(false);
       pendingMove.current = null;
+      disorientationKey.current = '';
       inventoryLoaded.current = false;
       inventoryDirty.current = true;
       if (snapshot.room) {
@@ -325,6 +329,11 @@ export default function App() {
           Boolean(description) ||
           snapshot.lines.some((line) => line.text?.trim() === snapshot.room));
       if (move && moved) {
+        const targetId = findRoomId(mapRef.current, snapshot.room, snapshot.roomObject);
+        const disoriented = Boolean(
+          targetId &&
+            isDisorientingLoop(mapRef.current, move.fromId, targetId, move.direction)
+        );
         setMap((previous) =>
           recordVisit(
             previous,
@@ -337,6 +346,13 @@ export default function App() {
             snapshot.roomObject
           )
         );
+        if (disoriented && targetId) {
+          const key = `${move.fromId}->${targetId}:${move.direction}`;
+          if (disorientationKey.current !== key) {
+            disorientationKey.current = key;
+            append('system', '你有点迷失方向。');
+          }
+        }
         pendingMove.current = null;
       } else {
         setMap((previous) => {
@@ -1389,7 +1405,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.5.1.9'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.5.1.10'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"

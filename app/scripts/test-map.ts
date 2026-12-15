@@ -2,6 +2,8 @@ import {
   directionFromCommand,
   edgeIsAligned,
   emptyMap,
+  findRoomId,
+  isDisorientingLoop,
   recordBlockedMove,
   recordVisit,
   roomLabel,
@@ -160,6 +162,39 @@ check(
 check(
   !edgeIsAligned(eastRoom, { from: 'A', to: 'B', direction: 'north' }),
   '方向与坐标不一致的虚假道路不会被绘制'
+);
+
+let loopMap = recordVisit(emptyMap(), 'Clearing');
+const loopClearingId = loopMap.currentRoomId!;
+loopMap = recordVisit(
+  loopMap,
+  'Forest',
+  'Clearing',
+  'north',
+  undefined,
+  loopClearingId,
+  'FOREST-2',
+  77
+);
+const loopForestId = findRoomId(loopMap, 'Forest', 77)!;
+loopMap = recordVisit(
+  loopMap,
+  'Mountains',
+  'Forest',
+  'east',
+  undefined,
+  loopForestId,
+  'MOUNTAINS',
+  239
+);
+const loopMountainsId = findRoomId(loopMap, 'Mountains', 239)!;
+check(
+  isDisorientingLoop(loopMap, loopMountainsId, loopForestId, 'south'),
+  '东进南回同一森林会提示迷失方向'
+);
+check(
+  !isDisorientingLoop(loopMap, loopForestId, loopMountainsId, 'east'),
+  '正常向东道路不会提示迷失方向'
 );
 
 let duplicates = recordVisit(emptyMap(), 'Clearing');

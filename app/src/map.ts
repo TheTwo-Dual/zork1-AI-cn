@@ -144,6 +144,23 @@ export function edgeIsAligned(state: MapState, edge: MapEdge): boolean {
   return Boolean(vector) && to.x === from.x + vector.x && to.y === from.y + vector.y;
 }
 
+export function findRoomId(state: MapState, name: string, objectId?: number): string | undefined {
+  if (objectId !== undefined && Number.isFinite(objectId)) {
+    return Object.values(state.rooms).find((room) => room.objectId === objectId)?.id;
+  }
+  return Object.values(state.rooms).find((room) => room.name === name)?.id;
+}
+
+export function isDisorientingLoop(
+  state: MapState,
+  fromId: string,
+  toId: string,
+  direction: MoveDirection
+): boolean {
+  if (!fromId || !toId || fromId === toId) return false;
+  return !edgeIsAligned(state, { from: fromId, to: toId, direction });
+}
+
 function resolveRoom(state: MapState, key?: string, preferredId?: string): MapRoom | undefined {
   if (!key) return undefined;
   if (preferredId && state.rooms[preferredId]?.name === key) {
