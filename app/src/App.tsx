@@ -193,7 +193,7 @@ export default function App() {
   const inventoryLoaded = useRef(false);
   const inventoryDirty = useRef(true);
   const guideShown = useRef(false);
-  const disorientationKey = useRef('');
+  const disorientationKey = useRef<Set<string>>(new Set());
   const busyToken = useRef(0);
 
   useFocusTrap(settingsOpen, settingsRef);
@@ -266,7 +266,7 @@ export default function App() {
       setMessages(trimMessages(next));
       setExited(false);
       pendingMove.current = null;
-      disorientationKey.current = '';
+      disorientationKey.current.clear();
       inventoryLoaded.current = false;
       inventoryDirty.current = true;
       if (snapshot.room) {
@@ -347,8 +347,8 @@ export default function App() {
         );
         if (disoriented && targetId) {
           const key = `${move.fromId}->${targetId}:${move.direction}`;
-          if (disorientationKey.current !== key) {
-            disorientationKey.current = key;
+          if (!disorientationKey.current.has(key)) {
+            disorientationKey.current.add(key);
             append('system', '你有点迷失方向。');
           }
         }
@@ -1403,7 +1403,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.6.1.0'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.6.2.0'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"

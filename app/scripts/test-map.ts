@@ -198,6 +198,10 @@ check(
   !isDisorientingLoop(loopMap, loopForestId, loopMountainsId, 'east'),
   '正常向东道路不会提示迷失方向'
 );
+check(
+  !isDisorientingLoop(loopMap, loopMountainsId, loopForestId, 'southwest'),
+  '合法的西南斜向移动不会提示迷失方向'
+);
 
 let duplicates = recordVisit(emptyMap(), 'Clearing');
 duplicates = recordVisit(duplicates, 'Forest', 'Clearing', 'north');

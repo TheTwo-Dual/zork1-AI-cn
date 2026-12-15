@@ -109,9 +109,19 @@ function Tree({ x, y, scale = 1 }: Point & { scale?: number }) {
 
 function TerrainShape({ patch }: { patch: TerrainPatch }) {
   const { x, y } = patch.point;
+  const wash = (
+    <circle
+      className={`map-terrain-wash map-terrain-wash-${patch.kind}`}
+      cx={x}
+      cy={y}
+      r={patch.kind === 'forest' ? 72 : 82}
+      fill={`url(#map-wash-${patch.kind})`}
+    />
+  );
   if (patch.kind === 'forest') {
     return (
       <g className="map-forest">
+        {wash}
         {TREE_OFFSETS.map(([dx, dy, scale], index) => (
           <Tree
             key={`${dx}-${dy}`}
@@ -125,23 +135,32 @@ function TerrainShape({ patch }: { patch: TerrainPatch }) {
   }
   if (patch.kind === 'cliff') {
     return (
-      <g className="map-cliff" transform={`translate(${x} ${y + 40}) scale(0.72)`}>
-        <path d="M-104 42 L-82 24 L-60 35 L-37 13 L-12 29 L13 7 L38 25 L61 15 L85 31 L106 21" />
-        <path d="M-82 24 l-3 13 M-37 13 l-3 15 M13 7 l-2 17 M61 15 l-2 15" />
+      <g className="map-cliff">
+        {wash}
+        <g transform={`translate(${x} ${y + 40}) scale(0.72)`}>
+          <path d="M-104 42 L-82 24 L-60 35 L-37 13 L-12 29 L13 7 L38 25 L61 15 L85 31 L106 21" />
+          <path d="M-82 24 l-3 13 M-37 13 l-3 15 M13 7 l-2 17 M61 15 l-2 15" />
+        </g>
       </g>
     );
   }
   if (patch.kind === 'water') {
     return (
-      <g className="map-water" transform={`translate(${x} ${y + 38}) scale(0.72)`}>
-        <path d="M-112 31 C-82 13 -51 47 -21 29 S 40 11 70 31 S 100 45 121 25" />
-        <path d="M-103 44 C-73 27 -43 57 -13 41 S 40 25 70 43" />
+      <g className="map-water">
+        {wash}
+        <g transform={`translate(${x} ${y + 38}) scale(0.72)`}>
+          <path d="M-112 31 C-82 13 -51 47 -21 29 S 40 11 70 31 S 100 45 121 25" />
+          <path d="M-103 44 C-73 27 -43 57 -13 41 S 40 25 70 43" />
+        </g>
       </g>
     );
   }
   return (
-    <g className="map-grass" transform={`translate(${x} ${y})`}>
-      <path d="M-38 28 l4 -11 l4 11 M-13 34 l4 -10 l4 10 M15 27 l4 -12 l4 12 M38 35 l3 -9 l3 9" />
+    <g className="map-grass">
+      {wash}
+      <g transform={`translate(${x} ${y})`}>
+        <path d="M-38 28 l4 -11 l4 11 M-13 34 l4 -10 l4 10 M15 27 l4 -12 l4 12 M38 35 l3 -9 l3 9" />
+      </g>
     </g>
   );
 }
@@ -495,7 +514,11 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     )
   );
   const blockedHere = (map.blockedMoves ?? []).filter(
-    (item) => item.roomId === selectedId && visibleIds.has(item.roomId)
+    (item) =>
+      item.roomId === selectedId &&
+      visibleIds.has(item.roomId) &&
+      item.direction !== 'up' &&
+      item.direction !== 'down'
   );
 
   const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -585,6 +608,16 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             aria-hidden="true"
           >
             <defs>
+              <radialGradient id="map-paper-glow" cx="48%" cy="44%" r="78%">
+                <stop offset="0%" stopColor="var(--map-paper)" />
+                <stop offset="100%" stopColor="var(--map-viewport-bg)" />
+              </radialGradient>
+              {(['forest', 'cliff', 'water', 'clearing'] as const).map((kind) => (
+                <radialGradient key={kind} id={`map-wash-${kind}`} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor={`var(--map-wash-${kind})`} />
+                  <stop offset="100%" stopColor={`var(--map-wash-${kind})`} stopOpacity="0" />
+                </radialGradient>
+              ))}
               <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
                 <path className="map-grid-line" d="M 40 0 L 0 0 0 40" />
               </pattern>
@@ -625,14 +658,29 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 if (!edgeIsAligned(map, edge)) return null;
                 const key = `${edge.from}-${edge.to}-${edge.direction}`;
                 return (
-                  <line
-                    key={key}
-                    className="map-road"
-                    x1={from.x}
-                    y1={from.y}
-                    x2={to.x}
-                    y2={to.y}
-                  />
+                  <g key={key}>
+                    <line
+                      className="map-road-shadow"
+                      x1={from.x}
+                      y1={from.y}
+                      x2={to.x}
+                      y2={to.y}
+                    />
+                    <line
+                      className="map-road"
+                      x1={from.x}
+                      y1={from.y}
+                      x2={to.x}
+                      y2={to.y}
+                    />
+                    <path
+                      className="map-road-arrow"
+                      d="M -4 -4 L 4 0 L -4 4"
+                      transform={`translate(${(from.x + to.x) / 2} ${
+                        (from.y + to.y) / 2
+                      }) rotate(${(Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI})`}
+                    />
+                  </g>
                 );
               })}
             </g>
@@ -647,9 +695,19 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               ))}
             </g>
             <g className="map-compass" transform={`translate(${MAP_WIDTH - 74} 74)`}>
+              <circle className="map-compass-ring" cx="0" cy="0" r="29" />
               <path d="M0 -24 L8 12 L0 5 L-8 12 Z" />
-              <text x="0" y="32" textAnchor="middle">
+              <text x="0" y="-34" textAnchor="middle">
                 北
+              </text>
+              <text x="35" y="3" textAnchor="start">
+                东
+              </text>
+              <text x="-35" y="3" textAnchor="end">
+                西
+              </text>
+              <text x="0" y="41" textAnchor="middle">
+                南
               </text>
             </g>
           </svg>
@@ -684,7 +742,12 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
             );
           })}
           {(map.blockedMoves ?? [])
-            .filter((item) => visibleIds.has(item.roomId))
+            .filter(
+              (item) =>
+                visibleIds.has(item.roomId) &&
+                item.direction !== 'up' &&
+                item.direction !== 'down'
+            )
             .map((item) => {
               const point = pointFor(item.roomId);
               const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
@@ -760,7 +823,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       </div>
       <p className="map-note">
         拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 用「上」「下」切换总地图楼层
-        · 只绘制横竖道路，西南等斜向通路只显示在详情里 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
+        · 只绘制横竖道路，西南等斜向通路只显示在详情里 · 更小的圆点表示受阻的移动（上下方向不显示） · 建筑上标出「门」「窗」
       </p>
     </section>
   );

@@ -17,6 +17,24 @@
   --danger: #ffffff;
   --backdrop: rgba(0, 0, 0, 0.84);
   --game-font-size: 16px;
+  --map-paper: #10150f;
+  --map-grid: #273127;
+  --map-road: #d7d0bf;
+  --map-terrain: #8e9c87;
+  --map-tree: #9fb695;
+  --map-tree-fill: rgba(94, 124, 84, 0.3);
+  --map-cliff: #b5a58f;
+  --map-water: #7fa8b5;
+  --map-wash-forest: rgba(101, 129, 96, 0.07);
+  --map-wash-cliff: rgba(126, 116, 101, 0.06);
+  --map-wash-water: rgba(92, 121, 133, 0.08);
+  --map-wash-clearing: rgba(151, 137, 93, 0.05);
+  --map-label-bg: rgba(12, 16, 12, 0.92);
+  --map-label-border: rgba(215, 208, 191, 0.28);
+  --map-label-text: #eee8d9;
+  --map-accent: #d6b56c;
+  --map-viewport-bg: #0a0e0a;
+  --map-inset: rgba(0, 0, 0, 0.8);
   --font-mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", Consolas,
     "Noto Sans SC", "Microsoft YaHei", monospace;
 }
@@ -31,6 +49,24 @@
   --border-strong: #000000;
   --danger: #000000;
   --backdrop: rgba(255, 255, 255, 0.86);
+  --map-paper: #f6f1e3;
+  --map-grid: #ddd4bf;
+  --map-road: #3d3a31;
+  --map-terrain: #68705f;
+  --map-tree: #4e6b49;
+  --map-tree-fill: rgba(95, 130, 80, 0.16);
+  --map-cliff: #806f58;
+  --map-water: #527f8b;
+  --map-wash-forest: rgba(92, 121, 82, 0.1);
+  --map-wash-cliff: rgba(135, 118, 93, 0.1);
+  --map-wash-water: rgba(91, 124, 138, 0.12);
+  --map-wash-clearing: rgba(173, 151, 93, 0.1);
+  --map-label-bg: rgba(255, 252, 244, 0.94);
+  --map-label-border: rgba(61, 58, 49, 0.24);
+  --map-label-text: #27241d;
+  --map-accent: #8a5c1b;
+  --map-viewport-bg: #eee7d6;
+  --map-inset: rgba(61, 58, 49, 0.12);
 }
 
 * {
@@ -484,7 +520,10 @@ button:disabled {
   position: relative;
   height: min(58vh, 620px);
   overflow: auto;
-  border: 1px solid var(--border);
+  border: 1px solid var(--map-label-border);
+  border-radius: 4px;
+  background: var(--map-viewport-bg);
+  box-shadow: inset 0 0 80px var(--map-inset);
   cursor: grab;
   overscroll-behavior: contain;
   touch-action: none;
@@ -505,23 +544,41 @@ button:disabled {
 }
 
 .map-paper {
-  fill: var(--bg);
+  fill: url(#map-paper-glow);
 }
 
 .map-grid-line {
   fill: none;
-  stroke: var(--border);
-  stroke-width: 0.5;
-  opacity: 0.55;
+  stroke: var(--map-grid);
+  stroke-width: 0.6;
+  opacity: 0.7;
 }
 
-.map-road {
-  stroke: var(--muted);
-  stroke-width: 2;
+.map-road-shadow {
+  stroke: var(--map-paper);
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
+.map-road {
+  stroke: var(--map-road);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
 
+.map-road-arrow {
+  fill: none;
+  stroke: var(--map-road);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-terrain-wash {
+  stroke: none;
+  opacity: 0.8;
+  pointer-events: none;
+}
 
 .map-tree path,
 .map-tree line,
@@ -529,23 +586,40 @@ button:disabled {
 .map-water path,
 .map-grass path {
   fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.2;
+  stroke: var(--map-terrain);
+  stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.map-tree path {
+  fill: var(--map-tree-fill);
+  stroke: var(--map-tree);
+}
+
+.map-tree line {
+  stroke: var(--map-tree);
+}
+
+.map-cliff path {
+  stroke: var(--map-cliff);
+}
+
+.map-water path {
+  stroke: var(--map-water);
 }
 
 .map-object path,
 .map-object line,
 .map-object rect {
   fill: none;
-  stroke: var(--faint);
+  stroke: var(--map-terrain);
   stroke-width: 1;
 }
 
 .map-building-fill {
-  fill: var(--bg);
-  stroke: var(--text);
+  fill: var(--map-paper);
+  stroke: var(--map-road);
   stroke-width: 1.5;
 }
 
@@ -583,13 +657,13 @@ button:disabled {
 }
 
 .map-room-fill {
-  fill: var(--bg);
-  stroke: var(--border-strong);
+  fill: var(--map-paper);
+  stroke: var(--map-label-border);
   stroke-width: 1;
 }
 
 .map-room-label {
-  fill: var(--muted);
+  fill: var(--map-label-text);
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.04em;
@@ -600,7 +674,7 @@ button:disabled {
 }
 
 .map-building-label {
-  fill: var(--muted);
+  fill: var(--map-label-text);
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -609,16 +683,22 @@ button:disabled {
   stroke-width: 3px;
 }
 
-.map-compass path {
+.map-compass-ring {
   fill: none;
-  stroke: var(--text);
+  stroke: var(--map-label-border);
   stroke-width: 1;
 }
 
+.map-compass path {
+  fill: var(--map-road);
+  stroke: none;
+}
+
 .map-compass text {
-  fill: var(--muted);
+  fill: var(--map-label-text);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
 }
 
 .map-record {
@@ -628,8 +708,14 @@ button:disabled {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--map-road);
   transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.map-record:hover {
+  color: var(--map-accent);
+  transform: translate(-50%, -50%) scale(1.12);
 }
 
 .map-record-dot {
@@ -637,6 +723,8 @@ button:disabled {
   display: block;
   width: 18px;
   height: 18px;
+  border-radius: 50%;
+  background: var(--map-paper);
 }
 
 .map-record-dot::before {
@@ -661,42 +749,50 @@ button:disabled {
 
 .map-record-label {
   position: absolute;
-  top: 15px;
+  top: calc(100% + 3px);
   left: 50%;
-  transform: translateX(-50%);
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.2;
+  max-width: 180px;
+  padding: 2px 7px;
+  border: 1px solid var(--map-label-border);
+  border-radius: 999px;
+  background: var(--map-label-bg);
+  box-shadow: 0 2px 8px var(--map-inset);
+  color: var(--map-label-text);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 10.5px;
+  line-height: 1.25;
   white-space: nowrap;
-  opacity: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
   pointer-events: none;
-  transition: opacity 0.1s linear;
+  transition: border-color 0.12s ease, color 0.12s ease;
 }
 
-.map-record:hover,
 .map-record:hover .map-record-label,
 .map-record.current .map-record-label,
 .map-record.selected .map-record-label,
 .map-record.duplicate .map-record-label {
-  color: var(--text);
-  opacity: 1;
+  border-color: var(--map-accent);
+  color: var(--map-accent);
 }
 
 .map-record.current .map-record-dot {
-  color: var(--text);
+  color: var(--map-accent);
   font-weight: 700;
 }
 
 .map-record.current::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  border: 1px solid var(--text);
+  inset: -3px;
+  border: 1px solid var(--map-accent);
   border-radius: 50%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--map-accent) 20%, transparent);
 }
 
 .map-record.selected {
-  outline: 1px solid var(--text);
+  outline: 1px solid var(--map-accent);
   outline-offset: 1px;
   border-radius: 50%;
 }
@@ -707,10 +803,10 @@ button:disabled {
   width: 10px;
   height: 10px;
   padding: 0;
-  border: 1px solid var(--faint);
+  border: 1px solid var(--map-label-border);
   border-radius: 50%;
-  background: var(--bg);
-  color: var(--faint);
+  background: var(--map-label-bg);
+  color: var(--map-label-text);
   font-family: var(--font-mono);
   font-size: 8px;
   line-height: 8px;

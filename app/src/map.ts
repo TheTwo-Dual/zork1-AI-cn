@@ -151,6 +151,13 @@ export function findRoomId(state: MapState, name: string, objectId?: number): st
   return Object.values(state.rooms).find((room) => room.name === name)?.id;
 }
 
+const DIAGONAL_DIRECTIONS = new Set<MoveDirection>([
+  'northeast',
+  'northwest',
+  'southeast',
+  'southwest',
+]);
+
 export function isDisorientingLoop(
   state: MapState,
   fromId: string,
@@ -158,6 +165,9 @@ export function isDisorientingLoop(
   direction: MoveDirection
 ): boolean {
   if (!fromId || !toId || fromId === toId) return false;
+  // The map deliberately draws only cardinal roads. A valid diagonal return
+  // is therefore not evidence of a layout problem.
+  if (DIAGONAL_DIRECTIONS.has(direction)) return false;
   return !edgeIsAligned(state, { from: fromId, to: toId, direction });
 }
 
