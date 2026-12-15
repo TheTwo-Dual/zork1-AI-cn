@@ -174,8 +174,8 @@ check(
 );
 check(
   roomLabel(duplicates, forests[0].id) === 'Forest' &&
-    roomLabel(duplicates, forests[1].id) === 'Forest（2）',
-  '同名地点标签可区分'
+    roomLabel(duplicates, forests[1].id) === 'Forest',
+  '同名地点保持原始名称，不显示编号后缀'
 );
 
 let repeatedForests = recordVisit(emptyMap(), 'Clearing');

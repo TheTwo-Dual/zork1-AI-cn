@@ -157,12 +157,7 @@ function resolveRoom(state: MapState, key?: string, preferredId?: string): MapRo
 }
 
 export function roomLabel(state: MapState, id: string): string {
-  const room = state.rooms[id];
-  if (!room) return '';
-  const siblings = Object.values(state.rooms).filter((item) => item.name === room.name);
-  if (siblings.length < 2) return room.name;
-  const index = siblings.findIndex((item) => item.id === id);
-  return index === 0 ? room.name : `${room.name}（${index + 1}）`;
+  return state.rooms[id]?.name || '';
 }
 
 export function loadMap(): MapState {

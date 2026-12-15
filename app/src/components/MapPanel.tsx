@@ -548,15 +548,19 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 }
                 const from = pointFor(edge.from);
                 const to = pointFor(edge.to);
-                const exteriorSide = (id: string) => {
-                  const room = map.rooms[id];
-                  if (!room) return false;
-                  if (buildingByRoom.get(id)?.exteriorRoomIds.includes(id)) return true;
-                  return /西侧|东侧|北侧|南侧|屋后|west of|east of|north of|south of|behind/i.test(
-                    `${room.name} ${room.source ?? ''}`
-                  );
-                };
-                if (exteriorSide(edge.from) || exteriorSide(edge.to)) return null;
+                const fromBuilding = buildingByRoom.get(edge.from);
+                const toBuilding = buildingByRoom.get(edge.to);
+                const fromExterior = fromBuilding?.exteriorRoomIds.includes(edge.from) ?? false;
+                const toExterior = toBuilding?.exteriorRoomIds.includes(edge.to) ?? false;
+                // The building outline represents movement between its own sides;
+                // keep links from an exterior side to the outside world.
+                if (
+                  fromBuilding &&
+                  fromBuilding === toBuilding &&
+                  (fromExterior || toExterior)
+                ) {
+                  return null;
+                }
                 const key = `${edge.from}-${edge.to}-${edge.direction}`;
                 if (!edgeIsAligned(map, edge)) {
                   const dx = to.x - from.x;
