@@ -349,7 +349,7 @@ check(
         objectRoute.rooms[edge.to]?.objectId === 103 &&
         edge.direction === 'west'
     ),
-  '迷宫中的非网格方向仍会保留为真实通路'
+  '非网格方向仍记录为移动，地图不绘制假线'
 );
 check(
   !Object.values(objectRoute.rooms).some((room) => room.name === '森林' && room.x === 2 && room.y === -1),

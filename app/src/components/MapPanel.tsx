@@ -561,23 +561,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 ) {
                   return null;
                 }
+                if (!edgeIsAligned(map, edge)) return null;
                 const key = `${edge.from}-${edge.to}-${edge.direction}`;
-                if (!edgeIsAligned(map, edge)) {
-                  const dx = to.x - from.x;
-                  const dy = to.y - from.y;
-                  const length = Math.hypot(dx, dy) || 1;
-                  const bend = 22;
-                  const controlX = (from.x + to.x) / 2 - (dy / length) * bend;
-                  const controlY = (from.y + to.y) / 2 + (dx / length) * bend;
-                  return (
-                    <path
-                      key={key}
-                      className="map-road map-road-maze"
-                      d={`M ${from.x} ${from.y} Q ${controlX} ${controlY} ${to.x} ${to.y}`}
-                      fill="none"
-                    />
-                  );
-                }
                 return (
                   <line
                     key={key}
@@ -716,7 +701,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       </div>
       <p className="map-note">
         拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
-        · 虚线表示迷宫中的非直线连接 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
+        · 只绘制横竖方向一致的道路 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
       </p>
     </section>
   );
