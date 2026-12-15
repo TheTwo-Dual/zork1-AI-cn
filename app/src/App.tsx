@@ -179,10 +179,12 @@ export default function App() {
     from: string;
     fromId: string;
     fromSource: string;
+    fromObject?: number;
     direction: MoveDirection;
   } | null>(null);
   const lastRoom = useRef('');
   const lastRoomSource = useRef('');
+  const lastRoomObject = useRef<number | undefined>(undefined);
   const mapRef = useRef(map);
   const historyRef = useRef<string[]>([]);
   const historyIndex = useRef(-1);
@@ -273,7 +275,8 @@ export default function App() {
             undefined,
             description,
             undefined,
-            snapshot.roomOriginal
+            snapshot.roomOriginal,
+            snapshot.roomObject
           )
         );
       }
@@ -285,6 +288,7 @@ export default function App() {
     setBusy(false);
     lastRoom.current = snapshot.room;
     lastRoomSource.current = snapshot.roomOriginal || '';
+    lastRoomObject.current = snapshot.roomObject;
     setStatus({
       room: snapshot.room,
       score: snapshot.score,
@@ -293,8 +297,14 @@ export default function App() {
 
     if (!snapshot.reset && snapshot.room) {
       const move = pendingMove.current;
+      const objectChanged =
+        move &&
+        move.fromObject !== undefined &&
+        snapshot.roomObject !== undefined &&
+        snapshot.roomObject !== move.fromObject;
       const sameRoom =
         move &&
+        !objectChanged &&
         snapshot.room === move.from &&
         (!snapshot.roomOriginal ||
           !move.fromSource ||
@@ -309,7 +319,8 @@ export default function App() {
       const moved =
         move &&
         !blockedResponse &&
-        (snapshot.room !== move.from ||
+        (objectChanged ||
+          snapshot.room !== move.from ||
           (snapshot.roomOriginal && move.fromSource && snapshot.roomOriginal !== move.fromSource) ||
           Boolean(description) ||
           snapshot.lines.some((line) => line.text?.trim() === snapshot.room));
@@ -322,7 +333,8 @@ export default function App() {
             move.direction,
             description,
             move.fromId,
-            snapshot.roomOriginal
+            snapshot.roomOriginal,
+            snapshot.roomObject
           )
         );
         pendingMove.current = null;
@@ -339,7 +351,8 @@ export default function App() {
               undefined,
               description,
               undefined,
-              snapshot.roomOriginal
+              snapshot.roomOriginal,
+              snapshot.roomObject
             );
           }
           return description
@@ -541,6 +554,7 @@ export default function App() {
         from: roomBefore,
         fromId: roomIdBefore,
         fromSource: lastRoomSource.current,
+        fromObject: lastRoomObject.current,
         direction: utteranceDirection,
       };
     }
@@ -708,7 +722,8 @@ export default function App() {
             undefined,
             undefined,
             undefined,
-            lastRoomSource.current
+            lastRoomSource.current,
+            lastRoomObject.current
           )
         : next
     );
@@ -1374,7 +1389,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.5.1.5'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.5.1.6'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"

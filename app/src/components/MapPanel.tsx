@@ -4,7 +4,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { roomLabel, type MapState } from '../map';
+import { edgeIsAligned, roomLabel, type MapState } from '../map';
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -557,9 +557,23 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   );
                 };
                 if (exteriorSide(edge.from) || exteriorSide(edge.to)) return null;
+                const key = `${edge.from}-${edge.to}-${edge.direction}`;
+                if (!edgeIsAligned(map, edge)) {
+                  const corner =
+                    edge.direction === 'north' || edge.direction === 'south'
+                      ? { x: from.x, y: to.y }
+                      : { x: to.x, y: from.y };
+                  return (
+                    <polyline
+                      key={key}
+                      className="map-road map-road-maze"
+                      points={`${from.x},${from.y} ${corner.x},${corner.y} ${to.x},${to.y}`}
+                    />
+                  );
+                }
                 return (
                   <line
-                    key={`${edge.from}-${edge.to}-${edge.direction}`}
+                    key={key}
                     className="map-road"
                     x1={from.x}
                     y1={from.y}
@@ -695,7 +709,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       </div>
       <p className="map-note">
         拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
-        · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
+        · 虚线表示迷宫中的非直线连接 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
       </p>
     </section>
   );

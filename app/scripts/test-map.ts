@@ -311,6 +311,51 @@ check(
   '绕路返回会保留真实通路'
 );
 
+let objectRoute = recordVisit(
+  emptyMap(),
+  '林间空地',
+  undefined,
+  undefined,
+  undefined,
+  undefined,
+  'Clearing',
+  100
+);
+objectRoute = recordVisit(objectRoute, '森林小径', '林间空地', 'north', undefined, undefined, 'Forest Path', 103);
+objectRoute = recordVisit(objectRoute, '森林', '林间空地', 'east', '光线昏暗的森林。', undefined, 'Forest', 101);
+objectRoute = recordVisit(objectRoute, '森林', '森林', 'east', '森林渐渐稀疏。', undefined, 'Forest', 102);
+objectRoute = recordVisit(objectRoute, '森林', '森林', 'north', undefined, undefined, 'Forest', 101);
+objectRoute = recordVisit(objectRoute, '森林小径', '森林', 'west', undefined, undefined, 'Forest Path', 103);
+objectRoute = recordVisit(objectRoute, '森林深处', '森林小径', 'west', undefined, undefined, 'Forest', 104);
+check(
+  Object.values(objectRoute.rooms).length === 5,
+  '按房间对象 ID 记录时，迷宫路线不会生成重复房间'
+);
+const objectForest = Object.values(objectRoute.rooms).find((room) => room.objectId === 101)!;
+check(
+  objectForest?.visits === 2 && objectForest.x === 1 && objectForest.y === 0,
+  '返回已访问的森林房间时合并到原记录点'
+);
+check(
+  objectRoute.edges.some(
+    (edge) =>
+      objectRoute.rooms[edge.from]?.objectId === 102 &&
+      objectRoute.rooms[edge.to]?.objectId === 101 &&
+      edge.direction === 'north'
+  ) &&
+    objectRoute.edges.some(
+      (edge) =>
+        objectRoute.rooms[edge.from]?.objectId === 101 &&
+        objectRoute.rooms[edge.to]?.objectId === 103 &&
+        edge.direction === 'west'
+    ),
+  '迷宫中的非网格方向仍会保留为真实通路'
+);
+check(
+  !Object.values(objectRoute.rooms).some((room) => room.name === '森林' && room.x === 2 && room.y === -1),
+  '同一房间的重复访问不会在错误坐标生成新节点'
+);
+
 let collision = recordVisit(emptyMap(), 'A');
 collision = recordVisit(collision, 'B', 'A', 'east');
 collision = recordVisit(collision, 'C', 'B', 'north');

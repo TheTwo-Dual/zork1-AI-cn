@@ -18,6 +18,7 @@ export interface GameSnapshot {
   status: string;
   room: string;
   roomOriginal?: string;
+  roomObject?: number;
   score: number;
   turns: number;
   input: { id: number; gen: number; maxlen: number } | null;

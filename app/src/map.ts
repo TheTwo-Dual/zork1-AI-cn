@@ -16,6 +16,7 @@ export interface MapRoom {
   id: string;
   name: string;
   source?: string;
+  objectId?: number;
   x: number;
   y: number;
   floor: number;
@@ -189,6 +190,9 @@ export function loadMap(): MapState {
         ...(typeof value.source === 'string' && value.source.trim()
           ? { source: value.source.trim() }
           : {}),
+        ...(Number.isFinite(value.objectId) && Number(value.objectId) > 0
+          ? { objectId: Number(value.objectId) }
+          : {}),
         x: Number(value.x),
         y: Number(value.y),
         floor: Number.isFinite(value.floor) ? Number(value.floor) : floorFromName(name),
@@ -321,13 +325,15 @@ export function recordVisit(
   direction?: MoveDirection | null,
   description?: string,
   fromId?: string,
-  source?: string
+  source?: string,
+  objectId?: number
 ): MapState {
   if (!room) return state;
   const rooms = { ...state.rooms };
   const edges = state.edges.slice();
   const trimmedDescription = description?.trim();
   const sourceKey = source?.trim();
+  const objectKey = Number.isFinite(objectId) && Number(objectId) > 0 ? Number(objectId) : undefined;
   const fromRoom = resolveRoom(state, from, fromId);
   const step = fromRoom && direction ? latestStep(state) + 1 : undefined;
   const vertical = direction === 'up' || direction === 'down';
@@ -350,8 +356,10 @@ export function recordVisit(
       : fromRoom.y + (vector?.y ?? 0)
     : 0;
 
-  let target: MapRoom | undefined;
-  if (fromRoom && direction) {
+  let target: MapRoom | undefined = objectKey !== undefined
+    ? Object.values(rooms).find((item) => item.objectId === objectKey)
+    : undefined;
+  if (!target && fromRoom && direction) {
     const edge = edges.find(
       (item) =>
         item.from === fromRoom.id &&
@@ -433,6 +441,7 @@ export function recordVisit(
       id: nextRoomId(state, room),
       name: room,
       ...(sourceKey ? { source: sourceKey } : {}),
+      ...(objectKey !== undefined ? { objectId: objectKey } : {}),
       ...position,
       floor,
       visits: 1,
@@ -447,6 +456,9 @@ export function recordVisit(
       name: preferredName(target.name, room),
       ...(sourceKey && (!target.source || target.source === sourceKey)
         ? { source: sourceKey }
+        : {}),
+      ...(objectKey !== undefined && target.objectId === undefined
+        ? { objectId: objectKey }
         : {}),
       visits: target.visits + 1,
       ...(nextDescription ? { description: nextDescription } : {}),

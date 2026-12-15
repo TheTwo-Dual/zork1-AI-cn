@@ -490,6 +490,11 @@ button:disabled {
   stroke-linecap: round;
 }
 
+.map-road-maze {
+  stroke-dasharray: 5 5;
+  opacity: 0.65;
+}
+
 
 .map-tree path,
 .map-tree line,

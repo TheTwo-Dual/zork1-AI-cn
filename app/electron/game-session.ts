@@ -27,6 +27,7 @@ export interface GameSnapshot {
   status: string;
   room: string;
   roomOriginal?: string;
+  roomObject?: number;
   score: number;
   turns: number;
   input: InputRequest | null;
@@ -272,6 +273,14 @@ export class GameSession extends EventEmitter {
     }
   }
 
+  private currentRoomObject(): number | undefined {
+    const vm = this.vm as any;
+    const globals = Number(vm?.globals);
+    if (!Number.isFinite(globals)) return undefined;
+    const object = vm?.ram?.getUint16?.(globals);
+    return Number.isFinite(object) && object > 0 ? object : undefined;
+  }
+
   private emitSnapshot(reset: boolean) {
     const newLines = reset ? this.lines.slice() : this.lines.slice(this.lastLineCount);
     this.lastLineCount = this.lines.length;
@@ -280,6 +289,7 @@ export class GameSession extends EventEmitter {
       lines: newLines,
       status: this.status,
       room: this.room,
+      roomObject: this.currentRoomObject(),
       score: this.score,
       turns: this.turns,
       input: this.pendingInput,
