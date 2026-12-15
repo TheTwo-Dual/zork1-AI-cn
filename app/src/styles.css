@@ -427,6 +427,37 @@ button:disabled {
   color: var(--faint);
 }
 
+.map-level {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--faint);
+  font-size: 9px;
+}
+
+.map-level span {
+  min-width: 36px;
+  text-align: center;
+}
+
+.map-level button {
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.map-level button:hover:not(:disabled) {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.map-level button:disabled {
+  opacity: 0.35;
+}
+
 .map-count {
   margin-left: auto;
   color: var(--faint);

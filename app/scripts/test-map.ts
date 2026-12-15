@@ -60,6 +60,8 @@ check(directionFromCommand('north') === 'north', '识别单词方向 north');
 check(directionFromCommand('北') === 'north', '识别中文方向 北');
 check(directionFromCommand('往北走') === 'north', '识别中文方向 往北走');
 check(directionFromCommand('朝东走') === 'east', '识别中文方向 朝东走');
+check(directionFromCommand('西南') === 'southwest', '识别中文方向 西南');
+check(directionFromCommand('go southwest') === 'southwest', '识别英文方向 southwest');
 check(directionFromCommand('go east') === 'east', '识别 go east');
 check(directionFromCommand('walk down') === 'down', '识别 walk down');
 check(directionFromCommand('enter kitchen') === 'in', '识别 enter kitchen');
@@ -538,6 +540,33 @@ check(
       (floor1Building.bounds.x + floor1Building.bounds.width / 2)
   ) < 1,
   '不同楼层的建筑轮廓保持同一中心'
+);
+
+let canyon = recordVisit(emptyMap(), '峡谷远眺');
+canyon = recordVisit(canyon, '岩架', '峡谷远眺', 'east');
+canyon = recordVisit(canyon, '峡谷底部', '岩架', 'down');
+canyon = recordVisit(canyon, '彩虹尽头', '峡谷底部', 'north');
+const canyonView = Object.values(canyon.rooms).find((room) => room.name === '峡谷远眺');
+const ledge = Object.values(canyon.rooms).find((room) => room.name === '岩架');
+const canyonBottom = Object.values(canyon.rooms).find((room) => room.name === '峡谷底部');
+const rainbowEnd = Object.values(canyon.rooms).find((room) => room.name === '彩虹尽头');
+check(
+  canyonView?.floor === 0 && ledge?.floor === 0,
+  '峡谷远眺和岩架位于地面层'
+);
+check(
+  canyonBottom?.floor === -1 && rainbowEnd?.floor === -1,
+  '峡谷底部和彩虹尽头位于地下层'
+);
+check(
+  Boolean(
+    ledge &&
+      canyonBottom &&
+      ledge.x === canyonBottom.x &&
+      ledge.y === canyonBottom.y &&
+      ledge.floor !== canyonBottom.floor
+  ),
+  '岩架与峡谷底部共享平面坐标但属于不同楼层，不会在同一层重叠'
 );
 
 console.log('MAP_OK');

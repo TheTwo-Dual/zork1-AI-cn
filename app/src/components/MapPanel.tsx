@@ -94,7 +94,7 @@ const OPPOSITE: Record<string, string> = {
 const FLOOR_NAMES = ['一层', '二层', '三层', '四层', '五层', '六层', '七层', '八层', '九层'];
 
 function floorLabel(floor: number) {
-  if (floor < 0) return `地下${FLOOR_NAMES[Math.abs(floor) - 1] || `${Math.abs(floor)}层`}`;
+  if (floor < 0) return `地下${Math.abs(floor)}层`;
   return FLOOR_NAMES[floor] || `${floor + 1}层`;
 }
 
@@ -321,6 +321,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     '';
   const [selected, setSelected] = useState(currentId);
   const [floorByBase, setFloorByBase] = useState<Record<string, number>>({});
+  const [globalFloor, setGlobalFloor] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
@@ -349,17 +350,24 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       building.rooms.some((room) => room.id === currentId) ||
       building.exteriorRoomIds.includes(currentId)
   );
+  const activeGlobalFloor = globalFloor ?? map.rooms[currentId]?.floor ?? 0;
+  const floorLevels = Array.from(
+    new Set([
+      ...Object.values(map.rooms).map((room) => room.floor),
+      ...allBuildings.flatMap((building) => building.floors),
+    ])
+  ).sort((a, b) => a - b);
   const activeFloorFor = (baseId: string, floors: number[]) => {
     const override = floorByBase[baseId];
-    if (override !== undefined && floors.includes(override)) return override;
-    if (currentBuilding?.baseId === baseId && floors.includes(currentBuilding.floor)) {
-      return currentBuilding.floor;
+    if (override !== undefined && floors.includes(override) && override === activeGlobalFloor) {
+      return override;
     }
+    if (floors.includes(activeGlobalFloor)) return activeGlobalFloor;
     return floors.includes(0) ? 0 : floors[0];
   };
 
   const visibleBuildings = allBuildings.filter(
-    (building) => building.floor === activeFloorFor(building.baseId, building.floors)
+    (building) => building.floor === activeGlobalFloor
   );
   const pointFor = (id: string) => pointForId(map, visibleBuildings, id);
 
@@ -370,8 +378,11 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   }
   const visibleEntries = Object.entries(map.rooms).filter(([id, room]) => {
     const building = buildingByRoom.get(id);
-    if (!building) return true;
-    return activeFloorFor(building.baseId, building.floors) === room.floor;
+    if (!building) return room.floor === activeGlobalFloor;
+    return (
+      activeFloorFor(building.baseId, building.floors) === room.floor &&
+      room.floor === activeGlobalFloor
+    );
   });
   const visibleIds = new Set(visibleEntries.map(([id]) => id));
   const selectedId = visibleIds.has(selected)
@@ -381,8 +392,31 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       : visibleEntries[0]?.[0] ?? '';
   const selectedRoom = map.rooms[selectedId];
 
+  const selectFloor = (floor: number) => {
+    setGlobalFloor(floor);
+    setFloorByBase((previous) => {
+      const next = { ...previous };
+      for (const building of allBuildings) {
+        if (building.floors.includes(floor)) next[building.baseId] = floor;
+      }
+      return next;
+    });
+  };
+
+  const moveFloor = (delta: number) => {
+    const index = floorLevels.indexOf(activeGlobalFloor);
+    if (index < 0) return;
+    const next = floorLevels[index + delta];
+    if (next !== undefined) selectFloor(next);
+  };
+
   useEffect(() => {
     if (currentId) setSelected(currentId);
+  }, [currentId]);
+
+  useEffect(() => {
+    const floor = map.rooms[currentId]?.floor;
+    if (floor !== undefined) setGlobalFloor(floor);
   }, [currentId]);
 
   useEffect(() => {
@@ -449,10 +483,11 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const exits = Array.from(
     new Set(
       map.edges.flatMap((edge) => {
-        if (edge.from === selectedId && visibleIds.has(edge.to)) {
+        const vertical = edge.direction === 'up' || edge.direction === 'down';
+        if (edge.from === selectedId && (vertical || visibleIds.has(edge.to))) {
           return [DIRECTION_LABEL[edge.direction]];
         }
-        if (edge.to === selectedId && visibleIds.has(edge.from)) {
+        if (edge.to === selectedId && (vertical || visibleIds.has(edge.from))) {
           return [DIRECTION_LABEL[OPPOSITE[edge.direction]]];
         }
         return [];
@@ -500,7 +535,33 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     <section className="card map-card">
       <h3>
         探索地图
-        <span className="map-count">{Object.keys(map.rooms).length} 个地点</span>
+        <div className="map-level" aria-label="总地图楼层">
+          <button
+            type="button"
+            onClick={() => moveFloor(1)}
+            disabled={floorLevels.indexOf(activeGlobalFloor) >= floorLevels.length - 1}
+            title="查看上一层"
+            aria-label="查看上一层"
+          >
+            上
+          </button>
+          <span>{floorLabel(activeGlobalFloor)}</span>
+          <button
+            type="button"
+            onClick={() => moveFloor(-1)}
+            disabled={floorLevels.indexOf(activeGlobalFloor) <= 0}
+            title="查看下一层"
+            aria-label="查看下一层"
+          >
+            下
+          </button>
+        </div>
+        <span
+          className="map-count"
+          title={`本层 ${visibleEntries.length} 个地点，共 ${Object.keys(map.rooms).length} 个地点`}
+        >
+          本层 {visibleEntries.length} / 共 {Object.keys(map.rooms).length} 个地点
+        </span>
         <button className="map-clear" type="button" onClick={onClear} title="清除已探索地图">
           清除
         </button>
@@ -539,10 +600,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               {map.edges.map((edge) => {
                 if (!visibleIds.has(edge.from) || !visibleIds.has(edge.to)) return null;
                 if (
-                  edge.direction === 'up' ||
-                  edge.direction === 'down' ||
-                  edge.direction === 'in' ||
-                  edge.direction === 'out'
+                  edge.direction !== 'north' &&
+                  edge.direction !== 'south' &&
+                  edge.direction !== 'east' &&
+                  edge.direction !== 'west'
                 ) {
                   return null;
                 }
@@ -613,9 +674,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                     key={floor}
                     type="button"
                     className={floor === activeFloor ? 'active' : ''}
-                    onClick={() =>
-                      setFloorByBase((previous) => ({ ...previous, [baseId]: floor }))
-                    }
+                    onClick={() => selectFloor(floor)}
                     aria-label={`${group.label} ${floorLabel(floor)}`}
                   >
                     {floorLabel(floor)}
@@ -700,8 +759,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         {nearby.length > 0 && <p className="map-exits">周边：{nearby.join(' / ')}</p>}
       </div>
       <p className="map-note">
-        拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 多层建筑可用楼层按钮切换
-        · 只绘制横竖方向一致的道路 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
+        拖动地图查看 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 用「上」「下」切换总地图楼层
+        · 只绘制横竖道路，西南等斜向通路只显示在详情里 · 更小的圆点表示受阻的移动 · 建筑上标出「门」「窗」
       </p>
     </section>
   );
