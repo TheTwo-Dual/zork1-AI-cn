@@ -18,7 +18,7 @@ export interface TranslationConfig {
   showOriginal: boolean;
 }
 
-export const RELEASE_VERSION = '2.6.3.0';
+export const RELEASE_VERSION = '2.6.4.0';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -204,6 +204,8 @@ export async function saveConfig(next: unknown): Promise<AppConfig> {
   disk.nlu.local.apiKey = await encryptSecret(disk.nlu.local.apiKey);
   disk.nlu.cloud.apiKey = await encryptSecret(disk.nlu.cloud.apiKey);
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  fs.writeFileSync(configPath(), JSON.stringify(disk, null, 2), 'utf8');
+  const temporary = `${configPath()}.tmp`;
+  fs.writeFileSync(temporary, JSON.stringify(disk, null, 2), 'utf8');
+  fs.renameSync(temporary, configPath());
   return cached;
 }

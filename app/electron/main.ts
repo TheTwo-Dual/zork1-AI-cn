@@ -64,6 +64,7 @@ interface PeekResult {
 }
 
 let peekCapture: PeekCapture | null = null;
+const PEEK_TIMEOUT_MS = 8000;
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === 'object' && !Array.isArray(value)
@@ -334,11 +335,28 @@ function runPeek(command: string): Promise<PeekResult> {
   if (!session) return Promise.resolve(emptyPeek('游戏还没有开始。'));
   if (peekCapture) return Promise.resolve(emptyPeek('正在读取游戏信息，请稍候。'));
   return new Promise((resolve) => {
-    peekCapture = { rawLines: [], lines: [], resolve };
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const capture: PeekCapture = {
+      rawLines: [],
+      lines: [],
+      resolve: (result) => {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        resolve(result);
+      },
+    };
+    peekCapture = capture;
+    timer = setTimeout(() => {
+      if (peekCapture !== capture) return;
+      peekCapture = null;
+      capture.resolve(emptyPeek('读取游戏信息超时。'));
+    }, PEEK_TIMEOUT_MS);
     const sent = session!.sendCommand(command);
     if (!sent.ok) {
-      peekCapture = null;
-      resolve(emptyPeek(sent.error || '无法读取游戏信息。'));
+      if (peekCapture === capture) peekCapture = null;
+      capture.resolve(emptyPeek(sent.error || '无法读取游戏信息。'));
     }
   });
 }
@@ -672,7 +690,9 @@ function registerIpc() {
     mainWindow?.close();
   });
 
-  ipcMain.handle('app:relaunch', () => {
+  ipcMain.handle('app:relaunch', async () => {
+    session?.destroy();
+    await modelRuntime.stop();
     app.relaunch();
     app.exit(0);
   });
@@ -686,7 +706,9 @@ function registerIpc() {
   ipcMain.handle('game:restart', () => {
     if (!session) return { ok: false, error: '游戏还没有开始。' };
     if (peekCapture) return { ok: false, error: '正在读取物品栏，请稍候。' };
-    if (pendingSpecial) return { ok: false, error: '请先完成存档或读档操作。' };
+    if (pendingSpecial || handlingSpecial) {
+      return { ok: false, error: '请先完成存档或读档操作。' };
+    }
     return session.restart();
   });
 
@@ -694,6 +716,9 @@ function registerIpc() {
     const input = safeText(utterance, 500);
     if (!input) return { ok: false, clarify: '请输入命令。' };
     if (!session) return { ok: false, clarify: '游戏还没有开始。' };
+    if (pendingSpecial || handlingSpecial) {
+      return { ok: false, clarify: '请先完成存档或读档操作。' };
+    }
     if (peekCapture) return { ok: false, clarify: '正在读取物品栏，请稍候。' };
     const snapshot = lastSnapshot;
     const context: CommandContext = {

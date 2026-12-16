@@ -1,6 +1,6 @@
 {
   "name": "zork1-cn-desktop",
-  "version": "2.6.3",
+  "version": "2.6.4",
   "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",
@@ -85,10 +85,6 @@
       {
         "from": "resources/FONT-LICENSE.txt",
         "to": "FONT-LICENSE.txt"
-      },
-      {
-        "from": "runtime",
-        "to": "runtime"
       }
     ],
     "linux": {
@@ -96,7 +92,13 @@
         "AppImage"
       ],
       "category": "Game",
-      "syncDesktopName": true
+      "syncDesktopName": true,
+      "extraResources": [
+        {
+          "from": "runtime/linux",
+          "to": "runtime/linux"
+        }
+      ]
     },
     "win": {
       "target": [
@@ -108,7 +110,13 @@
         ],
         "rfc3161TimeStampServer": "http://timestamp.digicert.com",
         "timeStampServer": "http://timestamp.digicert.com"
-      }
+      },
+      "extraResources": [
+        {
+          "from": "runtime/win",
+          "to": "runtime/win"
+        }
+      ]
     },
     "mac": {
       "target": [
