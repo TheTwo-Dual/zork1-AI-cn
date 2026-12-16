@@ -92,7 +92,7 @@ const OPPOSITE: Record<string, string> = {
 };
 
 const FLOOR_NAMES = ['一层', '二层', '三层', '四层', '五层', '六层', '七层', '八层', '九层'];
-const VIEW_PADDING = 90;
+const VIEW_PADDING = 110;
 const MIN_VIEW_SCALE = 0.45;
 const MAX_VIEW_SCALE = 2.6;
 
@@ -128,8 +128,8 @@ function TerrainShape({ patch }: { patch: TerrainPatch }) {
         {TREE_OFFSETS.map(([dx, dy, scale], index) => (
           <Tree
             key={`${dx}-${dy}`}
-            x={x + dx}
-            y={y + dy}
+            x={x + dx + (((patch.seed + index * 17) % 9) - 4)}
+            y={y + dy + (((patch.seed + index * 23) % 7) - 3)}
             scale={scale + ((patch.seed + index * 13) % 15) / 100}
           />
         ))}
@@ -248,6 +248,26 @@ function BuildingShape({ building }: { building: Building }) {
         width={width - 12}
         height={height - 12}
       />
+      {exterior && (
+        <>
+          <path
+            className="map-building-roof"
+            d={`M ${x + 12} ${y + 10} L ${x + width - 12} ${y + 10}`}
+          />
+          <path
+            className="map-building-porch"
+            d={
+              door === 'west'
+                ? `M ${x - 16} ${centerY - 12} L ${x - 16} ${centerY + 12}`
+                : door === 'east'
+                  ? `M ${x + width + 16} ${centerY - 12} L ${x + width + 16} ${centerY + 12}`
+                  : door === 'north'
+                    ? `M ${centerX - 12} ${y - 16} L ${centerX + 12} ${y - 16}`
+                    : `M ${centerX - 12} ${y + height + 24} L ${centerX + 12} ${y + height + 24}`
+            }
+          />
+        </>
+      )}
       {building.rooms.map((room) => (
         <g key={room.id} className="map-room">
           <rect
@@ -666,14 +686,29 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   <stop offset="100%" stopColor={`var(--map-wash-${kind})`} stopOpacity="0" />
                 </radialGradient>
               ))}
-              <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path className="map-grid-line" d="M 40 0 L 0 0 0 40" />
+              <radialGradient id="map-terrain-fade" cx="50%" cy="50%" r="70%">
+                <stop offset="55%" stopColor="#fff" />
+                <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+              </radialGradient>
+              <mask
+                id="map-terrain-mask"
+                maskUnits="objectBoundingBox"
+                x="0"
+                y="0"
+                width="1"
+                height="1"
+                maskContentUnits="objectBoundingBox"
+              >
+                <rect x="0" y="0" width="1" height="1" fill="url(#map-terrain-fade)" />
+              </mask>
+              <pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <circle className="map-grid-dot" cx="1" cy="1" r="0.9" />
               </pattern>
             </defs>
             <rect className="map-paper" width={canvasWidth} height={canvasHeight} />
             <rect width={canvasWidth} height={canvasHeight} fill="url(#map-grid)" />
             <g transform={worldTransform}>
-            <g className="map-terrain">
+            <g className="map-terrain" mask="url(#map-terrain-mask)">
               {patches.map((patch, index) => (
                 <TerrainShape key={`${patch.kind}-${index}`} patch={patch} />
               ))}
@@ -721,6 +756,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   <g key={key}>
                     <path className="map-road-shadow" d={roadPath} />
                     <path className="map-road" d={roadPath} />
+                    <path className="map-road-core" d={roadPath} />
                     <path
                       className="map-road-arrow"
                       d="M -4 -4 L 4 0 L -4 4"

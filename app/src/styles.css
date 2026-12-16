@@ -20,15 +20,18 @@
   --map-paper: #10150f;
   --map-grid: #273127;
   --map-road: #d7d0bf;
+  --map-building-fill: rgba(215, 208, 191, 0.045);
+  --map-building-inner-fill: rgba(215, 208, 191, 0.025);
+  --map-building-line: rgba(215, 208, 191, 0.58);
   --map-terrain: #8e9c87;
   --map-tree: #9fb695;
   --map-tree-fill: rgba(94, 124, 84, 0.3);
   --map-cliff: #b5a58f;
   --map-water: #7fa8b5;
-  --map-wash-forest: rgba(101, 129, 96, 0.07);
-  --map-wash-cliff: rgba(126, 116, 101, 0.06);
-  --map-wash-water: rgba(92, 121, 133, 0.08);
-  --map-wash-clearing: rgba(151, 137, 93, 0.05);
+  --map-wash-forest: rgba(101, 129, 96, 0.055);
+  --map-wash-cliff: rgba(126, 116, 101, 0.05);
+  --map-wash-water: rgba(92, 121, 133, 0.065);
+  --map-wash-clearing: rgba(151, 137, 93, 0.045);
   --map-label-bg: rgba(12, 16, 12, 0.92);
   --map-label-border: rgba(215, 208, 191, 0.28);
   --map-label-text: #eee8d9;
@@ -50,17 +53,20 @@
   --danger: #000000;
   --backdrop: rgba(255, 255, 255, 0.86);
   --map-paper: #f6f1e3;
-  --map-grid: #ddd4bf;
+  --map-grid: #d5cbb5;
   --map-road: #3d3a31;
+  --map-building-fill: rgba(61, 58, 49, 0.045);
+  --map-building-inner-fill: rgba(255, 252, 244, 0.45);
+  --map-building-line: rgba(61, 58, 49, 0.52);
   --map-terrain: #68705f;
   --map-tree: #4e6b49;
   --map-tree-fill: rgba(95, 130, 80, 0.16);
   --map-cliff: #806f58;
   --map-water: #527f8b;
-  --map-wash-forest: rgba(92, 121, 82, 0.1);
-  --map-wash-cliff: rgba(135, 118, 93, 0.1);
-  --map-wash-water: rgba(91, 124, 138, 0.12);
-  --map-wash-clearing: rgba(173, 151, 93, 0.1);
+  --map-wash-forest: rgba(92, 121, 82, 0.03);
+  --map-wash-cliff: rgba(135, 118, 93, 0.035);
+  --map-wash-water: rgba(91, 124, 138, 0.04);
+  --map-wash-clearing: rgba(173, 151, 93, 0.03);
   --map-label-bg: rgba(255, 252, 244, 0.94);
   --map-label-border: rgba(61, 58, 49, 0.24);
   --map-label-text: #27241d;
@@ -547,25 +553,34 @@ button:disabled {
   fill: url(#map-paper-glow);
 }
 
-.map-grid-line {
-  fill: none;
-  stroke: var(--map-grid);
-  stroke-width: 0.6;
-  opacity: 0.7;
+.map-grid-dot {
+  fill: var(--map-grid);
+  opacity: 0.55;
 }
 
 .map-road-shadow {
   fill: none;
   stroke: var(--map-paper);
-  stroke-width: 6;
+  stroke-width: 7;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .map-road {
   fill: none;
   stroke: var(--map-road);
-  stroke-width: 2.2;
+  stroke-width: 2.5;
   stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-road-core {
+  fill: none;
+  stroke: var(--map-paper);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
 }
 
 .map-road-arrow {
@@ -578,7 +593,7 @@ button:disabled {
 
 .map-terrain-wash {
   stroke: none;
-  opacity: 0.8;
+  opacity: 0.7;
   pointer-events: none;
 }
 
@@ -620,15 +635,30 @@ button:disabled {
 }
 
 .map-building-fill {
-  fill: var(--map-paper);
-  stroke: var(--map-road);
-  stroke-width: 1.5;
+  fill: var(--map-building-fill);
+  stroke: var(--map-building-line);
+  stroke-width: 1.8;
 }
 
 .map-building-inner {
+  fill: var(--map-building-inner-fill);
+  stroke: var(--map-building-line);
+  stroke-width: 0.9;
+  opacity: 0.7;
+}
+
+.map-building-roof {
   fill: none;
-  stroke: var(--border);
-  stroke-width: 1;
+  stroke: var(--map-building-line);
+  stroke-width: 0.9;
+  opacity: 0.65;
+}
+
+.map-building-porch {
+  fill: none;
+  stroke: var(--map-building-line);
+  stroke-width: 1.1;
+  opacity: 0.8;
 }
 
 .map-building-gap {
