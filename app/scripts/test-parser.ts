@@ -60,6 +60,98 @@ for (const [utterance, expected] of cases) {
   assert.equal(actual, expected, `parser: ${JSON.stringify(utterance)} -> ${actual}`);
 }
 
+const metaCases: Array<[string, string]> = [
+  ['物品栏', 'inventory'],
+  ['背包', 'inventory'],
+  ['清单', 'inventory'],
+  ['我的物品栏', 'inventory'],
+  ['物品栏里有什么', 'inventory'],
+  ['得分', 'score'],
+  ['分数', 'score'],
+  ['成绩', 'score'],
+  ['我的分数', 'score'],
+  ['存档', 'save'],
+  ['保存游戏', 'save'],
+  ['保存进度', 'save'],
+  ['我的存档', 'save'],
+  ['读档', 'restore'],
+  ['恢复游戏', 'restore'],
+  ['载入存档', 'restore'],
+  ['加载存档', 'restore'],
+  ['重复', 'again'],
+  ['再来一次', 'again'],
+  ['再来一遍', 'again'],
+  ['再来', 'again'],
+  ['等待', 'wait'],
+  ['等一会', 'wait'],
+  ['等一下', 'wait'],
+  ['退出', 'quit'],
+  ['离开游戏', 'quit'],
+  ['结束游戏', 'quit'],
+  ['点灯', 'turn on lamp'],
+  ['开灯', 'turn on lamp'],
+  ['灭灯', 'turn off lamp'],
+  ['关灯', 'turn off lamp'],
+  ['是', 'yes'],
+  ['是的', 'yes'],
+  ['对', 'yes'],
+  ['好', 'yes'],
+  ['不', 'no'],
+  ['否', 'no'],
+  ['不要', 'no'],
+  ['看', 'look'],
+  ['看看', 'look'],
+  ['查看', 'look'],
+  ['观察', 'look'],
+  ['环顾', 'look'],
+  ['看周围', 'look'],
+  ['环顾四周', 'look'],
+  ['四周', 'look'],
+  ['附近', 'look'],
+  ['看看这里有什么', 'look'],
+  ['跳', 'jump'],
+  ['跳起', 'jump'],
+  ['听', 'listen'],
+  ['听听', 'listen'],
+  ['游泳', 'swim'],
+  ['游', 'swim'],
+  ['祈祷', 'pray'],
+  ['祷告', 'pray'],
+  ['上楼', 'up'],
+  ['上楼去', 'up'],
+  ['上去', 'up'],
+  ['往上走', 'up'],
+  ['下楼', 'down'],
+  ['下楼去', 'down'],
+  ['下去', 'down'],
+  ['往下走', 'down'],
+  ['出门', 'out'],
+  ['出去', 'out'],
+  ['到外面', 'out'],
+  ['走到外面', 'out'],
+  ['进屋', 'in'],
+  ['进来', 'in'],
+  ['进去', 'in'],
+  ['到里面', 'in'],
+  ['走到里面', 'in'],
+  ['爬', 'climb'],
+  ['攀爬', 'climb'],
+  ['爬上', 'climb'],
+  ['爬上去', 'climb'],
+  ['攀上', 'climb'],
+  ['攀上去', 'climb'],
+  ['爬到上面', 'climb'],
+  ['挥动权杖', 'wave sceptre'],
+  ['把权杖挥一下', 'wave sceptre'],
+];
+
+for (const [utterance, expected] of metaCases) {
+  const actual = parseChinese(utterance, glossary)?.command ?? null;
+  assert.equal(actual, expected, `meta: ${JSON.stringify(utterance)} -> ${actual}`);
+  const integrated = ruleBasedMap(utterance, glossary, vocabulary).command;
+  assert.equal(integrated, expected, `meta integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
+}
+
 const tokens = tokenizeChinese('把那个灯笼拿起来', glossary);
 assert.deepEqual(
   tokens.map((token) => token.kind),
@@ -187,4 +279,4 @@ const fallback = ruleBasedMap('拿它', glossary, vocabulary, {
 });
 assert.equal(fallback.command, 'take egg', '代词仍应回退到上下文规则');
 
-console.log(`PARSER OK (${cases.length} cases)`);
+console.log(`PARSER OK (${cases.length + metaCases.length} cases)`);

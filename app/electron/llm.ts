@@ -67,36 +67,6 @@ const SPECIAL_WORDS = new Set([
   'help',
 ]);
 
-const META_RULES: Array<[RegExp, string]> = [
-  [/物品栏|背包|清单/, 'inventory'],
-  [/得分|分数|成绩/, 'score'],
-  [/存档|保存游戏|保存进度/, 'save'],
-  [/读档|恢复游戏|载入存档|加载存档/, 'restore'],
-  [/重复|再来一次|再来一遍|再来/, 'again'],
-  [/等待|等一会|等一下/, 'wait'],
-  [/退出|离开游戏|结束游戏/, 'quit'],
-  [/^(?:点灯|开灯)$/, 'turn on lamp'],
-  [/^(?:灭灯|关灯)$/, 'turn off lamp'],
-  [/^(是|是的|对|好)$/, 'yes'],
-  [/^(不|否|不要)$/, 'no'],
-  [/^(看|看看|查看|观察|环顾)$/, 'look'],
-  [/^(?:看|看看|查看)?(?:周围|四周|附近|四下)$/, 'look'],
-  [/^(?:环顾|观察)(?:四周|周围)$/, 'look'],
-  [/^(跳|跳起)$/, 'jump'],
-  [/^(听|听听)$/, 'listen'],
-  [/^(游泳|游)$/, 'swim'],
-  [/^(祈祷|祷告)$/, 'pray'],
-  [/^(?:上楼|上楼去|上去|往上走)$/, 'up'],
-  [/^(?:下楼|下楼去|下去|往下走)$/, 'down'],
-  [/^(?:出门|出去|到外面|走到外面)$/, 'out'],
-  [/^(?:进屋|进来|到里面|走到里面)$/, 'in'],
-  [/^(?:爬|攀爬|爬上|爬上去|攀上|攀上去|爬到上面)$/, 'climb'],
-  [/^(?:挥动|挥舞|挥|摇动|摇晃)(?:权杖|王杖|杖)$/, 'wave sceptre'],
-  [/^(?:把)?(?:灯|灯笼|提灯)(?:点着|点亮|打开|开开|开)$/, 'turn on lamp'],
-  [/^(?:把)?(?:灯|灯笼|提灯)(?:吹灭|熄灭|关掉|关上|关)$/, 'turn off lamp'],
-  [/^(?:看看|看一看|瞧瞧)(?:这里|周围|四周|附近)?(?:有什么|有啥|有什么东西)?$/, 'look'],
-];
-
 const VERB_PATTERNS: Array<[RegExp, string]> = [
   [/用(.+?)(?:去)?(?:砍|攻击|杀|打)(.+)/, 'attack-with'],
   [/用(.+?)(?:开|打开|解锁)(.+)/, 'unlock-with'],
@@ -418,12 +388,6 @@ export function ruleBasedMap(
   const parsed = parseChinese(text, glossary, context);
   if (parsed && (!parsed.command || validateCommand(parsed.command, vocabulary))) {
     return parsed;
-  }
-
-  for (const [pattern, command] of META_RULES) {
-    if (pattern.test(text)) {
-      return { command, confidence: 0.95, clarify: null, source: 'rules' };
-    }
   }
 
   const directDirection = directionFor(text, glossary);

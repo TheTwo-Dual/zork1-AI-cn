@@ -10,6 +10,7 @@ type TokenKind =
   | 'demonstrative'
   | 'particle'
   | 'politeness'
+  | 'meta'
   | 'unknown';
 
 export interface ChineseToken {
@@ -34,6 +35,62 @@ const LEXICON: LexiconEntry[] = [
   { zh: '可以', kind: 'politeness' },
   { zh: '麻烦', kind: 'politeness' },
   { zh: '请', kind: 'politeness' },
+  { zh: '物品栏', kind: 'meta', action: 'inventory' },
+  { zh: '背包', kind: 'meta', action: 'inventory' },
+  { zh: '清单', kind: 'meta', action: 'inventory' },
+  { zh: '得分', kind: 'meta', action: 'score' },
+  { zh: '分数', kind: 'meta', action: 'score' },
+  { zh: '成绩', kind: 'meta', action: 'score' },
+  { zh: '保存游戏', kind: 'meta', action: 'save' },
+  { zh: '保存进度', kind: 'meta', action: 'save' },
+  { zh: '存档', kind: 'meta', action: 'save' },
+  { zh: '恢复游戏', kind: 'meta', action: 'restore' },
+  { zh: '载入存档', kind: 'meta', action: 'restore' },
+  { zh: '加载存档', kind: 'meta', action: 'restore' },
+  { zh: '读档', kind: 'meta', action: 'restore' },
+  { zh: '再来一次', kind: 'meta', action: 'again' },
+  { zh: '再来一遍', kind: 'meta', action: 'again' },
+  { zh: '再来', kind: 'meta', action: 'again' },
+  { zh: '重复', kind: 'meta', action: 'again' },
+  { zh: '等一会', kind: 'meta', action: 'wait' },
+  { zh: '等一下', kind: 'meta', action: 'wait' },
+  { zh: '等待', kind: 'meta', action: 'wait' },
+  { zh: '离开游戏', kind: 'meta', action: 'quit' },
+  { zh: '结束游戏', kind: 'meta', action: 'quit' },
+  { zh: '退出', kind: 'meta', action: 'quit' },
+  { zh: '是', kind: 'meta', action: 'yes' },
+  { zh: '是的', kind: 'meta', action: 'yes' },
+  { zh: '对', kind: 'meta', action: 'yes' },
+  { zh: '好', kind: 'meta', action: 'yes' },
+  { zh: '不', kind: 'meta', action: 'no' },
+  { zh: '否', kind: 'meta', action: 'no' },
+  { zh: '不要', kind: 'meta', action: 'no' },
+  { zh: '周围', kind: 'meta', action: 'look' },
+  { zh: '四周', kind: 'meta', action: 'look' },
+  { zh: '附近', kind: 'meta', action: 'look' },
+  { zh: '四下', kind: 'meta', action: 'look' },
+  { zh: '上楼', kind: 'meta', action: 'up' },
+  { zh: '下楼', kind: 'meta', action: 'down' },
+  { zh: '上去', kind: 'meta', action: 'up' },
+  { zh: '下去', kind: 'meta', action: 'down' },
+  { zh: '出门', kind: 'meta', action: 'out' },
+  { zh: '到外面', kind: 'meta', action: 'out' },
+  { zh: '走到外面', kind: 'meta', action: 'out' },
+  { zh: '出来', kind: 'meta', action: 'out' },
+  { zh: '进屋', kind: 'meta', action: 'in' },
+  { zh: '进来', kind: 'meta', action: 'in' },
+  { zh: '进去', kind: 'meta', action: 'in' },
+  { zh: '到里面', kind: 'meta', action: 'in' },
+  { zh: '走到里面', kind: 'meta', action: 'in' },
+  { zh: '环顾', kind: 'verb', action: 'examine' },
+  { zh: '跳起', kind: 'verb', action: 'jump' },
+  { zh: '跳', kind: 'verb', action: 'jump' },
+  { zh: '听听', kind: 'verb', action: 'listen' },
+  { zh: '听', kind: 'verb', action: 'listen' },
+  { zh: '游泳', kind: 'verb', action: 'swim' },
+  { zh: '游', kind: 'verb', action: 'swim' },
+  { zh: '祈祷', kind: 'verb', action: 'pray' },
+  { zh: '祷告', kind: 'verb', action: 'pray' },
   { zh: '拿起来', kind: 'verb', action: 'take' },
   { zh: '拿出来', kind: 'verb', action: 'take' },
   { zh: '拿出去', kind: 'verb', action: 'take' },
@@ -178,6 +235,10 @@ const LEXICON: LexiconEntry[] = [
   { zh: '这个', kind: 'demonstrative' },
   { zh: '那', kind: 'demonstrative' },
   { zh: '这', kind: 'demonstrative' },
+  { zh: '我们', kind: 'pronoun' },
+  { zh: '你们', kind: 'pronoun' },
+  { zh: '我', kind: 'pronoun' },
+  { zh: '你', kind: 'pronoun' },
   { zh: '它', kind: 'pronoun' },
   { zh: '他', kind: 'pronoun' },
   { zh: '她', kind: 'pronoun' },
@@ -663,6 +724,7 @@ function parseVerbFirst(
       return contextualResult(action, context, glossary);
     }
     if (action === 'examine') return result('look');
+    if (action === 'turn-on' || action === 'turn-off') return result(commandFor(action));
     if (CONTEXT_ACTIONS.has(action)) return contextualResult(action, context, glossary);
     return INTRANSITIVE.has(action) ? result(action) : null;
   }
@@ -704,6 +766,19 @@ export function parseChinese(
     }
     const recentAction = recentBareAction(context);
     if (recentAction) return result(`${recentAction} ${en(objectTokens[0])}`);
+  }
+
+  const meta = significant.find((token) => token.kind === 'meta' && token.action);
+  const verbInfo = firstVerb(significant);
+  const hasUnknown = significant.some((token) => token.kind === 'unknown');
+  if (
+    meta &&
+    !hasUnknown &&
+    objectTokens.length === 0 &&
+    !significant.some((token) => token.kind === 'direction') &&
+    (!verbInfo || verbInfo.token.action === 'examine')
+  ) {
+    return result(meta.action!, 0.95);
   }
 
   const first = significant[0];
