@@ -393,9 +393,45 @@ const fallback = ruleBasedMap('拿它', glossary, vocabulary, {
 });
 assert.equal(fallback.command, 'take egg', '代词仍应回退到上下文规则');
 
+const throwCases: Array<[string, string]> = [
+  ['向巨魔扔宝石', 'throw jewel at Troll'],
+  ['朝巨魔扔宝石', 'throw jewel at Troll'],
+  ['朝巨魔投掷宝石', 'throw jewel at Troll'],
+  ['向巨魔抛宝石', 'throw jewel at Troll'],
+  ['向巨魔掷宝石', 'throw jewel at Troll'],
+  ['向巨魔丢宝石', 'throw jewel at Troll'],
+  ['冲巨魔扔宝石', 'throw jewel at Troll'],
+  ['对巨魔扔宝石', 'throw jewel at Troll'],
+  ['朝巨魔扔一块宝石', 'throw jewel at Troll'],
+  ['把宝石扔向巨魔', 'throw jewel at Troll'],
+  ['把宝石朝巨魔扔', 'throw jewel at Troll'],
+  ['把宝石向巨魔扔', 'throw jewel at Troll'],
+  ['把宝石丢向巨魔', 'throw jewel at Troll'],
+  ['把宝石抛向巨魔', 'throw jewel at Troll'],
+  ['把宝石掷向巨魔', 'throw jewel at Troll'],
+  ['把宝石往巨魔身上扔', 'throw jewel at Troll'],
+  ['把宝石对巨魔扔', 'throw jewel at Troll'],
+  ['扔宝石向巨魔', 'throw jewel at Troll'],
+  ['投掷宝石朝巨魔', 'throw jewel at Troll'],
+  ['丢宝石向巨魔', 'throw jewel at Troll'],
+  ['抛宝石向巨魔', 'throw jewel at Troll'],
+  ['拿宝石扔向巨魔', 'throw jewel at Troll'],
+  ['把宝石拿起来扔向巨魔', 'throw jewel at Troll'],
+];
+
+for (const [utterance, expected] of throwCases) {
+  const actual = parseChinese(utterance, glossary)?.command ?? null;
+  assert.equal(actual, expected, `throw: ${JSON.stringify(utterance)} -> ${actual}`);
+  const integrated = ruleBasedMap(utterance, glossary, vocabulary).command;
+  assert.equal(integrated, expected, `throw integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
+}
+
+assert.equal(parseChinese('向巨魔扔', glossary), null, 'throw without theme should not resolve');
+assert.equal(parseChinese('朝北走', glossary)?.command, 'north', '朝 direction must still work');
+
 const diagnostics = diagnoseChinese('把蛋拿起来放进邮箱', glossary);
 assert.equal(diagnostics.result?.command, 'put egg in mailbox');
 assert.ok(diagnostics.tokens.some((token) => token.kind === 'verb' && token.action === 'take'));
 assert.ok(diagnostics.tokens.some((token) => token.kind === 'noun' && token.entry?.en === 'egg'));
 
-console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length + serialCases.length + 1} cases)`);
+console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length + serialCases.length + throwCases.length + 3} cases)`);

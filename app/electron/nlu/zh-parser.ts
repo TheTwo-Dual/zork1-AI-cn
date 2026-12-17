@@ -179,6 +179,9 @@ const LEXICON: LexiconEntry[] = [
   { zh: '放', kind: 'verb', action: 'place' },
   { zh: '扔', kind: 'verb', action: 'throw' },
   { zh: '投掷', kind: 'verb', action: 'throw' },
+  { zh: '抛', kind: 'verb', action: 'throw' },
+  { zh: '掷', kind: 'verb', action: 'throw' },
+  { zh: '丢', kind: 'verb', action: 'drop' },
   { zh: '开', kind: 'verb', action: 'open' },
   { zh: '关', kind: 'verb', action: 'close' },
   { zh: '看', kind: 'verb', action: 'examine' },
@@ -207,6 +210,7 @@ const LEXICON: LexiconEntry[] = [
   { zh: '往', kind: 'function' },
   { zh: '向', kind: 'function' },
   { zh: '朝', kind: 'function' },
+  { zh: '冲', kind: 'function' },
   { zh: '到', kind: 'function' },
   { zh: '去', kind: 'function' },
   { zh: '走', kind: 'function' },
@@ -277,6 +281,18 @@ const INTRANSITIVE = new Set([
 ]);
 
 const MOVEMENT_MARKERS = new Set(['往', '向', '朝', '到', '去', '走']);
+const TARGET_MARKERS = new Set(['向', '朝', '往', '对', '冲']);
+
+function findTargetMarker(
+  tokens: ChineseToken[],
+  start = 0,
+  end = tokens.length
+): number {
+  for (let index = start; index < end; index += 1) {
+    if (TARGET_MARKERS.has(tokens[index].text)) return index;
+  }
+  return -1;
+}
 
 function tokenKindFor(type: string): TokenKind {
   if (type === 'verb') return 'verb';
@@ -411,6 +427,8 @@ function commandFor(
     case 'throw':
       if (thing && destination) return `put ${thing} in ${destination}`;
       return thing ? `throw ${thing}` : null;
+    case 'throw-at':
+      return thing && destination ? `throw ${thing} at ${destination}` : null;
     case 'give':
       return thing && destination ? `give ${thing} to ${destination}` : null;
     case 'attack':
@@ -674,6 +692,12 @@ function parseDisposal(
   const intoIndex = findFunction(tokens, '到', verbIndex + 1);
   const enterIndex = findFunction(tokens, '进', verbIndex + 1);
   const giveIndex = findFunction(tokens, '给', verbIndex + 1);
+  const targetMarkerIndex = findTargetMarker(tokens, 1);
+  const targetMarkerTarget =
+    targetMarkerIndex >= 0 ? firstThemeAfter(tokens, targetMarkerIndex) : undefined;
+  if ((action === 'throw' || action === 'drop') && targetMarkerTarget) {
+    return result(commandFor('throw-at', theme, targetMarkerTarget));
+  }
   const target =
     firstThemeAfter(tokens, targetIndex) ??
     firstThemeAfter(tokens, intoIndex) ??
@@ -682,7 +706,11 @@ function parseDisposal(
     firstTheme(tokens, verbIndex + 1);
   const second = firstVerb(tokens, verbIndex + 1);
   if (second) {
-    return result(serialCommand(second.token.action!, theme, firstTheme(tokens, second.index + 1)));
+    const secondAction = second.token.action!;
+    if ((secondAction === 'throw' || secondAction === 'drop') && targetMarkerTarget) {
+      return result(commandFor('throw-at', theme, targetMarkerTarget));
+    }
+    return result(serialCommand(secondAction, theme, firstTheme(tokens, second.index + 1)));
   }
   const useIndex = findFunction(tokens, '用', verbIndex + 1);
   if (useIndex >= 0) {
@@ -747,6 +775,16 @@ function parseGive(tokens: ChineseToken[]): CommandResult | null {
   return result(commandFor('give', objects[1], objects[0]));
 }
 
+function parseTargetedThrow(tokens: ChineseToken[]): CommandResult | null {
+  if (!tokens[0] || !TARGET_MARKERS.has(tokens[0].text)) return null;
+  const verb = firstVerb(tokens, 1);
+  if (!verb || !['throw', 'drop'].includes(verb.token.action!)) return null;
+  const target = firstTheme(tokens, 1, verb.index);
+  const theme = firstTheme(tokens, verb.index + 1);
+  if (!target || !theme) return null;
+  return result(commandFor('throw-at', theme, target));
+}
+
 function parseDirection(tokens: ChineseToken[]): CommandResult | null {
   const direction = tokens.find((token) => token.kind === 'direction');
   if (!direction?.entry) return null;
@@ -761,6 +799,12 @@ function parseVerbFirst(
   const verb = firstVerb(tokens);
   if (!verb) return null;
   const action = verb.token.action!;
+  const markerIndex = findTargetMarker(tokens, verb.index + 1);
+  if (markerIndex >= 0 && (action === 'throw' || action === 'drop')) {
+    const theme = firstTheme(tokens, verb.index + 1, markerIndex);
+    const target = firstTheme(tokens, markerIndex + 1);
+    if (theme && target) return result(commandFor('throw-at', theme, target));
+  }
   const useIndex = findFunction(tokens, '用', verb.index + 1);
   if (useIndex >= 0) {
     const target = firstTheme(tokens, verb.index + 1, useIndex);
@@ -773,7 +817,14 @@ function parseVerbFirst(
   if (second) {
     const theme = firstTheme(tokens, verb.index + 1, second.index);
     if (theme) {
-      return result(serialCommand(second.token.action!, theme, firstTheme(tokens, second.index + 1)));
+      const secondAction = second.token.action!;
+      const targetMarkerIndex = findTargetMarker(tokens, 1);
+      const targetMarkerTarget =
+        targetMarkerIndex >= 0 ? firstThemeAfter(tokens, targetMarkerIndex) : undefined;
+      if ((secondAction === 'throw' || secondAction === 'drop') && targetMarkerTarget) {
+        return result(commandFor('throw-at', theme, targetMarkerTarget));
+      }
+      return result(serialCommand(secondAction, theme, firstTheme(tokens, second.index + 1)));
     }
   }
   const giveIndex = findFunction(tokens, '给', verb.index + 1);
@@ -844,6 +895,9 @@ export function parseChinese(
   ) {
     return result(meta.action!, 0.95);
   }
+
+  const targetedThrow = parseTargetedThrow(significant);
+  if (targetedThrow) return targetedThrow;
 
   const first = significant[0];
   if (first.kind === 'function' && first.text === '把') {
