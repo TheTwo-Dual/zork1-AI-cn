@@ -5,6 +5,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { edgeIsAligned, roomLabel, type MapState } from '../map';
+import { layoutRoomLabels } from '../map-labels';
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -95,6 +96,11 @@ const FLOOR_NAMES = ['一层', '二层', '三层', '四层', '五层', '六层',
 const VIEW_PADDING = 110;
 const MIN_VIEW_SCALE = 0.45;
 const MAX_VIEW_SCALE = 2.6;
+const ZOOM_STEP = 0.2;
+const MIN_ZOOM = 0.6;
+const MAX_ZOOM = 2.4;
+const MIN_ZOOM_SCALE = 0.2;
+const MAX_ZOOM_SCALE = 8;
 
 function floorLabel(floor: number) {
   if (floor < 0) return `地下${Math.abs(floor)}层`;
@@ -365,7 +371,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const [floorByBase, setFloorByBase] = useState<Record<string, number>>({});
   const [globalFloor, setGlobalFloor] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const [viewportSize, setViewportSize] = useState({ width: 1000, height: 620 });
+  const zoomAnchorRef = useRef<{ x: number; y: number } | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     pointerId: number;
@@ -461,9 +469,13 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const worldMaxY = Math.max(...worldPoints.map((point) => point.y)) + VIEW_PADDING;
   const worldWidth = Math.max(1, worldMaxX - worldMinX);
   const worldHeight = Math.max(1, worldMaxY - worldMinY);
-  const viewScale = Math.max(
+  const fitScale = Math.max(
     MIN_VIEW_SCALE,
     Math.min(MAX_VIEW_SCALE, viewportWidth / worldWidth, viewportHeight / worldHeight)
+  );
+  const viewScale = Math.max(
+    MIN_ZOOM_SCALE,
+    Math.min(MAX_ZOOM_SCALE, fitScale * zoom)
   );
   const contentWidth = worldWidth * viewScale;
   const contentHeight = worldHeight * viewScale;
@@ -478,6 +490,26 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const worldTransform = `translate(${viewOffsetX - worldMinX * viewScale} ${
     viewOffsetY - worldMinY * viewScale
   }) scale(${viewScale})`;
+
+  const applyZoom = (nextZoom: number) => {
+    const clamped = Math.max(
+      MIN_ZOOM,
+      Math.min(MAX_ZOOM, Math.round(nextZoom * 100) / 100)
+    );
+    if (Math.abs(clamped - zoom) < 0.001) return;
+    const viewport = viewportRef.current;
+    if (viewport) {
+      zoomAnchorRef.current = {
+        x:
+          (viewport.scrollLeft + viewport.clientWidth / 2 - viewOffsetX) / viewScale +
+          worldMinX,
+        y:
+          (viewport.scrollTop + viewport.clientHeight / 2 - viewOffsetY) / viewScale +
+          worldMinY,
+      };
+    }
+    setZoom(clamped);
+  };
 
   const selectFloor = (floor: number) => {
     setGlobalFloor(floor);
@@ -530,6 +562,19 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       window.clearTimeout(timer);
     };
   }, [currentId, map, activeGlobalFloor, viewportSize.width, viewportSize.height]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const anchor = zoomAnchorRef.current;
+    if (!viewport || !anchor) return;
+    zoomAnchorRef.current = null;
+    const point = {
+      x: (anchor.x - worldMinX) * viewScale + viewOffsetX,
+      y: (anchor.y - worldMinY) * viewScale + viewOffsetY,
+    };
+    viewport.scrollLeft = Math.max(0, point.x - viewport.clientWidth / 2);
+    viewport.scrollTop = Math.max(0, point.y - viewport.clientHeight / 2);
+  }, [zoom, viewScale, viewOffsetX, viewOffsetY, worldMinX, worldMinY]);
 
   if (!visibleEntries.length || !selectedRoom) {
     return (
@@ -587,6 +632,47 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       visibleIds.has(item.roomId) &&
       item.direction !== 'up' &&
       item.direction !== 'down'
+  );
+
+  const labelAnchors = visibleEntries.map(([id]) => {
+    const point = screenPoint(pointFor(id));
+    return {
+      id,
+      label: roomLabel(map, id),
+      x: point.x,
+      y: point.y,
+      priority: id === currentId ? 2 : id === selectedId ? 1 : 0,
+    };
+  });
+  const labelOccupied = [
+    ...visibleEntries.map(([id]) => {
+      const point = screenPoint(pointFor(id));
+      return { x: point.x - 9, y: point.y - 9, width: 18, height: 18 };
+    }),
+    ...(map.blockedMoves ?? [])
+      .filter(
+        (item) =>
+          visibleIds.has(item.roomId) &&
+          item.direction !== 'up' &&
+          item.direction !== 'down'
+      )
+      .map((item) => {
+        const point = screenPoint(pointFor(item.roomId));
+        const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
+        return {
+          x: point.x + offset.x * viewScale - 6,
+          y: point.y + offset.y * viewScale - 6,
+          width: 12,
+          height: 12,
+        };
+      }),
+    { x: canvasWidth - 104, y: 28, width: 76, height: 76 },
+  ];
+  const labelSides = layoutRoomLabels(
+    labelAnchors,
+    labelOccupied,
+    canvasWidth,
+    canvasHeight
   );
 
   const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -657,244 +743,306 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
           清除
         </button>
       </h3>
-      <div
-        ref={viewportRef}
-        className={`map-viewport${dragging ? ' dragging' : ''}`}
-        role="region"
-        aria-label="探索地图，可拖动查看"
-        onPointerDown={startDrag}
-        onPointerMove={moveDrag}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-      >
-        <div className="map-canvas" style={{ width: canvasWidth, height: canvasHeight }}>
-          <svg
-            className="map-world"
-            width={canvasWidth}
-            height={canvasHeight}
-            viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
-            aria-hidden="true"
-          >
-            <defs>
-              <radialGradient id="map-paper-glow" cx="48%" cy="44%" r="78%">
-                <stop offset="0%" stopColor="var(--map-paper)" />
-                <stop offset="100%" stopColor="var(--map-viewport-bg)" />
-              </radialGradient>
-              {(['forest', 'cliff', 'water', 'clearing'] as const).map((kind) => (
-                <radialGradient key={kind} id={`map-wash-${kind}`} cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor={`var(--map-wash-${kind})`} />
-                  <stop offset="100%" stopColor={`var(--map-wash-${kind})`} stopOpacity="0" />
+      <div className="map-stage">
+        <div
+          ref={viewportRef}
+          className={`map-viewport${dragging ? ' dragging' : ''}`}
+          role="region"
+          aria-label="探索地图，可拖动查看"
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+        >
+          <div className="map-canvas" style={{ width: canvasWidth, height: canvasHeight }}>
+            <svg
+              className="map-world"
+              width={canvasWidth}
+              height={canvasHeight}
+              viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
+              aria-hidden="true"
+            >
+              <defs>
+                <radialGradient id="map-paper-glow" cx="48%" cy="44%" r="78%">
+                  <stop offset="0%" stopColor="var(--map-paper)" />
+                  <stop offset="100%" stopColor="var(--map-viewport-bg)" />
                 </radialGradient>
-              ))}
-              <radialGradient id="map-terrain-fade" cx="50%" cy="50%" r="70%">
-                <stop offset="55%" stopColor="#fff" />
-                <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-              </radialGradient>
-              <mask
-                id="map-terrain-mask"
-                maskUnits="objectBoundingBox"
-                x="0"
-                y="0"
-                width="1"
-                height="1"
-                maskContentUnits="objectBoundingBox"
-              >
-                <rect x="0" y="0" width="1" height="1" fill="url(#map-terrain-fade)" />
-              </mask>
-              <pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <circle className="map-grid-dot" cx="1" cy="1" r="0.9" />
-              </pattern>
-            </defs>
-            <rect className="map-paper" width={canvasWidth} height={canvasHeight} />
-            <rect width={canvasWidth} height={canvasHeight} fill="url(#map-grid)" />
-            <g transform={worldTransform}>
-            <g className="map-terrain" mask="url(#map-terrain-mask)">
-              {patches.map((patch, index) => (
-                <TerrainShape key={`${patch.kind}-${index}`} patch={patch} />
-              ))}
-            </g>
-            <g className="map-roads">
-              {map.edges.map((edge) => {
-                if (!visibleIds.has(edge.from) || !visibleIds.has(edge.to)) return null;
-                if (
-                  edge.direction !== 'north' &&
-                  edge.direction !== 'south' &&
-                  edge.direction !== 'east' &&
-                  edge.direction !== 'west'
-                ) {
-                  return null;
-                }
-                const from = pointFor(edge.from);
-                const to = pointFor(edge.to);
-                const fromBuilding = buildingByRoom.get(edge.from);
-                const toBuilding = buildingByRoom.get(edge.to);
-                const fromExterior = fromBuilding?.exteriorRoomIds.includes(edge.from) ?? false;
-                const toExterior = toBuilding?.exteriorRoomIds.includes(edge.to) ?? false;
-                // The building outline represents movement between its own sides;
-                // keep links from an exterior side to the outside world.
-                if (
-                  fromBuilding &&
-                  fromBuilding === toBuilding &&
-                  (fromExterior || toExterior)
-                ) {
-                  return null;
-                }
-                if (!edgeIsAligned(map, edge)) return null;
-                const key = `${edge.from}-${edge.to}-${edge.direction}`;
-                const dx = to.x - from.x;
-                const dy = to.y - from.y;
-                if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return null;
-                const direct = Math.abs(dx) < 0.5 || Math.abs(dy) < 0.5;
-                const bend = direct ? null : { x: to.x, y: from.y };
-                const roadPath = bend
-                  ? `M ${from.x} ${from.y} L ${bend.x} ${bend.y} L ${to.x} ${to.y}`
-                  : `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
-                const horizontal = edge.direction === 'east' || edge.direction === 'west';
-                const arrowFrom = bend && !horizontal ? bend : from;
-                const arrowTo = bend && horizontal ? bend : to;
+                {(['forest', 'cliff', 'water', 'clearing'] as const).map((kind) => (
+                  <radialGradient key={kind} id={`map-wash-${kind}`} cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor={`var(--map-wash-${kind})`} />
+                    <stop offset="100%" stopColor={`var(--map-wash-${kind})`} stopOpacity="0" />
+                  </radialGradient>
+                ))}
+                <radialGradient id="map-terrain-fade" cx="50%" cy="50%" r="70%">
+                  <stop offset="55%" stopColor="#fff" />
+                  <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+                </radialGradient>
+                <mask
+                  id="map-terrain-mask"
+                  maskUnits="objectBoundingBox"
+                  x="0"
+                  y="0"
+                  width="1"
+                  height="1"
+                  maskContentUnits="objectBoundingBox"
+                >
+                  <rect x="0" y="0" width="1" height="1" fill="url(#map-terrain-fade)" />
+                </mask>
+                <pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <circle className="map-grid-dot" cx="1" cy="1" r="0.9" />
+                </pattern>
+              </defs>
+              <rect className="map-paper" width={canvasWidth} height={canvasHeight} />
+              <rect width={canvasWidth} height={canvasHeight} fill="url(#map-grid)" />
+              <g transform={worldTransform}>
+              <g className="map-terrain" mask="url(#map-terrain-mask)">
+                {patches.map((patch, index) => (
+                  <TerrainShape key={`${patch.kind}-${index}`} patch={patch} />
+                ))}
+              </g>
+              <g className="map-roads">
+                {map.edges.map((edge) => {
+                  if (!visibleIds.has(edge.from) || !visibleIds.has(edge.to)) return null;
+                  if (
+                    edge.direction !== 'north' &&
+                    edge.direction !== 'south' &&
+                    edge.direction !== 'east' &&
+                    edge.direction !== 'west'
+                  ) {
+                    return null;
+                  }
+                  const from = pointFor(edge.from);
+                  const to = pointFor(edge.to);
+                  const fromBuilding = buildingByRoom.get(edge.from);
+                  const toBuilding = buildingByRoom.get(edge.to);
+                  const fromExterior = fromBuilding?.exteriorRoomIds.includes(edge.from) ?? false;
+                  const toExterior = toBuilding?.exteriorRoomIds.includes(edge.to) ?? false;
+                  // The building outline represents movement between its own sides;
+                  // keep links from an exterior side to the outside world.
+                  if (
+                    fromBuilding &&
+                    fromBuilding === toBuilding &&
+                    (fromExterior || toExterior)
+                  ) {
+                    return null;
+                  }
+                  if (!edgeIsAligned(map, edge)) return null;
+                  const key = `${edge.from}-${edge.to}-${edge.direction}`;
+                  const dx = to.x - from.x;
+                  const dy = to.y - from.y;
+                  if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return null;
+                  const direct = Math.abs(dx) < 0.5 || Math.abs(dy) < 0.5;
+                  const bend = direct ? null : { x: to.x, y: from.y };
+                  const roadPath = bend
+                    ? `M ${from.x} ${from.y} L ${bend.x} ${bend.y} L ${to.x} ${to.y}`
+                    : `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+                  const horizontal = edge.direction === 'east' || edge.direction === 'west';
+                  const arrowFrom = bend && !horizontal ? bend : from;
+                  const arrowTo = bend && horizontal ? bend : to;
+                  return (
+                    <g key={key}>
+                      <path className="map-road-shadow" d={roadPath} />
+                      <path className="map-road" d={roadPath} />
+                      <path className="map-road-core" d={roadPath} />
+                      <path
+                        className="map-road-arrow"
+                        d="M -4 -4 L 4 0 L -4 4"
+                        transform={`translate(${(arrowFrom.x + arrowTo.x) / 2} ${
+                          (arrowFrom.y + arrowTo.y) / 2
+                        }) rotate(${
+                          (Math.atan2(
+                            arrowTo.y - arrowFrom.y,
+                            arrowTo.x - arrowFrom.x
+                          ) *
+                            180) /
+                          Math.PI
+                        })`}
+                      />
+                    </g>
+                  );
+                })}
+              </g>
+              <g className="map-buildings">
+                {visibleBuildings.map((building) => (
+                  <BuildingShape key={building.id} building={building} />
+                ))}
+              </g>
+              <g className="map-objects">
+                {objects.map((object, index) => (
+                  <ObjectShape key={`${object.kind}-${index}`} {...object} />
+                ))}
+              </g>
+              </g>
+              <g className="map-compass" transform={`translate(${canvasWidth - 66} 66)`}>
+                <circle className="map-compass-ring" cx="0" cy="0" r="29" />
+                <path d="M0 -24 L8 12 L0 5 L-8 12 Z" />
+                <text x="0" y="-34" textAnchor="middle">
+                  北
+                </text>
+                <text x="35" y="3" textAnchor="start">
+                  东
+                </text>
+                <text x="-35" y="3" textAnchor="end">
+                  西
+                </text>
+                <text x="0" y="41" textAnchor="middle">
+                  南
+                </text>
+              </g>
+            </svg>
+            {Array.from(floorGroups.entries()).map(([baseId, group]) => {
+              if (group.floors.length < 2) return null;
+              const active = visibleBuildings.find((building) => building.baseId === baseId);
+              if (!active) return null;
+              const activeFloor = activeFloorFor(baseId, group.floors);
+              return (
+                <div
+                  key={baseId}
+                  className="map-floor-switch"
+                  style={{
+                    left: screenPoint({
+                      x: active.bounds.x + active.bounds.width + 10,
+                      y: active.bounds.y,
+                    }).x,
+                    top: screenPoint({
+                      x: active.bounds.x + active.bounds.width + 10,
+                      y: active.bounds.y,
+                    }).y,
+                  }}
+                  onPointerDown={(event) => event.stopPropagation()}
+                >
+                  <span className="map-floor-label">{group.label}</span>
+                  {group.floors.map((floor) => (
+                    <button
+                      key={floor}
+                      type="button"
+                      className={floor === activeFloor ? 'active' : ''}
+                      onClick={() => selectFloor(floor)}
+                      aria-label={`${group.label} ${floorLabel(floor)}`}
+                    >
+                      {floorLabel(floor)}
+                    </button>
+                  ))}
+                </div>
+              );
+            })}
+            {(map.blockedMoves ?? [])
+              .filter(
+                (item) =>
+                  visibleIds.has(item.roomId) &&
+                  item.direction !== 'up' &&
+                  item.direction !== 'down'
+              )
+              .map((item) => {
+                const point = screenPoint(pointFor(item.roomId));
+                const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
+                const label = DIRECTION_LABEL[item.direction] || item.direction;
+                const room = map.rooms[item.roomId];
                 return (
-                  <g key={key}>
-                    <path className="map-road-shadow" d={roadPath} />
-                    <path className="map-road" d={roadPath} />
-                    <path className="map-road-core" d={roadPath} />
-                    <path
-                      className="map-road-arrow"
-                      d="M -4 -4 L 4 0 L -4 4"
-                      transform={`translate(${(arrowFrom.x + arrowTo.x) / 2} ${
-                        (arrowFrom.y + arrowTo.y) / 2
-                      }) rotate(${
-                        (Math.atan2(
-                          arrowTo.y - arrowFrom.y,
-                          arrowTo.x - arrowFrom.x
-                        ) *
-                          180) /
-                        Math.PI
-                      })`}
-                    />
-                  </g>
+                  <button
+                    key={`${item.roomId}-${item.direction}`}
+                    type="button"
+                    className="map-blocked"
+                    style={{
+                      left: point.x + offset.x * viewScale,
+                      top: point.y + offset.y * viewScale,
+                    }}
+                    title={`${roomLabel(map, item.roomId)}：向${label}走受阻${
+                      item.count > 1 ? `（${item.count} 次）` : ''
+                    }`}
+                    aria-label={`${room?.name || ''} 向${label}走受阻`}
+                    onClick={() => setSelected(item.roomId)}
+                  >
+                    <span className="map-blocked-tip">
+                      向{label}走受阻{item.count > 1 ? ` · ${item.count} 次` : ''}
+                    </span>
+                  </button>
                 );
               })}
-            </g>
-            <g className="map-buildings">
-              {visibleBuildings.map((building) => (
-                <BuildingShape key={building.id} building={building} />
-              ))}
-            </g>
-            <g className="map-objects">
-              {objects.map((object, index) => (
-                <ObjectShape key={`${object.kind}-${index}`} {...object} />
-              ))}
-            </g>
-            </g>
-            <g className="map-compass" transform={`translate(${canvasWidth - 66} 66)`}>
-              <circle className="map-compass-ring" cx="0" cy="0" r="29" />
-              <path d="M0 -24 L8 12 L0 5 L-8 12 Z" />
-              <text x="0" y="-34" textAnchor="middle">
-                北
-              </text>
-              <text x="35" y="3" textAnchor="start">
-                东
-              </text>
-              <text x="-35" y="3" textAnchor="end">
-                西
-              </text>
-              <text x="0" y="41" textAnchor="middle">
-                南
-              </text>
-            </g>
-          </svg>
-          {Array.from(floorGroups.entries()).map(([baseId, group]) => {
-            if (group.floors.length < 2) return null;
-            const active = visibleBuildings.find((building) => building.baseId === baseId);
-            if (!active) return null;
-            const activeFloor = activeFloorFor(baseId, group.floors);
-            return (
-              <div
-                key={baseId}
-                className="map-floor-switch"
-                style={{
-                  left: screenPoint({
-                    x: active.bounds.x + active.bounds.width + 10,
-                    y: active.bounds.y,
-                  }).x,
-                  top: screenPoint({
-                    x: active.bounds.x + active.bounds.width + 10,
-                    y: active.bounds.y,
-                  }).y,
-                }}
-                onPointerDown={(event) => event.stopPropagation()}
-              >
-                <span className="map-floor-label">{group.label}</span>
-                {group.floors.map((floor) => (
-                  <button
-                    key={floor}
-                    type="button"
-                    className={floor === activeFloor ? 'active' : ''}
-                    onClick={() => selectFloor(floor)}
-                    aria-label={`${group.label} ${floorLabel(floor)}`}
-                  >
-                    {floorLabel(floor)}
-                  </button>
-                ))}
-              </div>
-            );
-          })}
-          {(map.blockedMoves ?? [])
-            .filter(
-              (item) =>
-                visibleIds.has(item.roomId) &&
-                item.direction !== 'up' &&
-                item.direction !== 'down'
-            )
-            .map((item) => {
-              const point = screenPoint(pointFor(item.roomId));
-              const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
-              const label = DIRECTION_LABEL[item.direction] || item.direction;
-              const room = map.rooms[item.roomId];
+            {visibleEntries.map(([id, room]) => {
+              const point = screenPoint(pointFor(id));
+              const label = roomLabel(map, id);
+              const duplicate =
+                Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
               return (
                 <button
-                  key={`${item.roomId}-${item.direction}`}
+                  key={id}
                   type="button"
-                  className="map-blocked"
-                  style={{
-                    left: point.x + offset.x * viewScale,
-                    top: point.y + offset.y * viewScale,
-                  }}
-                  title={`${roomLabel(map, item.roomId)}：向${label}走受阻${
-                    item.count > 1 ? `（${item.count} 次）` : ''
-                  }`}
-                  aria-label={`${room?.name || ''} 向${label}走受阻`}
-                  onClick={() => setSelected(item.roomId)}
+                  className={`map-record${id === currentId ? ' current' : ''}${
+                    id === selectedId ? ' selected' : ''
+                  }${duplicate ? ' duplicate' : ''}`}
+                  style={{ left: point.x, top: point.y }}
+                  onClick={() => setSelected(id)}
+                  title={label}
+                  aria-label={`${label}，到访 ${room.visits} 次`}
                 >
-                  <span className="map-blocked-tip">
-                    向{label}走受阻{item.count > 1 ? ` · ${item.count} 次` : ''}
+                  <span className="map-record-dot" aria-hidden="true" />
+                  <span className={`map-record-label map-label-${labelSides.get(id) ?? 'bottom'}`}>
+                    {label}
                   </span>
                 </button>
               );
             })}
-          {visibleEntries.map(([id, room]) => {
-            const point = screenPoint(pointFor(id));
-            const label = roomLabel(map, id);
-            const duplicate =
-              Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
-            return (
-              <button
-                key={id}
-                type="button"
-                className={`map-record${id === currentId ? ' current' : ''}${
-                  id === selectedId ? ' selected' : ''
-                }${duplicate ? ' duplicate' : ''}`}
-                style={{ left: point.x, top: point.y }}
-                onClick={() => setSelected(id)}
-                title={label}
-                aria-label={`${label}，到访 ${room.visits} 次`}
-              >
-                <span className="map-record-dot" aria-hidden="true" />
-                <span className="map-record-label">{label}</span>
-              </button>
-            );
-          })}
+          </div>
         </div>
+        <div className="map-zoom" aria-label="地图缩放">
+          <button
+            type="button"
+            onClick={() => applyZoom(zoom - ZOOM_STEP)}
+            disabled={zoom <= MIN_ZOOM}
+            title="缩小地图"
+            aria-label="缩小地图"
+          >
+            −
+          </button>
+          <span>{Math.round(zoom * 100)}%</span>
+          <button
+            type="button"
+            onClick={() => applyZoom(zoom + ZOOM_STEP)}
+            disabled={zoom >= MAX_ZOOM}
+            title="放大地图"
+            aria-label="放大地图"
+          >
+            ＋
+          </button>
+          <button
+            type="button"
+            className="map-zoom-reset"
+            onClick={() => applyZoom(1)}
+            disabled={zoom === 1}
+            title="恢复适配大小"
+            aria-label="恢复适配大小"
+          >
+            复位
+          </button>
+        </div>
+      </div>
+      <div className="map-legend" aria-label="地图图例">
+        <span className="map-legend-title">图例</span>
+        <span className="map-legend-item">
+          <i className="legend-dot" aria-hidden="true" />地点
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-dot current" aria-hidden="true" />当前
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-dot duplicate" aria-hidden="true" />同名地点
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-road" aria-hidden="true" />通路
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-blocked" aria-hidden="true">×</i>受阻
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-building" aria-hidden="true" />建筑
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-terrain" aria-hidden="true" />地形
+        </span>
+        <span className="map-legend-item">
+          <i className="legend-floor" aria-hidden="true">1/2</i>楼层
+        </span>
       </div>
       <div className="map-detail" aria-live="polite">
         <div className="map-detail-head">
@@ -923,8 +1071,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         {nearby.length > 0 && <p className="map-exits">周边：{nearby.join(' / ')}</p>}
       </div>
       <p className="map-note">
-        地图自动适配已探索区域 · 拖动查看更远区域 · 点击记录点查看场景 · 北在上、南在下、东在右、西在左 · 用「上」「下」切换总地图楼层
-        · 只绘制横竖道路，西南等斜向通路只显示在详情里 · 更小的圆点表示受阻的移动（上下方向不显示） · 建筑上标出「门」「窗」
+        地图自动适配已探索区域 · 左上角可缩放和复位 · 地点标签自动避让 · 拖动查看更远区域 · 点击记录点查看场景 ·
+        北在上、南在下、东在右、西在左 · 用「上」「下」切换总地图楼层 · 只绘制横竖道路，西南等斜向通路只显示在详情里 ·
+        更小的圆点表示受阻的移动（上下方向不显示） · 建筑上标出「门」「窗」
       </p>
     </section>
   );
