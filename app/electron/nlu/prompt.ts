@@ -35,8 +35,12 @@ export function commandMessages(
 把宝石放进袋子里 -> {"command":"put jewel in sack","confidence":0.9,"clarify":null}
 用剑砍巨魔 -> {"command":"attack troll with sword","confidence":0.9,"clarify":null}
 点灯 -> {"command":"turn on lamp","confidence":0.9,"clarify":null}
+把灯点着 -> {"command":"turn on lamp","confidence":0.9,"clarify":null}
 这里太黑了 -> {"command":"turn on lamp","confidence":0.85,"clarify":null}
 看看周围 -> {"command":"look","confidence":0.95,"clarify":null}
+爬上去 -> {"command":"climb","confidence":0.9,"clarify":null}
+挥动权杖 -> {"command":"wave sceptre","confidence":0.9,"clarify":null}
+上楼 -> {"command":"up","confidence":0.95,"clarify":null}
 规则：
 - command 只能是小写英文，最多 6 个词。
 - 方向用 north/south/east/west/northeast/northwest/southeast/southwest/up/down/in/out。

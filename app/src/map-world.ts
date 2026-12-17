@@ -207,17 +207,40 @@ function average(points: Point[]): Point {
   };
 }
 
-function exteriorLayout(rooms: GroupedRoom[], center: Point) {
+const EXTERIOR_MARGIN = 26;
+
+function exteriorLayout(rooms: GroupedRoom[], center: Point, bounds?: Bounds) {
   const offset = MAP_CELL * 1.15;
   const exteriorRoomIds: string[] = [];
   const exteriorPoints: Record<string, Point> = {};
   for (const item of rooms) {
     const side = exteriorSide(item.room.name, item.room.source);
     exteriorRoomIds.push(item.room.id);
-    exteriorPoints[item.room.id] =
-      side.x || side.y
-        ? { x: center.x - side.x * offset, y: center.y - side.y * offset }
-        : item.point;
+    if (side.x || side.y) {
+      if (bounds) {
+        exteriorPoints[item.room.id] = {
+          x:
+            side.x > 0
+              ? bounds.x - EXTERIOR_MARGIN
+              : side.x < 0
+                ? bounds.x + bounds.width + EXTERIOR_MARGIN
+                : center.x,
+          y:
+            side.y > 0
+              ? bounds.y - EXTERIOR_MARGIN
+              : side.y < 0
+                ? bounds.y + bounds.height + EXTERIOR_MARGIN
+                : center.y,
+        };
+      } else {
+        exteriorPoints[item.room.id] = {
+          x: center.x - side.x * offset,
+          y: center.y - side.y * offset,
+        };
+      }
+    } else {
+      exteriorPoints[item.room.id] = item.point;
+    }
   }
   return { exteriorRoomIds, exteriorPoints };
 }
@@ -304,17 +327,18 @@ export function collectBuildings(state: MapState): Building[] {
         if (floor !== 0) continue;
         const width = MAP_CELL * 0.95;
         const height = MAP_CELL * 0.75;
-        const exterior = exteriorLayout(floor0Exterior, sharedCenter);
+        const bounds = {
+          x: sharedCenter.x - width / 2,
+          y: sharedCenter.y - height / 2,
+          width,
+          height,
+        };
+        const exterior = exteriorLayout(floor0Exterior, sharedCenter, bounds);
         buildings.push({
           id: `${rule.id}@${floor}`,
           baseId: rule.id,
           label: rule.label,
-          bounds: {
-            x: sharedCenter.x - width / 2,
-            y: sharedCenter.y - height / 2,
-            width,
-            height,
-          },
+          bounds,
           interior: false,
           doorSide: rule.doorSide,
           rooms: [],
@@ -385,17 +409,18 @@ export function collectBuildings(state: MapState): Building[] {
       const maxX = Math.max(...roomCells.map((room) => room.bounds.x + room.bounds.width));
       const minY = Math.min(...roomCells.map((room) => room.bounds.y));
       const maxY = Math.max(...roomCells.map((room) => room.bounds.y + room.bounds.height));
-      const exterior = exteriorLayout(floor === 0 ? floor0Exterior : [], center);
+      const bounds = {
+        x: minX - padding,
+        y: minY - padding,
+        width: maxX - minX + padding * 2,
+        height: maxY - minY + padding * 2,
+      };
+      const exterior = exteriorLayout(floor === 0 ? floor0Exterior : [], center, bounds);
       buildings.push({
         id: `${rule.id}@${floor}`,
         baseId: rule.id,
         label: rule.label,
-        bounds: {
-          x: minX - padding,
-          y: minY - padding,
-          width: maxX - minX + padding * 2,
-          height: maxY - minY + padding * 2,
-        },
+        bounds,
         interior: true,
         doorSide: rule.doorSide,
         rooms: roomCells,

@@ -10,9 +10,19 @@ const vocabulary = loadVocabulary(path.join(root, 'docs', 'vocabulary.csv'));
 const cases: Array<[string, string | null]> = [
   ['北', 'north'],
   ['往北走', 'north'],
+  ['去北边', 'north'],
+  ['走到北边', 'north'],
+  ['朝东北方向走', 'northeast'],
+  ['往南边儿走', 'south'],
   ['向南', 'south'],
   ['东', 'east'],
   ['西', 'west'],
+  ['上楼', 'up'],
+  ['下楼', 'down'],
+  ['出门', 'out'],
+  ['进屋', 'in'],
+  ['爬', 'climb'],
+  ['爬上去', 'climb'],
   ['看', 'look'],
   ['看周围', 'look'],
   ['环顾四周', 'look'],
@@ -24,7 +34,21 @@ const cases: Array<[string, string | null]> = [
   ['打开邮箱', 'open mailbox'],
   ['读传单', 'read leaflet'],
   ['拿灯', 'take lamp'],
+  ['捡起灯笼', 'take lantern'],
+  ['拿起来灯笼', 'take lantern'],
+  ['放下灯笼', 'drop lantern'],
+  ['把门打开', 'open door'],
+  ['把门关上', 'close door'],
+  ['把灯点着', 'turn on lamp'],
+  ['把灯吹灭', 'turn off lamp'],
+  ['把火炬点着', 'light torch'],
+  ['把火炬熄灭', 'extinguish torch'],
+  ['挥动权杖', 'wave sceptre'],
+  ['把权杖挥一下', 'wave sceptre'],
+  ['给巨魔宝石', 'give jewel to Troll'],
   ['点灯', 'turn on lamp'],
+  ['这里太黑了', 'turn on lamp'],
+  ['看看这里有什么', 'look'],
   ['得分', 'score'],
   ['what can i do next', null],
   ['what should i do?', null],
@@ -43,6 +67,10 @@ for (const [utterance, expected] of cases) {
   const actual = ruleBasedMap(utterance, glossary, vocabulary).command;
   assert.equal(actual, expected, `${JSON.stringify(utterance)} -> ${actual}`);
 }
+
+const negation = ruleBasedMap('不要拿灯', glossary, vocabulary);
+assert.equal(negation.command, null, '否定句不应被解析成拿灯');
+assert.ok(negation.clarify?.includes('避免'), '否定句应请求确认');
 
 for (const direction of ['北', '南', '东', '西']) {
   assert.ok(COMMAND_NAMES.includes(direction), `missing completion: ${direction}`);

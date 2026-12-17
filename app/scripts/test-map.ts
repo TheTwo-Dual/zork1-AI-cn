@@ -103,6 +103,25 @@ check(
   northExterior.y < westExterior.y,
   '白房子北侧记录点位于西侧记录点的北边'
 );
+const exteriorDistance = (point: { x: number; y: number }) => {
+  const dx = Math.max(
+    houseBounds.x - point.x,
+    point.x - (houseBounds.x + houseBounds.width),
+    0
+  );
+  const dy = Math.max(
+    houseBounds.y - point.y,
+    point.y - (houseBounds.y + houseBounds.height),
+    0
+  );
+  return Math.max(dx, dy);
+};
+check(
+  Object.values(buildings[0].exteriorPoints).every(
+    (point) => exteriorDistance(point) >= 20 && exteriorDistance(point) <= 32
+  ),
+  '建筑方位记录点紧贴建筑外沿，不再远离建筑'
+);
 
 let alignedNorth = recordVisit(emptyMap(), '白房子西侧');
 alignedNorth = recordVisit(alignedNorth, '白房子北侧', '白房子西侧', 'north');

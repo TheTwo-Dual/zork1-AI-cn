@@ -637,14 +637,6 @@ button:disabled {
   opacity: 0.92;
 }
 
-.map-road-arrow {
-  fill: none;
-  stroke: var(--map-road);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .map-terrain-wash {
   stroke: none;
   opacity: 0.7;
@@ -1048,18 +1040,6 @@ button:disabled {
   width: 18px;
   height: 0;
   border-top: 1.5px solid var(--map-road);
-}
-
-.legend-road::after {
-  content: "";
-  position: absolute;
-  top: -3px;
-  right: 0;
-  width: 4px;
-  height: 4px;
-  border-top: 1.5px solid var(--map-road);
-  border-right: 1.5px solid var(--map-road);
-  transform: rotate(45deg);
 }
 
 .legend-blocked {

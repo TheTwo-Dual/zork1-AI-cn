@@ -45,6 +45,10 @@ async function main() {
   assert(ruleResult.command === 'examine mailbox', '规则解析：看看邮箱 -> examine mailbox');
   assert(ruleResult.source === 'rules', '规则模式来源正确');
 
+  const darkResult = await rules.interpret('这里太黑了', context);
+  assert(darkResult.command === 'turn on lamp', '规则解析：这里太黑了 -> turn on lamp');
+  assert(darkResult.source === 'rules', '黑暗提示走规则模式');
+
   const windowLook = await rules.interpret('进入窗户', { ...context, room: '白房子北侧' });
   assert(windowLook.command === 'examine window', '普通窗户：进入窗户回退为查看');
   const windowEnter = await rules.interpret('进入窗户', { ...context, room: '屋后' });
@@ -100,7 +104,7 @@ const cloudConfig: NluConfig = {
 };
 
 const cloud = new NluService(cloudConfig, glossary, vocabulary);
-const cloudResult = await cloud.interpret('这里黑得伸手不见五指', context);
+const cloudResult = await cloud.interpret('伸手不见五指', context);
 assert(cloudResult.command === 'turn on lamp', '云端后端解析自然语言');
 assert(cloudResult.source === 'cloud', '云端来源正确');
 
@@ -135,7 +139,7 @@ const offline = new NluService(offlineConfig, glossary, vocabulary);
 const offlineStatus = await offline.warmup();
 assert(offlineStatus.state === 'unavailable', '模型不可用时状态为 unavailable');
 assert(offlineStatus.backend === 'rules', '模型不可用时显示规则模式');
-const offlineResult = await offline.interpret('这里黑得伸手不见五指', context);
+const offlineResult = await offline.interpret('伸手不见五指', context);
 assert(offlineResult.source === 'rules', '模型不可用时自动回退规则模式');
 assert(Boolean(offlineResult.warning?.includes('规则模式')), '回退时提示规则模式');
 

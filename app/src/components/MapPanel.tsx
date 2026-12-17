@@ -229,6 +229,13 @@ function BuildingShape({ building }: { building: Building }) {
   const { x, y, width, height } = building.bounds;
   const centerX = x + width / 2;
   const centerY = y + height / 2;
+  const exteriorPoints = Object.values(building.exteriorPoints ?? {});
+  const hasNorthPoint = exteriorPoints.some((point) => point.y < centerY - height / 2);
+  const hasSouthPoint = exteriorPoints.some((point) => point.y > centerY + height / 2);
+  const labelAbove = building.doorSide === 'south';
+  const labelY = labelAbove
+    ? y - (hasNorthPoint ? 82 : 18)
+    : y + height + (hasSouthPoint ? 82 : 18);
   const door = building.doorSide;
   const doorX = door === 'west' ? x : door === 'east' ? x + width : centerX;
   const doorY = door === 'north' ? y : door === 'south' ? y + height : centerY;
@@ -336,7 +343,7 @@ function BuildingShape({ building }: { building: Building }) {
           ))}
         </>
       )}
-      <text className="map-building-label" x={centerX} y={building.doorSide === 'south' ? y - 18 : y + height + 18} textAnchor="middle">
+      <text className="map-building-label" x={centerX} y={labelY} textAnchor="middle">
         {building.floors.length > 1
           ? `${building.label} · ${floorLabel(building.floor)}`
           : building.label}
@@ -649,6 +656,18 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       const point = screenPoint(pointFor(id));
       return { x: point.x - 9, y: point.y - 9, width: 18, height: 18 };
     }),
+    ...visibleBuildings.map((building) => {
+      const topLeft = screenPoint({
+        x: building.bounds.x,
+        y: building.bounds.y,
+      });
+      return {
+        x: topLeft.x,
+        y: topLeft.y,
+        width: building.bounds.width * viewScale,
+        height: building.bounds.height * viewScale,
+      };
+    }),
     ...(map.blockedMoves ?? [])
       .filter(
         (item) =>
@@ -836,28 +855,11 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   const roadPath = bend
                     ? `M ${from.x} ${from.y} L ${bend.x} ${bend.y} L ${to.x} ${to.y}`
                     : `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
-                  const horizontal = edge.direction === 'east' || edge.direction === 'west';
-                  const arrowFrom = bend && !horizontal ? bend : from;
-                  const arrowTo = bend && horizontal ? bend : to;
                   return (
                     <g key={key}>
                       <path className="map-road-shadow" d={roadPath} />
                       <path className="map-road" d={roadPath} />
                       <path className="map-road-core" d={roadPath} />
-                      <path
-                        className="map-road-arrow"
-                        d="M -4 -4 L 4 0 L -4 4"
-                        transform={`translate(${(arrowFrom.x + arrowTo.x) / 2} ${
-                          (arrowFrom.y + arrowTo.y) / 2
-                        }) rotate(${
-                          (Math.atan2(
-                            arrowTo.y - arrowFrom.y,
-                            arrowTo.x - arrowFrom.x
-                          ) *
-                            180) /
-                          Math.PI
-                        })`}
-                      />
                     </g>
                   );
                 })}

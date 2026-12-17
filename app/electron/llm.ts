@@ -66,8 +66,8 @@ const META_RULES: Array<[RegExp, string]> = [
   [/重复|再来一次|再来一遍|再来/, 'again'],
   [/等待|等一会|等一下/, 'wait'],
   [/退出|离开游戏|结束游戏/, 'quit'],
-  [/点灯|开灯|点亮/, 'turn on lamp'],
-  [/灭灯|关灯|熄灭/, 'turn off lamp'],
+  [/^(?:点灯|开灯)$/, 'turn on lamp'],
+  [/^(?:灭灯|关灯)$/, 'turn off lamp'],
   [/^(是|是的|对|好)$/, 'yes'],
   [/^(不|否|不要)$/, 'no'],
   [/^(看|看看|查看|观察|环顾)$/, 'look'],
@@ -77,27 +77,48 @@ const META_RULES: Array<[RegExp, string]> = [
   [/^(听|听听)$/, 'listen'],
   [/^(游泳|游)$/, 'swim'],
   [/^(祈祷|祷告)$/, 'pray'],
+  [/^(?:上楼|上楼去|上去|往上走)$/, 'up'],
+  [/^(?:下楼|下楼去|下去|往下走)$/, 'down'],
+  [/^(?:出门|出去|到外面|走到外面)$/, 'out'],
+  [/^(?:进屋|进来|到里面|走到里面)$/, 'in'],
+  [/^(?:爬|攀爬|爬上|爬上去|攀上|攀上去|爬到上面)$/, 'climb'],
+  [/^(?:挥动|挥舞|挥|摇动|摇晃)(?:权杖|王杖|杖)$/, 'wave sceptre'],
+  [/^(?:把)?(?:灯|灯笼|提灯)(?:点着|点亮|打开|开开|开)$/, 'turn on lamp'],
+  [/^(?:把)?(?:灯|灯笼|提灯)(?:吹灭|熄灭|关掉|关上|关)$/, 'turn off lamp'],
+  [/^(?:看看|看一看|瞧瞧)(?:这里|周围|四周|附近)?(?:有什么|有啥|有什么东西)?$/, 'look'],
 ];
 
 const VERB_PATTERNS: Array<[RegExp, string]> = [
   [/用(.+?)(?:去)?(?:砍|攻击|杀|打)(.+)/, 'attack-with'],
   [/用(.+?)(?:开|打开|解锁)(.+)/, 'unlock-with'],
-  [/把(.+?)(?:拿|取|捡)(?:起来|起|走)?/, 'take'],
+  [/把(.+?)(?:拿|取|捡)(?:起来|起|走)?$/, 'take'],
   [/把(.+?)(?:放|扔|丢)(?:下|掉)?$/, 'drop'],
   [/把(.+?)(?:放|塞|扔)(?:进|到|入)(.+)/, 'put-in'],
-  [/给(.+?)(?:给)?(.+)/, 'give'],
-  [/(?:打开|开启|开)(.+)/, 'open'],
-  [/(?:关闭|关上|关)(.+)/, 'close'],
+  [/把(.+?)(?:打开|开启|开开|开)$/, 'open'],
+  [/把(.+?)(?:关上|关闭|关掉|关)$/, 'close'],
+  [/把(.+?)(?:点着|点亮|点开)$/, 'light'],
+  [/把(.+?)(?:吹灭|熄灭|关掉)$/, 'extinguish'],
+  [/把(.+?)(?:锁上|锁住)$/, 'lock'],
+  [/把(.+?)(?:解锁|开锁)$/, 'unlock'],
+  [/把(.+?)(?:挥动|挥舞|挥|摇动|摇晃)(?:一下)?$/, 'wave'],
+  [/^给(.+)$/, 'give'],
+  [/(?:挥动|挥舞|挥|摇动|摇晃)(.+)/, 'wave'],
+  [/(?:点亮|点着|点燃)(.+)/, 'light'],
+  [/(?:熄灭|吹灭)(.+)/, 'extinguish'],
+  [/(?:锁上|锁住)(.+)/, 'lock'],
+  [/(?:解锁|开锁)(.+)/, 'unlock'],
+  [/(?:打开|开启|开开|开)(.+)/, 'open'],
+  [/(?:关闭|关上|关掉|关)(.+)/, 'close'],
   [/^(?:进入|进|钻入|钻进)(?:那个|这个|那扇|这扇|一扇|小|大)*(窗户|窗)(?:里面|里边)?$/, 'examine'],
   [/(?:进入|进|钻入|钻进)(.+)/, 'enter'],
   [/(?:查看|检查|观察|看看|看一下|看)(.+)/, 'examine'],
-  [/(?:拿|取|捡|拿起)(.+)/, 'take'],
-  [/(?:放下|扔下|丢下|扔掉)(.+)/, 'drop'],
+  [/(?:拿|取|捡|拾取|捡起|拿起)(?:起|起来)?(.+)/, 'take'],
+  [/(?:放下|扔下|丢下|扔掉|撂下)(.+)/, 'drop'],
   [/(?:阅读|读)(.+)/, 'read'],
   [/(?:攻击|砍|杀|打)(.+)/, 'attack'],
   [/(?:推)(.+)/, 'push'],
   [/(?:拉)(.+)/, 'pull'],
-  [/(?:爬|攀爬)(.+)/, 'climb'],
+  [/(?:爬|攀爬|爬上|攀上)(.+)/, 'climb'],
   [/(?:吃)(.+)/, 'eat'],
   [/(?:喝)(.+)/, 'drink'],
   [/(?:穿|戴)(.+)/, 'wear'],
@@ -132,6 +153,11 @@ const VERB_EN: Record<string, string> = {
   touch: 'touch',
   smell: 'smell',
   count: 'count',
+  wave: 'wave',
+  light: 'light',
+  extinguish: 'extinguish',
+  lock: 'lock',
+  unlock: 'unlock',
 };
 
 export function parseCsv(text: string): string[][] {
@@ -248,8 +274,8 @@ function firstObject(text: string, glossary: GlossaryEntry[]): string | null {
 function directionFor(text: string, glossary: GlossaryEntry[]): string | null {
   const candidates = [text.trim()];
   const cleaned = text
-    .replace(/^(?:请|帮我|我要|我想|往|向|朝)+/, '')
-    .replace(/(?:一下|走|去|方向|边|面|方)+$/, '')
+    .replace(/^(?:请|帮我|我要|我想|走到|走|往|向|朝|去|到)+/, '')
+    .replace(/(?:一下|走|去|方向|边|面|方|儿)+$/, '')
     .trim();
   if (cleaned && cleaned !== text.trim()) candidates.push(cleaned);
   for (const candidate of candidates) {
@@ -304,6 +330,14 @@ function englishIntent(text: string): CommandResult | null {
 
 function chineseIntent(text: string): CommandResult | null {
   const normalized = text.replace(/[，。！？、；：\s]/g, '');
+  if (/^(?:不要|别|不用|不想)(.+)$/.test(normalized)) {
+    return {
+      command: null,
+      confidence: 0.8,
+      clarify: '你是想避免某个动作吗？直接说想做什么，例如：拿灯笼 / 往北走。',
+      source: 'rules',
+    };
+  }
   if (
     /^(?:我能做什么|我能干什么|我可以做什么|我可以干什么|我该做什么|我该干什么|我要做什么|我要干什么|接下来做什么|接下来干什么|接下来干嘛|现在该做什么|现在该干什么|现在能做什么|现在能干什么|我该怎么办|怎么办|怎么玩|如何玩|玩法|游戏怎么玩|新手怎么玩|这游戏怎么玩)$/.test(
       normalized
@@ -313,6 +347,9 @@ function chineseIntent(text: string): CommandResult | null {
   }
   if (/^(?:我在哪|我在哪里|这是什么地方|这是哪|这里是什么地方)$/.test(normalized)) {
     return { command: 'look', confidence: 0.9, clarify: null, source: 'rules' };
+  }
+  if (/(?:太黑|好黑|黑得|漆黑|看不见|没有光|太暗)/.test(normalized)) {
+    return { command: 'turn on lamp', confidence: 0.85, clarify: null, source: 'rules' };
   }
   return null;
 }
@@ -417,11 +454,12 @@ export function ruleBasedMap(
         };
       }
     } else if (kind === 'give') {
-      const first = firstObject(match[1], glossary);
-      const second = firstObject(match[2], glossary);
-      if (first && second) {
+      const objects = findMatches(match[1], glossary)
+        .filter((item) => OBJECT_TYPES.has(item.type))
+        .map((item) => item.en);
+      if (objects.length >= 2) {
         return {
-          command: `give ${second} to ${first}`,
+          command: `give ${objects[1]} to ${objects[0]}`,
           confidence: 0.8,
           clarify: null,
           source: 'rules',
@@ -456,7 +494,7 @@ export function ruleBasedMap(
         source: 'rules',
       };
     }
-    if (['wait', 'again', 'jump', 'listen', 'swim', 'pray'].includes(verb)) {
+    if (['wait', 'again', 'jump', 'listen', 'swim', 'pray', 'climb'].includes(verb)) {
       return { command: verb, confidence: 0.85, clarify: null, source: 'rules' };
     }
   }
