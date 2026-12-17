@@ -57,6 +57,7 @@ export class LocalModelRuntime {
   private lastOutput = '';
   private port = 0;
   private baseUrl = '';
+  private stopping = false;
 
   get status(): ModelRuntimeStatus {
     return {
@@ -122,10 +123,12 @@ export class LocalModelRuntime {
     this.child.stdout?.on('data', (chunk: Buffer) => this.capture(chunk));
     this.child.stderr?.on('data', (chunk: Buffer) => this.capture(chunk));
     this.child.on('error', (error) => {
+      if (this.stopping) return;
       this.state = 'error';
       this.detail = `本地模型启动失败：${error.message}`;
     });
     this.child.on('exit', (code) => {
+      if (this.stopping) return;
       if (this.state === 'starting' || this.state === 'ready') {
         this.state = 'error';
         this.detail = `本地模型已退出（代码 ${code ?? '未知'}）${this.lastOutput ? `：${this.lastOutput}` : ''}`;
@@ -146,15 +149,18 @@ export class LocalModelRuntime {
   async stop() {
     const child = this.child;
     this.child = null;
-    if (child && child.exitCode === null) {
-      child.kill();
-      await sleep(120);
-      if (child.exitCode === null) child.kill('SIGKILL');
+    this.stopping = true;
+    try {
+      if (child && child.exitCode === null) {
+        child.kill();
+        await sleep(120);
+        if (child.exitCode === null) child.kill('SIGKILL');
+      }
+    } finally {
+      this.stopping = false;
     }
-    if (this.state !== 'error') {
-      this.state = 'idle';
-      this.detail = this.modelPath ? '本地模型未运行' : '未导入本地模型';
-    }
+    this.state = 'idle';
+    this.detail = this.modelPath ? '本地模型未运行' : '未导入本地模型';
   }
 
   private capture(chunk: Buffer) {

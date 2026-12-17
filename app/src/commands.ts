@@ -12,4 +12,6 @@ export const COMMAND_HELP = [
   ['帮助', '显示本页'],
 ] as const;
 
-export const COMMAND_NAMES = COMMAND_HELP.map(([command]) => command);
+export const COMMAND_NAMES = COMMAND_HELP.flatMap(([command]) =>
+  command.includes(' / ') ? command.split(' / ') : [command]
+);

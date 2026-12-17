@@ -172,6 +172,7 @@ export default function App() {
   const messageId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const settingsWasOpen = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const exitedRef = useRef(false);
   const lastWarning = useRef('');
@@ -488,10 +489,11 @@ export default function App() {
   }, [introVisible, busy, exited, mapOpen, helpOpen, inventoryOpen, settingsOpen, saveModalOpen]);
 
   useEffect(() => {
-    if (settingsOpen) {
+    if (settingsOpen && !settingsWasOpen.current) {
       setDraft(config);
       setTestResult(null);
     }
+    settingsWasOpen.current = settingsOpen;
   }, [settingsOpen, config]);
 
   useEffect(() => {
@@ -1403,7 +1405,7 @@ export default function App() {
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.6.4.0'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.6.5.0'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"

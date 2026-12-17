@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { COMMAND_NAMES } from '../src/commands';
 import { loadGlossary, loadVocabulary, ruleBasedMap } from '../electron/llm';
 
 const root = path.join(process.cwd(), '..');
@@ -42,5 +43,13 @@ for (const [utterance, expected] of cases) {
   const actual = ruleBasedMap(utterance, glossary, vocabulary).command;
   assert.equal(actual, expected, `${JSON.stringify(utterance)} -> ${actual}`);
 }
+
+for (const direction of ['北', '南', '东', '西']) {
+  assert.ok(COMMAND_NAMES.includes(direction), `missing completion: ${direction}`);
+}
+assert.ok(
+  COMMAND_NAMES.every((name) => !name.includes(' / ')),
+  'completion names must not contain composite direction labels'
+);
 
 console.log(`COMMAND MAPPING OK (${cases.length} cases)`);
