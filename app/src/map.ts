@@ -111,11 +111,17 @@ export function directionFromCommand(command?: string): MoveDirection | null {
   if (!command) return null;
   const words = command.trim().toLowerCase().split(/\s+/);
   if (words.length === 1) {
+    if (['climb', 'clamber', 'ascend'].includes(words[0])) return 'up';
+    if (words[0] === 'descend') return 'down';
     const direct = COMMANDS[words[0]];
     if (direct) return direct;
     const stripped = words[0].replace(/^(往|向|朝)/, '').replace(/走$/, '');
     return COMMANDS[stripped] ?? null;
   }
+  if (['climb', 'clamber', 'ascend'].includes(words[0])) {
+    return words[1] === 'down' ? 'down' : 'up';
+  }
+  if (words[0] === 'descend') return 'down';
   if (['go', 'walk', 'run', 'move'].includes(words[0])) {
     return COMMANDS[words[1]] ?? null;
   }
@@ -125,13 +131,56 @@ export function directionFromCommand(command?: string): MoveDirection | null {
 }
 
 export function floorFromName(name: string): number {
-  if (/阁楼|楼上|upstairs|attic/i.test(name)) return 1;
+  if (/阁楼|楼上|树上|树顶|upstairs|attic|up a tree|treetop/i.test(name)) return 1;
   if (/地窖|地下室|cellar|basement/i.test(name)) return -1;
   return 0;
 }
 
 export function emptyMap(): MapState {
   return { rooms: {}, edges: [] };
+}
+
+const UP_A_TREE = /^(?:树上|树顶|树冠|up a tree|treetop)$/i;
+const FOREST_PATH = /^(?:森林小径|林中小径|forest path)$/i;
+
+function isUpATree(room: MapRoom): boolean {
+  return UP_A_TREE.test(room.name) || /^up a tree$/i.test(room.source ?? '');
+}
+
+function isForestPath(room: MapRoom): boolean {
+  return FOREST_PATH.test(room.name) || /^forest path$/i.test(room.source ?? '');
+}
+
+// Older maps recorded climb commands without a direction, which left the tree
+// on the ground floor in a free cell instead of above Forest Path.
+export function repairMap(state: MapState): MapState {
+  const trees = Object.values(state.rooms).filter(isUpATree);
+  if (!trees.length) return state;
+  const anchors = Object.values(state.rooms).filter(isForestPath);
+  const anchor = anchors.find((room) => room.floor === 0) ?? anchors[0];
+  const rooms = { ...state.rooms };
+  const edges = state.edges.slice();
+  for (const tree of trees) {
+    const next = {
+      ...tree,
+      floor: 1,
+      ...(anchor ? { x: anchor.x, y: anchor.y } : {}),
+    };
+    if (next.floor !== tree.floor || next.x !== tree.x || next.y !== tree.y) {
+      rooms[tree.id] = next;
+    }
+    if (
+      anchor &&
+      !edges.some(
+        (edge) => edge.from === anchor.id && edge.to === tree.id && edge.direction === 'up'
+      )
+    ) {
+      edges.push({ from: anchor.id, to: tree.id, direction: 'up' });
+    }
+  }
+  return edges.length === state.edges.length
+    ? { ...state, rooms }
+    : { ...state, rooms, edges };
 }
 
 export function edgeIsAligned(state: MapState, edge: MapEdge): boolean {
@@ -276,13 +325,13 @@ export function loadMap(): MapState {
     const stepCount = Number.isFinite(parsed.stepCount)
       ? Math.max(0, Number(parsed.stepCount))
       : Math.max(0, ...Object.values(rooms).map((room) => room.step ?? 0));
-    return {
+    return repairMap({
       rooms,
       edges,
       ...(currentRoomId ? { currentRoomId } : {}),
       ...(blockedMoves.length ? { blockedMoves } : {}),
       ...(stepCount ? { stepCount } : {}),
-    };
+    });
   } catch {
     return emptyMap();
   }

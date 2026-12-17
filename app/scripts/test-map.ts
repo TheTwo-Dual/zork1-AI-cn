@@ -6,6 +6,7 @@ import {
   isDisorientingLoop,
   recordBlockedMove,
   recordVisit,
+  repairMap,
   roomLabel,
 } from '../src/map';
 import { collectBuildings, objectKinds, roomPoint, terrainPatches } from '../src/map-world';
@@ -64,6 +65,10 @@ check(directionFromCommand('西南') === 'southwest', '识别中文方向 西南
 check(directionFromCommand('go southwest') === 'southwest', '识别英文方向 southwest');
 check(directionFromCommand('go east') === 'east', '识别 go east');
 check(directionFromCommand('walk down') === 'down', '识别 walk down');
+check(directionFromCommand('climb') === 'up', 'climb 是向上移动');
+check(directionFromCommand('climb tree') === 'up', '爬树是向上移动');
+check(directionFromCommand('climb down') === 'down', 'climb down 是向下移动');
+check(directionFromCommand('descend stairs') === 'down', 'descend 是向下移动');
 check(directionFromCommand('enter kitchen') === 'in', '识别 enter kitchen');
 check(directionFromCommand('exit house') === 'out', '识别 exit house');
 check(directionFromCommand('put down sword') === null, '不会把 put down 误判为移动');
@@ -590,6 +595,58 @@ check(
       ledge.floor !== canyonBottom.floor
   ),
   '岩架与峡谷底部共享平面坐标但属于不同楼层，不会在同一层重叠'
+);
+
+let treePath = recordVisit(emptyMap(), '森林小径');
+treePath = recordVisit(treePath, '树上', '森林小径', 'up', undefined, undefined, 'Up a Tree', 88);
+const forestPath = Object.values(treePath.rooms).find((room) => room.name === '森林小径');
+const tree = Object.values(treePath.rooms).find((room) => room.name === '树上');
+check(tree?.floor === 1, '爬树记录到上层');
+check(
+  Boolean(tree && forestPath && tree.x === forestPath.x && tree.y === forestPath.y),
+  '树上与森林小径共享平面坐标'
+);
+check(
+  treePath.edges.some(
+    (edge) => edge.from === forestPath?.id && edge.to === tree?.id && edge.direction === 'up'
+  ),
+  '爬树记录向上的地图连接'
+);
+
+let legacyTree = recordVisit(emptyMap(), '森林小径');
+legacyTree = recordVisit(
+  legacyTree,
+  '树上',
+  '森林小径',
+  undefined,
+  undefined,
+  undefined,
+  'Up a Tree',
+  88
+);
+const beforeRepair = Object.values(legacyTree.rooms).find((room) => room.name === '树上');
+check(beforeRepair?.floor === 0, '旧地图中的树上会落在地面层');
+const repaired = repairMap(legacyTree);
+const repairedForest = Object.values(repaired.rooms).find((room) => room.name === '森林小径');
+const repairedTree = Object.values(repaired.rooms).find((room) => room.name === '树上');
+check(repairedTree?.floor === 1, '载入旧地图时把树上修复到上层');
+check(
+  Boolean(
+    repairedTree &&
+      repairedForest &&
+      repairedTree.x === repairedForest.x &&
+      repairedTree.y === repairedForest.y
+  ),
+  '旧地图修复后树上与森林小径对齐'
+);
+check(
+  repaired.edges.some(
+    (edge) =>
+      edge.from === repairedForest?.id &&
+      edge.to === repairedTree?.id &&
+      edge.direction === 'up'
+  ),
+  '旧地图修复后补上向上连接'
 );
 
 console.log('MAP_OK');
