@@ -2909,6 +2909,7 @@ R0064,elvish sword,精灵剑,RUNTIME,runtime,runtime:generated
 R0065,nasty-looking knife,凶恶的刀,RUNTIME,runtime,runtime:generated
 R0066,battery-powered brass lantern,电池供电的黄铜灯笼,RUNTIME,runtime,runtime:generated
 R0067,small piece of paper,一小片纸,RUNTIME,runtime,runtime:generated
+R0068,What do you want to take?,你想拿什么？,RUNTIME,runtime,runtime:generated
 P0001,"Your score is {score} (total of 350 points), in {moves} move.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
 P0002,"Your score is {score} (total of 350 points), in {moves} moves.",你的分数是 {score}（总分 350 分），用了 {moves} 回合。,PATTERN,pattern,runtime:pattern
 P0003,This gives you the rank of {rank}.,这使你获得称号：{rank}。,PATTERN,pattern,runtime:pattern

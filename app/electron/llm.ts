@@ -83,6 +83,9 @@ const META_RULES: Array<[RegExp, string]> = [
   [/^(?:进屋|进来|到里面|走到里面)$/, 'in'],
   [/^(?:爬|攀爬|爬上|爬上去|攀上|攀上去|爬到上面)$/, 'climb'],
   [/^(?:挥动|挥舞|挥|摇动|摇晃)(?:权杖|王杖|杖)$/, 'wave sceptre'],
+  [/^(?:拿|拿起|拿走|拿起来|拿一下|取|取走|拾取|捡起|捡走)$/, 'take'],
+  [/^(?:拿|取|捡|拾取|捡起|拿起)(?:起|起来|走)?(?:它|那个|这个)$/, 'take'],
+  [/^把(?:它|那个|这个)(?:拿|取|捡)(?:起来|起|走)?$/, 'take'],
   [/^(?:把)?(?:灯|灯笼|提灯)(?:点着|点亮|打开|开开|开)$/, 'turn on lamp'],
   [/^(?:把)?(?:灯|灯笼|提灯)(?:吹灭|熄灭|关掉|关上|关)$/, 'turn off lamp'],
   [/^(?:看看|看一看|瞧瞧)(?:这里|周围|四周|附近)?(?:有什么|有啥|有什么东西)?$/, 'look'],
@@ -369,7 +372,8 @@ function englishCommand(text: string, vocabulary: Set<string>): string | null {
 export function ruleBasedMap(
   utterance: string,
   glossary: GlossaryEntry[],
-  vocabulary: Set<string>
+  vocabulary: Set<string>,
+  context?: CommandContext
 ): CommandResult {
   const text = utterance
     .trim()
@@ -501,6 +505,13 @@ export function ruleBasedMap(
 
   if (directDirection) {
     return { command: directDirection, confidence: 0.8, clarify: null, source: 'rules' };
+  }
+
+  if (context?.recent.at(-1)?.en === 'take') {
+    const object = firstObject(text, glossary);
+    if (object) {
+      return { command: `take ${object}`, confidence: 0.85, clarify: null, source: 'rules' };
+    }
   }
 
   return {

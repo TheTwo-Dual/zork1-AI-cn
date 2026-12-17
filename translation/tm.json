@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-14T16:41:06.097153+00:00",
+  "generated": "2026-12-17T10:52:45.997536+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -13311,6 +13311,14 @@
       "id": "R0067",
       "source": "small piece of paper",
       "translation": "一小片纸",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0068": {
+      "id": "R0068",
+      "source": "What do you want to take?",
+      "translation": "你想拿什么？",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"

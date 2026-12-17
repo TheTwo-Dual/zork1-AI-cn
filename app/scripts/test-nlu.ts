@@ -6,8 +6,9 @@ import type { GlossaryEntry } from '../electron/llm';
 const glossary: GlossaryEntry[] = [
   { zh: '邮箱', en: 'mailbox', type: 'item', note: '' },
   { zh: '灯', en: 'lamp', type: 'item', note: '' },
+  { zh: '蛋', en: 'egg', type: 'item', note: '' },
 ];
-const vocabulary = new Set(['examine', 'mailbox', 'turn', 'on', 'lamp', 'north']);
+const vocabulary = new Set(['examine', 'mailbox', 'turn', 'on', 'lamp', 'north', 'take', 'egg']);
 const context = { room: '白房子西侧', score: 0, turns: 0, recent: [] };
 
 function assert(condition: boolean, message: string) {
@@ -44,6 +45,14 @@ async function main() {
   const ruleResult = await rules.interpret('看看邮箱', context);
   assert(ruleResult.command === 'examine mailbox', '规则解析：看看邮箱 -> examine mailbox');
   assert(ruleResult.source === 'rules', '规则模式来源正确');
+
+  const bareTake = await rules.interpret('拿起', context);
+  assert(bareTake.command === 'take', '规则解析：拿起 -> take');
+  const followUpTake = await rules.interpret('蛋', {
+    ...context,
+    recent: [{ zh: '拿起', en: 'take' }],
+  });
+  assert(followUpTake.command === 'take egg', '拿起后的物品名补成 take egg');
 
   const darkResult = await rules.interpret('这里太黑了', context);
   assert(darkResult.command === 'turn on lamp', '规则解析：这里太黑了 -> turn on lamp');

@@ -166,7 +166,7 @@ export class NluService {
   async interpret(utterance: string, context: NluContext): Promise<NluResult> {
     const windowFallback = this.windowFallback(utterance, context);
     if (windowFallback) return windowFallback;
-    const rule = ruleBasedMap(utterance, this.glossary, this.vocabulary);
+    const rule = ruleBasedMap(utterance, this.glossary, this.vocabulary, context);
     if (!this.resolved) return this.fallback(rule);
     if (!rule.command && rule.confidence >= 0.85) return this.fallback(rule);
     if (rule.command && rule.confidence >= 0.85) return this.fallback(rule);

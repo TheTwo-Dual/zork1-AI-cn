@@ -18,7 +18,7 @@ export interface TranslationConfig {
   showOriginal: boolean;
 }
 
-export const RELEASE_VERSION = '2.6.8.0';
+export const RELEASE_VERSION = '2.6.9.0';
 
 export type ThemeMode = 'dark' | 'light';
 

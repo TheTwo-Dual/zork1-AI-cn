@@ -36,6 +36,12 @@ const cases: Array<[string, string | null]> = [
   ['拿灯', 'take lamp'],
   ['捡起灯笼', 'take lantern'],
   ['拿起来灯笼', 'take lantern'],
+  ['拿起', 'take'],
+  ['拿走', 'take'],
+  ['拿', 'take'],
+  ['拿它', 'take'],
+  ['拿走它', 'take'],
+  ['把它拿走', 'take'],
   ['放下灯笼', 'drop lantern'],
   ['把门打开', 'open door'],
   ['把门关上', 'close door'],
@@ -67,6 +73,14 @@ for (const [utterance, expected] of cases) {
   const actual = ruleBasedMap(utterance, glossary, vocabulary).command;
   assert.equal(actual, expected, `${JSON.stringify(utterance)} -> ${actual}`);
 }
+
+const followUp = ruleBasedMap('蛋', glossary, vocabulary, {
+  room: '树上',
+  score: 0,
+  turns: 0,
+  recent: [{ zh: '拿起', en: 'take' }],
+});
+assert.equal(followUp.command, 'take egg', '拿起的后续对象应补成 take egg');
 
 const negation = ruleBasedMap('不要拿灯', glossary, vocabulary);
 assert.equal(negation.command, null, '否定句不应被解析成拿灯');
