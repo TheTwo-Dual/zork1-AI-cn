@@ -33,7 +33,6 @@ export interface CommandResult {
 }
 
 const INPUT_TYPES = new Set(['noun', 'verb', 'adjective', 'preposition', 'direction', 'buzz', 'meta']);
-const OBJECT_TYPES = new Set(['item', 'creature', 'proper', 'room']);
 const SPECIAL_WORDS = new Set([
   'all',
   'it',
@@ -66,78 +65,6 @@ const SPECIAL_WORDS = new Set([
   'hello',
   'help',
 ]);
-
-const VERB_PATTERNS: Array<[RegExp, string]> = [
-  [/用(.+?)(?:去)?(?:砍|攻击|杀|打)(.+)/, 'attack-with'],
-  [/用(.+?)(?:开|打开|解锁)(.+)/, 'unlock-with'],
-  [/把(.+?)(?:拿|取|捡)(?:起来|起|走)?$/, 'take'],
-  [/把(.+?)(?:放|扔|丢)(?:下|掉)?$/, 'drop'],
-  [/把(.+?)(?:放|塞|扔)(?:进|到|入)(.+)/, 'put-in'],
-  [/把(.+?)(?:打开|开启|开开|开)$/, 'open'],
-  [/把(.+?)(?:关上|关闭|关掉|关)$/, 'close'],
-  [/把(.+?)(?:点着|点亮|点开)$/, 'light'],
-  [/把(.+?)(?:吹灭|熄灭|关掉)$/, 'extinguish'],
-  [/把(.+?)(?:锁上|锁住)$/, 'lock'],
-  [/把(.+?)(?:解锁|开锁)$/, 'unlock'],
-  [/把(.+?)(?:挥动|挥舞|挥|摇动|摇晃)(?:一下)?$/, 'wave'],
-  [/^给(.+)$/, 'give'],
-  [/(?:挥动|挥舞|挥|摇动|摇晃)(.+)/, 'wave'],
-  [/(?:点亮|点着|点燃)(.+)/, 'light'],
-  [/(?:熄灭|吹灭)(.+)/, 'extinguish'],
-  [/(?:锁上|锁住)(.+)/, 'lock'],
-  [/(?:解锁|开锁)(.+)/, 'unlock'],
-  [/(?:打开|开启|开开|开)(.+)/, 'open'],
-  [/(?:关闭|关上|关掉|关)(.+)/, 'close'],
-  [/^(?:进入|进|钻入|钻进)(?:那个|这个|那扇|这扇|一扇|小|大)*(窗户|窗)(?:里面|里边)?$/, 'examine'],
-  [/(?:进入|进|钻入|钻进)(.+)/, 'enter'],
-  [/(?:查看|检查|观察|看看|看一下|看)(.+)/, 'examine'],
-  [/(?:拿|取|捡|拾取|捡起|拿起)(?:起|起来)?(.+)/, 'take'],
-  [/(?:放下|扔下|丢下|扔掉|撂下)(.+)/, 'drop'],
-  [/(?:阅读|读)(.+)/, 'read'],
-  [/(?:攻击|砍|杀|打)(.+)/, 'attack'],
-  [/(?:推)(.+)/, 'push'],
-  [/(?:拉)(.+)/, 'pull'],
-  [/(?:爬|攀爬|爬上|攀上)(.+)/, 'climb'],
-  [/(?:吃)(.+)/, 'eat'],
-  [/(?:喝)(.+)/, 'drink'],
-  [/(?:穿|戴)(.+)/, 'wear'],
-  [/(?:脱)(.+)/, 'take-off'],
-  [/(?:扔|投掷)(.+)/, 'throw'],
-  [/(?:触摸|摸)(.+)/, 'touch'],
-  [/(?:闻|嗅)(.+)/, 'smell'],
-  [/(?:数)(.+)/, 'count'],
-];
-
-const VERB_EN: Record<string, string> = {
-  'attack-with': 'attack',
-  'unlock-with': 'unlock',
-  take: 'take',
-  drop: 'drop',
-  'put-in': 'put',
-  enter: 'enter',
-  give: 'give',
-  open: 'open',
-  close: 'close',
-  examine: 'examine',
-  read: 'read',
-  attack: 'attack',
-  push: 'push',
-  pull: 'pull',
-  climb: 'climb',
-  eat: 'eat',
-  drink: 'drink',
-  wear: 'wear',
-  'take-off': 'take off',
-  throw: 'throw',
-  touch: 'touch',
-  smell: 'smell',
-  count: 'count',
-  wave: 'wave',
-  light: 'light',
-  extinguish: 'extinguish',
-  lock: 'lock',
-  unlock: 'unlock',
-};
 
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -216,54 +143,6 @@ export function loadVocabulary(file: string): Set<string> {
     if (word && INPUT_TYPES.has(type)) words.add(word);
   }
   return words;
-}
-
-interface Match extends GlossaryEntry {
-  start: number;
-  end: number;
-}
-
-function findMatches(text: string, glossary: GlossaryEntry[]): Match[] {
-  const candidates: Match[] = [];
-  for (const entry of glossary) {
-    let index = text.indexOf(entry.zh);
-    while (index >= 0) {
-      candidates.push({ ...entry, start: index, end: index + entry.zh.length });
-      index = text.indexOf(entry.zh, index + 1);
-    }
-  }
-  candidates.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start));
-  const selected: Match[] = [];
-  let lastEnd = -1;
-  for (const candidate of candidates) {
-    if (candidate.start >= lastEnd) {
-      selected.push(candidate);
-      lastEnd = candidate.end;
-    }
-  }
-  return selected;
-}
-
-function firstObject(text: string, glossary: GlossaryEntry[]): string | null {
-  const matches = findMatches(text, glossary);
-  const object = matches.find((match) => OBJECT_TYPES.has(match.type));
-  return object ? object.en : null;
-}
-
-function directionFor(text: string, glossary: GlossaryEntry[]): string | null {
-  const candidates = [text.trim()];
-  const cleaned = text
-    .replace(/^(?:请|帮我|我要|我想|走到|走|往|向|朝|去|到)+/, '')
-    .replace(/(?:一下|走|去|方向|边|面|方|儿)+$/, '')
-    .trim();
-  if (cleaned && cleaned !== text.trim()) candidates.push(cleaned);
-  for (const candidate of candidates) {
-    const match = glossary.find(
-      (entry) => entry.type === 'direction' && entry.zh === candidate
-    );
-    if (match) return match.en;
-  }
-  return null;
 }
 
 function normalizeCommand(command: string): string {
@@ -388,99 +267,6 @@ export function ruleBasedMap(
   const parsed = parseChinese(text, glossary, context);
   if (parsed && (!parsed.command || validateCommand(parsed.command, vocabulary))) {
     return parsed;
-  }
-
-  const directDirection = directionFor(text, glossary);
-  if (directDirection && !findMatches(text, glossary).some((match) => match.type === 'verb')) {
-    return { command: directDirection, confidence: 0.95, clarify: null, source: 'rules' };
-  }
-
-  for (const [pattern, kind] of VERB_PATTERNS) {
-    const match = text.match(pattern);
-    if (!match) continue;
-    const verb = VERB_EN[kind];
-    if (!verb) continue;
-    if (kind === 'attack-with') {
-      const weapon = firstObject(match[1], glossary);
-      const target = firstObject(match[2], glossary);
-      if (weapon && target) {
-        return {
-          command: `${verb} ${target} with ${weapon}`,
-          confidence: 0.9,
-          clarify: null,
-          source: 'rules',
-        };
-      }
-    } else if (kind === 'unlock-with') {
-      const key = firstObject(match[1], glossary);
-      const target = firstObject(match[2], glossary);
-      if (key && target) {
-        return {
-          command: `unlock ${target} with ${key}`,
-          confidence: 0.9,
-          clarify: null,
-          source: 'rules',
-        };
-      }
-    } else if (kind === 'put-in') {
-      const object = firstObject(match[1], glossary);
-      const container = firstObject(match[2], glossary);
-      if (object && container) {
-        return {
-          command: `put ${object} in ${container}`,
-          confidence: 0.85,
-          clarify: null,
-          source: 'rules',
-        };
-      }
-    } else if (kind === 'give') {
-      const objects = findMatches(match[1], glossary)
-        .filter((item) => OBJECT_TYPES.has(item.type))
-        .map((item) => item.en);
-      if (objects.length >= 2) {
-        return {
-          command: `give ${objects[1]} to ${objects[0]}`,
-          confidence: 0.8,
-          clarify: null,
-          source: 'rules',
-        };
-      }
-    } else {
-      const object = firstObject(match[1], glossary);
-      if (object) {
-        return {
-          command: `${verb} ${object}`,
-          confidence: 0.9,
-          clarify: null,
-          source: 'rules',
-        };
-      }
-    }
-  }
-
-  const matches = findMatches(text, glossary);
-  const verbMatch = matches.find((match) => match.type === 'verb');
-  const objectMatch = matches.find((match) => OBJECT_TYPES.has(match.type));
-  if (verbMatch) {
-    const verb = verbMatch.en.toLowerCase();
-    if (['look', 'examine'].includes(verb) && !objectMatch) {
-      return { command: 'look', confidence: 0.9, clarify: null, source: 'rules' };
-    }
-    if (objectMatch) {
-      return {
-        command: `${verb} ${objectMatch.en}`,
-        confidence: 0.85,
-        clarify: null,
-        source: 'rules',
-      };
-    }
-    if (['wait', 'again', 'jump', 'listen', 'swim', 'pray', 'climb'].includes(verb)) {
-      return { command: verb, confidence: 0.85, clarify: null, source: 'rules' };
-    }
-  }
-
-  if (directDirection) {
-    return { command: directDirection, confidence: 0.8, clarify: null, source: 'rules' };
   }
 
   return {

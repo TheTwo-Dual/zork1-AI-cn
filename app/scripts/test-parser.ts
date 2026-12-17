@@ -152,6 +152,88 @@ for (const [utterance, expected] of metaCases) {
   assert.equal(integrated, expected, `meta integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
 }
 
+const legacyCases: Array<[string, string]> = [
+  ['用剑去砍巨魔', 'attack Troll with sword'],
+  ['把蛋塞入邮箱', 'put egg in mailbox'],
+  ['把蛋放入邮箱', 'put egg in mailbox'],
+  ['把蛋丢进邮箱', 'put egg in mailbox'],
+  ['把蛋丢到邮箱', 'put egg in mailbox'],
+  ['把蛋扔入邮箱', 'put egg in mailbox'],
+  ['把蛋投到邮箱', 'put egg in mailbox'],
+  ['把火炬点开', 'light torch'],
+  ['进白房子', 'enter White House'],
+  ['进窗户', 'examine window'],
+  ['把蛋放掉', 'drop egg'],
+  ['把蛋丢下', 'drop egg'],
+  ['把蛋扔下', 'drop egg'],
+  ['把蛋拿走', 'take egg'],
+  ['把蛋捡起来', 'take egg'],
+  ['把蛋捡走', 'take egg'],
+  ['把蛋取走', 'take egg'],
+  ['把蛋拾取', 'take egg'],
+  ['把门开锁', 'unlock door'],
+  ['把门锁住', 'lock door'],
+  ['把门开开', 'open door'],
+  ['把门关闭', 'close door'],
+  ['把火炬熄灭', 'extinguish torch'],
+  ['把火炬吹灭', 'extinguish torch'],
+  ['把权杖摇晃', 'wave sceptre'],
+  ['给巨魔一块宝石', 'give jewel to Troll'],
+  ['点亮火炬', 'light torch'],
+  ['点燃火炬', 'light torch'],
+  ['锁上门', 'lock door'],
+  ['解锁门', 'unlock door'],
+  ['开门', 'open door'],
+  ['关门', 'close door'],
+  ['查看邮箱', 'examine mailbox'],
+  ['检查邮箱', 'examine mailbox'],
+  ['观察邮箱', 'examine mailbox'],
+  ['拿起灯笼', 'take lantern'],
+  ['放下灯笼', 'drop lantern'],
+  ['阅读传单', 'read leaflet'],
+  ['攻击巨魔', 'attack Troll'],
+  ['推门', 'push door'],
+  ['拉门', 'pull door'],
+  ['吃三明治', 'eat sandwich'],
+  ['触摸门', 'touch door'],
+  ['摸门', 'touch door'],
+  ['数宝石', 'count jewel'],
+  ['扔宝石', 'throw jewel'],
+  ['投掷宝石', 'throw jewel'],
+  ['把宝石扔进邮箱', 'put jewel in mailbox'],
+];
+
+for (const [utterance, expected] of legacyCases) {
+  const actual = parseChinese(utterance, glossary)?.command ?? null;
+  assert.equal(actual, expected, `legacy: ${JSON.stringify(utterance)} -> ${actual}`);
+  const integrated = ruleBasedMap(utterance, glossary, vocabulary).command;
+  assert.equal(integrated, expected, `legacy integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
+}
+
+const directionCases: Array<[string, string]> = [
+  ['请往北走', 'north'],
+  ['帮我走到北边', 'north'],
+  ['我要去北边', 'north'],
+  ['我想往南走', 'south'],
+  ['向北', 'north'],
+  ['南边', 'south'],
+  ['朝东北方向走', 'northeast'],
+  ['往南边儿走', 'south'],
+  ['走到北边', 'north'],
+  ['去北边', 'north'],
+  ['东', 'east'],
+  ['西', 'west'],
+  ['爬上去', 'climb'],
+  ['爬', 'climb'],
+];
+
+for (const [utterance, expected] of directionCases) {
+  const actual = parseChinese(utterance, glossary)?.command ?? null;
+  assert.equal(actual, expected, `direction: ${JSON.stringify(utterance)} -> ${actual}`);
+  const integrated = ruleBasedMap(utterance, glossary, vocabulary).command;
+  assert.equal(integrated, expected, `direction integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
+}
+
 const tokens = tokenizeChinese('把那个灯笼拿起来', glossary);
 assert.deepEqual(
   tokens.map((token) => token.kind),
@@ -279,4 +361,4 @@ const fallback = ruleBasedMap('拿它', glossary, vocabulary, {
 });
 assert.equal(fallback.command, 'take egg', '代词仍应回退到上下文规则');
 
-console.log(`PARSER OK (${cases.length + metaCases.length} cases)`);
+console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length} cases)`);
