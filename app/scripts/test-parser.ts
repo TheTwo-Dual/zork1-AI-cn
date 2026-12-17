@@ -30,6 +30,9 @@ const cases: Array<[string, string | null]> = [
   ['把蛋拿给巨魔', 'give egg to Troll'],
   ['把灯关掉', 'turn off lamp'],
   ['把灯打开', 'turn on lamp'],
+  ['把灯笼关掉', 'turn off lamp'],
+  ['把灯笼打开', 'turn on lamp'],
+  ['把巨魔用剑攻击', 'attack Troll with sword'],
   ['把门锁上', 'lock door'],
   ['把门解锁', 'unlock door'],
   ['把蛋吃了', 'eat egg'],
@@ -43,8 +46,8 @@ const cases: Array<[string, string | null]> = [
   ['走到白房子北边', 'north'],
   ['往北走', 'north'],
   ['进入窗户', 'examine window'],
-  ['拿它', null],
-  ['拿起', null],
+  ['拿它', 'take'],
+  ['拿起', 'take'],
   ['把蛋', null],
   ['给巨魔', null],
   ['用钥匙', null],
@@ -62,6 +65,102 @@ assert.deepEqual(
   tokens.map((token) => token.kind),
   ['function', 'demonstrative', 'noun', 'verb'],
   '词法层应识别把、那个、灯笼、拿起来'
+);
+
+const treeContext = {
+  room: 'Up a Tree',
+  score: 0,
+  turns: 0,
+  recent: [],
+  observation: 'In the bird\'s nest is a large egg encrusted with precious jewels.',
+};
+assert.equal(
+  parseChinese('拿起', glossary, treeContext)?.command,
+  'take egg',
+  '上下文：拿起 -> take egg'
+);
+assert.equal(
+  parseChinese('拿它', glossary, {
+    ...treeContext,
+    recent: [{ zh: '看蛋', en: 'examine egg' }],
+  })?.command,
+  'take egg',
+  '上下文：拿它 -> take egg'
+);
+assert.equal(
+  parseChinese('看它', glossary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  })?.command,
+  'examine egg',
+  '上下文：看它 -> examine egg'
+);
+assert.equal(
+  parseChinese('放下它', glossary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  })?.command,
+  'drop egg',
+  '上下文：放下它 -> drop egg'
+);
+assert.equal(
+  parseChinese('把它拿走', glossary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  })?.command,
+  'take egg',
+  '上下文：把它拿走 -> take egg'
+);
+assert.equal(
+  parseChinese('把那个拿起来', glossary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  })?.command,
+  'take egg',
+  '上下文：把那个拿起来 -> take egg'
+);
+assert.equal(
+  parseChinese('打开它', glossary, {
+    room: '白房子西侧',
+    score: 0,
+    turns: 0,
+    recent: [],
+    observation: 'There is a small mailbox here.',
+  })?.command,
+  'open small mailbox',
+  '上下文：打开它 -> open small mailbox'
+);
+const ambiguousContext = {
+  room: '白房子西侧',
+  score: 0,
+  turns: 0,
+  recent: [],
+  observation: 'There is a small mailbox here. A door is west.',
+};
+const ambiguousParse = parseChinese('拿起', glossary, ambiguousContext);
+assert.equal(ambiguousParse?.command, null, '上下文：多物品不擅自选择');
+assert.ok(ambiguousParse?.pending?.candidates.includes('small mailbox'), '上下文：保留邮箱候选');
+assert.ok(ambiguousParse?.clarify?.includes('小邮箱'), '上下文：追问显示中文物品名');
+assert.equal(
+  parseChinese('邮箱', glossary, {
+    ...ambiguousContext,
+    pending: ambiguousParse?.pending,
+  })?.command,
+  'take mailbox',
+  '上下文：回答邮箱后补全 take mailbox'
+);
+assert.equal(
+  parseChinese('蛋', glossary, {
+    ...treeContext,
+    recent: [{ zh: '拿起', en: 'take' }],
+  })?.command,
+  'take egg',
+  '上下文：裸 take 后的蛋 -> take egg'
+);
+assert.equal(
+  parseChinese('看看这里有什么', glossary)?.command,
+  'look',
+  '上下文：这里/什么不是指代对象'
 );
 
 const integratedCases: Array<[string, string]> = [

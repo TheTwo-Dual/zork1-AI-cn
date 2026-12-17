@@ -34,7 +34,6 @@ export interface CommandResult {
 
 const INPUT_TYPES = new Set(['noun', 'verb', 'adjective', 'preposition', 'direction', 'buzz', 'meta']);
 const OBJECT_TYPES = new Set(['item', 'creature', 'proper', 'room']);
-const CONTEXT_OBJECT_TYPES = new Set(['item', 'creature', 'proper']);
 const SPECIAL_WORDS = new Set([
   'all',
   'it',
@@ -67,24 +66,6 @@ const SPECIAL_WORDS = new Set([
   'hello',
   'help',
 ]);
-
-const CONTEXTUAL_RULES: Array<[RegExp, string]> = [
-  [/^(?:拿|拿起|拿走|拿起来|拿一下|取|取走|拾取|捡起|捡走)(?:它|那个|这个)?$/, 'take'],
-  [/^把(?:它|那个|这个)(?:拿|取|捡)(?:起来|起|走)?$/, 'take'],
-  [/^(?:放下|扔掉|丢下)(?:它|那个|这个)?$/, 'drop'],
-  [/^把(?:它|那个|这个)(?:放下|扔掉|丢下)$/, 'drop'],
-  [/^(?:看|查看|检查|观察)(?:它|那个|这个)$/, 'examine'],
-  [/^(?:打开|开开)(?:它|那个|这个)$/, 'open'],
-  [/^(?:关上|关掉|关闭)(?:它|那个|这个)$/, 'close'],
-  [/^(?:读|阅读)(?:它|那个|这个)$/, 'read'],
-  [/^(?:挥舞|挥动|挥|摇动|摇晃)(?:它|那个|这个)$/, 'wave'],
-  [/^(?:点亮|点着|点燃)(?:它|那个|这个)$/, 'light'],
-  [/^(?:熄灭|吹灭)(?:它|那个|这个)$/, 'extinguish'],
-  [/^(?:吃掉|吃)(?:它|那个|这个)$/, 'eat'],
-  [/^(?:喝掉|喝)(?:它|那个|这个)$/, 'drink'],
-  [/^(?:穿上|戴上)(?:它|那个|这个)$/, 'wear'],
-  [/^(?:脱下|摘下)(?:它|那个|这个)$/, 'remove'],
-];
 
 const META_RULES: Array<[RegExp, string]> = [
   [/物品栏|背包|清单/, 'inventory'],
@@ -299,110 +280,6 @@ function firstObject(text: string, glossary: GlossaryEntry[]): string | null {
   return object ? object.en : null;
 }
 
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function englishObjectMatches(
-  text: string,
-  glossary: GlossaryEntry[]
-): Array<{ en: string; start: number; end: number }> {
-  if (!text) return [];
-  const terms = new Map<string, string>();
-  for (const entry of glossary) {
-    if (!CONTEXT_OBJECT_TYPES.has(entry.type) || !entry.en) continue;
-    if (!/^[a-z0-9' -]+$/i.test(entry.en)) continue;
-    terms.set(entry.en.toLowerCase(), entry.en);
-  }
-  const candidates: Array<{ en: string; start: number; end: number }> = [];
-  for (const term of terms.keys()) {
-    const pattern = new RegExp(
-      `(?<![a-z0-9])${escapeRegExp(term)}(?![a-z0-9])`,
-      'gi'
-    );
-    let match: RegExpExecArray | null;
-    while ((match = pattern.exec(text))) {
-      candidates.push({
-        en: terms.get(term)!,
-        start: match.index,
-        end: match.index + match[0].length,
-      });
-    }
-  }
-  candidates.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start));
-  const selected: Array<{ en: string; start: number; end: number }> = [];
-  let lastEnd = -1;
-  for (const candidate of candidates) {
-    if (candidate.start >= lastEnd) {
-      selected.push(candidate);
-      lastEnd = candidate.end;
-    }
-  }
-  return selected;
-}
-
-function lastEnglishObject(text: string, glossary: GlossaryEntry[]): string | null {
-  const matches = englishObjectMatches(text, glossary);
-  return matches.length ? matches[matches.length - 1].en : null;
-}
-
-function observedObjects(text: string, glossary: GlossaryEntry[]): string[] {
-  const seen = new Set<string>();
-  const objects: string[] = [];
-  for (const match of englishObjectMatches(text, glossary)) {
-    const key = match.en.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    objects.push(match.en);
-  }
-  return objects;
-}
-
-function resolveContextObject(
-  context: CommandContext | undefined,
-  glossary: GlossaryEntry[]
-): { object: string | null; candidates: string[] } {
-  if (!context) return { object: null, candidates: [] };
-  const lastCommand = context.recent.at(-1);
-  const recent = lastCommand ? lastEnglishObject(lastCommand.en, glossary) : null;
-  if (recent) return { object: recent, candidates: [recent] };
-  const candidates = observedObjects(context.observation ?? '', glossary);
-  return {
-    object: candidates.length === 1 ? candidates[0] : null,
-    candidates,
-  };
-}
-
-const VERB_ZH: Record<string, string> = {
-  take: '拿',
-  drop: '放下',
-  examine: '查看',
-  open: '打开',
-  close: '关上',
-  read: '阅读',
-  wave: '挥动',
-  light: '点亮',
-  extinguish: '熄灭',
-  eat: '吃',
-  drink: '喝',
-  wear: '穿上',
-  remove: '脱下',
-};
-
-function ambiguityClarify(
-  verb: string,
-  candidates: string[],
-  glossary: GlossaryEntry[]
-): string {
-  const labels = candidates.map((en) => {
-    const entry = glossary.find(
-      (item) => CONTEXT_OBJECT_TYPES.has(item.type) && item.en.toLowerCase() === en.toLowerCase()
-    );
-    return entry?.zh ?? en;
-  });
-  return `当前场景有多个可以指代的东西：${labels.join('、')}。你想${VERB_ZH[verb] ?? verb}哪一个？直接说物品名即可。`;
-}
-
 function directionFor(text: string, glossary: GlossaryEntry[]): string | null {
   const candidates = [text.trim()];
   const cleaned = text
@@ -538,44 +415,9 @@ export function ruleBasedMap(
   const chinese = chineseIntent(text);
   if (chinese) return chinese;
 
-  const parsed = parseChinese(text, glossary);
-  if (parsed?.command && validateCommand(parsed.command, vocabulary)) {
+  const parsed = parseChinese(text, glossary, context);
+  if (parsed && (!parsed.command || validateCommand(parsed.command, vocabulary))) {
     return parsed;
-  }
-
-  if (context?.pending) {
-    const object = firstObject(text, glossary);
-    if (object) {
-      return {
-        command: `${context.pending.verb} ${object}`,
-        confidence: 0.9,
-        clarify: null,
-        source: 'rules',
-      };
-    }
-  }
-
-  for (const [pattern, verb] of CONTEXTUAL_RULES) {
-    if (!pattern.test(text)) continue;
-    const resolution = resolveContextObject(context, glossary);
-    if (resolution.object) {
-      return {
-        command: `${verb} ${resolution.object}`,
-        confidence: 0.9,
-        clarify: null,
-        source: 'rules',
-      };
-    }
-    if (resolution.candidates.length > 1) {
-      return {
-        command: null,
-        confidence: 0.9,
-        clarify: ambiguityClarify(verb, resolution.candidates, glossary),
-        source: 'rules',
-        pending: { verb, candidates: resolution.candidates },
-      };
-    }
-    return { command: verb, confidence: 0.9, clarify: null, source: 'rules' };
   }
 
   for (const [pattern, command] of META_RULES) {
@@ -675,13 +517,6 @@ export function ruleBasedMap(
 
   if (directDirection) {
     return { command: directDirection, confidence: 0.8, clarify: null, source: 'rules' };
-  }
-
-  if (context?.recent.at(-1)?.en === 'take') {
-    const object = firstObject(text, glossary);
-    if (object) {
-      return { command: `take ${object}`, confidence: 0.85, clarify: null, source: 'rules' };
-    }
   }
 
   return {

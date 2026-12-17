@@ -1,4 +1,4 @@
-import type { CommandResult, GlossaryEntry } from '../llm';
+import type { CommandContext, CommandResult, GlossaryEntry } from '../llm';
 
 type TokenKind =
   | 'verb'
@@ -165,6 +165,15 @@ const LEXICON: LexiconEntry[] = [
   { zh: '一瓶', kind: 'measure' },
   { zh: '一杯', kind: 'measure' },
   { zh: '一些', kind: 'measure' },
+  { zh: '这里', kind: 'function' },
+  { zh: '这儿', kind: 'function' },
+  { zh: '那里', kind: 'function' },
+  { zh: '那儿', kind: 'function' },
+  { zh: '哪里', kind: 'function' },
+  { zh: '哪儿', kind: 'function' },
+  { zh: '有什么', kind: 'function' },
+  { zh: '什么', kind: 'function' },
+  { zh: '啥', kind: 'function' },
   { zh: '那个', kind: 'demonstrative' },
   { zh: '这个', kind: 'demonstrative' },
   { zh: '那', kind: 'demonstrative' },
@@ -307,7 +316,8 @@ function en(token: ChineseToken | undefined): string {
 }
 
 function isLamp(token: ChineseToken | undefined): boolean {
-  return en(token).toLowerCase() === 'lamp';
+  const value = en(token).toLowerCase();
+  return value === 'lamp' || value === 'lantern';
 }
 
 function commandFor(
@@ -384,11 +394,186 @@ function result(command: string | null, confidence = 0.9): CommandResult | null 
   return { command, confidence, clarify: null, source: 'rules' };
 }
 
-function parseDisposal(tokens: ChineseToken[]): CommandResult | null {
+const CONTEXT_OBJECT_TYPES = new Set(['item', 'creature', 'proper']);
+const CONTEXT_ACTIONS = new Set([
+  'take',
+  'drop',
+  'examine',
+  'open',
+  'close',
+  'read',
+  'wave',
+  'light',
+  'extinguish',
+  'eat',
+  'drink',
+  'wear',
+  'take-off',
+  'attack',
+  'push',
+  'pull',
+  'throw',
+  'touch',
+  'smell',
+  'count',
+]);
+
+const VERB_ZH: Record<string, string> = {
+  take: '拿',
+  drop: '放下',
+  examine: '查看',
+  open: '打开',
+  close: '关上',
+  read: '阅读',
+  wave: '挥动',
+  light: '点亮',
+  extinguish: '熄灭',
+  eat: '吃',
+  drink: '喝',
+  wear: '穿上',
+  'take-off': '脱下',
+  attack: '攻击',
+  push: '推',
+  pull: '拉',
+  throw: '扔',
+  touch: '触摸',
+  smell: '闻',
+  count: '数',
+};
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function englishObjectMatches(
+  text: string,
+  glossary: GlossaryEntry[]
+): Array<{ en: string; start: number; end: number }> {
+  if (!text) return [];
+  const terms = new Map<string, string>();
+  for (const entry of glossary) {
+    if (!CONTEXT_OBJECT_TYPES.has(entry.type) || !entry.en) continue;
+    if (!/^[a-z0-9' -]+$/i.test(entry.en)) continue;
+    terms.set(entry.en.toLowerCase(), entry.en);
+  }
+  const candidates: Array<{ en: string; start: number; end: number }> = [];
+  for (const term of terms.keys()) {
+    const pattern = new RegExp(`(?<![a-z0-9])${escapeRegExp(term)}(?![a-z0-9])`, 'gi');
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text))) {
+      candidates.push({
+        en: terms.get(term)!,
+        start: match.index,
+        end: match.index + match[0].length,
+      });
+    }
+  }
+  candidates.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start));
+  const selected: Array<{ en: string; start: number; end: number }> = [];
+  let lastEnd = -1;
+  for (const candidate of candidates) {
+    if (candidate.start >= lastEnd) {
+      selected.push(candidate);
+      lastEnd = candidate.end;
+    }
+  }
+  return selected;
+}
+
+function observedObjects(text: string, glossary: GlossaryEntry[]): string[] {
+  const seen = new Set<string>();
+  const objects: string[] = [];
+  for (const match of englishObjectMatches(text, glossary)) {
+    const key = match.en.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    objects.push(match.en);
+  }
+  return objects;
+}
+
+function resolveContextObject(
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[]
+): { object: string | null; candidates: string[] } {
+  if (!context) return { object: null, candidates: [] };
+  const lastCommand = context.recent.at(-1);
+  const recent = lastCommand ? englishObjectMatches(lastCommand.en, glossary).at(-1)?.en : null;
+  if (recent) return { object: recent, candidates: [recent] };
+  const candidates = observedObjects(context.observation ?? '', glossary);
+  return {
+    object: candidates.length === 1 ? candidates[0] : null,
+    candidates,
+  };
+}
+
+function objectToken(en: string, glossary: GlossaryEntry[]): ChineseToken {
+  const entry = glossary.find(
+    (item) => CONTEXT_OBJECT_TYPES.has(item.type) && item.en.toLowerCase() === en.toLowerCase()
+  );
+  return {
+    text: entry?.zh ?? en,
+    kind: 'noun',
+    entry: entry ?? { zh: en, en, type: 'item', note: '' },
+  };
+}
+
+function ambiguityClarify(
+  verb: string,
+  candidates: string[],
+  glossary: GlossaryEntry[]
+): string {
+  const labels = candidates.map((en) => objectToken(en, glossary).entry?.zh ?? en);
+  return `当前场景有多个可以指代的东西：${labels.join('、')}。你想${VERB_ZH[verb] ?? verb}哪一个？直接说物品名即可。`;
+}
+
+function contextualResult(
+  action: string,
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[]
+): CommandResult | null {
+  if (!context) return result(action);
+  const resolution = resolveContextObject(context, glossary);
+  if (resolution.object) {
+    return result(commandFor(action, objectToken(resolution.object, glossary)));
+  }
+  if (resolution.candidates.length > 1) {
+    return {
+      command: null,
+      confidence: 0.9,
+      clarify: ambiguityClarify(action, resolution.candidates, glossary),
+      source: 'rules',
+      pending: { verb: action, candidates: resolution.candidates },
+    };
+  }
+  return result(action);
+}
+
+function recentBareAction(context: CommandContext | undefined): string | null {
+  const last = context?.recent.at(-1)?.en;
+  return last && CONTEXT_ACTIONS.has(last) ? last : null;
+}
+
+function hasReferent(tokens: ChineseToken[]): boolean {
+  return tokens.some(
+    (token) => token.kind === 'pronoun' || token.kind === 'demonstrative'
+  );
+}
+
+function parseDisposal(
+  tokens: ChineseToken[],
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[]
+): CommandResult | null {
   const verb = firstVerb(tokens, 1);
   const verbIndex = verb?.index ?? tokens.length;
   const theme = firstTheme(tokens, 1, verbIndex);
-  if (!theme) return null;
+  if (!theme) {
+    if (verb && hasReferent(tokens) && CONTEXT_ACTIONS.has(verb.token.action!)) {
+      return contextualResult(verb.token.action!, context, glossary);
+    }
+    return null;
+  }
 
   if (!verb) {
     const giveIndex = findFunction(tokens, '给', 1);
@@ -422,8 +607,8 @@ function parseDisposal(tokens: ChineseToken[]): CommandResult | null {
   if (action === 'place' || action === 'throw') {
     return result(commandFor(action, theme, target));
   }
-  if (action === 'attack' && target) {
-    return result(commandFor('attack', target, undefined, instrument));
+  if (action === 'attack') {
+    return result(commandFor('attack', target ?? theme, undefined, instrument));
   }
   if ((action === 'open' || action === 'unlock' || action === 'lock') && instrument) {
     return result(commandFor(action, theme, undefined, instrument));
@@ -464,12 +649,21 @@ function parseDirection(tokens: ChineseToken[]): CommandResult | null {
   return result(direction.entry.en, 0.95);
 }
 
-function parseVerbFirst(tokens: ChineseToken[]): CommandResult | null {
+function parseVerbFirst(
+  tokens: ChineseToken[],
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[]
+): CommandResult | null {
   const verb = firstVerb(tokens);
   if (!verb) return null;
   const action = verb.token.action!;
   const objects = action === 'enter' ? nouns(tokens, verb.index + 1) : themes(tokens, verb.index + 1);
   if (objects.length === 0) {
+    if (hasReferent(tokens) && CONTEXT_ACTIONS.has(action)) {
+      return contextualResult(action, context, glossary);
+    }
+    if (action === 'examine') return result('look');
+    if (CONTEXT_ACTIONS.has(action)) return contextualResult(action, context, glossary);
     return INTRANSITIVE.has(action) ? result(action) : null;
   }
   if (objects.length === 1) {
@@ -477,7 +671,9 @@ function parseVerbFirst(tokens: ChineseToken[]): CommandResult | null {
     const intoIndex = findFunction(tokens, '到', verb.index + 1);
     const enterIndex = findFunction(tokens, '进', verb.index + 1);
     const target =
-      firstThemeAfter(tokens, targetIndex) ?? firstThemeAfter(tokens, enterIndex);
+      firstThemeAfter(tokens, targetIndex) ??
+      firstThemeAfter(tokens, intoIndex) ??
+      firstThemeAfter(tokens, enterIndex);
     if (action === 'place' || action === 'throw') {
       return result(commandFor(action, objects[0], target));
     }
@@ -491,18 +687,28 @@ function parseVerbFirst(tokens: ChineseToken[]): CommandResult | null {
 
 export function parseChinese(
   utterance: string,
-  glossary: GlossaryEntry[]
+  glossary: GlossaryEntry[],
+  context?: CommandContext
 ): CommandResult | null {
   const tokens = tokenizeChinese(utterance, glossary);
   let start = 0;
   while (start < tokens.length && tokens[start].kind === 'politeness') start += 1;
   const significant = tokens.slice(start);
   if (significant.length === 0) return null;
-  if (significant.some((token) => token.kind === 'pronoun')) return null;
+
+  const hasVerb = firstVerb(significant) != null;
+  const objectTokens = themes(significant);
+  if (!hasVerb && objectTokens.length === 1) {
+    if (context?.pending) {
+      return result(`${context.pending.verb} ${en(objectTokens[0])}`);
+    }
+    const recentAction = recentBareAction(context);
+    if (recentAction) return result(`${recentAction} ${en(objectTokens[0])}`);
+  }
 
   const first = significant[0];
   if (first.kind === 'function' && first.text === '把') {
-    return parseDisposal(significant);
+    return parseDisposal(significant, context, glossary);
   }
   if (first.kind === 'function' && first.text === '用') {
     return parseInstrument(significant);
@@ -519,5 +725,5 @@ export function parseChinese(
   ) {
     return parseDirection(significant);
   }
-  return parseVerbFirst(significant);
+  return parseVerbFirst(significant, context, glossary);
 }
