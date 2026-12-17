@@ -458,6 +458,17 @@ function commandFor(
   }
 }
 
+function serialCommand(
+  action: string,
+  theme: ChineseToken,
+  target?: ChineseToken,
+  instrument?: ChineseToken
+): string | null {
+  if (action === 'place' || action === 'throw') return commandFor(action, theme, target);
+  if (action === 'attack') return commandFor('attack', target ?? theme, undefined, instrument);
+  return commandFor(action, theme);
+}
+
 function result(command: string | null, confidence = 0.9): CommandResult | null {
   if (!command) return null;
   return { command, confidence, clarify: null, source: 'rules' };
@@ -669,6 +680,17 @@ function parseDisposal(
     firstThemeAfter(tokens, enterIndex) ??
     firstThemeAfter(tokens, giveIndex) ??
     firstTheme(tokens, verbIndex + 1);
+  const second = firstVerb(tokens, verbIndex + 1);
+  if (second) {
+    return result(serialCommand(second.token.action!, theme, firstTheme(tokens, second.index + 1)));
+  }
+  const useIndex = findFunction(tokens, '用', verbIndex + 1);
+  if (useIndex >= 0) {
+    const instrument = firstTheme(tokens, useIndex + 1);
+    if (instrument && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+      return result(commandFor(action, theme, undefined, instrument));
+    }
+  }
 
   if (giveIndex >= 0 && action === 'take') {
     return result(commandFor('give', theme, target));
@@ -689,9 +711,13 @@ function parseDisposal(
 function parseInstrument(tokens: ChineseToken[]): CommandResult | null {
   const verb = firstVerb(tokens, 1);
   if (!verb) return null;
-  const instrument = firstTheme(tokens, 1, verb.index);
+  const baIndex = findFunction(tokens, '把', 1, verb.index);
+  const instrument = firstTheme(tokens, 1, baIndex >= 0 ? baIndex : verb.index);
   if (!instrument) return null;
-  const target = firstTheme(tokens, verb.index + 1);
+  const target =
+    baIndex >= 0
+      ? firstTheme(tokens, baIndex + 1, verb.index)
+      : firstTheme(tokens, verb.index + 1);
   if (!target) return null;
   const action = verb.token.action!;
   if (!['attack', 'open', 'unlock', 'lock'].includes(action)) return null;
@@ -701,8 +727,17 @@ function parseInstrument(tokens: ChineseToken[]): CommandResult | null {
 function parseSource(tokens: ChineseToken[]): CommandResult | null {
   const verb = firstVerb(tokens, 1);
   if (!verb) return null;
-  const theme = firstTheme(tokens, verb.index + 1);
+  const baIndex = findFunction(tokens, '把', 1, verb.index);
+  const theme =
+    baIndex >= 0
+      ? firstTheme(tokens, baIndex + 1, verb.index)
+      : firstTheme(tokens, verb.index + 1);
   if (!theme) return null;
+  const giveIndex = findFunction(tokens, '给', verb.index + 1);
+  if (giveIndex >= 0 && verb.token.action === 'take') {
+    const recipient = firstTheme(tokens, giveIndex + 1);
+    if (recipient) return result(commandFor('give', theme, recipient));
+  }
   return result(commandFor(verb.token.action!, theme));
 }
 
@@ -726,6 +761,27 @@ function parseVerbFirst(
   const verb = firstVerb(tokens);
   if (!verb) return null;
   const action = verb.token.action!;
+  const useIndex = findFunction(tokens, '用', verb.index + 1);
+  if (useIndex >= 0) {
+    const target = firstTheme(tokens, verb.index + 1, useIndex);
+    const instrument = firstTheme(tokens, useIndex + 1);
+    if (target && instrument && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+      return result(commandFor(action, target, undefined, instrument));
+    }
+  }
+  const second = firstVerb(tokens, verb.index + 1);
+  if (second) {
+    const theme = firstTheme(tokens, verb.index + 1, second.index);
+    if (theme) {
+      return result(serialCommand(second.token.action!, theme, firstTheme(tokens, second.index + 1)));
+    }
+  }
+  const giveIndex = findFunction(tokens, '给', verb.index + 1);
+  if (giveIndex >= 0 && action === 'take') {
+    const theme = firstTheme(tokens, verb.index + 1, giveIndex);
+    const recipient = firstTheme(tokens, giveIndex + 1);
+    if (theme && recipient) return result(commandFor('give', theme, recipient));
+  }
   const objects = action === 'enter' ? nouns(tokens, verb.index + 1) : themes(tokens, verb.index + 1);
   if (objects.length === 0) {
     if (hasReferent(tokens) && CONTEXT_ACTIONS.has(action)) {

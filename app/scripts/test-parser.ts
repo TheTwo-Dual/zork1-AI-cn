@@ -234,6 +234,38 @@ for (const [utterance, expected] of directionCases) {
   assert.equal(integrated, expected, `direction integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
 }
 
+const serialCases: Array<[string, string]> = [
+  ['把蛋拿起来放进邮箱', 'put egg in mailbox'],
+  ['把蛋从邮箱里拿出来放进小邮箱', 'put egg in small mailbox'],
+  ['把蛋拿起来吃掉', 'eat egg'],
+  ['把蛋拿起来放下', 'drop egg'],
+  ['把蛋拿起来给巨魔', 'give egg to Troll'],
+  ['把钥匙拿出来给巨魔', 'give key to Troll'],
+  ['拿蛋放进邮箱', 'put egg in mailbox'],
+  ['拿蛋吃', 'eat egg'],
+  ['拿蛋给巨魔', 'give egg to Troll'],
+  ['拿钥匙给巨魔', 'give key to Troll'],
+  ['用钥匙把门打开', 'unlock door with key'],
+  ['用剑把巨魔砍', 'attack Troll with sword'],
+  ['用钥匙把门锁上', 'lock door with key'],
+  ['从邮箱里把蛋拿出来', 'take egg'],
+  ['从邮箱里把蛋拿给巨魔', 'give egg to Troll'],
+  ['从邮箱里拿蛋给巨魔', 'give egg to Troll'],
+  ['攻击巨魔用剑', 'attack Troll with sword'],
+  ['打开门用钥匙', 'unlock door with key'],
+  ['锁门用钥匙', 'lock door with key'],
+  ['把门打开用钥匙', 'unlock door with key'],
+  ['把巨魔攻击用剑', 'attack Troll with sword'],
+  ['把门锁上用钥匙', 'lock door with key'],
+];
+
+for (const [utterance, expected] of serialCases) {
+  const actual = parseChinese(utterance, glossary)?.command ?? null;
+  assert.equal(actual, expected, `serial: ${JSON.stringify(utterance)} -> ${actual}`);
+  const integrated = ruleBasedMap(utterance, glossary, vocabulary).command;
+  assert.equal(integrated, expected, `serial integrated: ${JSON.stringify(utterance)} -> ${integrated}`);
+}
+
 const tokens = tokenizeChinese('把那个灯笼拿起来', glossary);
 assert.deepEqual(
   tokens.map((token) => token.kind),
@@ -361,4 +393,4 @@ const fallback = ruleBasedMap('拿它', glossary, vocabulary, {
 });
 assert.equal(fallback.command, 'take egg', '代词仍应回退到上下文规则');
 
-console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length} cases)`);
+console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length + serialCases.length} cases)`);
