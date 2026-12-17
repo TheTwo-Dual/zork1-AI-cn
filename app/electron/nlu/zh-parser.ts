@@ -469,7 +469,6 @@ function commandFor(
     case 'again':
       return action;
     case 'enter':
-      if (thing.toLowerCase() === 'window') return 'examine window';
       return thing ? `enter ${thing}` : null;
     default:
       return thing ? `${action} ${thing}` : null;

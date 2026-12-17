@@ -52,7 +52,7 @@ export function commandMessages(
 - 元命令用 look/inventory/score/save/restore/again/wait/quit/yes/no。
 - 玩家说“它/那个”时，结合最近对话解析成明确名词；不确定就 clarify。
 - 不要编造游戏里没有的物品或出口。
-- 如果玩家想“进入窗户/钻进窗户”，改判为查看窗户，输出 examine window。`,
+- 如果玩家想“进入窗户/钻进窗户”，输出 enter window；只有明显只是查看窗户时才输出 examine window。`,
     },
     {
       role: 'user',
