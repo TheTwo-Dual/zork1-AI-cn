@@ -82,6 +82,66 @@ const followUp = ruleBasedMap('蛋', glossary, vocabulary, {
 });
 assert.equal(followUp.command, 'take egg', '拿起的后续对象应补成 take egg');
 
+const treeObservation =
+  "Up a Tree\nBeside you on the branch is a small bird's nest.\n" +
+  'In the bird\'s nest is a large egg encrusted with precious jewels.';
+const treeContext = {
+  room: 'Up a Tree',
+  score: 0,
+  turns: 0,
+  recent: [],
+  observation: treeObservation,
+};
+assert.equal(
+  ruleBasedMap('拿起', glossary, vocabulary, treeContext).command,
+  'take egg',
+  '拿起应结合当前场景解析为 take egg'
+);
+assert.equal(
+  ruleBasedMap('拿它', glossary, vocabulary, {
+    ...treeContext,
+    recent: [{ zh: '看蛋', en: 'examine egg' }],
+  }).command,
+  'take egg',
+  '拿它应优先使用最近提到的蛋'
+);
+assert.equal(
+  ruleBasedMap('看它', glossary, vocabulary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  }).command,
+  'examine egg',
+  '看它应解析成 examine egg'
+);
+assert.equal(
+  ruleBasedMap('放下它', glossary, vocabulary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  }).command,
+  'drop egg',
+  '放下它应解析成 drop egg'
+);
+assert.equal(
+  ruleBasedMap('拿起', glossary, vocabulary, {
+    ...treeContext,
+    recent: [{ zh: '放下它', en: 'drop egg' }],
+    observation: 'Through a cracked crystal window you see the egg. The window is small.',
+  }).command,
+  'take egg',
+  '拿起应优先使用上一条命令里的蛋'
+);
+assert.equal(
+  ruleBasedMap('打开它', glossary, vocabulary, {
+    room: '白房子西侧',
+    score: 0,
+    turns: 0,
+    recent: [],
+    observation: 'You are standing in an open field west of a white house. There is a small mailbox here.',
+  }).command,
+  'open small mailbox',
+  '打开它应结合场景解析成 open small mailbox'
+);
+
 const negation = ruleBasedMap('不要拿灯', glossary, vocabulary);
 assert.equal(negation.command, null, '否定句不应被解析成拿灯');
 assert.ok(negation.clarify?.includes('避免'), '否定句应请求确认');

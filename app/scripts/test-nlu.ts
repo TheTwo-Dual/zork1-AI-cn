@@ -48,6 +48,11 @@ async function main() {
 
   const bareTake = await rules.interpret('拿起', context);
   assert(bareTake.command === 'take', '规则解析：拿起 -> take');
+  const contextualTake = await rules.interpret('拿起', {
+    ...context,
+    observation: 'In the bird\'s nest is a large egg encrusted with precious jewels.',
+  });
+  assert(contextualTake.command === 'take egg', '拿起结合场景 -> take egg');
   const followUpTake = await rules.interpret('蛋', {
     ...context,
     recent: [{ zh: '拿起', en: 'take' }],

@@ -25,6 +25,7 @@ export interface NluContext {
   score: number;
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
+  observation?: string;
 }
 
 export interface NluStatus {

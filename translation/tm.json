@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-17T10:52:45.997536+00:00",
+  "generated": "2026-12-17T11:28:06.417160+00:00",
   "source_manifest": "2026-12-12T11:26:01.851559+00:00",
   "entries": {
     "T2bebbc88": {
@@ -13319,6 +13319,14 @@
       "id": "R0068",
       "source": "What do you want to take?",
       "translation": "你想拿什么？",
+      "priority": "RUNTIME",
+      "category": "runtime",
+      "contexts": "runtime:generated"
+    },
+    "R0069": {
+      "id": "R0069",
+      "source": "The egg falls to the ground and springs open, seriously damaged. There is a golden clockwork canary nestled in the egg. It seems to have recently had a bad experience. The mountings for its jewel-like eyes are empty, and its silver beak is crumpled. Through a cracked crystal window below its left wing you can see the remains of intricate machinery. It is not clear what result winding it would have, as the mainspring seems sprung.",
+      "translation": "蛋掉到地上，弹开了，严重损坏。蛋里卧着一只金色发条金丝雀。它似乎最近经历了一场糟糕的遭遇。它那宝石般的眼睛已经脱落，银色鸟喙也瘪了。透过左翼下方破裂的水晶小窗，可以看到精密机械的残骸。不清楚上发条会有什么结果，因为主发条似乎已经松脱了。",
       "priority": "RUNTIME",
       "category": "runtime",
       "contexts": "runtime:generated"

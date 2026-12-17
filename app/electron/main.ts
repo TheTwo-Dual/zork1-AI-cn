@@ -38,6 +38,8 @@ let vocabulary = new Set<string>();
 let config: AppConfig = structuredClone(DEFAULT_CONFIG);
 let lastSnapshot: GameSnapshot | null = null;
 let recent: Array<{ zh: string; en: string; result?: string }> = [];
+let observationLines: string[] = [];
+let observationRoom = '';
 let handlingSpecial = false;
 let pendingSpecial: GameSnapshot['special'] = null;
 let translationQueue: Promise<void> = Promise.resolve();
@@ -191,6 +193,12 @@ async function sendSnapshot(snapshot: GameSnapshot) {
   const visibleLines = snapshot.lines.filter(
     (line) => !HIDDEN_PREFIXES.some((prefix) => line.text.startsWith(prefix))
   );
+  if (snapshot.reset || (snapshot.room && snapshot.room !== observationRoom)) {
+    observationRoom = snapshot.room;
+    observationLines = [];
+  }
+  observationLines.push(...visibleLines.map((line) => line.text));
+  if (observationLines.length > 60) observationLines = observationLines.slice(-60);
   const lines: TranslatedLine[] = await translator.translateLines(
     visibleLines,
     config,
@@ -437,6 +445,8 @@ function startGame() {
   session?.destroy();
   lastSnapshot = null;
   recent = [];
+  observationLines = [];
+  observationRoom = '';
   handlingSpecial = false;
   pendingSpecial = null;
   if (peekCapture) {
@@ -740,6 +750,7 @@ function registerIpc() {
       score: snapshot?.score ?? 0,
       turns: snapshot?.turns ?? 0,
       recent,
+      observation: observationLines.join('\n').slice(-5000),
     };
     if (!nlu) reloadTranslator();
     const result = await nlu!.interpret(input, context);
@@ -787,6 +798,7 @@ function registerIpc() {
         score: snapshot?.score ?? 0,
         turns: snapshot?.turns ?? 0,
         recent,
+        observation: observationLines.join('\n').slice(-5000),
       };
       if (!nlu) reloadTranslator();
       const safeHistory = Array.isArray(history)

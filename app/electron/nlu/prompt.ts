@@ -10,6 +10,11 @@ function recentText(context: NluContext): string {
   );
 }
 
+function observationText(context: NluContext): string {
+  const text = context.observation?.trim();
+  return text ? text.slice(-1200) : '（无）';
+}
+
 export function commandMessages(
   utterance: string,
   context: NluContext,
@@ -60,6 +65,9 @@ export function commandMessages(
 
 最近对话：
 ${recentText(context)}
+
+最近场景：
+${observationText(context)}
 
 玩家输入：${utterance}`,
     },

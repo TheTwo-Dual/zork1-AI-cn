@@ -13,6 +13,7 @@ export interface CommandContext {
   score: number;
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
+  observation?: string;
 }
 
 export interface CommandResult {
@@ -25,6 +26,7 @@ export interface CommandResult {
 
 const INPUT_TYPES = new Set(['noun', 'verb', 'adjective', 'preposition', 'direction', 'buzz', 'meta']);
 const OBJECT_TYPES = new Set(['item', 'creature', 'proper', 'room']);
+const CONTEXT_OBJECT_TYPES = new Set(['item', 'creature', 'proper']);
 const SPECIAL_WORDS = new Set([
   'all',
   'it',
@@ -58,6 +60,24 @@ const SPECIAL_WORDS = new Set([
   'help',
 ]);
 
+const CONTEXTUAL_RULES: Array<[RegExp, string]> = [
+  [/^(?:拿|拿起|拿走|拿起来|拿一下|取|取走|拾取|捡起|捡走)(?:它|那个|这个)?$/, 'take'],
+  [/^把(?:它|那个|这个)(?:拿|取|捡)(?:起来|起|走)?$/, 'take'],
+  [/^(?:放下|扔掉|丢下)(?:它|那个|这个)?$/, 'drop'],
+  [/^把(?:它|那个|这个)(?:放下|扔掉|丢下)$/, 'drop'],
+  [/^(?:看|查看|检查|观察)(?:它|那个|这个)$/, 'examine'],
+  [/^(?:打开|开开)(?:它|那个|这个)$/, 'open'],
+  [/^(?:关上|关掉|关闭)(?:它|那个|这个)$/, 'close'],
+  [/^(?:读|阅读)(?:它|那个|这个)$/, 'read'],
+  [/^(?:挥舞|挥动|挥|摇动|摇晃)(?:它|那个|这个)$/, 'wave'],
+  [/^(?:点亮|点着|点燃)(?:它|那个|这个)$/, 'light'],
+  [/^(?:熄灭|吹灭)(?:它|那个|这个)$/, 'extinguish'],
+  [/^(?:吃掉|吃)(?:它|那个|这个)$/, 'eat'],
+  [/^(?:喝掉|喝)(?:它|那个|这个)$/, 'drink'],
+  [/^(?:穿上|戴上)(?:它|那个|这个)$/, 'wear'],
+  [/^(?:脱下|摘下)(?:它|那个|这个)$/, 'remove'],
+];
+
 const META_RULES: Array<[RegExp, string]> = [
   [/物品栏|背包|清单/, 'inventory'],
   [/得分|分数|成绩/, 'score'],
@@ -83,9 +103,6 @@ const META_RULES: Array<[RegExp, string]> = [
   [/^(?:进屋|进来|到里面|走到里面)$/, 'in'],
   [/^(?:爬|攀爬|爬上|爬上去|攀上|攀上去|爬到上面)$/, 'climb'],
   [/^(?:挥动|挥舞|挥|摇动|摇晃)(?:权杖|王杖|杖)$/, 'wave sceptre'],
-  [/^(?:拿|拿起|拿走|拿起来|拿一下|取|取走|拾取|捡起|捡走)$/, 'take'],
-  [/^(?:拿|取|捡|拾取|捡起|拿起)(?:起|起来|走)?(?:它|那个|这个)$/, 'take'],
-  [/^把(?:它|那个|这个)(?:拿|取|捡)(?:起来|起|走)?$/, 'take'],
   [/^(?:把)?(?:灯|灯笼|提灯)(?:点着|点亮|打开|开开|开)$/, 'turn on lamp'],
   [/^(?:把)?(?:灯|灯笼|提灯)(?:吹灭|熄灭|关掉|关上|关)$/, 'turn off lamp'],
   [/^(?:看看|看一看|瞧瞧)(?:这里|周围|四周|附近)?(?:有什么|有啥|有什么东西)?$/, 'look'],
@@ -274,6 +291,63 @@ function firstObject(text: string, glossary: GlossaryEntry[]): string | null {
   return object ? object.en : null;
 }
 
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function englishObjectMatches(
+  text: string,
+  glossary: GlossaryEntry[]
+): Array<{ en: string; start: number; end: number }> {
+  if (!text) return [];
+  const terms = new Map<string, string>();
+  for (const entry of glossary) {
+    if (!CONTEXT_OBJECT_TYPES.has(entry.type) || !entry.en) continue;
+    if (!/^[a-z0-9' -]+$/i.test(entry.en)) continue;
+    terms.set(entry.en.toLowerCase(), entry.en);
+  }
+  const candidates: Array<{ en: string; start: number; end: number }> = [];
+  for (const term of terms.keys()) {
+    const pattern = new RegExp(
+      `(?<![a-z0-9])${escapeRegExp(term)}(?![a-z0-9])`,
+      'gi'
+    );
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text))) {
+      candidates.push({
+        en: terms.get(term)!,
+        start: match.index,
+        end: match.index + match[0].length,
+      });
+    }
+  }
+  candidates.sort((a, b) => a.start - b.start || b.end - b.start - (a.end - a.start));
+  const selected: Array<{ en: string; start: number; end: number }> = [];
+  let lastEnd = -1;
+  for (const candidate of candidates) {
+    if (candidate.start >= lastEnd) {
+      selected.push(candidate);
+      lastEnd = candidate.end;
+    }
+  }
+  return selected;
+}
+
+function lastEnglishObject(text: string, glossary: GlossaryEntry[]): string | null {
+  const matches = englishObjectMatches(text, glossary);
+  return matches.length ? matches[matches.length - 1].en : null;
+}
+
+function resolveContextObject(
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[]
+): string | null {
+  if (!context) return null;
+  const lastCommand = context.recent.at(-1);
+  const recent = lastCommand ? lastEnglishObject(lastCommand.en, glossary) : null;
+  return recent ?? lastEnglishObject(context.observation ?? '', glossary);
+}
+
 function directionFor(text: string, glossary: GlossaryEntry[]): string | null {
   const candidates = [text.trim()];
   const cleaned = text
@@ -407,6 +481,17 @@ export function ruleBasedMap(
 
   const chinese = chineseIntent(text);
   if (chinese) return chinese;
+
+  for (const [pattern, verb] of CONTEXTUAL_RULES) {
+    if (!pattern.test(text)) continue;
+    const object = resolveContextObject(context, glossary);
+    return {
+      command: object ? `${verb} ${object}` : verb,
+      confidence: 0.9,
+      clarify: null,
+      source: 'rules',
+    };
+  }
 
   for (const [pattern, command] of META_RULES) {
     if (pattern.test(text)) {
