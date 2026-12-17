@@ -256,6 +256,9 @@ const LEXICON: LexiconEntry[] = [
   { zh: '她', kind: 'pronoun' },
   { zh: '的', kind: 'particle' },
   { zh: '了', kind: 'particle' },
+  { zh: '回去', kind: 'particle' },
+  { zh: '回来', kind: 'particle' },
+  { zh: '回', kind: 'particle' },
   { zh: '一下', kind: 'particle' },
   { zh: '起来', kind: 'particle' },
   { zh: '出来', kind: 'particle' },
@@ -297,7 +300,13 @@ function findTargetMarker(
 function tokenKindFor(type: string): TokenKind {
   if (type === 'verb') return 'verb';
   if (type === 'direction') return 'direction';
-  if (type === 'room' || type === 'item' || type === 'creature' || type === 'proper') {
+  if (
+    type === 'room' ||
+    type === 'item' ||
+    type === 'creature' ||
+    type === 'proper' ||
+    type === 'scenery'
+  ) {
     return 'noun';
   }
   return 'unknown';
@@ -492,6 +501,7 @@ function result(command: string | null, confidence = 0.9): CommandResult | null 
 }
 
 const CONTEXT_OBJECT_TYPES = new Set(['item', 'creature', 'proper']);
+const SCENERY_OBJECT_TYPES = new Set(['scenery']);
 const CONTEXT_ACTIONS = new Set([
   'take',
   'drop',
@@ -544,18 +554,23 @@ function escapeRegExp(text: string): string {
 
 function englishObjectMatches(
   text: string,
-  glossary: GlossaryEntry[]
+  glossary: GlossaryEntry[],
+  types: Set<string> = CONTEXT_OBJECT_TYPES,
+  plural = false
 ): Array<{ en: string; start: number; end: number }> {
   if (!text) return [];
   const terms = new Map<string, string>();
   for (const entry of glossary) {
-    if (!CONTEXT_OBJECT_TYPES.has(entry.type) || !entry.en) continue;
+    if (!types.has(entry.type) || !entry.en) continue;
     if (!/^[a-z0-9' -]+$/i.test(entry.en)) continue;
     terms.set(entry.en.toLowerCase(), entry.en);
   }
   const candidates: Array<{ en: string; start: number; end: number }> = [];
   for (const term of terms.keys()) {
-    const pattern = new RegExp(`(?<![a-z0-9])${escapeRegExp(term)}(?![a-z0-9])`, 'gi');
+    const pattern = new RegExp(
+      `(?<![a-z0-9-])${escapeRegExp(term)}${plural ? '(?:s|es)?' : ''}(?![a-z0-9-])`,
+      'gi'
+    );
     let match: RegExpExecArray | null;
     while ((match = pattern.exec(text))) {
       candidates.push({
@@ -577,10 +592,15 @@ function englishObjectMatches(
   return selected;
 }
 
-function observedObjects(text: string, glossary: GlossaryEntry[]): string[] {
+function uniqueMatches(
+  text: string,
+  glossary: GlossaryEntry[],
+  types: Set<string>,
+  plural = false
+): string[] {
   const seen = new Set<string>();
   const objects: string[] = [];
-  for (const match of englishObjectMatches(text, glossary)) {
+  for (const match of englishObjectMatches(text, glossary, types, plural)) {
     const key = match.en.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
@@ -589,15 +609,103 @@ function observedObjects(text: string, glossary: GlossaryEntry[]): string[] {
   return objects;
 }
 
+export function observedObjects(text: string, glossary: GlossaryEntry[]): string[] {
+  return uniqueMatches(text, glossary, CONTEXT_OBJECT_TYPES);
+}
+
+export function observedScenery(text: string, glossary: GlossaryEntry[]): string[] {
+  return uniqueMatches(text, glossary, SCENERY_OBJECT_TYPES, true);
+}
+
+function uniqueObjects(values: string[]): string[] {
+  const seen = new Set<string>();
+  const objects: string[] = [];
+  for (const value of values) {
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    objects.push(value);
+  }
+  return objects;
+}
+
+function hasReturnMarker(tokens: ChineseToken[]): boolean {
+  return tokens.some(
+    (token) =>
+      token.kind === 'particle' && ['回', '回去', '回来'].includes(token.text)
+  );
+}
+
+function inferReturnTarget(
+  theme: ChineseToken | undefined,
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[]
+): string | null {
+  const object = en(theme);
+  const text = context?.observation ?? '';
+  if (!object || !text) return null;
+  const objectPattern = new RegExp(`\\b${escapeRegExp(object)}\\b`, 'i');
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    if (!objectPattern.test(sentence)) continue;
+    const container =
+      sentence.match(/\bin (?:the |a |an )?([a-z0-9' -]+?)\s+(?:is|are|lies|sits)\b/i) ??
+      sentence.match(/^([a-z0-9' -]+?)\s+contains?\b/i);
+    if (!container) continue;
+    const terms = [
+      ...observedObjects(container[1], glossary),
+      ...observedScenery(container[1], glossary),
+    ];
+    const target = terms.at(-1);
+    if (target && target.toLowerCase() !== object.toLowerCase()) return target;
+  }
+  return null;
+}
+
+const INVENTORY_ACTIONS = new Set([
+  'drop',
+  'wear',
+  'take-off',
+  'read',
+  'wave',
+  'light',
+  'extinguish',
+  'eat',
+  'drink',
+]);
+
 function resolveContextObject(
+  action: string,
   context: CommandContext | undefined,
   glossary: GlossaryEntry[]
 ): { object: string | null; candidates: string[] } {
   if (!context) return { object: null, candidates: [] };
-  const lastCommand = context.recent.at(-1);
-  const recent = lastCommand ? englishObjectMatches(lastCommand.en, glossary).at(-1)?.en : null;
-  if (recent) return { object: recent, candidates: [recent] };
-  const candidates = observedObjects(context.observation ?? '', glossary);
+  for (let index = context.recent.length - 1; index >= 0; index -= 1) {
+    const recent = englishObjectMatches(context.recent[index].en, glossary).at(-1)?.en;
+    if (recent) return { object: recent, candidates: [recent] };
+  }
+  const visible = uniqueObjects(
+    context.visible?.length
+      ? context.visible
+      : observedObjects(context.observation ?? '', glossary)
+  );
+  const scenery = uniqueObjects(
+    context.scenery?.length
+      ? context.scenery
+      : observedScenery(context.observation ?? '', glossary)
+  );
+  const inventory = uniqueObjects(context.inventory ?? []);
+  const primary = INVENTORY_ACTIONS.has(action) ? inventory : visible;
+  const secondary = INVENTORY_ACTIONS.has(action) ? visible : inventory;
+  const sceneryFirst = action === 'examine' || action === 'read';
+  const candidates = primary.length
+    ? primary
+    : sceneryFirst && scenery.length
+      ? scenery
+      : secondary.length
+        ? secondary
+        : sceneryFirst
+          ? scenery
+          : [];
   return {
     object: candidates.length === 1 ? candidates[0] : null,
     candidates,
@@ -606,7 +714,9 @@ function resolveContextObject(
 
 function objectToken(en: string, glossary: GlossaryEntry[]): ChineseToken {
   const entry = glossary.find(
-    (item) => CONTEXT_OBJECT_TYPES.has(item.type) && item.en.toLowerCase() === en.toLowerCase()
+    (item) =>
+      (CONTEXT_OBJECT_TYPES.has(item.type) || SCENERY_OBJECT_TYPES.has(item.type)) &&
+      item.en.toLowerCase() === en.toLowerCase()
   );
   return {
     text: entry?.zh ?? en,
@@ -630,7 +740,7 @@ function contextualResult(
   glossary: GlossaryEntry[]
 ): CommandResult | null {
   if (!context) return result(action);
-  const resolution = resolveContextObject(context, glossary);
+  const resolution = resolveContextObject(action, context, glossary);
   if (resolution.object) {
     return result(commandFor(action, objectToken(resolution.object, glossary)));
   }
@@ -723,6 +833,12 @@ function parseDisposal(
     return result(commandFor('give', theme, target));
   }
   if (action === 'place' || action === 'throw') {
+    if (!target && action === 'place' && hasReturnMarker(tokens)) {
+      const returnTarget = inferReturnTarget(theme, context, glossary);
+      if (returnTarget) {
+        return result(commandFor('place', theme, objectToken(returnTarget, glossary)));
+      }
+    }
     return result(commandFor(action, theme, target));
   }
   if (action === 'attack') {
@@ -851,6 +967,12 @@ function parseVerbFirst(
       firstThemeAfter(tokens, intoIndex) ??
       firstThemeAfter(tokens, enterIndex);
     if (action === 'place' || action === 'throw') {
+      if (!target && action === 'place' && hasReturnMarker(tokens)) {
+        const returnTarget = inferReturnTarget(objects[0], context, glossary);
+        if (returnTarget) {
+          return result(commandFor('place', objects[0], objectToken(returnTarget, glossary)));
+        }
+      }
       return result(commandFor(action, objects[0], target));
     }
     return result(commandFor(action, objects[0]));

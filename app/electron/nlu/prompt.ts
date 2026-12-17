@@ -62,6 +62,9 @@ export function commandMessages(
 房间：${context.room || '未知'}
 分数：${context.score}
 步数：${context.turns}
+可见物品：${context.visible?.join('、') || '（未识别）'}
+场景事物：${context.scenery?.join('、') || '（未识别）'}
+随身物品：${context.inventory?.join('、') || '（未查看）'}
 
 最近对话：
 ${recentText(context)}

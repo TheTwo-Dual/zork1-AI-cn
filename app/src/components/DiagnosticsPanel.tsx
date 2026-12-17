@@ -205,6 +205,30 @@ export function DiagnosticsPanel({
                     {diagnostics.context.pending.candidates.join('、')}
                   </p>
                 )}
+                {diagnostics.context.visible?.length ? (
+                  <p className="diagnostics-note">
+                    可见物品：
+                    {(diagnostics.context.visibleLabels ?? diagnostics.context.visible).join('、')}
+                  </p>
+                ) : null}
+                {diagnostics.context.scenery?.length ? (
+                  <p className="diagnostics-note">
+                    场景事物：
+                    {(diagnostics.context.sceneryLabels ?? diagnostics.context.scenery).join('、')}
+                  </p>
+                ) : null}
+                {diagnostics.context.inventory?.length ? (
+                  <p className="diagnostics-note">
+                    随身物品：
+                    {(diagnostics.context.inventoryLabels ?? diagnostics.context.inventory).join('、')}
+                  </p>
+                ) : null}
+                {diagnostics.context.observation ? (
+                  <details className="diagnostics-observation">
+                    <summary>最近场景</summary>
+                    <p>{diagnostics.context.observation}</p>
+                  </details>
+                ) : null}
                 {diagnostics.context.recent.length > 0 ? (
                   <ol className="diagnostics-recent">
                     {diagnostics.context.recent.map((item, index) => (

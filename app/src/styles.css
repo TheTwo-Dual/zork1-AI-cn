@@ -2447,6 +2447,23 @@ legend {
   font-size: 9px;
 }
 
+.diagnostics-observation {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.diagnostics-observation summary {
+  cursor: pointer;
+  color: var(--faint);
+}
+
+.diagnostics-observation p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
 .diagnostics-recent {
   display: flex;
   flex-direction: column;

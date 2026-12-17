@@ -134,6 +134,13 @@ export interface DiagnosticsContext {
   score: number;
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
+  visible?: string[];
+  visibleLabels?: string[];
+  scenery?: string[];
+  sceneryLabels?: string[];
+  inventory?: string[];
+  inventoryLabels?: string[];
+  observation?: string;
   pending?: { verb: string; candidates: string[] } | null;
 }
 

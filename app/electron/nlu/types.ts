@@ -28,6 +28,9 @@ export interface NluContext {
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
   observation?: string;
+  visible?: string[];
+  scenery?: string[];
+  inventory?: string[];
   pending?: PendingCommand | null;
 }
 

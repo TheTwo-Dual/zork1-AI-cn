@@ -19,6 +19,8 @@ const cases: Array<[string, string | null]> = [
   ['把蛋扔下', 'drop egg'],
   ['把蛋放下', 'drop egg'],
   ['把蛋放下来', 'drop egg'],
+  ['把蛋放回去', 'drop egg'],
+  ['把蛋放回鸟巢', 'put egg in nest'],
   ['用钥匙打开门', 'unlock door with key'],
   ['把门用钥匙打开', 'unlock door with key'],
   ['用钥匙锁门', 'lock door with key'],
@@ -135,6 +137,9 @@ const metaCases: Array<[string, string]> = [
   ['到里面', 'in'],
   ['走到里面', 'in'],
   ['爬', 'climb'],
+  ['爬树', 'climb tree'],
+  ['看鸟巢', 'examine nest'],
+  ['看树枝', 'examine branch'],
   ['攀爬', 'climb'],
   ['爬上', 'climb'],
   ['爬上去', 'climb'],
@@ -286,6 +291,19 @@ assert.equal(
   '上下文：拿起 -> take egg'
 );
 assert.equal(
+  parseChinese('把蛋放回去', glossary, treeContext)?.command,
+  'put egg in nest',
+  '上下文：树上放回去 -> put egg in nest'
+);
+assert.equal(
+  parseChinese('把蛋放回去', glossary, {
+    ...treeContext,
+    observation: 'One particularly large tree with some low branches stands here.',
+  })?.command,
+  'drop egg',
+  '上下文：没有容器时放回去仍回退为 drop egg'
+);
+assert.equal(
   parseChinese('拿它', glossary, {
     ...treeContext,
     recent: [{ zh: '看蛋', en: 'examine egg' }],
@@ -367,6 +385,61 @@ assert.equal(
   parseChinese('看看这里有什么', glossary)?.command,
   'look',
   '上下文：这里/什么不是指代对象'
+);
+
+const richContext = {
+  room: '森林小径',
+  score: 0,
+  turns: 0,
+  recent: [],
+  visible: ['tree', 'branch'],
+  inventory: ['egg'],
+};
+assert.equal(
+  parseChinese('看树', glossary, richContext)?.command,
+  'examine tree',
+  '上下文：可见物品可以直接识别'
+);
+assert.equal(
+  parseChinese('看它', glossary, { ...richContext, visible: ['tree'] })?.command,
+  'examine tree',
+  '上下文：查看时优先使用可见物品'
+);
+assert.equal(
+  parseChinese('放下它', glossary, { ...richContext, recent: [{ zh: '看', en: 'look' }] })?.command,
+  'drop egg',
+  '上下文：放下时优先使用随身物品'
+);
+assert.equal(
+  parseChinese('看它', glossary, {
+    ...richContext,
+    recent: [
+      { zh: '拿蛋', en: 'take egg' },
+      { zh: '看', en: 'look' },
+    ],
+  })?.command,
+  'examine egg',
+  '上下文：从更早的最近命令中寻找指代对象'
+);
+assert.equal(
+  parseChinese('看它', glossary, {
+    ...richContext,
+    recent: [{ zh: '看', en: 'look' }],
+    visible: [],
+    scenery: ['tree'],
+  })?.command,
+  'examine tree',
+  '上下文：只有一个场景事物时也能解析代词'
+);
+const visibleAmbiguous = parseChinese('看它', glossary, {
+  ...richContext,
+  recent: [{ zh: '看', en: 'look' }],
+});
+assert.equal(visibleAmbiguous?.command, null, '上下文：多个可见物品时先追问');
+assert.ok(
+  visibleAmbiguous?.pending?.candidates.includes('tree') &&
+    visibleAmbiguous?.pending?.candidates.includes('branch'),
+  '上下文：多个可见物品保留候选'
 );
 
 const integratedCases: Array<[string, string]> = [

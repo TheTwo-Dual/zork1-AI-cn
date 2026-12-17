@@ -13,7 +13,7 @@ import {
   type PendingCommand,
 } from './llm';
 import { NluService } from './nlu';
-import { diagnoseChinese } from './nlu/zh-parser';
+import { diagnoseChinese, observedObjects, observedScenery } from './nlu/zh-parser';
 import type { NluStatus } from './nlu/types';
 import { Translator, type TranslatedLine } from './translation';
 import {
@@ -40,6 +40,7 @@ let vocabulary = new Set<string>();
 let config: AppConfig = structuredClone(DEFAULT_CONFIG);
 let lastSnapshot: GameSnapshot | null = null;
 let recent: Array<{ zh: string; en: string; result?: string }> = [];
+let lastInventory: string[] = [];
 let observationLines: string[] = [];
 let observationRoom = '';
 let pendingCommand: PendingCommand | null = null;
@@ -199,6 +200,7 @@ async function sendSnapshot(snapshot: GameSnapshot) {
   if (snapshot.reset || (snapshot.room && snapshot.room !== observationRoom)) {
     observationRoom = snapshot.room;
     observationLines = [];
+    if (snapshot.reset) lastInventory = [];
   }
   observationLines.push(...visibleLines.map((line) => line.text));
   if (observationLines.length > 60) observationLines = observationLines.slice(-60);
@@ -449,6 +451,7 @@ function startGame() {
   lastSnapshot = null;
   recent = [];
   observationLines = [];
+  lastInventory = [];
   observationRoom = '';
   pendingCommand = null;
   handlingSpecial = false;
@@ -506,14 +509,31 @@ function localizedRoom(): string {
   return translator.translateTerm(room);
 }
 
+function contextLabels(objects: string[] | undefined): string[] | undefined {
+  if (!objects) return undefined;
+  return objects.map((en) => {
+    const entry = glossary.find((item) => item.en.toLowerCase() === en.toLowerCase());
+    return entry?.zh ?? en;
+  });
+}
+
 function currentCommandContext(): CommandContext {
   const snapshot = lastSnapshot;
+  const observation = observationLines.join('\n');
+  const visible = observedObjects(observation, glossary);
+  const scenery = observedScenery(observation, glossary);
   return {
     room: localizedRoom(),
     score: snapshot?.score ?? 0,
     turns: snapshot?.turns ?? 0,
     recent,
-    observation: observationLines.join('\n').slice(-5000),
+    observation: observation.slice(-5000),
+    visible,
+    visibleLabels: contextLabels(visible),
+    scenery,
+    sceneryLabels: contextLabels(scenery),
+    inventory: lastInventory,
+    inventoryLabels: contextLabels(lastInventory),
     pending: pendingCommand,
   };
 }
@@ -528,7 +548,14 @@ function diagnosticsFor(input: string, context: CommandContext) {
       room: context.room,
       score: context.score,
       turns: context.turns,
-      recent: context.recent.slice(-5),
+      recent: context.recent.slice(-8),
+      visible: context.visible?.slice(0, 8),
+      visibleLabels: context.visibleLabels?.slice(0, 8),
+      scenery: context.scenery?.slice(0, 8),
+      sceneryLabels: context.sceneryLabels?.slice(0, 8),
+      inventory: context.inventory?.slice(0, 8),
+      inventoryLabels: context.inventoryLabels?.slice(0, 8),
+      observation: context.observation?.slice(-600),
       pending: context.pending ?? null,
     },
   };
@@ -654,6 +681,7 @@ function registerIpc() {
       return { ok: false, items: [], error: result.error || '无法读取物品栏。' };
     }
     const items = parseInventory(result.rawLines);
+    lastInventory = items.map((item) => item.original);
     const rawText = result.rawLines.map((line) => line.text).join('\n');
     if (!items.length && /empty-handed/i.test(rawText)) {
       return { ok: true, items: [], message: '你身上没有携带任何东西。' };
