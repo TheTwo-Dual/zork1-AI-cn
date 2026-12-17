@@ -118,9 +118,9 @@ const exteriorDistance = (point: { x: number; y: number }) => {
 };
 check(
   Object.values(buildings[0].exteriorPoints).every(
-    (point) => exteriorDistance(point) >= 20 && exteriorDistance(point) <= 32
+    (point) => exteriorDistance(point) >= 44 && exteriorDistance(point) <= 56
   ),
-  '建筑方位记录点紧贴建筑外沿，不再远离建筑'
+  '建筑方位记录点与建筑外沿保持约 50px'
 );
 
 let alignedNorth = recordVisit(emptyMap(), '白房子西侧');

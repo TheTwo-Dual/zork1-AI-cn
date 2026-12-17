@@ -207,7 +207,7 @@ function average(points: Point[]): Point {
   };
 }
 
-const EXTERIOR_MARGIN = 26;
+export const EXTERIOR_MARGIN = 50;
 
 function exteriorLayout(rooms: GroupedRoom[], center: Point, bounds?: Bounds) {
   const offset = MAP_CELL * 1.15;

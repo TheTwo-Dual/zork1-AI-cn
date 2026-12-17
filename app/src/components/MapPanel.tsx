@@ -7,6 +7,7 @@ import {
 import { edgeIsAligned, roomLabel, type MapState } from '../map';
 import { layoutRoomLabels } from '../map-labels';
 import {
+  EXTERIOR_MARGIN,
   MAP_HEIGHT,
   MAP_WIDTH,
   OBJECT_LABEL,
@@ -233,9 +234,10 @@ function BuildingShape({ building }: { building: Building }) {
   const hasNorthPoint = exteriorPoints.some((point) => point.y < centerY - height / 2);
   const hasSouthPoint = exteriorPoints.some((point) => point.y > centerY + height / 2);
   const labelAbove = building.doorSide === 'south';
+  const labelClearance = EXTERIOR_MARGIN + 56;
   const labelY = labelAbove
-    ? y - (hasNorthPoint ? 82 : 18)
-    : y + height + (hasSouthPoint ? 82 : 18);
+    ? y - (hasNorthPoint ? labelClearance : 18)
+    : y + height + (hasSouthPoint ? labelClearance : 18);
   const door = building.doorSide;
   const doorX = door === 'west' ? x : door === 'east' ? x + width : centerX;
   const doorY = door === 'north' ? y : door === 'south' ? y + height : centerY;
