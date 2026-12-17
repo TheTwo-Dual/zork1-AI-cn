@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { loadGlossary, loadVocabulary, ruleBasedMap } from '../electron/llm';
-import { parseChinese, tokenizeChinese } from '../electron/nlu/zh-parser';
+import { diagnoseChinese, parseChinese, tokenizeChinese } from '../electron/nlu/zh-parser';
 
 const root = path.join(process.cwd(), '..');
 const glossary = loadGlossary(path.join(root, 'docs', 'glossary-starter.csv'));
@@ -393,4 +393,9 @@ const fallback = ruleBasedMap('拿它', glossary, vocabulary, {
 });
 assert.equal(fallback.command, 'take egg', '代词仍应回退到上下文规则');
 
-console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length + serialCases.length} cases)`);
+const diagnostics = diagnoseChinese('把蛋拿起来放进邮箱', glossary);
+assert.equal(diagnostics.result?.command, 'put egg in mailbox');
+assert.ok(diagnostics.tokens.some((token) => token.kind === 'verb' && token.action === 'take'));
+assert.ok(diagnostics.tokens.some((token) => token.kind === 'noun' && token.entry?.en === 'egg'));
+
+console.log(`PARSER OK (${cases.length + metaCases.length + legacyCases.length + directionCases.length + serialCases.length + 1} cases)`);

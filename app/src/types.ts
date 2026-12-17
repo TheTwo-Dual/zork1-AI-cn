@@ -114,6 +114,49 @@ export interface ModelRuntimeStatus {
   baseUrl: string;
 }
 
+export interface DiagnosticsToken {
+  text: string;
+  kind: string;
+  action?: string;
+  entry?: { zh: string; en: string; type: string; note: string };
+}
+
+export interface DiagnosticsResult {
+  command: string | null;
+  confidence: number;
+  clarify: string | null;
+  source: 'rules' | 'llm' | string;
+  pending?: { verb: string; candidates: string[] } | null;
+}
+
+export interface DiagnosticsContext {
+  room: string;
+  score: number;
+  turns: number;
+  recent: Array<{ zh: string; en: string; result?: string }>;
+  pending?: { verb: string; candidates: string[] } | null;
+}
+
+export interface CommandDiagnostics {
+  utterance: string;
+  tokens: DiagnosticsToken[];
+  rule: DiagnosticsResult | null;
+  context: DiagnosticsContext;
+}
+
+export interface DiagnosticsFinal {
+  command?: string | null;
+  source?: string;
+  confidence?: number;
+  clarify?: string | null;
+}
+
+export interface DiagnoseResponse {
+  ok: boolean;
+  diagnostics?: CommandDiagnostics;
+  error?: string;
+}
+
 export interface CommandResponse {
   ok: boolean;
   command?: string;
@@ -121,6 +164,7 @@ export interface CommandResponse {
   source?: 'rules' | 'local' | 'cloud' | 'llm';
   clarify?: string | null;
   warning?: string;
+  diagnostics?: CommandDiagnostics;
 }
 
 export interface ChatResponse {
@@ -150,6 +194,7 @@ export interface Api {
   startGame(): Promise<StartResponse>;
   restartGame(): Promise<{ ok: boolean; error?: string }>;
   sendCommand(utterance: string): Promise<CommandResponse>;
+  diagnoseCommand(utterance: string): Promise<DiagnoseResponse>;
   nluChat(
     utterance: string,
     history: Array<{ role: 'user' | 'assistant'; content: string }>

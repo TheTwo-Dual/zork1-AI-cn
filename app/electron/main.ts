@@ -13,6 +13,7 @@ import {
   type PendingCommand,
 } from './llm';
 import { NluService } from './nlu';
+import { diagnoseChinese } from './nlu/zh-parser';
 import type { NluStatus } from './nlu/types';
 import { Translator, type TranslatedLine } from './translation';
 import {
@@ -505,6 +506,34 @@ function localizedRoom(): string {
   return translator.translateTerm(room);
 }
 
+function currentCommandContext(): CommandContext {
+  const snapshot = lastSnapshot;
+  return {
+    room: localizedRoom(),
+    score: snapshot?.score ?? 0,
+    turns: snapshot?.turns ?? 0,
+    recent,
+    observation: observationLines.join('\n').slice(-5000),
+    pending: pendingCommand,
+  };
+}
+
+function diagnosticsFor(input: string, context: CommandContext) {
+  const parsed = diagnoseChinese(input, glossary, context);
+  return {
+    utterance: input,
+    tokens: parsed.tokens,
+    rule: parsed.result,
+    context: {
+      room: context.room,
+      score: context.score,
+      turns: context.turns,
+      recent: context.recent.slice(-5),
+      pending: context.pending ?? null,
+    },
+  };
+}
+
 async function prepareModelRuntime(target: AppConfig): Promise<ModelRuntimeStatus> {
   const modelPath = target.nlu.local.modelPath.trim();
   if (!modelPath) {
@@ -739,6 +768,13 @@ function registerIpc() {
     return session.restart();
   });
 
+  ipcMain.handle('game:diagnose', (_event, utterance: unknown) => {
+    const input = safeText(utterance, 500);
+    if (!input) return { ok: false, error: '请输入要诊断的中文命令。' };
+    if (!nlu) reloadTranslator();
+    return { ok: true, diagnostics: diagnosticsFor(input, currentCommandContext()) };
+  });
+
   ipcMain.handle('game:command', async (_event, utterance: unknown) => {
     const input = safeText(utterance, 500);
     if (!input) return { ok: false, clarify: '请输入命令。' };
@@ -747,15 +783,8 @@ function registerIpc() {
       return { ok: false, clarify: '请先完成存档或读档操作。' };
     }
     if (peekCapture) return { ok: false, clarify: '正在读取物品栏，请稍候。' };
-    const snapshot = lastSnapshot;
-    const context: CommandContext = {
-      room: localizedRoom(),
-      score: snapshot?.score ?? 0,
-      turns: snapshot?.turns ?? 0,
-      recent,
-      observation: observationLines.join('\n').slice(-5000),
-      pending: pendingCommand,
-    };
+    const context = currentCommandContext();
+    const diagnostics = diagnosticsFor(input, context);
     if (!nlu) reloadTranslator();
     const result = await nlu!.interpret(input, context);
     broadcastNluStatus();
@@ -766,6 +795,7 @@ function registerIpc() {
         clarify: result.clarify,
         source: result.source,
         warning: result.warning,
+        diagnostics,
       };
     }
     pendingCommand = null;
@@ -776,6 +806,7 @@ function registerIpc() {
         clarify: sent.error,
         source: result.source,
         warning: result.warning,
+        diagnostics,
       };
     }
     recent.push({ zh: input, en: result.command });
@@ -786,6 +817,7 @@ function registerIpc() {
       confidence: result.confidence,
       source: result.source,
       warning: result.warning,
+      diagnostics,
     };
   });
 
@@ -798,15 +830,7 @@ function registerIpc() {
     ) => {
       const input = safeText(utterance, 4000);
       if (!input) return { reply: '请输入内容。', source: 'rules' as const };
-      const snapshot = lastSnapshot;
-      const context: CommandContext = {
-        room: localizedRoom(),
-        score: snapshot?.score ?? 0,
-        turns: snapshot?.turns ?? 0,
-        recent,
-        observation: observationLines.join('\n').slice(-5000),
-        pending: pendingCommand,
-      };
+      const context = currentCommandContext();
       if (!nlu) reloadTranslator();
       const safeHistory = Array.isArray(history)
         ? history

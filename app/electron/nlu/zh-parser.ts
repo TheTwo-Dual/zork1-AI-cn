@@ -866,3 +866,19 @@ export function parseChinese(
   }
   return parseVerbFirst(significant, context, glossary);
 }
+
+export interface ChineseDiagnostics {
+  tokens: ChineseToken[];
+  result: CommandResult | null;
+}
+
+export function diagnoseChinese(
+  utterance: string,
+  glossary: GlossaryEntry[],
+  context?: CommandContext
+): ChineseDiagnostics {
+  return {
+    tokens: tokenizeChinese(utterance, glossary),
+    result: parseChinese(utterance, glossary, context),
+  };
+}

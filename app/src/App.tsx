@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type {
   AppConfig,
+  CommandDiagnostics,
   CommandResponse,
+  DiagnosticsFinal,
   GameLine,
   GameSnapshot,
   InventoryItem,
@@ -27,6 +29,7 @@ import { MapModal } from './components/MapModal';
 import { InventoryDrawer } from './components/InventoryDrawer';
 import { SaveSlotsModal } from './components/SaveSlotsModal';
 import { HelpModal, SHORTCUTS } from './components/HelpModal';
+import { DiagnosticsPanel } from './components/DiagnosticsPanel';
 import { useFocusTrap } from './useFocusTrap';
 import { COMMAND_NAMES } from './commands';
 
@@ -157,6 +160,12 @@ export default function App() {
   const [map, setMap] = useState<MapState>(() => loadMap());
   const [mapOpen, setMapOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  const [diagnostics, setDiagnostics] = useState<CommandDiagnostics | null>(null);
+  const [diagnosticsFinal, setDiagnosticsFinal] = useState<DiagnosticsFinal | null>(null);
+  const [diagnosticsQuery, setDiagnosticsQuery] = useState('');
+  const [diagnosticsBusy, setDiagnosticsBusy] = useState(false);
+  const [diagnosticsError, setDiagnosticsError] = useState('');
   const [inventoryOpen, setInventoryOpen] = useState(false);
   const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([]);
   const [inventoryLoading, setInventoryLoading] = useState(false);
@@ -196,6 +205,7 @@ export default function App() {
   const guideShown = useRef(false);
   const disorientationKey = useRef<Set<string>>(new Set());
   const busyToken = useRef(0);
+  const diagnosticsToken = useRef(0);
 
   useFocusTrap(settingsOpen, settingsRef);
 
@@ -398,6 +408,7 @@ export default function App() {
         setSaveError('');
         setMapOpen(false);
         setHelpOpen(false);
+        setDiagnosticsOpen(false);
         setInventoryOpen(false);
         setSettingsOpen(false);
         setSaveModalOpen(true);
@@ -482,11 +493,22 @@ export default function App() {
   }, [introVisible]);
 
   useEffect(() => {
-    const panelOpen = mapOpen || helpOpen || inventoryOpen || settingsOpen || saveModalOpen;
+    const panelOpen =
+      mapOpen || helpOpen || diagnosticsOpen || inventoryOpen || settingsOpen || saveModalOpen;
     if (!introVisible && !busy && !exited && !panelOpen) {
       inputRef.current?.focus();
     }
-  }, [introVisible, busy, exited, mapOpen, helpOpen, inventoryOpen, settingsOpen, saveModalOpen]);
+  }, [
+    introVisible,
+    busy,
+    exited,
+    mapOpen,
+    helpOpen,
+    diagnosticsOpen,
+    inventoryOpen,
+    settingsOpen,
+    saveModalOpen,
+  ]);
 
   useEffect(() => {
     if (settingsOpen && !settingsWasOpen.current) {
@@ -504,6 +526,7 @@ export default function App() {
   function closeSoftPanels() {
     setMapOpen(false);
     setHelpOpen(false);
+    setDiagnosticsOpen(false);
     setInventoryOpen(false);
     setSettingsOpen(false);
   }
@@ -515,6 +538,48 @@ export default function App() {
 
   function showGuide() {
     for (const line of GUIDE_LINES) append('system', line);
+  }
+
+  async function refreshDiagnostics(text: string) {
+    const query = text.trim();
+    if (!query) {
+      setDiagnosticsError('请输入要诊断的中文命令。');
+      return;
+    }
+    const token = ++diagnosticsToken.current;
+    setDiagnosticsBusy(true);
+    setDiagnosticsError('');
+    try {
+      const result = await window.api.diagnoseCommand(query);
+      if (token !== diagnosticsToken.current) return;
+      if (!result.ok || !result.diagnostics) {
+        setDiagnosticsError(result.error || '解析诊断失败。');
+        return;
+      }
+      setDiagnostics(result.diagnostics);
+      setDiagnosticsFinal({
+        command: result.diagnostics.rule?.command ?? null,
+        source: result.diagnostics.rule?.source ?? 'rules',
+        confidence: result.diagnostics.rule?.confidence,
+        clarify: result.diagnostics.rule?.clarify ?? null,
+      });
+    } catch (error) {
+      if (token === diagnosticsToken.current) {
+        setDiagnosticsError(`解析诊断失败：${(error as Error).message}`);
+      }
+    } finally {
+      if (token === diagnosticsToken.current) setDiagnosticsBusy(false);
+    }
+  }
+
+  function openDiagnostics() {
+    closeSoftPanels();
+    setDiagnosticsOpen(true);
+    const query = input.trim() || diagnostics?.utterance || '';
+    setDiagnosticsQuery(query);
+    if (query && (!diagnostics || diagnostics.utterance !== query)) {
+      void refreshDiagnostics(query);
+    }
   }
 
   function uiActionFor(text: string): (() => void) | null {
@@ -543,6 +608,7 @@ export default function App() {
         setSettingsOpen(true);
       };
     }
+    if (['诊断', '解析诊断', 'diagnostics', 'debug'].includes(key)) return openDiagnostics;
     if (['新手引导', '引导', 'tutorial', 'guide'].includes(key)) return showGuide;
     if (['新游戏', '重新开始', 'restart'].includes(key)) return () => void newGame();
     if (['关闭', 'close'].includes(key)) return closeAllPanels;
@@ -581,6 +647,16 @@ export default function App() {
     let awaitingSnapshot = false;
     try {
       const response: CommandResponse = await window.api.sendCommand(utterance);
+      if (response.diagnostics) {
+        setDiagnostics(response.diagnostics);
+        setDiagnosticsFinal({
+          command: response.command ?? null,
+          source: response.source,
+          confidence: response.confidence,
+          clarify: response.clarify ?? null,
+        });
+        setDiagnosticsQuery(utterance);
+      }
       if (response.ok) {
         awaitingSnapshot = true;
         if (response.source !== 'rules') lastWarning.current = '';
@@ -798,6 +874,11 @@ export default function App() {
         target?.isContentEditable === true;
       const commandKey = event.ctrlKey || event.metaKey;
 
+      if (commandKey && event.shiftKey && event.key.toLowerCase() === 'd') {
+        event.preventDefault();
+        openDiagnostics();
+        return;
+      }
       if (commandKey && event.key.toLowerCase() === 'm') {
         event.preventDefault();
         closeSoftPanels();
@@ -857,6 +938,10 @@ export default function App() {
           setHelpOpen(false);
           return;
         }
+        if (diagnosticsOpen) {
+          setDiagnosticsOpen(false);
+          return;
+        }
         if (settingsOpen) setSettingsOpen(false);
       }
     };
@@ -868,6 +953,7 @@ export default function App() {
     inventoryOpen,
     mapOpen,
     helpOpen,
+    diagnosticsOpen,
     settingsOpen,
     busy,
     exited,
@@ -1002,6 +1088,15 @@ export default function App() {
           >
             {engineLabel}
           </span>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={openDiagnostics}
+            aria-label="打开解析诊断"
+            title="解析诊断 (Ctrl+Shift+D)"
+          >
+            诊断
+          </button>
           <button
             type="button"
             className="topbar-theme"
@@ -1162,6 +1257,18 @@ export default function App() {
       />
 
       <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
+
+      <DiagnosticsPanel
+        open={diagnosticsOpen}
+        diagnostics={diagnostics}
+        final={diagnosticsFinal}
+        query={diagnosticsQuery}
+        busy={diagnosticsBusy}
+        error={diagnosticsError}
+        onQueryChange={setDiagnosticsQuery}
+        onDiagnose={(value) => void refreshDiagnostics(value)}
+        onClose={() => setDiagnosticsOpen(false)}
+      />
 
       {settingsOpen && (
         <div className="modal-backdrop" onClick={() => !settingsBusy && setSettingsOpen(false)}>
