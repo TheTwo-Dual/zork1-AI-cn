@@ -1,3 +1,5 @@
+import type { PendingCommand } from '../llm';
+
 export type NluBackend = 'rules' | 'local' | 'cloud';
 export type NluSource = NluBackend;
 export type NluState = 'rules' | 'warming' | 'ready' | 'unavailable';
@@ -26,6 +28,7 @@ export interface NluContext {
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
   observation?: string;
+  pending?: PendingCommand | null;
 }
 
 export interface NluStatus {
@@ -43,6 +46,7 @@ export interface NluResult {
   clarify: string | null;
   source: NluSource;
   warning?: string;
+  pending?: PendingCommand | null;
 }
 
 export interface ChatResult {

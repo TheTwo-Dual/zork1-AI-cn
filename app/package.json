@@ -1,6 +1,6 @@
 {
   "name": "zork1-cn-desktop",
-  "version": "2.6.9",
+  "version": "2.6.10",
   "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",

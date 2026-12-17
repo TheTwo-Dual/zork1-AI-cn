@@ -130,6 +130,30 @@ assert.equal(
   'take egg',
   '拿起应优先使用上一条命令里的蛋'
 );
+const ambiguous = ruleBasedMap('拿起', glossary, vocabulary, {
+  room: '白房子西侧',
+  score: 0,
+  turns: 0,
+  recent: [],
+  observation: 'There is a small mailbox here. A door is west.',
+});
+assert.equal(ambiguous.command, null, '多物品时不应擅自选一个');
+assert.ok(ambiguous.pending?.candidates.includes('small mailbox'), '应保留邮箱候选');
+assert.ok(ambiguous.pending?.candidates.includes('door'), '应保留门候选');
+assert.ok(ambiguous.clarify?.includes('小邮箱'), '追问里应显示中文物品名');
+assert.equal(
+  ruleBasedMap('邮箱', glossary, vocabulary, {
+    room: '白房子西侧',
+    score: 0,
+    turns: 0,
+    recent: [],
+    observation: 'There is a small mailbox here. A door is west.',
+    pending: ambiguous.pending,
+  }).command,
+  'take mailbox',
+  '回答物品名后应补全 take mailbox'
+);
+
 assert.equal(
   ruleBasedMap('打开它', glossary, vocabulary, {
     room: '白房子西侧',

@@ -53,6 +53,18 @@ async function main() {
     observation: 'In the bird\'s nest is a large egg encrusted with precious jewels.',
   });
   assert(contextualTake.command === 'take egg', '拿起结合场景 -> take egg');
+  const ambiguous = await rules.interpret('拿起', {
+    ...context,
+    observation: 'There is a small mailbox here. A lamp is on the table.',
+  });
+  assert(ambiguous.command === null, '多物品时命令应为空');
+  assert(ambiguous.pending?.verb === 'take', '多物品时应保留待补全动作');
+  const answered = await rules.interpret('邮箱', {
+    ...context,
+    observation: 'There is a small mailbox here. A lamp is on the table.',
+    pending: ambiguous.pending,
+  });
+  assert(answered.command === 'take mailbox', '回答物品名后补成 take mailbox');
   const followUpTake = await rules.interpret('蛋', {
     ...context,
     recent: [{ zh: '拿起', en: 'take' }],

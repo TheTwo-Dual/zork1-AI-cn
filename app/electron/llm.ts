@@ -14,6 +14,12 @@ export interface CommandContext {
   turns: number;
   recent: Array<{ zh: string; en: string; result?: string }>;
   observation?: string;
+  pending?: PendingCommand | null;
+}
+
+export interface PendingCommand {
+  verb: string;
+  candidates: string[];
 }
 
 export interface CommandResult {
@@ -22,6 +28,7 @@ export interface CommandResult {
   clarify: string | null;
   source: 'llm' | 'rules';
   warning?: string;
+  pending?: PendingCommand | null;
 }
 
 const INPUT_TYPES = new Set(['noun', 'verb', 'adjective', 'preposition', 'direction', 'buzz', 'meta']);
@@ -338,14 +345,61 @@ function lastEnglishObject(text: string, glossary: GlossaryEntry[]): string | nu
   return matches.length ? matches[matches.length - 1].en : null;
 }
 
+function observedObjects(text: string, glossary: GlossaryEntry[]): string[] {
+  const seen = new Set<string>();
+  const objects: string[] = [];
+  for (const match of englishObjectMatches(text, glossary)) {
+    const key = match.en.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    objects.push(match.en);
+  }
+  return objects;
+}
+
 function resolveContextObject(
   context: CommandContext | undefined,
   glossary: GlossaryEntry[]
-): string | null {
-  if (!context) return null;
+): { object: string | null; candidates: string[] } {
+  if (!context) return { object: null, candidates: [] };
   const lastCommand = context.recent.at(-1);
   const recent = lastCommand ? lastEnglishObject(lastCommand.en, glossary) : null;
-  return recent ?? lastEnglishObject(context.observation ?? '', glossary);
+  if (recent) return { object: recent, candidates: [recent] };
+  const candidates = observedObjects(context.observation ?? '', glossary);
+  return {
+    object: candidates.length === 1 ? candidates[0] : null,
+    candidates,
+  };
+}
+
+const VERB_ZH: Record<string, string> = {
+  take: '拿',
+  drop: '放下',
+  examine: '查看',
+  open: '打开',
+  close: '关上',
+  read: '阅读',
+  wave: '挥动',
+  light: '点亮',
+  extinguish: '熄灭',
+  eat: '吃',
+  drink: '喝',
+  wear: '穿上',
+  remove: '脱下',
+};
+
+function ambiguityClarify(
+  verb: string,
+  candidates: string[],
+  glossary: GlossaryEntry[]
+): string {
+  const labels = candidates.map((en) => {
+    const entry = glossary.find(
+      (item) => CONTEXT_OBJECT_TYPES.has(item.type) && item.en.toLowerCase() === en.toLowerCase()
+    );
+    return entry?.zh ?? en;
+  });
+  return `当前场景有多个可以指代的东西：${labels.join('、')}。你想${VERB_ZH[verb] ?? verb}哪一个？直接说物品名即可。`;
 }
 
 function directionFor(text: string, glossary: GlossaryEntry[]): string | null {
@@ -482,15 +536,39 @@ export function ruleBasedMap(
   const chinese = chineseIntent(text);
   if (chinese) return chinese;
 
+  if (context?.pending) {
+    const object = firstObject(text, glossary);
+    if (object) {
+      return {
+        command: `${context.pending.verb} ${object}`,
+        confidence: 0.9,
+        clarify: null,
+        source: 'rules',
+      };
+    }
+  }
+
   for (const [pattern, verb] of CONTEXTUAL_RULES) {
     if (!pattern.test(text)) continue;
-    const object = resolveContextObject(context, glossary);
-    return {
-      command: object ? `${verb} ${object}` : verb,
-      confidence: 0.9,
-      clarify: null,
-      source: 'rules',
-    };
+    const resolution = resolveContextObject(context, glossary);
+    if (resolution.object) {
+      return {
+        command: `${verb} ${resolution.object}`,
+        confidence: 0.9,
+        clarify: null,
+        source: 'rules',
+      };
+    }
+    if (resolution.candidates.length > 1) {
+      return {
+        command: null,
+        confidence: 0.9,
+        clarify: ambiguityClarify(verb, resolution.candidates, glossary),
+        source: 'rules',
+        pending: { verb, candidates: resolution.candidates },
+      };
+    }
+    return { command: verb, confidence: 0.9, clarify: null, source: 'rules' };
   }
 
   for (const [pattern, command] of META_RULES) {

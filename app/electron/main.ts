@@ -10,6 +10,7 @@ import {
   testLlm,
   type CommandContext,
   type GlossaryEntry,
+  type PendingCommand,
 } from './llm';
 import { NluService } from './nlu';
 import type { NluStatus } from './nlu/types';
@@ -40,6 +41,7 @@ let lastSnapshot: GameSnapshot | null = null;
 let recent: Array<{ zh: string; en: string; result?: string }> = [];
 let observationLines: string[] = [];
 let observationRoom = '';
+let pendingCommand: PendingCommand | null = null;
 let handlingSpecial = false;
 let pendingSpecial: GameSnapshot['special'] = null;
 let translationQueue: Promise<void> = Promise.resolve();
@@ -447,6 +449,7 @@ function startGame() {
   recent = [];
   observationLines = [];
   observationRoom = '';
+  pendingCommand = null;
   handlingSpecial = false;
   pendingSpecial = null;
   if (peekCapture) {
@@ -751,11 +754,13 @@ function registerIpc() {
       turns: snapshot?.turns ?? 0,
       recent,
       observation: observationLines.join('\n').slice(-5000),
+      pending: pendingCommand,
     };
     if (!nlu) reloadTranslator();
     const result = await nlu!.interpret(input, context);
     broadcastNluStatus();
     if (!result.command) {
+      pendingCommand = result.pending ?? null;
       return {
         ok: false,
         clarify: result.clarify,
@@ -763,6 +768,7 @@ function registerIpc() {
         warning: result.warning,
       };
     }
+    pendingCommand = null;
     const sent = session.sendCommand(result.command);
     if (!sent.ok) {
       return {
@@ -799,6 +805,7 @@ function registerIpc() {
         turns: snapshot?.turns ?? 0,
         recent,
         observation: observationLines.join('\n').slice(-5000),
+        pending: pendingCommand,
       };
       if (!nlu) reloadTranslator();
       const safeHistory = Array.isArray(history)

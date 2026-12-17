@@ -148,6 +148,7 @@ export class NluService {
       clarify: rule.clarify,
       source: 'rules',
       warning,
+      pending: rule.pending ?? null,
     };
   }
 
@@ -168,6 +169,7 @@ export class NluService {
     if (windowFallback) return windowFallback;
     const rule = ruleBasedMap(utterance, this.glossary, this.vocabulary, context);
     if (!this.resolved) return this.fallback(rule);
+    if (rule.pending) return this.fallback(rule);
     if (!rule.command && rule.confidence >= 0.85) return this.fallback(rule);
     if (rule.command && rule.confidence >= 0.85) return this.fallback(rule);
     if (Date.now() < this.cooldownUntil) {
