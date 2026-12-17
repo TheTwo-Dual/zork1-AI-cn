@@ -124,6 +124,7 @@ npm run test:messages
 npm run test:map
 npm run test:map-labels
 npm run test:commands
+npm run test:parser
 npm run test:coverage
 npm run sbom           # 生成 release/sbom.cdx.json（CycloneDX）
 ```

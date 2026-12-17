@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import type { AppConfig } from './config';
+import { parseChinese } from './nlu/zh-parser';
 
 export interface GlossaryEntry {
   zh: string;
@@ -427,8 +428,9 @@ function normalizeCommand(command: string): string {
 }
 
 export function validateCommand(command: string, vocabulary: Set<string>): boolean {
-  if (!/^[a-z0-9#-]+(?: [a-z0-9#-]+){0,5}$/.test(command)) return false;
-  return command
+  const normalized = command.toLowerCase();
+  if (!/^[a-z0-9#-]+(?: [a-z0-9#-]+){0,5}$/.test(normalized)) return false;
+  return normalized
     .split(' ')
     .filter(Boolean)
     .every((word) => vocabulary.has(word) || SPECIAL_WORDS.has(word));
@@ -535,6 +537,11 @@ export function ruleBasedMap(
 
   const chinese = chineseIntent(text);
   if (chinese) return chinese;
+
+  const parsed = parseChinese(text, glossary);
+  if (parsed?.command && validateCommand(parsed.command, vocabulary)) {
+    return parsed;
+  }
 
   if (context?.pending) {
     const object = firstObject(text, glossary);

@@ -13,7 +13,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "sbom": "node scripts/sbom.mjs",
-    "check": "tsc --noEmit && npm run test:map && npm run test:map-labels && npm run test:commands && npm run test:coverage && npm run test:messages && npm run test:translation && npm run test:nlu && npm run test:session && npm run test:restart && npm run build",
+    "check": "tsc --noEmit && npm run test:map && npm run test:map-labels && npm run test:commands && npm run test:parser && npm run test:coverage && npm run test:messages && npm run test:translation && npm run test:nlu && npm run test:session && npm run test:restart && npm run build",
     "preview": "electron-vite preview",
     "test:session": "tsx scripts/test-session.ts",
     "dist:linux": "electron-vite build && electron-builder --linux AppImage --publish never",
@@ -27,6 +27,7 @@
     "test:messages": "tsx scripts/test-message-limit.ts",
     "test:map": "tsx scripts/test-map.ts",
     "test:commands": "tsx scripts/test-commands.ts",
+    "test:parser": "tsx scripts/test-parser.ts",
     "test:coverage": "tsx scripts/test-translation-coverage.ts",
     "fetch:runtime": "node scripts/fetch-runtime.mjs",
     "test:map-labels": "tsx scripts/test-map-labels.ts"
