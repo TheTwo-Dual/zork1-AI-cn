@@ -18,7 +18,9 @@ function runtimeDir() {
   const root = app.isPackaged
     ? path.join(process.resourcesPath, 'runtime')
     : path.join(app.getAppPath(), 'runtime');
-  return path.join(root, process.platform === 'win32' ? 'win' : 'linux');
+  const platform =
+    process.platform === 'win32' ? 'win' : process.platform === 'darwin' ? 'mac' : 'linux';
+  return path.join(root, platform);
 }
 
 function serverBinary() {
@@ -81,7 +83,11 @@ export class LocalModelRuntime {
     await this.stop();
     const binary = serverBinary();
     if (!fs.existsSync(binary)) {
-      return this.fail('未找到本地模型运行库，请重新安装应用或运行 npm run fetch:runtime。');
+      return this.fail(
+        process.platform === 'darwin'
+          ? 'macOS 版暂未内置本地模型运行库，请使用规则模式或自行放置 runtime/mac。'
+          : '未找到本地模型运行库，请重新安装应用或运行 npm run fetch:runtime。'
+      );
     }
 
     this.modelPath = resolved;

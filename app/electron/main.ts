@@ -45,6 +45,8 @@ let autoSaveInProgress = false;
 let autoSaveTarget: string | null = null;
 let autoSaveTimer: ReturnType<typeof setTimeout> | null = null;
 let allowWindowClose = false;
+let quitAllowed = false;
+let quitAutoSaveStarted = false;
 const modelRuntime = new LocalModelRuntime();
 
 interface PeekCapture {
@@ -161,8 +163,7 @@ function createWindow() {
       event.preventDefault();
       return;
     }
-    if (!config.ui.autoSaveOnQuit) return;
-    if (!session || !lastSnapshot?.input || handlingSpecial || pendingSpecial) return;
+    if (!canAutoSaveOnQuit()) return;
     event.preventDefault();
     beginAutoSaveAndClose();
   });
@@ -260,6 +261,16 @@ function handleSpecial(special: GameSnapshot['special']) {
   pendingSpecial = special;
 }
 
+function canAutoSaveOnQuit() {
+  return Boolean(
+    config?.ui.autoSaveOnQuit &&
+      session &&
+      lastSnapshot?.input &&
+      !handlingSpecial &&
+      !pendingSpecial
+  );
+}
+
 function finishAutoSaveQuit() {
   if (autoSaveTimer) {
     clearTimeout(autoSaveTimer);
@@ -274,6 +285,7 @@ function finishAutoSaveQuit() {
     deleteSaveSlot('autosave');
   }
   allowWindowClose = true;
+  quitAllowed = true;
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.close();
   app.quit();
 }
@@ -485,6 +497,7 @@ async function prepareModelRuntime(target: AppConfig): Promise<ModelRuntimeStatu
   if (!modelPath) {
     await modelRuntime.stop();
     target.nlu.local.enabled = false;
+    target.llm.enabled = false;
     return modelRuntime.status;
   }
   const status = await modelRuntime.start(modelPath);
@@ -497,6 +510,7 @@ async function prepareModelRuntime(target: AppConfig): Promise<ModelRuntimeStatu
     target.llm.enabled = target.translation.mode === 'tm+llm';
   } else {
     target.nlu.local.enabled = false;
+    target.llm.enabled = false;
   }
   return status;
 }
@@ -687,7 +701,7 @@ function registerIpc() {
   });
 
   ipcMain.handle('app:quit', () => {
-    mainWindow?.close();
+    app.quit();
   });
 
   ipcMain.handle('app:relaunch', async () => {
@@ -818,7 +832,22 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
-app.on('before-quit', () => {
+app.on('before-quit', (event) => {
+  if (!quitAllowed) {
+    if (autoSaveInProgress || quitAutoSaveStarted) {
+      event.preventDefault();
+      return;
+    }
+    if (canAutoSaveOnQuit()) {
+      event.preventDefault();
+      quitAutoSaveStarted = true;
+      setImmediate(() => {
+        quitAutoSaveStarted = false;
+        beginAutoSaveAndClose();
+      });
+      return;
+    }
+  }
   session?.destroy();
   void modelRuntime.stop();
 });
