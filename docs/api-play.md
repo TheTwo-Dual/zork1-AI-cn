@@ -2,11 +2,13 @@
 
 ## 最省事：Windows 双击启动
 
-如果你不想开三个 PowerShell 窗口，直接用工具包里的：
+从 Release 下载 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，解压后双击里面的：
 
 ```text
 Start-ZorkAI.cmd
 ```
+
+工具包自带 `node.exe` 和 `puppeteer-core`，不需要单独安装 Node.js 或运行 `npm install`。
 
 双击后第一次会让你填一次：
 
@@ -20,8 +22,7 @@ Start-ZorkAI.cmd
 也可以命令行运行：
 
 ```powershell
-cd C:\ZorkAI\zork1-ai-test-tools
-npm install
+cd C:\ZorkAI\zork1-ai-tools-3.0.1.0
 npm run ai
 ```
 

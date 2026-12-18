@@ -2,18 +2,34 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 
-where node >nul 2>nul
-if errorlevel 1 (
-  echo.
-  echo 没有找到 Node.js。
-  echo 请先安装 Node.js 20 LTS：https://nodejs.org/
-  echo.
-  pause
-  exit /b 1
+set "BUNDLED_NODE=%~dp0node\node.exe"
+if exist "%BUNDLED_NODE%" (
+  set "NODE_CMD=%BUNDLED_NODE%"
+  set "PATH=%~dp0node;%PATH%"
+) else (
+  where node >nul 2>nul
+  if errorlevel 1 (
+    echo.
+    echo 没有找到 Node.js，也没有找到工具包自带的 node\node.exe。
+    echo 请重新解压完整的 AI 工具包，或安装 Node.js 20 LTS：https://nodejs.org/
+    echo.
+    pause
+    exit /b 1
+  )
+  set "NODE_CMD=node"
 )
 
 if not exist "node_modules\puppeteer-core" (
   echo 首次运行，正在安装依赖...
+  where npm >nul 2>nul
+  if errorlevel 1 (
+    echo.
+    echo 找不到 npm，且工具包内没有 node_modules。
+    echo 请重新解压完整的 AI 工具包。
+    echo.
+    pause
+    exit /b 1
+  )
   call npm install
   if errorlevel 1 (
     echo.
@@ -23,6 +39,6 @@ if not exist "node_modules\puppeteer-core" (
   )
 )
 
-node scripts\start-ai.mjs
+"%NODE_CMD%" scripts\start-ai.mjs
 echo.
 pause

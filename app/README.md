@@ -47,9 +47,13 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 Windows 下最省事：双击 `Start-ZorkAI.cmd`，首次填一次游戏路径、API 地址、模型名和 Key，之后它会自动启动游戏、API 和 AI。
 
-也可以手动运行：
+Windows 用户可以直接下载 Release 中的 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，
+解压后双击 `Start-ZorkAI.cmd`。工具包自带 Node 和依赖，不需要另外安装 Node.js。
+
+也可以从源码手动运行：
 
 ```bash
+npm install
 npm run ai
 ```
 

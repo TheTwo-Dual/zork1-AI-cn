@@ -73,6 +73,9 @@ npm run dist:win     # 生成 Windows NSIS 安装包
 `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`。
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
+想用 AI 自动试玩，另外下载 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，解压后双击
+`Start-ZorkAI.cmd`。工具包自带 Node 和依赖，不需要单独安装 Node.js。
+
 详见 [app/README.md](app/README.md)。
 
 版本记录：[CHANGELOG.md](CHANGELOG.md)。

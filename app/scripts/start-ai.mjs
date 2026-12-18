@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import readline from 'node:readline/promises';
@@ -22,14 +22,32 @@ const DEFAULTS = {
   apiPort: 8787,
 };
 
+function findPortableGames() {
+  const roots = [APP_DIR, path.dirname(APP_DIR), process.cwd()];
+  const found = [];
+  for (const root of roots) {
+    try {
+      for (const name of readdirSync(root)) {
+        if (!/^Zork-I-CN-.*Windows-x64-Portable$/i.test(name)) continue;
+        const exe = path.join(root, name, 'Zork I 中文版.exe');
+        if (existsSync(exe)) found.push(exe);
+      }
+    } catch {
+      // Ignore unreadable folders and keep looking.
+    }
+  }
+  return found;
+}
+
 function detectGame() {
   const candidates = [
+    ...findPortableGames(),
+    path.join(APP_DIR, 'Zork I 中文版.exe'),
     path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),
     path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.exe'),
     path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.AppImage'),
     process.env.LOCALAPPDATA &&
       path.join(process.env.LOCALAPPDATA, 'Programs', 'zork1-cn-desktop', 'Zork I 中文版.exe'),
-    'C:\\ZorkAI\\Zork-I-CN-v3.0.1.0-Windows-x64-Portable\\Zork I 中文版.exe',
   ].filter(Boolean);
   return candidates.find((candidate) => existsSync(candidate)) || '';
 }
@@ -170,7 +188,7 @@ async function main() {
   try {
     if (!(await fetch(cdpUrl, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok).catch(() => false))) {
       game = startGame(config);
-      await waitFor(cdpUrl, '游戏调试端口');
+      await waitFor(cdpUrl, '游戏调试端口', 60000);
     } else {
       console.log('游戏已经在运行，直接使用。');
     }
