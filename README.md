@@ -64,15 +64,17 @@ __桌面版（中文，离线）__
 cd app
 npm install
 npm run dev          # 开发
-npm run dist:linux   # 生成 release/Zork-I-CN-v2.6.15.0.AppImage
+npm run dist:linux   # 生成 release/Zork-I-CN-v3.0.0.0.AppImage
 npm run dist:win     # 生成 Windows NSIS 安装包
 ```
 
-Windows 用户可直接运行 Release 中的 `Zork-I-CN-v2.6.14.0.exe`，或解压
-`Zork-I-CN-v2.6.14.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`。
-当前 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
+当前 Release 提供 Linux AppImage。Windows 用户可继续使用历史版本
+`Zork-I-CN-v2.6.14.0.exe`，或解压 `Zork-I-CN-v2.6.14.0-Windows-x64-Portable.zip`
+后运行 `Zork I 中文版.exe`。Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 详见 [app/README.md](app/README.md)。
+
+版本记录：[CHANGELOG.md](CHANGELOG.md)。
 
 v2.5.x 阶段任务总结：[docs/v2.5-summary.md](docs/v2.5-summary.md)。
 
