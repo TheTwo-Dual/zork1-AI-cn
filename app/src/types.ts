@@ -1,3 +1,5 @@
+import type { ShortcutMap } from '../shared/shortcuts';
+
 export interface GameLine {
   style: string;
   text: string;
@@ -94,7 +96,12 @@ export interface AppConfig {
   llm: LlmConfig;
   nlu: NluConfig;
   translation: TranslationConfig;
-  ui: { fontSize: number; theme: 'dark' | 'light'; autoSaveOnQuit: boolean };
+  ui: {
+    fontSize: number;
+    theme: 'dark' | 'light';
+    autoSaveOnQuit: boolean;
+    shortcuts: ShortcutMap;
+  };
 }
 
 export interface ModelImportResponse {

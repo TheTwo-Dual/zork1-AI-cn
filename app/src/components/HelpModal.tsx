@@ -1,26 +1,20 @@
 import { useRef } from 'react';
 import { useFocusTrap } from '../useFocusTrap';
 import { COMMAND_HELP } from '../commands';
+import {
+  FIXED_SHORTCUTS,
+  SHORTCUT_ITEMS,
+  formatShortcut,
+  type ShortcutMap,
+} from '../../shared/shortcuts';
 
 interface HelpModalProps {
   open: boolean;
   onClose: () => void;
+  shortcuts: ShortcutMap;
 }
 
-export const SHORTCUTS = [
-  ['控制键 + M', '地图'],
-  ['控制键 + I', '物品栏'],
-  ['控制键 + S', '存档'],
-  ['控制键 + O', '读档'],
-  ['控制键 + ,', '设置'],
-  ['控制键 + /', '帮助'],
-  ['控制键 + Shift + D', '解析诊断'],
-  ['↑ / ↓', '历史命令'],
-  ['制表键', '补全命令'],
-  ['退出键', '关闭面板'],
-];
-
-export function HelpModal({ open, onClose }: HelpModalProps) {
+export function HelpModal({ open, onClose, shortcuts }: HelpModalProps) {
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(open, ref);
   if (!open) return null;
@@ -59,7 +53,15 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
             <section>
               <h3>快捷键</h3>
               <dl className="help-list">
-                {SHORTCUTS.map(([keys, description]) => (
+                {SHORTCUT_ITEMS.map(({ action, description }) => (
+                  <div key={action}>
+                    <dt>
+                      <kbd>{formatShortcut(shortcuts[action])}</kbd>
+                    </dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+                {FIXED_SHORTCUTS.map(([keys, description]) => (
                   <div key={keys}>
                     <dt>
                       <kbd>{keys}</kbd>

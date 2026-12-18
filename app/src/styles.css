@@ -183,7 +183,7 @@ button:disabled {
   display: flex;
   flex: 1;
   justify-content: flex-end;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
   overflow: hidden;
   color: var(--muted);
@@ -230,7 +230,8 @@ button:disabled {
   color: var(--faint);
 }
 
-.topbar-settings:hover {
+.topbar-settings:hover,
+.topbar-settings[aria-pressed="true"] {
   color: var(--text);
   text-decoration: underline;
 }
@@ -2170,13 +2171,46 @@ legend {
 }
 
 .settings-shortcuts dt {
-  flex: 0 0 92px;
+  flex: 0 0 118px;
+  white-space: nowrap;
 }
 
 .settings-shortcuts dd {
   margin: 0;
   color: var(--muted);
   font-size: 9px;
+}
+
+.shortcut-edit {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.shortcut-edit::before {
+  content: "[";
+  color: var(--faint);
+}
+
+.shortcut-edit::after {
+  content: "]";
+  color: var(--faint);
+}
+
+.shortcut-edit:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.shortcut-error {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 9px;
+  line-height: 1.5;
 }
 
 .settings-shortcuts kbd {

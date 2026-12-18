@@ -28,7 +28,17 @@ import {
 import { MapModal } from './components/MapModal';
 import { InventoryDrawer } from './components/InventoryDrawer';
 import { SaveSlotsModal } from './components/SaveSlotsModal';
-import { HelpModal, SHORTCUTS } from './components/HelpModal';
+import { HelpModal } from './components/HelpModal';
+import {
+  DEFAULT_SHORTCUTS,
+  SHORTCUT_ACTIONS,
+  SHORTCUT_ITEMS,
+  SHORTCUT_LABELS,
+  formatShortcut,
+  shortcutFromKeyboardEvent,
+  shortcutMatches,
+  type ShortcutAction,
+} from '../shared/shortcuts';
 import { DiagnosticsPanel } from './components/DiagnosticsPanel';
 import { useFocusTrap } from './useFocusTrap';
 import { COMMAND_NAMES } from './commands';
@@ -74,6 +84,7 @@ const DEFAULT_CONFIG: AppConfig = {
     fontSize: 16,
     theme: 'dark',
     autoSaveOnQuit: true,
+    shortcuts: DEFAULT_SHORTCUTS,
   },
 };
 
@@ -154,6 +165,8 @@ export default function App() {
   const [draft, setDraft] = useState<AppConfig>(DEFAULT_CONFIG);
   const [testResult, setTestResult] = useState<string | null>(null);
   const [settingsBusy, setSettingsBusy] = useState(false);
+  const [recordingShortcut, setRecordingShortcut] = useState<ShortcutAction | null>(null);
+  const [shortcutError, setShortcutError] = useState('');
   const [exited, setExited] = useState(false);
   const [nluStatus, setNluStatus] = useState<NluStatus | null>(null);
   const [introVisible, setIntroVisible] = useState(true);
@@ -515,8 +528,52 @@ export default function App() {
       setDraft(config);
       setTestResult(null);
     }
+    if (!settingsOpen) {
+      setRecordingShortcut(null);
+      setShortcutError('');
+    }
     settingsWasOpen.current = settingsOpen;
   }, [settingsOpen, config]);
+
+  useEffect(() => {
+    if (!recordingShortcut) return;
+    const onCapture = (event: KeyboardEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.key === 'Escape') {
+        setRecordingShortcut(null);
+        setShortcutError('');
+        return;
+      }
+      if (!event.ctrlKey && !event.metaKey && !event.altKey) {
+        setShortcutError('请使用 Ctrl/Cmd 或 Alt 组合键。');
+        return;
+      }
+      const shortcut = shortcutFromKeyboardEvent(event);
+      if (!shortcut) {
+        setShortcutError('这个键不能用作快捷键，请换一个。');
+        return;
+      }
+      const conflict = SHORTCUT_ACTIONS.find(
+        (action) => action !== recordingShortcut && draft.ui.shortcuts[action] === shortcut
+      );
+      if (conflict) {
+        setShortcutError(`与「${SHORTCUT_LABELS[conflict]}」冲突，请换一个组合。`);
+        return;
+      }
+      setDraft((current) => ({
+        ...current,
+        ui: {
+          ...current.ui,
+          shortcuts: { ...current.ui.shortcuts, [recordingShortcut]: shortcut },
+        },
+      }));
+      setRecordingShortcut(null);
+      setShortcutError('');
+    };
+    window.addEventListener('keydown', onCapture, true);
+    return () => window.removeEventListener('keydown', onCapture, true);
+  }, [recordingShortcut, draft.ui.shortcuts]);
 
   useEffect(() => {
     mapRef.current = map;
@@ -698,6 +755,63 @@ export default function App() {
     }
   };
 
+  const shortcuts = config.ui.shortcuts ?? DEFAULT_SHORTCUTS;
+
+  function togglePanel(action: ShortcutAction) {
+    if (saveModalOpen && action !== 'save' && action !== 'restore') return;
+    if (settingsBusy && settingsOpen) return;
+    switch (action) {
+      case 'map':
+        if (mapOpen) {
+          setMapOpen(false);
+          return;
+        }
+        closeSoftPanels();
+        setMapOpen(true);
+        return;
+      case 'inventory':
+        if (settingsOpen) return;
+        if (inventoryOpen) {
+          setInventoryOpen(false);
+          return;
+        }
+        void openInventory();
+        return;
+      case 'save':
+      case 'restore':
+        if (saveModalOpen) {
+          if (saveMode === action) void respondSpecial({ action: 'cancel' });
+          return;
+        }
+        if (settingsOpen || inventoryOpen || mapOpen || helpOpen || diagnosticsOpen) return;
+        void send(action === 'save' ? '存档' : '读档');
+        return;
+      case 'settings':
+        if (settingsOpen) {
+          if (!settingsBusy) setSettingsOpen(false);
+          return;
+        }
+        closeSoftPanels();
+        setSettingsOpen(true);
+        return;
+      case 'help':
+        if (helpOpen) {
+          setHelpOpen(false);
+          return;
+        }
+        closeSoftPanels();
+        setHelpOpen(true);
+        return;
+      case 'diagnostics':
+        if (diagnosticsOpen) {
+          setDiagnosticsOpen(false);
+          return;
+        }
+        openDiagnostics();
+        return;
+    }
+  }
+
   async function loadInventory(force = false) {
     if (exitedRef.current || busy) return;
     if (!force && inventoryLoaded.current && !inventoryDirty.current) return;
@@ -872,53 +986,46 @@ export default function App() {
         target?.tagName === 'INPUT' ||
         target?.tagName === 'TEXTAREA' ||
         target?.isContentEditable === true;
-      const commandKey = event.ctrlKey || event.metaKey;
+      if (recordingShortcut) return;
 
-      if (commandKey && event.shiftKey && event.key.toLowerCase() === 'd') {
+      if (shortcutMatches(event, shortcuts.diagnostics)) {
         event.preventDefault();
-        openDiagnostics();
+        togglePanel('diagnostics');
         return;
       }
-      if (commandKey && event.key.toLowerCase() === 'm') {
+      if (shortcutMatches(event, shortcuts.map)) {
         event.preventDefault();
-        closeSoftPanels();
-        setMapOpen(true);
+        togglePanel('map');
         return;
       }
-      if (commandKey && event.key.toLowerCase() === 'i') {
-        if (saveModalOpen || settingsOpen) return;
+      if (shortcutMatches(event, shortcuts.inventory)) {
         event.preventDefault();
-        void openInventory();
+        togglePanel('inventory');
         return;
       }
-      if (commandKey && event.key.toLowerCase() === 's') {
-        if (saveModalOpen || settingsOpen || inventoryOpen || mapOpen || helpOpen) return;
+      if (shortcutMatches(event, shortcuts.save)) {
         event.preventDefault();
-        void send('存档');
+        togglePanel('save');
         return;
       }
-      if (commandKey && event.key.toLowerCase() === 'o') {
-        if (saveModalOpen || settingsOpen || inventoryOpen || mapOpen || helpOpen) return;
+      if (shortcutMatches(event, shortcuts.restore)) {
         event.preventDefault();
-        void send('读档');
+        togglePanel('restore');
         return;
       }
-      if (commandKey && event.key === ',') {
+      if (shortcutMatches(event, shortcuts.settings)) {
         event.preventDefault();
-        closeSoftPanels();
-        setSettingsOpen(true);
+        togglePanel('settings');
         return;
       }
-      if ((commandKey && event.key === '/') || event.key === 'F1') {
+      if (shortcutMatches(event, shortcuts.help) || event.key === 'F1') {
         event.preventDefault();
-        closeSoftPanels();
-        setHelpOpen(true);
+        togglePanel('help');
         return;
       }
       if (!typing && event.key === '?') {
         event.preventDefault();
-        closeSoftPanels();
-        setHelpOpen(true);
+        togglePanel('help');
         return;
       }
       if (event.key === 'Escape') {
@@ -955,6 +1062,10 @@ export default function App() {
     helpOpen,
     diagnosticsOpen,
     settingsOpen,
+    settingsBusy,
+    saveMode,
+    recordingShortcut,
+    shortcuts,
     busy,
     exited,
     send,
@@ -1091,9 +1202,60 @@ export default function App() {
           <button
             type="button"
             className="topbar-settings"
-            onClick={openDiagnostics}
-            aria-label="打开解析诊断"
-            title="解析诊断 (Ctrl+Shift+D)"
+            onClick={() => togglePanel('map')}
+            aria-pressed={mapOpen}
+            aria-label="打开或关闭地图"
+            title={`地图 (${formatShortcut(shortcuts.map)})`}
+          >
+            地图
+          </button>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={() => togglePanel('inventory')}
+            aria-pressed={inventoryOpen}
+            aria-label="打开或关闭物品栏"
+            title={`物品栏 (${formatShortcut(shortcuts.inventory)})`}
+          >
+            物品
+          </button>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={() => togglePanel('save')}
+            aria-pressed={saveModalOpen && saveMode === 'save'}
+            aria-label="打开或关闭存档面板"
+            title={`存档 (${formatShortcut(shortcuts.save)})`}
+          >
+            存档
+          </button>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={() => togglePanel('restore')}
+            aria-pressed={saveModalOpen && saveMode === 'restore'}
+            aria-label="打开或关闭读档面板"
+            title={`读档 (${formatShortcut(shortcuts.restore)})`}
+          >
+            读档
+          </button>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={() => togglePanel('help')}
+            aria-pressed={helpOpen}
+            aria-label="打开或关闭帮助"
+            title={`帮助 (${formatShortcut(shortcuts.help)})`}
+          >
+            帮助
+          </button>
+          <button
+            type="button"
+            className="topbar-settings"
+            onClick={() => togglePanel('diagnostics')}
+            aria-pressed={diagnosticsOpen}
+            aria-label="打开或关闭解析诊断"
+            title={`解析诊断 (${formatShortcut(shortcuts.diagnostics)})`}
           >
             诊断
           </button>
@@ -1109,12 +1271,10 @@ export default function App() {
           <button
             type="button"
             className="topbar-settings"
-            onClick={() => {
-              closeSoftPanels();
-              setSettingsOpen(true);
-            }}
-            aria-label="打开设置"
-            title="设置 (Ctrl+,)"
+            onClick={() => togglePanel('settings')}
+            aria-pressed={settingsOpen}
+            aria-label="打开或关闭设置"
+            title={`设置 (${formatShortcut(shortcuts.settings)})`}
           >
             设置
           </button>
@@ -1256,7 +1416,7 @@ export default function App() {
         onClose={() => setMapOpen(false)}
       />
 
-      <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <HelpModal open={helpOpen} shortcuts={shortcuts} onClose={() => setHelpOpen(false)} />
 
       <DiagnosticsPanel
         open={diagnosticsOpen}
@@ -1495,24 +1655,49 @@ export default function App() {
               <section className="settings-card">
                 <h3>快捷键</h3>
                 <dl className="settings-shortcuts">
-                  {SHORTCUTS.map(([keys, description]) => (
-                    <div key={keys}>
+                  {SHORTCUT_ITEMS.map(({ action, label }) => (
+                    <div key={action}>
                       <dt>
-                        <kbd>{keys}</kbd>
+                        <kbd>{formatShortcut(draft.ui.shortcuts[action] ?? DEFAULT_SHORTCUTS[action])}</kbd>
                       </dt>
-                      <dd>{description}</dd>
+                      <dd>{label}</dd>
+                      <button
+                        type="button"
+                        className="shortcut-edit"
+                        onClick={() => {
+                          setShortcutError('');
+                          setRecordingShortcut(recordingShortcut === action ? null : action);
+                        }}
+                      >
+                        {recordingShortcut === action ? '按下新键…' : '修改'}
+                      </button>
                     </div>
                   ))}
                 </dl>
+                {shortcutError && <p className="shortcut-error">{shortcutError}</p>}
                 <p className="modal-note">
-                  主题切换在顶栏「设置」左侧，用太阳/月亮图标切换黑底白字与白底黑字。
+                  点击「修改」后按下新的组合键，Esc 取消。同一快捷键可再次按下关闭对应面板。
                 </p>
+                <button
+                  type="button"
+                  className="modal-inline-button"
+                  onClick={() => {
+                    setDraft((current) => ({
+                      ...current,
+                      ui: { ...current.ui, shortcuts: { ...DEFAULT_SHORTCUTS } },
+                    }));
+                    setShortcutError('');
+                    setRecordingShortcut(null);
+                  }}
+                >
+                  恢复默认快捷键
+                </button>
               </section>
               )}
             </div>
 
             <div className="settings-about">
-              当前版本 {appVersion || '2.6.14.1'} · 自动更新尚未启用 ·{' '}
+              当前版本 {appVersion || '2.6.14.2'} · 自动更新尚未启用 ·{' '}
               <button
                 type="button"
                 className="modal-inline-button"

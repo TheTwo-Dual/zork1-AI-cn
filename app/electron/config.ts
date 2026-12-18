@@ -2,6 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { app, safeStorage } from 'electron';
 import type { ModelEndpoint, NluBackend, NluConfig } from './nlu/types';
+import {
+  DEFAULT_SHORTCUTS,
+  SHORTCUT_ACTIONS,
+  normalizeShortcut,
+  type ShortcutMap,
+} from '../shared/shortcuts';
 
 export interface LlmConfig {
   enabled: boolean;
@@ -18,7 +24,7 @@ export interface TranslationConfig {
   showOriginal: boolean;
 }
 
-export const RELEASE_VERSION = '2.6.14.1';
+export const RELEASE_VERSION = '2.6.14.2';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -26,6 +32,7 @@ export interface UiConfig {
   fontSize: number;
   theme: ThemeMode;
   autoSaveOnQuit: boolean;
+  shortcuts: ShortcutMap;
 }
 
 export interface AppConfig {
@@ -78,6 +85,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     fontSize: 16,
     theme: 'dark',
     autoSaveOnQuit: true,
+    shortcuts: DEFAULT_SHORTCUTS,
   },
 };
 
@@ -156,6 +164,12 @@ export function normalizeConfig(value: unknown): AppConfig {
       fontSize: numberIn(ui.fontSize, DEFAULT_CONFIG.ui.fontSize, 12, 24),
       theme: oneOf(ui.theme, ['dark', 'light'] as const, DEFAULT_CONFIG.ui.theme),
       autoSaveOnQuit: flag(ui.autoSaveOnQuit, DEFAULT_CONFIG.ui.autoSaveOnQuit),
+      shortcuts: Object.fromEntries(
+        SHORTCUT_ACTIONS.map((action) => [
+          action,
+          normalizeShortcut(record(ui.shortcuts)[action]) ?? DEFAULT_SHORTCUTS[action],
+        ])
+      ) as ShortcutMap,
     },
   };
 }
