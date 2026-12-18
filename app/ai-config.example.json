@@ -1,0 +1,12 @@
+{
+  "gameExe": "C:\\ZorkAI\\Zork-I-CN-v3.0.0.0-Windows-x64-Portable\\Zork I 中文版.exe",
+  "llmBaseUrl": "https://api.openai.com/v1",
+  "llmModel": "gpt-4o-mini",
+  "llmApiKey": "",
+  "spectate": true,
+  "stepDelayMs": 2000,
+  "maxSteps": 200,
+  "goalScore": 350,
+  "cdpPort": 9222,
+  "apiPort": 8787
+}

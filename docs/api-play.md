@@ -1,5 +1,34 @@
 # 用 API 自动玩 Zork I
 
+## 最省事：Windows 双击启动
+
+如果你不想开三个 PowerShell 窗口，直接用工具包里的：
+
+```text
+Start-ZorkAI.cmd
+```
+
+双击后第一次会让你填一次：
+
+- 游戏 `exe` 路径
+- API 地址
+- 模型名
+- API Key
+
+配置会保存到 `ai-config.json`。以后每次双击 `Start-ZorkAI.cmd`，它会自动启动游戏、启动游戏 API、开始 AI 试玩。`ai-config.json` 已被 gitignore，不会上传。
+
+也可以命令行运行：
+
+```powershell
+cd C:\ZorkAI\zork1-ai-test-tools
+npm install
+npm run ai
+```
+
+下面是手动分步方式，适合排查问题。
+
+---
+
 桌面版没有把游戏逻辑改成 HTTP 服务，但可以通过 Electron 的调试端口，把现有 `window.api` 包装成一个本地 HTTP 接口。这样任何脚本、Agent 或 OpenAI 兼容模型都可以读取画面并发送中文命令。
 
 整体结构：

@@ -15,6 +15,7 @@
     "sbom": "node scripts/sbom.mjs",
     "api:serve": "node scripts/api-play.mjs",
     "api:play": "node scripts/llm-play.mjs",
+    "ai": "node scripts/start-ai.mjs",
     "check": "tsc --noEmit && npm run test:map && npm run test:map-labels && npm run test:commands && npm run test:shortcuts && npm run test:actions && npm run test:parser && npm run test:coverage && npm run test:messages && npm run test:translation && npm run test:nlu && npm run test:session && npm run test:restart && npm run build",
     "preview": "electron-vite preview",
     "test:session": "tsx scripts/test-session.ts",

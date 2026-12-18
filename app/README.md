@@ -45,6 +45,14 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 ## 用 API 自动试玩
 
+Windows 下最省事：双击 `Start-ZorkAI.cmd`，首次填一次游戏路径、API 地址、模型名和 Key，之后它会自动启动游戏、API 和 AI。
+
+也可以手动运行：
+
+```bash
+npm run ai
+```
+
 开发/测试时可以让脚本或 OpenAI 兼容模型通过本地 HTTP 接口读取画面并发送中文命令：
 
 ```bash

@@ -1,0 +1,198 @@
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import readline from 'node:readline/promises';
+import { fileURLToPath } from 'node:url';
+
+const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CONFIG_PATH = process.env.AI_CONFIG || path.join(APP_DIR, 'ai-config.json');
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const DEFAULTS = {
+  gameExe: '',
+  llmBaseUrl: 'https://api.openai.com/v1',
+  llmModel: 'gpt-4o-mini',
+  llmApiKey: '',
+  spectate: true,
+  stepDelayMs: 2000,
+  maxSteps: 200,
+  goalScore: 350,
+  cdpPort: 9222,
+  apiPort: 8787,
+};
+
+function detectGame() {
+  const candidates = [
+    path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),
+    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.0.0.exe'),
+    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.0.0.AppImage'),
+    process.env.LOCALAPPDATA &&
+      path.join(process.env.LOCALAPPDATA, 'Programs', 'zork1-cn-desktop', 'Zork I 中文版.exe'),
+    'C:\\ZorkAI\\Zork-I-CN-v3.0.0.0-Windows-x64-Portable\\Zork I 中文版.exe',
+  ].filter(Boolean);
+  return candidates.find((candidate) => existsSync(candidate)) || '';
+}
+
+function loadConfig() {
+  if (!existsSync(CONFIG_PATH)) return null;
+  return { ...DEFAULTS, ...JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) };
+}
+
+function saveConfig(config) {
+  writeFileSync(CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`);
+}
+
+async function ask(rl, label, fallback = '') {
+  const suffix = fallback ? ` [${fallback}]` : '';
+  const answer = (await rl.question(`${label}${suffix}: `)).trim();
+  return answer || fallback;
+}
+
+async function ensureConfig() {
+  let config = loadConfig();
+  const envConfig = {
+    gameExe: process.env.GAME_EXE,
+    llmBaseUrl: process.env.LLM_BASE_URL,
+    llmModel: process.env.LLM_MODEL,
+    llmApiKey: process.env.LLM_API_KEY,
+    spectate: process.env.SPECTATE === undefined ? undefined : process.env.SPECTATE === '1',
+    stepDelayMs: process.env.STEP_DELAY_MS ? Number(process.env.STEP_DELAY_MS) : undefined,
+    maxSteps: process.env.MAX_STEPS ? Number(process.env.MAX_STEPS) : undefined,
+    goalScore: process.env.GOAL_SCORE ? Number(process.env.GOAL_SCORE) : undefined,
+    cdpPort: process.env.CDP_PORT ? Number(process.env.CDP_PORT) : undefined,
+    apiPort: process.env.API_PORT ? Number(process.env.API_PORT) : undefined,
+  };
+  config = { ...DEFAULTS, ...config, ...Object.fromEntries(Object.entries(envConfig).filter(([, value]) => value !== undefined)) };
+
+  if (!process.stdin.isTTY && !existsSync(CONFIG_PATH)) {
+    throw new Error(`找不到 ${CONFIG_PATH}，且当前不是交互终端。`);
+  }
+
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    if (!config.gameExe) {
+      config.gameExe = await ask(rl, '游戏 exe 路径', detectGame());
+    }
+    if (!config.llmBaseUrl) config.llmBaseUrl = await ask(rl, 'API 地址', DEFAULTS.llmBaseUrl);
+    if (!config.llmModel) config.llmModel = await ask(rl, '模型名', DEFAULTS.llmModel);
+    if (!config.llmApiKey && !/^https?:\/\/(127\.0\.0\.1|localhost)/.test(config.llmBaseUrl)) {
+      config.llmApiKey = await ask(rl, 'API Key（不会显示在日志里）');
+    }
+    if (!config.llmApiKey && /^https?:\/\/(127\.0\.0\.1|localhost)/.test(config.llmBaseUrl)) {
+      console.log('本地 API 未设置 Key，继续。');
+    }
+    if (!config.gameExe) throw new Error('没有找到游戏 exe，请把游戏路径填到 ai-config.json。');
+    saveConfig(config);
+    return config;
+  } finally {
+    rl.close();
+  }
+}
+
+async function waitFor(url, label, timeoutMs = 30000) {
+  const deadline = Date.now() + timeoutMs;
+  let lastError;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(1500) });
+      if (response.ok) return;
+      lastError = new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      lastError = error;
+    }
+    await sleep(500);
+  }
+  throw new Error(`${label} 没有在 ${timeoutMs / 1000} 秒内就绪：${lastError?.message || '超时'}`);
+}
+
+function startGame(config) {
+  const args = [`--remote-debugging-port=${config.cdpPort}`];
+  const env = { ...process.env };
+  if (config.gameExe.endsWith('.AppImage')) env.APPIMAGE_EXTRACT_AND_RUN = '1';
+  console.log(`启动游戏：${config.gameExe}`);
+  const child = spawn(config.gameExe, args, {
+    cwd: path.dirname(config.gameExe),
+    env,
+    detached: true,
+    stdio: 'ignore',
+  });
+  child.on('error', (error) => console.error(`游戏启动失败：${error.message}`));
+  child.unref();
+  return child;
+}
+
+function startBridge(config) {
+  console.log(`启动游戏 API：http://127.0.0.1:${config.apiPort}`);
+  const child = spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'api-play.mjs')], {
+    cwd: APP_DIR,
+    env: {
+      ...process.env,
+      CDP_URL: `http://127.0.0.1:${config.cdpPort}`,
+      API_HOST: '127.0.0.1',
+      API_PORT: String(config.apiPort),
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  child.stdout.on('data', (data) => process.stdout.write(`[api] ${data}`));
+  child.stderr.on('data', (data) => process.stderr.write(`[api] ${data}`));
+  return child;
+}
+
+function startPlayer(config) {
+  const env = {
+    ...process.env,
+    GAME_API_URL: `http://127.0.0.1:${config.apiPort}`,
+    LLM_BASE_URL: config.llmBaseUrl,
+    LLM_MODEL: config.llmModel,
+    LLM_API_KEY: config.llmApiKey,
+    SPECTATE: config.spectate ? '1' : '0',
+    STEP_DELAY_MS: String(config.stepDelayMs),
+    MAX_STEPS: String(config.maxSteps),
+    GOAL_SCORE: String(config.goalScore),
+  };
+  console.log(`开始自动试玩：${config.llmModel} @ ${config.llmBaseUrl}`);
+  return spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'llm-play.mjs')], {
+    cwd: APP_DIR,
+    env,
+    stdio: 'inherit',
+  });
+}
+
+async function main() {
+  const config = await ensureConfig();
+  const cdpUrl = `http://127.0.0.1:${config.cdpPort}/json/version`;
+  const apiUrl = `http://127.0.0.1:${config.apiPort}/health`;
+  let game;
+  let bridge;
+  let player;
+
+  try {
+    if (!(await fetch(cdpUrl, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok).catch(() => false))) {
+      game = startGame(config);
+      await waitFor(cdpUrl, '游戏调试端口');
+    } else {
+      console.log('游戏已经在运行，直接使用。');
+    }
+
+    if (!(await fetch(apiUrl, { signal: AbortSignal.timeout(1000) }).then((r) => r.ok).catch(() => false))) {
+      bridge = startBridge(config);
+      await waitFor(apiUrl, '游戏 API');
+    } else {
+      console.log('游戏 API 已经在运行，直接使用。');
+    }
+
+    player = startPlayer(config);
+    const code = await new Promise((resolve) => player.on('exit', (value) => resolve(value ?? 0)));
+    process.exitCode = code;
+  } finally {
+    if (bridge && !bridge.killed) bridge.kill();
+    if (player && !player.killed) player.kill();
+    if (game) console.log('游戏窗口保持打开；关闭窗口即可退出游戏。');
+  }
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});
