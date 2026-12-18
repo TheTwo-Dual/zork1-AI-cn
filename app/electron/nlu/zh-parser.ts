@@ -55,6 +55,11 @@ const LEXICON: LexiconEntry[] = [
   { zh: '等一会', kind: 'meta', action: 'wait' },
   { zh: '等一下', kind: 'meta', action: 'wait' },
   { zh: '等待', kind: 'meta', action: 'wait' },
+  { zh: '稍等', kind: 'meta', action: 'wait' },
+  { zh: '稍候', kind: 'meta', action: 'wait' },
+  { zh: '等等', kind: 'meta', action: 'wait' },
+  { zh: '等', kind: 'meta', action: 'wait' },
+  { zh: '继续', kind: 'meta', action: 'again' },
   { zh: '离开游戏', kind: 'meta', action: 'quit' },
   { zh: '结束游戏', kind: 'meta', action: 'quit' },
   { zh: '退出', kind: 'meta', action: 'quit' },
@@ -83,6 +88,7 @@ const LEXICON: LexiconEntry[] = [
   { zh: '到里面', kind: 'meta', action: 'in' },
   { zh: '走到里面', kind: 'meta', action: 'in' },
   { zh: '环顾', kind: 'verb', action: 'examine' },
+  { zh: '环视', kind: 'verb', action: 'examine' },
   { zh: '跳起', kind: 'verb', action: 'jump' },
   { zh: '跳', kind: 'verb', action: 'jump' },
   { zh: '听听', kind: 'verb', action: 'listen' },
@@ -108,6 +114,10 @@ const LEXICON: LexiconEntry[] = [
   { zh: '丢下', kind: 'verb', action: 'drop' },
   { zh: '撂下', kind: 'verb', action: 'drop' },
   { zh: '扔掉', kind: 'verb', action: 'drop' },
+  { zh: '倒进', kind: 'verb', action: 'pour' },
+  { zh: '倒入', kind: 'verb', action: 'pour' },
+  { zh: '倒到', kind: 'verb', action: 'pour' },
+  { zh: '倒', kind: 'verb', action: 'pour' },
   { zh: '放置', kind: 'verb', action: 'place' },
   { zh: '放进', kind: 'verb', action: 'place' },
   { zh: '放入', kind: 'verb', action: 'place' },
@@ -222,6 +232,12 @@ const LEXICON: LexiconEntry[] = [
   { zh: '外', kind: 'function' },
   { zh: '进', kind: 'verb', action: 'enter' },
   { zh: '出', kind: 'function' },
+  { zh: '再', kind: 'function' },
+  { zh: '楼', kind: 'function' },
+  { zh: '身上', kind: 'function' },
+  { zh: '所有', kind: 'function' },
+  { zh: '东西', kind: 'function' },
+  { zh: '物品', kind: 'function' },
   { zh: '一个', kind: 'measure' },
   { zh: '一只', kind: 'measure' },
   { zh: '一枚', kind: 'measure' },
@@ -380,6 +396,36 @@ function firstThemeAfter(tokens: ChineseToken[], index: number): ChineseToken | 
   return index >= 0 ? firstTheme(tokens, index + 1) : undefined;
 }
 
+function lastTheme(
+  tokens: ChineseToken[],
+  start = 0,
+  end = tokens.length
+): ChineseToken | undefined {
+  let found: ChineseToken | undefined;
+  for (let index = start; index < end; index += 1) {
+    if (isTheme(tokens[index])) found = tokens[index];
+  }
+  return found;
+}
+
+function contentTheme(
+  tokens: ChineseToken[],
+  start: number,
+  end: number
+): ChineseToken | undefined {
+  for (let index = start; index < end - 1; index += 1) {
+    const token = tokens[index];
+    if (
+      token.kind === 'function' &&
+      ['里', '中', '内'].includes(token.text) &&
+      tokens[index + 1]?.text === '的'
+    ) {
+      return lastTheme(tokens, index + 2, end) ?? lastTheme(tokens, start, end);
+    }
+  }
+  return undefined;
+}
+
 function firstVerb(
   tokens: ChineseToken[],
   start = 0,
@@ -433,6 +479,9 @@ function commandFor(
     case 'place':
       if (thing && destination) return `put ${thing} in ${destination}`;
       return thing ? `drop ${thing}` : null;
+    case 'pour':
+      if (thing && destination) return `pour ${thing} in ${destination}`;
+      return thing ? `pour ${thing}` : null;
     case 'throw':
       if (thing && destination) return `put ${thing} in ${destination}`;
       return thing ? `throw ${thing}` : null;
@@ -470,9 +519,10 @@ function commandFor(
       return 'turn off lamp';
     case 'look':
       return 'look';
+    case 'listen':
+      return thing ? `listen to ${thing}` : 'listen';
     case 'wait':
     case 'jump':
-    case 'listen':
     case 'swim':
     case 'pray':
     case 'again':
@@ -523,6 +573,7 @@ const CONTEXT_ACTIONS = new Set([
   'touch',
   'smell',
   'count',
+  'listen',
 ]);
 
 const VERB_ZH: Record<string, string> = {
@@ -546,6 +597,11 @@ const VERB_ZH: Record<string, string> = {
   touch: '触摸',
   smell: '闻',
   count: '数',
+  place: '放',
+  pour: '倒',
+  give: '给',
+  enter: '进入',
+  listen: '听',
 };
 
 function escapeRegExp(text: string): string {
@@ -679,10 +735,6 @@ function resolveContextObject(
   glossary: GlossaryEntry[]
 ): { object: string | null; candidates: string[] } {
   if (!context) return { object: null, candidates: [] };
-  for (let index = context.recent.length - 1; index >= 0; index -= 1) {
-    const recent = englishObjectMatches(context.recent[index].en, glossary).at(-1)?.en;
-    if (recent) return { object: recent, candidates: [recent] };
-  }
   const visible = uniqueObjects(
     context.visible?.length
       ? context.visible
@@ -694,6 +746,15 @@ function resolveContextObject(
       : observedScenery(context.observation ?? '', glossary)
   );
   const inventory = uniqueObjects(context.inventory ?? []);
+  const known = new Set(
+    [...visible, ...scenery, ...inventory].map((value) => value.toLowerCase())
+  );
+  for (let index = context.recent.length - 1; index >= 0; index -= 1) {
+    const recent = englishObjectMatches(context.recent[index].en, glossary).at(-1)?.en;
+    if (recent && (!known.size || known.has(recent.toLowerCase()))) {
+      return { object: recent, candidates: [recent] };
+    }
+  }
   const primary = INVENTORY_ACTIONS.has(action) ? inventory : visible;
   const secondary = INVENTORY_ACTIONS.has(action) ? visible : inventory;
   const sceneryFirst = action === 'examine' || action === 'read';
@@ -774,12 +835,30 @@ function parseDisposal(
 ): CommandResult | null {
   const verb = firstVerb(tokens, 1);
   const verbIndex = verb?.index ?? tokens.length;
-  const theme = firstTheme(tokens, 1, verbIndex);
+  const theme = contentTheme(tokens, 1, verbIndex) ?? firstTheme(tokens, 1, verbIndex);
   if (!theme) {
     if (verb && hasReferent(tokens) && CONTEXT_ACTIONS.has(verb.token.action!)) {
       return contextualResult(verb.token.action!, context, glossary);
     }
     return null;
+  }
+
+  const earlyGiveIndex = findFunction(tokens, '给', 1);
+  const themeEnd = verb ? verbIndex : earlyGiveIndex >= 0 ? earlyGiveIndex : tokens.length;
+  const preVerbThemes = tokens.slice(1, themeEnd).filter(isTheme);
+  const hasContentPhrase = contentTheme(tokens, 1, verbIndex) !== undefined;
+  const hasInstrument = findFunction(tokens, '用', 1, verbIndex) >= 0;
+  const hasSource = findFunction(tokens, '从', 1, verbIndex) >= 0;
+  const hasTargetBefore = findTargetMarker(tokens, 1, verbIndex) >= 0;
+  if (
+    preVerbThemes.length > 1 &&
+    !hasContentPhrase &&
+    !hasInstrument &&
+    !hasSource &&
+    !hasTargetBefore &&
+    (verb || earlyGiveIndex >= 0)
+  ) {
+    return multipleObjectsClarify(verb?.token.action ?? 'give', preVerbThemes, glossary);
   }
 
   if (!verb) {
@@ -832,7 +911,7 @@ function parseDisposal(
   if (giveIndex >= 0 && action === 'take') {
     return result(commandFor('give', theme, target));
   }
-  if (action === 'place' || action === 'throw') {
+  if (action === 'place' || action === 'throw' || action === 'pour') {
     if (!target && action === 'place' && hasReturnMarker(tokens)) {
       const returnTarget = inferReturnTarget(theme, context, glossary);
       if (returnTarget) {
@@ -884,9 +963,15 @@ function parseSource(tokens: ChineseToken[]): CommandResult | null {
   return result(commandFor(verb.token.action!, theme));
 }
 
-function parseGive(tokens: ChineseToken[]): CommandResult | null {
+function parseGive(
+  tokens: ChineseToken[],
+  glossary: GlossaryEntry[]
+): CommandResult | null {
   const objects = themes(tokens, 1);
   if (objects.length < 2) return null;
+  if (objects.length > 2) {
+    return multipleObjectsClarify('give', objects.slice(1), glossary);
+  }
   return result(commandFor('give', objects[1], objects[0]));
 }
 
@@ -906,6 +991,22 @@ function parseDirection(tokens: ChineseToken[]): CommandResult | null {
   return result(direction.entry.en, 0.95);
 }
 
+function multipleObjectsClarify(
+  action: string,
+  objects: ChineseToken[],
+  glossary: GlossaryEntry[]
+): CommandResult {
+  const labels = objects.map((token) => objectToken(en(token), glossary).entry?.zh ?? en(token));
+  const verb = VERB_ZH[action] ?? action;
+  return {
+    command: null,
+    confidence: 0.9,
+    clarify: `一次只能${verb}一个东西：${labels.join('、')}。你想${verb}哪一个？直接说名字即可。`,
+    source: 'rules',
+    pending: { verb: action, candidates: objects.map((token) => en(token)).filter(Boolean) },
+  };
+}
+
 function parseVerbFirst(
   tokens: ChineseToken[],
   context: CommandContext | undefined,
@@ -914,11 +1015,27 @@ function parseVerbFirst(
   const verb = firstVerb(tokens);
   if (!verb) return null;
   const action = verb.token.action!;
+  const preTheme = firstTheme(tokens, 0, verb.index);
+  const hasUnknown = tokens.some((token) => token.kind === 'unknown');
+  const markerBeforeIndex = findTargetMarker(tokens, 0, verb.index);
+  if ((action === 'throw' || action === 'drop') && markerBeforeIndex >= 0) {
+    const target = firstThemeAfter(tokens, markerBeforeIndex);
+    const theme = firstTheme(tokens, 0, markerBeforeIndex) ?? preTheme;
+    if (theme && target) return result(commandFor('throw-at', theme, target));
+  }
   const markerIndex = findTargetMarker(tokens, verb.index + 1);
   if (markerIndex >= 0 && (action === 'throw' || action === 'drop')) {
-    const theme = firstTheme(tokens, verb.index + 1, markerIndex);
+    const theme = firstTheme(tokens, verb.index + 1, markerIndex) ?? preTheme;
     const target = firstTheme(tokens, markerIndex + 1);
     if (theme && target) return result(commandFor('throw-at', theme, target));
+  }
+  const useIndexBefore = findFunction(tokens, '用', 0, verb.index);
+  if (useIndexBefore >= 0) {
+    const target = firstTheme(tokens, 0, useIndexBefore);
+    const instrument = firstTheme(tokens, useIndexBefore + 1, verb.index);
+    if (target && instrument && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+      return result(commandFor(action, target, undefined, instrument));
+    }
   }
   const useIndex = findFunction(tokens, '用', verb.index + 1);
   if (useIndex >= 0) {
@@ -930,7 +1047,7 @@ function parseVerbFirst(
   }
   const second = firstVerb(tokens, verb.index + 1);
   if (second) {
-    const theme = firstTheme(tokens, verb.index + 1, second.index);
+    const theme = firstTheme(tokens, verb.index + 1, second.index) ?? preTheme;
     if (theme) {
       const secondAction = second.token.action!;
       const targetMarkerIndex = findTargetMarker(tokens, 1);
@@ -944,29 +1061,47 @@ function parseVerbFirst(
   }
   const giveIndex = findFunction(tokens, '给', verb.index + 1);
   if (giveIndex >= 0 && action === 'take') {
-    const theme = firstTheme(tokens, verb.index + 1, giveIndex);
+    const theme = firstTheme(tokens, verb.index + 1, giveIndex) ?? preTheme;
     const recipient = firstTheme(tokens, giveIndex + 1);
     if (theme && recipient) return result(commandFor('give', theme, recipient));
   }
   const objects = action === 'enter' ? nouns(tokens, verb.index + 1) : themes(tokens, verb.index + 1);
+  const content = contentTheme(tokens, verb.index + 1, tokens.length);
+  if (content && ['drink', 'eat', 'take', 'examine'].includes(action)) {
+    return result(commandFor(action, content));
+  }
   if (objects.length === 0) {
+    if (preTheme) {
+      if (action === 'place' && hasReturnMarker(tokens)) {
+        const returnTarget = inferReturnTarget(preTheme, context, glossary);
+        if (returnTarget) {
+          return result(commandFor('place', preTheme, objectToken(returnTarget, glossary)));
+        }
+      }
+      return result(commandFor(action, preTheme));
+    }
     if (hasReferent(tokens) && CONTEXT_ACTIONS.has(action)) {
       return contextualResult(action, context, glossary);
     }
     if (action === 'examine') return result('look');
     if (action === 'turn-on' || action === 'turn-off') return result(commandFor(action));
-    if (CONTEXT_ACTIONS.has(action)) return contextualResult(action, context, glossary);
+    if (CONTEXT_ACTIONS.has(action) && !hasUnknown && !INTRANSITIVE.has(action)) {
+      return contextualResult(action, context, glossary);
+    }
     return INTRANSITIVE.has(action) ? result(action) : null;
   }
   if (objects.length === 1) {
-    const targetIndex = findFunction(tokens, '在', verb.index + 1);
-    const intoIndex = findFunction(tokens, '到', verb.index + 1);
-    const enterIndex = findFunction(tokens, '进', verb.index + 1);
-    const target =
-      firstThemeAfter(tokens, targetIndex) ??
-      firstThemeAfter(tokens, intoIndex) ??
-      firstThemeAfter(tokens, enterIndex);
     if (action === 'place' || action === 'throw') {
+      if (preTheme) {
+        return result(commandFor(action, preTheme, objects[0]));
+      }
+      const targetIndex = findFunction(tokens, '在', verb.index + 1);
+      const intoIndex = findFunction(tokens, '到', verb.index + 1);
+      const enterIndex = findFunction(tokens, '进', verb.index + 1);
+      const target =
+        firstThemeAfter(tokens, targetIndex) ??
+        firstThemeAfter(tokens, intoIndex) ??
+        firstThemeAfter(tokens, enterIndex);
       if (!target && action === 'place' && hasReturnMarker(tokens)) {
         const returnTarget = inferReturnTarget(objects[0], context, glossary);
         if (returnTarget) {
@@ -975,12 +1110,15 @@ function parseVerbFirst(
       }
       return result(commandFor(action, objects[0], target));
     }
+    if (preTheme && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+      return result(commandFor(action, objects[0], undefined, preTheme));
+    }
     return result(commandFor(action, objects[0]));
   }
   if (action === 'place' || action === 'throw') {
-    return result(commandFor(action, objects[0], objects[1]));
+    return result(commandFor(action, preTheme ?? objects[0], objects[preTheme ? 0 : 1]));
   }
-  return null;
+  return multipleObjectsClarify(action, objects, glossary);
 }
 
 export function parseChinese(
@@ -994,8 +1132,19 @@ export function parseChinese(
   const significant = tokens.slice(start);
   if (significant.length === 0) return null;
 
-  const hasVerb = firstVerb(significant) != null;
+  const verbInfo = firstVerb(significant);
+  const hasVerb = verbInfo != null;
   const objectTokens = themes(significant);
+  const asksWhat = significant.some(
+    (token) => token.text === '有什么' || token.text === '什么'
+  );
+  const hasNoun = significant.some((token) => token.kind === 'noun');
+  if (asksWhat && !hasNoun) {
+    const wantsInventory = significant.some((token) =>
+      ['我', '身上', '物品栏', '背包', '清单'].includes(token.text)
+    );
+    return result(wantsInventory ? 'inventory' : 'look', 0.95);
+  }
   if (!hasVerb && objectTokens.length === 1) {
     if (context?.pending) {
       return result(`${context.pending.verb} ${en(objectTokens[0])}`);
@@ -1005,7 +1154,6 @@ export function parseChinese(
   }
 
   const meta = significant.find((token) => token.kind === 'meta' && token.action);
-  const verbInfo = firstVerb(significant);
   const hasUnknown = significant.some((token) => token.kind === 'unknown');
   if (
     meta &&
@@ -1028,10 +1176,16 @@ export function parseChinese(
     return parseInstrument(significant);
   }
   if (first.kind === 'function' && first.text === '从') {
-    return parseSource(significant);
+    const source = parseSource(significant);
+    if (source) return source;
+    const direction = parseDirection(significant);
+    if (direction) return direction;
+    const movement = significant.find((token) => token.kind === 'meta' && token.action);
+    if (movement) return result(movement.action!, 0.95);
+    return null;
   }
   if (first.kind === 'function' && first.text === '给') {
-    return parseGive(significant);
+    return parseGive(significant, glossary);
   }
   if (
     first.kind === 'direction' ||

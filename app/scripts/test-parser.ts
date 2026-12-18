@@ -55,12 +55,58 @@ const cases: Array<[string, string | null]> = [
   ['用钥匙', null],
   ['从邮箱里', null],
   ['走到', null],
+  ['蛋放进鸟巢', 'put egg in nest'],
+  ['蛋拿起来', 'take egg'],
+  ['蛋放下', 'drop egg'],
+  ['蛋拿给巨魔', 'give egg to Troll'],
+  ['钥匙打开门', 'unlock door with key'],
+  ['剑砍巨魔', 'attack Troll with sword'],
+  ['门用钥匙打开', 'unlock door with key'],
+  ['巨魔用剑砍', 'attack Troll with sword'],
+  ['蛋扔向鸟巢', 'throw egg at nest'],
+  ['蛋向鸟巢扔', 'throw egg at nest'],
+  ['喝瓶子里的水', 'drink water'],
+  ['把瓶子里的水喝了', 'drink water'],
+  ['拿瓶子里的水', 'take water'],
+  ['看瓶子里的水', 'examine water'],
+  ['水喝了', 'drink water'],
+  ['门打开', 'open door'],
+  ['倒水', 'pour water'],
+  ['把水倒进瓶子', 'pour water in bottle'],
 ];
 
 for (const [utterance, expected] of cases) {
   const actual = parseChinese(utterance, glossary)?.command ?? null;
   assert.equal(actual, expected, `parser: ${JSON.stringify(utterance)} -> ${actual}`);
 }
+
+assert.equal(parseChinese('穿上衣服', glossary)?.command ?? null, null, 'parser: 未知衣物不应回退成蛋');
+assert.equal(parseChinese('脱下衣服', glossary)?.command ?? null, null, 'parser: 未知衣物不应回退成蛋');
+const multiObject = parseChinese('拿蛋和传单', glossary);
+assert.equal(multiObject?.command, null, 'parser: 多个物品先追问');
+assert.ok(multiObject?.pending?.candidates.includes('egg'), 'parser: 多个物品保留蛋候选');
+assert.ok(multiObject?.pending?.candidates.includes('leaflet'), 'parser: 多个物品保留传单候选');
+assert.equal(
+  parseChinese('蛋', glossary, {
+    room: 'Up a Tree',
+    score: 0,
+    turns: 0,
+    recent: [],
+    observation: 'In the bird\'s nest is a large egg.',
+    pending: multiObject?.pending,
+  })?.command,
+  'take egg',
+  'parser: 回答多个物品中的蛋后补全 take egg'
+);
+for (const utterance of ['把蛋和传单拿走', '把蛋和传单放进邮箱', '把蛋和传单给巨魔']) {
+  const parsed = parseChinese(utterance, glossary);
+  assert.equal(parsed?.command, null, `parser: ${utterance} 不应擅自选择`);
+  assert.ok(parsed?.pending?.candidates.includes('egg'), `parser: ${utterance} 保留蛋候选`);
+  assert.ok(parsed?.pending?.candidates.includes('leaflet'), `parser: ${utterance} 保留传单候选`);
+}
+const giveMulti = parseChinese('给巨魔蛋和传单', glossary);
+assert.equal(giveMulti?.command, null, 'parser: 给多个物品先追问');
+assert.deepEqual(giveMulti?.pending?.candidates, ['egg', 'leaflet'], 'parser: 给多个物品候选不含接收者');
 
 const metaCases: Array<[string, string]> = [
   ['物品栏', 'inventory'],
@@ -85,6 +131,12 @@ const metaCases: Array<[string, string]> = [
   ['再来一遍', 'again'],
   ['再来', 'again'],
   ['等待', 'wait'],
+  ['等', 'wait'],
+  ['等等', 'wait'],
+  ['稍等', 'wait'],
+  ['稍候', 'wait'],
+  ['再等一会', 'wait'],
+  ['继续', 'again'],
   ['等一会', 'wait'],
   ['等一下', 'wait'],
   ['退出', 'quit'],
@@ -108,6 +160,11 @@ const metaCases: Array<[string, string]> = [
   ['环顾', 'look'],
   ['看周围', 'look'],
   ['环顾四周', 'look'],
+  ['环视四周', 'look'],
+  ['这里有什么', 'look'],
+  ['有什么东西', 'look'],
+  ['我有什么', 'inventory'],
+  ['身上有什么', 'inventory'],
   ['四周', 'look'],
   ['附近', 'look'],
   ['看看这里有什么', 'look'],
@@ -115,12 +172,15 @@ const metaCases: Array<[string, string]> = [
   ['跳起', 'jump'],
   ['听', 'listen'],
   ['听听', 'listen'],
+  ['听鸟叫', 'listen to bird'],
   ['游泳', 'swim'],
   ['游', 'swim'],
   ['祈祷', 'pray'],
   ['祷告', 'pray'],
   ['上楼', 'up'],
   ['上楼去', 'up'],
+  ['到楼上去', 'up'],
+  ['到楼下去', 'down'],
   ['上去', 'up'],
   ['往上走', 'up'],
   ['下楼', 'down'],
@@ -129,9 +189,11 @@ const metaCases: Array<[string, string]> = [
   ['往下走', 'down'],
   ['出门', 'out'],
   ['出去', 'out'],
+  ['从门出去', 'out'],
   ['到外面', 'out'],
   ['走到外面', 'out'],
   ['进屋', 'in'],
+  ['从窗户进去', 'in'],
   ['进来', 'in'],
   ['进去', 'in'],
   ['到里面', 'in'],
@@ -319,6 +381,26 @@ assert.equal(
   'examine egg',
   '上下文：看它 -> examine egg'
 );
+assert.equal(
+  parseChinese('听它', glossary, {
+    ...treeContext,
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  })?.command,
+  'listen to egg',
+  '上下文：听它 -> listen to egg'
+);
+assert.equal(
+  parseChinese('看它', glossary, {
+    ...treeContext,
+    visible: ['tree'],
+    scenery: [],
+    inventory: [],
+    recent: [{ zh: '看瓶子里的水', en: 'examine water' }],
+  })?.command,
+  'examine tree',
+  '上下文：最近命令里的旧物品不在当前场景时不采用'
+);
+assert.equal(parseChinese('听', glossary)?.command, 'listen', 'parser: 单独听仍为 listen');
 assert.equal(
   parseChinese('放下它', glossary, {
     ...treeContext,

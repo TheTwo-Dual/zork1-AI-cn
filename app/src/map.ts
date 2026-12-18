@@ -585,13 +585,14 @@ export function recordVisit(
     (item) => !(item.roomId === fromRoom?.id && item.direction === direction)
   );
 
-  return {
+  const nextState = {
     rooms,
     edges,
     currentRoomId: target.id,
     ...(step !== undefined ? { stepCount: step } : {}),
     ...(blockedMoves?.length ? { blockedMoves } : {}),
   };
+  return fromRoom && direction ? repairMap(nextState) : nextState;
 }
 
 export function recordBlockedMove(
