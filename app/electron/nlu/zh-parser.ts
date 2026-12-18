@@ -205,6 +205,28 @@ const LEXICON: LexiconEntry[] = [
   { zh: '砍', kind: 'verb', action: 'attack' },
   { zh: '杀', kind: 'verb', action: 'attack' },
   { zh: '打', kind: 'verb', action: 'attack' },
+  { zh: '砸碎', kind: 'verb', action: 'destroy' },
+  { zh: '砸烂', kind: 'verb', action: 'destroy' },
+  { zh: '砸坏', kind: 'verb', action: 'destroy' },
+  { zh: '砸破', kind: 'verb', action: 'destroy' },
+  { zh: '砸开', kind: 'verb', action: 'destroy' },
+  { zh: '砸', kind: 'verb', action: 'destroy' },
+  { zh: '打碎', kind: 'verb', action: 'destroy' },
+  { zh: '打烂', kind: 'verb', action: 'destroy' },
+  { zh: '打坏', kind: 'verb', action: 'destroy' },
+  { zh: '敲碎', kind: 'verb', action: 'destroy' },
+  { zh: '敲烂', kind: 'verb', action: 'destroy' },
+  { zh: '敲开', kind: 'verb', action: 'destroy' },
+  { zh: '敲', kind: 'verb', action: 'destroy' },
+  { zh: '摔碎', kind: 'verb', action: 'destroy' },
+  { zh: '摔烂', kind: 'verb', action: 'destroy' },
+  { zh: '摔', kind: 'verb', action: 'throw' },
+  { zh: '弄碎', kind: 'verb', action: 'destroy' },
+  { zh: '弄坏', kind: 'verb', action: 'destroy' },
+  { zh: '搞碎', kind: 'verb', action: 'destroy' },
+  { zh: '毁掉', kind: 'verb', action: 'destroy' },
+  { zh: '摧毁', kind: 'verb', action: 'destroy' },
+  { zh: '破坏', kind: 'verb', action: 'destroy' },
   { zh: '推', kind: 'verb', action: 'push' },
   { zh: '拉', kind: 'verb', action: 'pull' },
   { zh: '爬', kind: 'verb', action: 'climb' },
@@ -492,6 +514,11 @@ function commandFor(
     case 'attack':
       if (!thing) return null;
       return tool ? `attack ${thing} with ${tool}` : `attack ${thing}`;
+    case 'destroy':
+      if (!thing) return null;
+      if (tool) return `break ${thing} with ${tool}`;
+      // Zork's DESTROY syntax needs a tool; THROW is the tool-free way to smash the egg.
+      return thing.toLowerCase() === 'egg' ? 'throw egg' : `break ${thing}`;
     case 'open':
       if (isLamp(theme)) return 'turn on lamp';
       if (thing && tool) return `unlock ${thing} with ${tool}`;
@@ -567,6 +594,7 @@ const CONTEXT_ACTIONS = new Set([
   'wear',
   'take-off',
   'attack',
+  'destroy',
   'push',
   'pull',
   'throw',
@@ -591,6 +619,7 @@ const VERB_ZH: Record<string, string> = {
   wear: '穿上',
   'take-off': '脱下',
   attack: '攻击',
+  destroy: '砸',
   push: '推',
   pull: '拉',
   throw: '扔',
@@ -740,6 +769,7 @@ function placementTarget(
 
 const INVENTORY_ACTIONS = new Set([
   'drop',
+  'destroy',
   'wear',
   'take-off',
   'read',
@@ -924,7 +954,7 @@ function parseDisposal(
   const useIndex = findFunction(tokens, '用', verbIndex + 1);
   if (useIndex >= 0) {
     const instrument = firstTheme(tokens, useIndex + 1);
-    if (instrument && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+    if (instrument && ['attack', 'destroy', 'open', 'unlock', 'lock'].includes(action)) {
       return result(commandFor(action, theme, undefined, instrument));
     }
   }
@@ -939,6 +969,9 @@ function parseDisposal(
   }
   if (action === 'attack') {
     return result(commandFor('attack', target ?? theme, undefined, instrument));
+  }
+  if (action === 'destroy') {
+    return result(commandFor('destroy', theme, undefined, instrument));
   }
   if ((action === 'open' || action === 'unlock' || action === 'lock') && instrument) {
     return result(commandFor(action, theme, undefined, instrument));
@@ -959,7 +992,7 @@ function parseInstrument(tokens: ChineseToken[]): CommandResult | null {
       : firstTheme(tokens, verb.index + 1);
   if (!target) return null;
   const action = verb.token.action!;
-  if (!['attack', 'open', 'unlock', 'lock'].includes(action)) return null;
+  if (!['attack', 'destroy', 'open', 'unlock', 'lock'].includes(action)) return null;
   return result(commandFor(action, target, undefined, instrument));
 }
 
@@ -1121,7 +1154,7 @@ function parseVerbFirst(
           : target;
       return result(commandFor(action, objects[0], destination));
     }
-    if (preTheme && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+    if (preTheme && ['attack', 'destroy', 'open', 'unlock', 'lock'].includes(action)) {
       return result(commandFor(action, objects[0], undefined, preTheme));
     }
     return result(commandFor(action, objects[0]));

@@ -28,6 +28,24 @@ const cases: Array<[string, string | null]> = [
   ['把蛋放在地上', 'drop egg'],
   ['把蛋放到地上', 'drop egg'],
   ['把蛋放回原处', 'drop egg'],
+  ['把蛋砸了', 'throw egg'],
+  ['砸蛋', 'throw egg'],
+  ['把蛋砸碎', 'throw egg'],
+  ['砸碎蛋', 'throw egg'],
+  ['打碎蛋', 'throw egg'],
+  ['把蛋打碎', 'throw egg'],
+  ['敲碎蛋', 'throw egg'],
+  ['把蛋敲碎', 'throw egg'],
+  ['把蛋摔了', 'throw egg'],
+  ['把蛋摔碎', 'throw egg'],
+  ['把蛋砸开', 'throw egg'],
+  ['把蛋打烂', 'throw egg'],
+  ['把蛋弄碎', 'throw egg'],
+  ['把蛋毁掉', 'throw egg'],
+  ['用剑砸蛋', 'break egg with sword'],
+  ['用剑把蛋砸碎', 'break egg with sword'],
+  ['把蛋用剑砸碎', 'break egg with sword'],
+  ['剑砸蛋', 'break egg with sword'],
   ['用钥匙打开门', 'unlock door with key'],
   ['把门用钥匙打开', 'unlock door with key'],
   ['用钥匙锁门', 'lock door with key'],
@@ -386,6 +404,23 @@ for (const [utterance, expected] of [
     `上下文：${utterance} -> ${expected}`
   );
 }
+assert.equal(
+  parseChinese('砸它', glossary, {
+    ...treeContext,
+    inventory: ['egg'],
+    recent: [{ zh: '拿蛋', en: 'take egg' }],
+  })?.command,
+  'throw egg',
+  '上下文：砸它 -> throw egg'
+);
+assert.equal(
+  parseChinese('砸蛋', glossary, {
+    ...treeContext,
+    inventory: ['egg'],
+  })?.command,
+  'throw egg',
+  '上下文：砸蛋 -> throw egg'
+);
 assert.equal(
   parseChinese('拿它', glossary, {
     ...treeContext,
