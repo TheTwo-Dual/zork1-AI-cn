@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import process from 'node:process';
 
 const GAME_API = (process.env.GAME_API_URL || 'http://127.0.0.1:8787').replace(/\/$/, '');
@@ -13,16 +13,19 @@ const SPECTATE = process.env.SPECTATE === '1';
 const STEP_DELAY_MS = Number(process.env.STEP_DELAY_MS || (SPECTATE ? 1500 : 0));
 
 const SYSTEM_PROMPT_FILE = process.env.SYSTEM_PROMPT_FILE || '';
+const DEFAULT_PROMPT_FILE = new URL('../prompts/zork-player.txt', import.meta.url);
 const SYSTEM_PROMPT = SYSTEM_PROMPT_FILE
   ? readFileSync(SYSTEM_PROMPT_FILE, 'utf8')
   : process.env.SYSTEM_PROMPT ||
-  [
-    '你在玩中文版 Zork I。根据当前画面只输出下一条要执行的命令。',
-    '只输出命令本身，不要解释、编号、Markdown、引号或句号。',
-    '优先探索新地点、拿取宝物，并把宝物放回白房子的奖杯柜。',
-    '需要光源时先点灯；遇到敌人先评估武器。',
-    '游戏追问物品时，回答具体物品名；上一条命令被拒绝时换一种说法，不要重复。',
-  ].join('\n');
+    (existsSync(DEFAULT_PROMPT_FILE)
+      ? readFileSync(DEFAULT_PROMPT_FILE, 'utf8')
+      : [
+          '你在玩中文版 Zork I。根据当前画面只输出下一条要执行的命令。',
+          '只输出命令本身，不要解释、编号、Markdown、引号或句号。',
+          '优先探索新地点、拿取宝物，并把宝物放回白房子的奖杯柜。',
+          '需要光源时先点灯；遇到敌人先评估武器。',
+          '游戏追问物品时，回答具体物品名；上一条命令被拒绝时换一种说法，不要重复。',
+        ].join('\n'));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
