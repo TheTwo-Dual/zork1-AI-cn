@@ -1,4 +1,19 @@
 import type { CommandContext, CommandResult, GlossaryEntry } from '../llm';
+import {
+  ACTION_BY_NAME,
+  ACTION_LEXICON,
+  CONTEXT_ACTIONS,
+  CONTENT_ACTIONS,
+  DESTINATION_ACTIONS,
+  INSTRUMENT_ACTIONS,
+  INSTRUMENT_BEFORE_ACTIONS,
+  INSTRUMENT_TARGET_ACTIONS,
+  INTRANSITIVE_ACTIONS,
+  INVENTORY_ACTIONS,
+  SERIAL_DESTINATION_ACTIONS,
+  TARGET_MARKER_ACTIONS,
+  VERB_ZH,
+} from './action-specs';
 
 type TokenKind =
   | 'verb'
@@ -35,206 +50,7 @@ const LEXICON: LexiconEntry[] = [
   { zh: '可以', kind: 'politeness' },
   { zh: '麻烦', kind: 'politeness' },
   { zh: '请', kind: 'politeness' },
-  { zh: '物品栏', kind: 'meta', action: 'inventory' },
-  { zh: '背包', kind: 'meta', action: 'inventory' },
-  { zh: '清单', kind: 'meta', action: 'inventory' },
-  { zh: '得分', kind: 'meta', action: 'score' },
-  { zh: '分数', kind: 'meta', action: 'score' },
-  { zh: '成绩', kind: 'meta', action: 'score' },
-  { zh: '保存游戏', kind: 'meta', action: 'save' },
-  { zh: '保存进度', kind: 'meta', action: 'save' },
-  { zh: '存档', kind: 'meta', action: 'save' },
-  { zh: '恢复游戏', kind: 'meta', action: 'restore' },
-  { zh: '载入存档', kind: 'meta', action: 'restore' },
-  { zh: '加载存档', kind: 'meta', action: 'restore' },
-  { zh: '读档', kind: 'meta', action: 'restore' },
-  { zh: '再来一次', kind: 'meta', action: 'again' },
-  { zh: '再来一遍', kind: 'meta', action: 'again' },
-  { zh: '再来', kind: 'meta', action: 'again' },
-  { zh: '重复', kind: 'meta', action: 'again' },
-  { zh: '等一会', kind: 'meta', action: 'wait' },
-  { zh: '等一下', kind: 'meta', action: 'wait' },
-  { zh: '等待', kind: 'meta', action: 'wait' },
-  { zh: '稍等', kind: 'meta', action: 'wait' },
-  { zh: '稍候', kind: 'meta', action: 'wait' },
-  { zh: '等等', kind: 'meta', action: 'wait' },
-  { zh: '等', kind: 'meta', action: 'wait' },
-  { zh: '继续', kind: 'meta', action: 'again' },
-  { zh: '离开游戏', kind: 'meta', action: 'quit' },
-  { zh: '结束游戏', kind: 'meta', action: 'quit' },
-  { zh: '退出', kind: 'meta', action: 'quit' },
-  { zh: '是', kind: 'meta', action: 'yes' },
-  { zh: '是的', kind: 'meta', action: 'yes' },
-  { zh: '对', kind: 'meta', action: 'yes' },
-  { zh: '好', kind: 'meta', action: 'yes' },
-  { zh: '不', kind: 'meta', action: 'no' },
-  { zh: '否', kind: 'meta', action: 'no' },
-  { zh: '不要', kind: 'meta', action: 'no' },
-  { zh: '周围', kind: 'meta', action: 'look' },
-  { zh: '四周', kind: 'meta', action: 'look' },
-  { zh: '附近', kind: 'meta', action: 'look' },
-  { zh: '四下', kind: 'meta', action: 'look' },
-  { zh: '上楼', kind: 'meta', action: 'up' },
-  { zh: '下楼', kind: 'meta', action: 'down' },
-  { zh: '上去', kind: 'meta', action: 'up' },
-  { zh: '下去', kind: 'meta', action: 'down' },
-  { zh: '出门', kind: 'meta', action: 'out' },
-  { zh: '到外面', kind: 'meta', action: 'out' },
-  { zh: '走到外面', kind: 'meta', action: 'out' },
-  { zh: '出来', kind: 'meta', action: 'out' },
-  { zh: '进屋', kind: 'meta', action: 'in' },
-  { zh: '进来', kind: 'meta', action: 'in' },
-  { zh: '进去', kind: 'meta', action: 'in' },
-  { zh: '到里面', kind: 'meta', action: 'in' },
-  { zh: '走到里面', kind: 'meta', action: 'in' },
-  { zh: '环顾', kind: 'verb', action: 'examine' },
-  { zh: '环视', kind: 'verb', action: 'examine' },
-  { zh: '跳起', kind: 'verb', action: 'jump' },
-  { zh: '跳', kind: 'verb', action: 'jump' },
-  { zh: '听听', kind: 'verb', action: 'listen' },
-  { zh: '听', kind: 'verb', action: 'listen' },
-  { zh: '游泳', kind: 'verb', action: 'swim' },
-  { zh: '游', kind: 'verb', action: 'swim' },
-  { zh: '祈祷', kind: 'verb', action: 'pray' },
-  { zh: '祷告', kind: 'verb', action: 'pray' },
-  { zh: '拿起来', kind: 'verb', action: 'take' },
-  { zh: '拿出来', kind: 'verb', action: 'take' },
-  { zh: '拿出去', kind: 'verb', action: 'take' },
-  { zh: '拿走', kind: 'verb', action: 'take' },
-  { zh: '捡起来', kind: 'verb', action: 'take' },
-  { zh: '捡走', kind: 'verb', action: 'take' },
-  { zh: '拾起来', kind: 'verb', action: 'take' },
-  { zh: '取出来', kind: 'verb', action: 'take' },
-  { zh: '取走', kind: 'verb', action: 'take' },
-  { zh: '放下来', kind: 'verb', action: 'drop' },
-  { zh: '扔下来', kind: 'verb', action: 'drop' },
-  { zh: '丢下来', kind: 'verb', action: 'drop' },
-  { zh: '放下', kind: 'verb', action: 'drop' },
-  { zh: '扔下', kind: 'verb', action: 'drop' },
-  { zh: '丢下', kind: 'verb', action: 'drop' },
-  { zh: '撂下', kind: 'verb', action: 'drop' },
-  { zh: '扔掉', kind: 'verb', action: 'drop' },
-  { zh: '倒进', kind: 'verb', action: 'pour' },
-  { zh: '倒入', kind: 'verb', action: 'pour' },
-  { zh: '倒到', kind: 'verb', action: 'pour' },
-  { zh: '倒', kind: 'verb', action: 'pour' },
-  { zh: '放置', kind: 'verb', action: 'place' },
-  { zh: '放进', kind: 'verb', action: 'place' },
-  { zh: '放入', kind: 'verb', action: 'place' },
-  { zh: '放到', kind: 'verb', action: 'place' },
-  { zh: '放在', kind: 'verb', action: 'place' },
-  { zh: '塞进', kind: 'verb', action: 'place' },
-  { zh: '塞入', kind: 'verb', action: 'place' },
-  { zh: '塞到', kind: 'verb', action: 'place' },
-  { zh: '扔进', kind: 'verb', action: 'place' },
-  { zh: '扔入', kind: 'verb', action: 'place' },
-  { zh: '扔到', kind: 'verb', action: 'place' },
-  { zh: '丢进', kind: 'verb', action: 'place' },
-  { zh: '丢入', kind: 'verb', action: 'place' },
-  { zh: '丢到', kind: 'verb', action: 'place' },
-  { zh: '投入', kind: 'verb', action: 'place' },
-  { zh: '投进', kind: 'verb', action: 'place' },
-  { zh: '投到', kind: 'verb', action: 'place' },
-  { zh: '打开', kind: 'verb', action: 'open' },
-  { zh: '开启', kind: 'verb', action: 'open' },
-  { zh: '开开', kind: 'verb', action: 'open' },
-  { zh: '关闭', kind: 'verb', action: 'close' },
-  { zh: '关上', kind: 'verb', action: 'close' },
-  { zh: '关掉', kind: 'verb', action: 'close' },
-  { zh: '看看', kind: 'verb', action: 'examine' },
-  { zh: '看一下', kind: 'verb', action: 'examine' },
-  { zh: '看一看', kind: 'verb', action: 'examine' },
-  { zh: '瞧瞧', kind: 'verb', action: 'examine' },
-  { zh: '查看', kind: 'verb', action: 'examine' },
-  { zh: '检查', kind: 'verb', action: 'examine' },
-  { zh: '观察', kind: 'verb', action: 'examine' },
-  { zh: '阅读', kind: 'verb', action: 'read' },
-  { zh: '挥动', kind: 'verb', action: 'wave' },
-  { zh: '挥舞', kind: 'verb', action: 'wave' },
-  { zh: '摇动', kind: 'verb', action: 'wave' },
-  { zh: '摇晃', kind: 'verb', action: 'wave' },
-  { zh: '点亮', kind: 'verb', action: 'light' },
-  { zh: '点着', kind: 'verb', action: 'light' },
-  { zh: '点燃', kind: 'verb', action: 'light' },
-  { zh: '点开', kind: 'verb', action: 'light' },
-  { zh: '熄灭', kind: 'verb', action: 'extinguish' },
-  { zh: '吹灭', kind: 'verb', action: 'extinguish' },
-  { zh: '吃掉', kind: 'verb', action: 'eat' },
-  { zh: '喝掉', kind: 'verb', action: 'drink' },
-  { zh: '穿上', kind: 'verb', action: 'wear' },
-  { zh: '戴上', kind: 'verb', action: 'wear' },
-  { zh: '脱下', kind: 'verb', action: 'take-off' },
-  { zh: '摘下', kind: 'verb', action: 'take-off' },
-  { zh: '攻击', kind: 'verb', action: 'attack' },
-  { zh: '触摸', kind: 'verb', action: 'touch' },
-  { zh: '爬上', kind: 'verb', action: 'climb' },
-  { zh: '攀上', kind: 'verb', action: 'climb' },
-  { zh: '攀爬', kind: 'verb', action: 'climb' },
-  { zh: '走进', kind: 'verb', action: 'enter' },
-  { zh: '进入', kind: 'verb', action: 'enter' },
-  { zh: '钻入', kind: 'verb', action: 'enter' },
-  { zh: '钻进', kind: 'verb', action: 'enter' },
-  { zh: '锁上', kind: 'verb', action: 'lock' },
-  { zh: '锁住', kind: 'verb', action: 'lock' },
-  { zh: '解锁', kind: 'verb', action: 'unlock' },
-  { zh: '开锁', kind: 'verb', action: 'unlock' },
-  { zh: '点灯', kind: 'verb', action: 'turn-on' },
-  { zh: '开灯', kind: 'verb', action: 'turn-on' },
-  { zh: '灭灯', kind: 'verb', action: 'turn-off' },
-  { zh: '关灯', kind: 'verb', action: 'turn-off' },
-  { zh: '拿', kind: 'verb', action: 'take' },
-  { zh: '取', kind: 'verb', action: 'take' },
-  { zh: '捡', kind: 'verb', action: 'take' },
-  { zh: '拾取', kind: 'verb', action: 'take' },
-  { zh: '放', kind: 'verb', action: 'place' },
-  { zh: '扔', kind: 'verb', action: 'throw' },
-  { zh: '投掷', kind: 'verb', action: 'throw' },
-  { zh: '抛', kind: 'verb', action: 'throw' },
-  { zh: '掷', kind: 'verb', action: 'throw' },
-  { zh: '丢', kind: 'verb', action: 'drop' },
-  { zh: '开', kind: 'verb', action: 'open' },
-  { zh: '关', kind: 'verb', action: 'close' },
-  { zh: '看', kind: 'verb', action: 'examine' },
-  { zh: '读', kind: 'verb', action: 'read' },
-  { zh: '挥', kind: 'verb', action: 'wave' },
-  { zh: '吃', kind: 'verb', action: 'eat' },
-  { zh: '喝', kind: 'verb', action: 'drink' },
-  { zh: '穿', kind: 'verb', action: 'wear' },
-  { zh: '戴', kind: 'verb', action: 'wear' },
-  { zh: '脱', kind: 'verb', action: 'take-off' },
-  { zh: '砍', kind: 'verb', action: 'attack' },
-  { zh: '杀', kind: 'verb', action: 'attack' },
-  { zh: '打', kind: 'verb', action: 'attack' },
-  { zh: '砸碎', kind: 'verb', action: 'destroy' },
-  { zh: '砸烂', kind: 'verb', action: 'destroy' },
-  { zh: '砸坏', kind: 'verb', action: 'destroy' },
-  { zh: '砸破', kind: 'verb', action: 'destroy' },
-  { zh: '砸开', kind: 'verb', action: 'destroy' },
-  { zh: '砸', kind: 'verb', action: 'destroy' },
-  { zh: '打碎', kind: 'verb', action: 'destroy' },
-  { zh: '打烂', kind: 'verb', action: 'destroy' },
-  { zh: '打坏', kind: 'verb', action: 'destroy' },
-  { zh: '敲碎', kind: 'verb', action: 'destroy' },
-  { zh: '敲烂', kind: 'verb', action: 'destroy' },
-  { zh: '敲开', kind: 'verb', action: 'destroy' },
-  { zh: '敲', kind: 'verb', action: 'destroy' },
-  { zh: '摔碎', kind: 'verb', action: 'destroy' },
-  { zh: '摔烂', kind: 'verb', action: 'destroy' },
-  { zh: '摔', kind: 'verb', action: 'throw' },
-  { zh: '弄碎', kind: 'verb', action: 'destroy' },
-  { zh: '弄坏', kind: 'verb', action: 'destroy' },
-  { zh: '搞碎', kind: 'verb', action: 'destroy' },
-  { zh: '毁掉', kind: 'verb', action: 'destroy' },
-  { zh: '摧毁', kind: 'verb', action: 'destroy' },
-  { zh: '破坏', kind: 'verb', action: 'destroy' },
-  { zh: '推', kind: 'verb', action: 'push' },
-  { zh: '拉', kind: 'verb', action: 'pull' },
-  { zh: '爬', kind: 'verb', action: 'climb' },
-  { zh: '摸', kind: 'verb', action: 'touch' },
-  { zh: '闻', kind: 'verb', action: 'smell' },
-  { zh: '嗅', kind: 'verb', action: 'smell' },
-  { zh: '数', kind: 'verb', action: 'count' },
-  { zh: '锁', kind: 'verb', action: 'lock' },
+  ...ACTION_LEXICON,
   { zh: '把', kind: 'function' },
   { zh: '用', kind: 'function' },
   { zh: '从', kind: 'function' },
@@ -252,7 +68,6 @@ const LEXICON: LexiconEntry[] = [
   { zh: '中', kind: 'function' },
   { zh: '内', kind: 'function' },
   { zh: '外', kind: 'function' },
-  { zh: '进', kind: 'verb', action: 'enter' },
   { zh: '出', kind: 'function' },
   { zh: '再', kind: 'function' },
   { zh: '楼', kind: 'function' },
@@ -309,17 +124,6 @@ const LEXICON: LexiconEntry[] = [
   { zh: '方', kind: 'particle' },
   { zh: '方向', kind: 'particle' },
 ];
-
-const INTRANSITIVE = new Set([
-  'look',
-  'wait',
-  'jump',
-  'listen',
-  'swim',
-  'pray',
-  'climb',
-  'again',
-]);
 
 const MOVEMENT_MARKERS = new Set(['往', '向', '朝', '到', '去', '走']);
 const TARGET_MARKERS = new Set(['向', '朝', '往', '对', '冲']);
@@ -482,6 +286,10 @@ function isLamp(token: ChineseToken | undefined): boolean {
   return value === 'lamp' || value === 'lantern';
 }
 
+function canGive(action: string): boolean {
+  return ACTION_BY_NAME.get(action)?.canGive === true;
+}
+
 function commandFor(
   action: string,
   theme?: ChineseToken,
@@ -491,74 +299,9 @@ function commandFor(
   const thing = en(theme);
   const destination = en(target);
   const tool = en(instrument);
-
-  switch (action) {
-    case 'take':
-      if (thing && destination) return `give ${thing} to ${destination}`;
-      return thing ? `take ${thing}` : null;
-    case 'drop':
-      return thing ? `drop ${thing}` : null;
-    case 'place':
-      if (thing && destination) return `put ${thing} in ${destination}`;
-      return thing ? `drop ${thing}` : null;
-    case 'pour':
-      if (thing && destination) return `pour ${thing} in ${destination}`;
-      return thing ? `pour ${thing}` : null;
-    case 'throw':
-      if (thing && destination) return `put ${thing} in ${destination}`;
-      return thing ? `throw ${thing}` : null;
-    case 'throw-at':
-      return thing && destination ? `throw ${thing} at ${destination}` : null;
-    case 'give':
-      return thing && destination ? `give ${thing} to ${destination}` : null;
-    case 'attack':
-      if (!thing) return null;
-      return tool ? `attack ${thing} with ${tool}` : `attack ${thing}`;
-    case 'destroy':
-      if (!thing) return null;
-      if (tool) return `break ${thing} with ${tool}`;
-      // Zork's DESTROY syntax needs a tool; THROW is the tool-free way to smash the egg.
-      return thing.toLowerCase() === 'egg' ? 'throw egg' : `break ${thing}`;
-    case 'open':
-      if (isLamp(theme)) return 'turn on lamp';
-      if (thing && tool) return `unlock ${thing} with ${tool}`;
-      return thing ? `open ${thing}` : null;
-    case 'close':
-      if (isLamp(theme)) return 'turn off lamp';
-      return thing ? `close ${thing}` : null;
-    case 'unlock':
-      if (!thing) return null;
-      return tool ? `unlock ${thing} with ${tool}` : `unlock ${thing}`;
-    case 'lock':
-      if (!thing) return null;
-      return tool ? `lock ${thing} with ${tool}` : `lock ${thing}`;
-    case 'light':
-      if (isLamp(theme)) return 'turn on lamp';
-      return thing ? `light ${thing}` : null;
-    case 'extinguish':
-      if (isLamp(theme)) return 'turn off lamp';
-      return thing ? `extinguish ${thing}` : null;
-    case 'take-off':
-      return thing ? `take off ${thing}` : null;
-    case 'turn-on':
-      return 'turn on lamp';
-    case 'turn-off':
-      return 'turn off lamp';
-    case 'look':
-      return 'look';
-    case 'listen':
-      return thing ? `listen to ${thing}` : 'listen';
-    case 'wait':
-    case 'jump':
-    case 'swim':
-    case 'pray':
-    case 'again':
-      return action;
-    case 'enter':
-      return thing ? `enter ${thing}` : null;
-    default:
-      return thing ? `${action} ${thing}` : null;
-  }
+  const spec = ACTION_BY_NAME.get(action);
+  if (!spec?.command) return thing ? `${action} ${thing}` : null;
+  return spec.command({ thing, destination, tool, themeIsLamp: isLamp(theme) });
 }
 
 function serialCommand(
@@ -567,8 +310,11 @@ function serialCommand(
   target?: ChineseToken,
   instrument?: ChineseToken
 ): string | null {
-  if (action === 'place' || action === 'throw') return commandFor(action, theme, target);
-  if (action === 'attack') return commandFor('attack', target ?? theme, undefined, instrument);
+  const spec = ACTION_BY_NAME.get(action);
+  if (spec?.serial === 'destination') return commandFor(action, theme, target);
+  if (spec?.serial === 'attack') {
+    return commandFor('attack', target ?? theme, undefined, instrument);
+  }
   return commandFor(action, theme);
 }
 
@@ -579,60 +325,6 @@ function result(command: string | null, confidence = 0.9): CommandResult | null 
 
 const CONTEXT_OBJECT_TYPES = new Set(['item', 'creature', 'proper']);
 const SCENERY_OBJECT_TYPES = new Set(['scenery']);
-const CONTEXT_ACTIONS = new Set([
-  'take',
-  'drop',
-  'examine',
-  'open',
-  'close',
-  'read',
-  'wave',
-  'light',
-  'extinguish',
-  'eat',
-  'drink',
-  'wear',
-  'take-off',
-  'attack',
-  'destroy',
-  'push',
-  'pull',
-  'throw',
-  'touch',
-  'smell',
-  'count',
-  'listen',
-]);
-
-const VERB_ZH: Record<string, string> = {
-  take: '拿',
-  drop: '放下',
-  examine: '查看',
-  open: '打开',
-  close: '关上',
-  read: '阅读',
-  wave: '挥动',
-  light: '点亮',
-  extinguish: '熄灭',
-  eat: '吃',
-  drink: '喝',
-  wear: '穿上',
-  'take-off': '脱下',
-  attack: '攻击',
-  destroy: '砸',
-  push: '推',
-  pull: '拉',
-  throw: '扔',
-  touch: '触摸',
-  smell: '闻',
-  count: '数',
-  place: '放',
-  pour: '倒',
-  give: '给',
-  enter: '进入',
-  listen: '听',
-};
-
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -767,19 +459,6 @@ function placementTarget(
   return inferred ? objectToken(inferred, glossary) : undefined;
 }
 
-const INVENTORY_ACTIONS = new Set([
-  'drop',
-  'destroy',
-  'wear',
-  'take-off',
-  'read',
-  'wave',
-  'light',
-  'extinguish',
-  'eat',
-  'drink',
-]);
-
 function resolveContextObject(
   action: string,
   context: CommandContext | undefined,
@@ -808,7 +487,7 @@ function resolveContextObject(
   }
   const primary = INVENTORY_ACTIONS.has(action) ? inventory : visible;
   const secondary = INVENTORY_ACTIONS.has(action) ? visible : inventory;
-  const sceneryFirst = action === 'examine' || action === 'read';
+  const sceneryFirst = ACTION_BY_NAME.get(action)?.sceneryFirst === true;
   const candidates = primary.length
     ? primary
     : sceneryFirst && scenery.length
@@ -934,7 +613,7 @@ function parseDisposal(
   const targetMarkerIndex = findTargetMarker(tokens, 1);
   const targetMarkerTarget =
     targetMarkerIndex >= 0 ? firstThemeAfter(tokens, targetMarkerIndex) : undefined;
-  if ((action === 'throw' || action === 'drop') && targetMarkerTarget) {
+  if (TARGET_MARKER_ACTIONS.has(action) && targetMarkerTarget) {
     return result(commandFor('throw-at', theme, targetMarkerTarget));
   }
   const target =
@@ -946,7 +625,7 @@ function parseDisposal(
   const second = firstVerb(tokens, verbIndex + 1);
   if (second) {
     const secondAction = second.token.action!;
-    if ((secondAction === 'throw' || secondAction === 'drop') && targetMarkerTarget) {
+    if (TARGET_MARKER_ACTIONS.has(secondAction) && targetMarkerTarget) {
       return result(commandFor('throw-at', theme, targetMarkerTarget));
     }
     return result(serialCommand(secondAction, theme, firstTheme(tokens, second.index + 1)));
@@ -954,29 +633,31 @@ function parseDisposal(
   const useIndex = findFunction(tokens, '用', verbIndex + 1);
   if (useIndex >= 0) {
     const instrument = firstTheme(tokens, useIndex + 1);
-    if (instrument && ['attack', 'destroy', 'open', 'unlock', 'lock'].includes(action)) {
+    if (instrument && INSTRUMENT_ACTIONS.has(action)) {
       return result(commandFor(action, theme, undefined, instrument));
     }
   }
 
-  if (giveIndex >= 0 && action === 'take') {
+  if (giveIndex >= 0 && canGive(action)) {
     return result(commandFor('give', theme, target));
   }
-  if (action === 'place' || action === 'throw' || action === 'pour') {
+  if (DESTINATION_ACTIONS.has(action)) {
     const destination =
-      action === 'place' ? placementTarget(tokens, theme, context, glossary, target) : target;
+      ACTION_BY_NAME.get(action)?.placement
+        ? placementTarget(tokens, theme, context, glossary, target)
+        : target;
     return result(commandFor(action, theme, destination));
   }
-  if (action === 'attack') {
+  if (ACTION_BY_NAME.get(action)?.serial === 'attack') {
     return result(commandFor('attack', target ?? theme, undefined, instrument));
   }
-  if (action === 'destroy') {
+  if (ACTION_BY_NAME.get(action)?.destroyTarget) {
     return result(commandFor('destroy', theme, undefined, instrument));
   }
-  if ((action === 'open' || action === 'unlock' || action === 'lock') && instrument) {
+  if (INSTRUMENT_TARGET_ACTIONS.has(action) && instrument) {
     return result(commandFor(action, theme, undefined, instrument));
   }
-  if (source && action === 'take') return result(commandFor('take', theme));
+  if (source && canGive(action)) return result(commandFor('take', theme));
   return result(commandFor(action, theme));
 }
 
@@ -992,7 +673,7 @@ function parseInstrument(tokens: ChineseToken[]): CommandResult | null {
       : firstTheme(tokens, verb.index + 1);
   if (!target) return null;
   const action = verb.token.action!;
-  if (!['attack', 'destroy', 'open', 'unlock', 'lock'].includes(action)) return null;
+  if (!INSTRUMENT_ACTIONS.has(action)) return null;
   return result(commandFor(action, target, undefined, instrument));
 }
 
@@ -1006,7 +687,7 @@ function parseSource(tokens: ChineseToken[]): CommandResult | null {
       : firstTheme(tokens, verb.index + 1);
   if (!theme) return null;
   const giveIndex = findFunction(tokens, '给', verb.index + 1);
-  if (giveIndex >= 0 && verb.token.action === 'take') {
+  if (giveIndex >= 0 && canGive(verb.token.action!)) {
     const recipient = firstTheme(tokens, giveIndex + 1);
     if (recipient) return result(commandFor('give', theme, recipient));
   }
@@ -1028,7 +709,7 @@ function parseGive(
 function parseTargetedThrow(tokens: ChineseToken[]): CommandResult | null {
   if (!tokens[0] || !TARGET_MARKERS.has(tokens[0].text)) return null;
   const verb = firstVerb(tokens, 1);
-  if (!verb || !['throw', 'drop'].includes(verb.token.action!)) return null;
+  if (!verb || !TARGET_MARKER_ACTIONS.has(verb.token.action!)) return null;
   const target = firstTheme(tokens, 1, verb.index);
   const theme = firstTheme(tokens, verb.index + 1);
   if (!target || !theme) return null;
@@ -1068,13 +749,13 @@ function parseVerbFirst(
   const preTheme = firstTheme(tokens, 0, verb.index);
   const hasUnknown = tokens.some((token) => token.kind === 'unknown');
   const markerBeforeIndex = findTargetMarker(tokens, 0, verb.index);
-  if ((action === 'throw' || action === 'drop') && markerBeforeIndex >= 0) {
+  if (TARGET_MARKER_ACTIONS.has(action) && markerBeforeIndex >= 0) {
     const target = firstThemeAfter(tokens, markerBeforeIndex);
     const theme = firstTheme(tokens, 0, markerBeforeIndex) ?? preTheme;
     if (theme && target) return result(commandFor('throw-at', theme, target));
   }
   const markerIndex = findTargetMarker(tokens, verb.index + 1);
-  if (markerIndex >= 0 && (action === 'throw' || action === 'drop')) {
+  if (markerIndex >= 0 && TARGET_MARKER_ACTIONS.has(action)) {
     const theme = firstTheme(tokens, verb.index + 1, markerIndex) ?? preTheme;
     const target = firstTheme(tokens, markerIndex + 1);
     if (theme && target) return result(commandFor('throw-at', theme, target));
@@ -1083,7 +764,7 @@ function parseVerbFirst(
   if (useIndexBefore >= 0) {
     const target = firstTheme(tokens, 0, useIndexBefore);
     const instrument = firstTheme(tokens, useIndexBefore + 1, verb.index);
-    if (target && instrument && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+    if (target && instrument && INSTRUMENT_BEFORE_ACTIONS.has(action)) {
       return result(commandFor(action, target, undefined, instrument));
     }
   }
@@ -1091,7 +772,7 @@ function parseVerbFirst(
   if (useIndex >= 0) {
     const target = firstTheme(tokens, verb.index + 1, useIndex);
     const instrument = firstTheme(tokens, useIndex + 1);
-    if (target && instrument && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
+    if (target && instrument && INSTRUMENT_BEFORE_ACTIONS.has(action)) {
       return result(commandFor(action, target, undefined, instrument));
     }
   }
@@ -1103,41 +784,45 @@ function parseVerbFirst(
       const targetMarkerIndex = findTargetMarker(tokens, 1);
       const targetMarkerTarget =
         targetMarkerIndex >= 0 ? firstThemeAfter(tokens, targetMarkerIndex) : undefined;
-      if ((secondAction === 'throw' || secondAction === 'drop') && targetMarkerTarget) {
+      if (TARGET_MARKER_ACTIONS.has(secondAction) && targetMarkerTarget) {
         return result(commandFor('throw-at', theme, targetMarkerTarget));
       }
       return result(serialCommand(secondAction, theme, firstTheme(tokens, second.index + 1)));
     }
   }
   const giveIndex = findFunction(tokens, '给', verb.index + 1);
-  if (giveIndex >= 0 && action === 'take') {
+  if (giveIndex >= 0 && canGive(action)) {
     const theme = firstTheme(tokens, verb.index + 1, giveIndex) ?? preTheme;
     const recipient = firstTheme(tokens, giveIndex + 1);
     if (theme && recipient) return result(commandFor('give', theme, recipient));
   }
-  const objects = action === 'enter' ? nouns(tokens, verb.index + 1) : themes(tokens, verb.index + 1);
+  const objects = ACTION_BY_NAME.get(action)?.nounObjects
+    ? nouns(tokens, verb.index + 1)
+    : themes(tokens, verb.index + 1);
   const content = contentTheme(tokens, verb.index + 1, tokens.length);
-  if (content && ['drink', 'eat', 'take', 'examine'].includes(action)) {
+  if (content && CONTENT_ACTIONS.has(action)) {
     return result(commandFor(action, content));
   }
   if (objects.length === 0) {
     if (preTheme) {
       const destination =
-        action === 'place' ? placementTarget(tokens, preTheme, context, glossary) : undefined;
+        ACTION_BY_NAME.get(action)?.placement
+          ? placementTarget(tokens, preTheme, context, glossary)
+          : undefined;
       return result(commandFor(action, preTheme, destination));
     }
     if (hasReferent(tokens) && CONTEXT_ACTIONS.has(action)) {
       return contextualResult(action, context, glossary);
     }
-    if (action === 'examine') return result('look');
-    if (action === 'turn-on' || action === 'turn-off') return result(commandFor(action));
-    if (CONTEXT_ACTIONS.has(action) && !hasUnknown && !INTRANSITIVE.has(action)) {
+    if (ACTION_BY_NAME.get(action)?.lookWhenEmpty) return result('look');
+    if (ACTION_BY_NAME.get(action)?.noObjectCommand) return result(commandFor(action));
+    if (CONTEXT_ACTIONS.has(action) && !hasUnknown && !INTRANSITIVE_ACTIONS.has(action)) {
       return contextualResult(action, context, glossary);
     }
-    return INTRANSITIVE.has(action) ? result(action) : null;
+    return INTRANSITIVE_ACTIONS.has(action) ? result(action) : null;
   }
   if (objects.length === 1) {
-    if (action === 'place' || action === 'throw') {
+    if (SERIAL_DESTINATION_ACTIONS.has(action)) {
       if (preTheme) {
         return result(commandFor(action, preTheme, objects[0]));
       }
@@ -1149,17 +834,17 @@ function parseVerbFirst(
         firstThemeAfter(tokens, intoIndex) ??
         firstThemeAfter(tokens, enterIndex);
       const destination =
-        action === 'place'
+        ACTION_BY_NAME.get(action)?.placement
           ? placementTarget(tokens, objects[0], context, glossary, target)
           : target;
       return result(commandFor(action, objects[0], destination));
     }
-    if (preTheme && ['attack', 'destroy', 'open', 'unlock', 'lock'].includes(action)) {
+    if (preTheme && INSTRUMENT_ACTIONS.has(action)) {
       return result(commandFor(action, objects[0], undefined, preTheme));
     }
     return result(commandFor(action, objects[0]));
   }
-  if (action === 'place' || action === 'throw') {
+  if (SERIAL_DESTINATION_ACTIONS.has(action)) {
     return result(commandFor(action, preTheme ?? objects[0], objects[preTheme ? 0 : 1]));
   }
   return multipleObjectsClarify(action, objects, glossary);
@@ -1204,7 +889,7 @@ export function parseChinese(
     !hasUnknown &&
     objectTokens.length === 0 &&
     !significant.some((token) => token.kind === 'direction') &&
-    (!verbInfo || verbInfo.token.action === 'examine')
+    (!verbInfo || ACTION_BY_NAME.get(verbInfo.token.action!)?.lookWhenEmpty)
   ) {
     return result(meta.action!, 0.95);
   }

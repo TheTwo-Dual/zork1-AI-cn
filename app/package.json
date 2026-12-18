@@ -1,6 +1,6 @@
 {
   "name": "zork1-cn-desktop",
-  "version": "2.6.14",
+  "version": "2.6.15",
   "description": "Zork I 中文版桌面应用（离线本地模型，Electron）",
   "main": "out/main/main.js",
   "author": "zork1-AI-cn",
@@ -13,7 +13,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "sbom": "node scripts/sbom.mjs",
-    "check": "tsc --noEmit && npm run test:map && npm run test:map-labels && npm run test:commands && npm run test:shortcuts && npm run test:parser && npm run test:coverage && npm run test:messages && npm run test:translation && npm run test:nlu && npm run test:session && npm run test:restart && npm run build",
+    "check": "tsc --noEmit && npm run test:map && npm run test:map-labels && npm run test:commands && npm run test:shortcuts && npm run test:actions && npm run test:parser && npm run test:coverage && npm run test:messages && npm run test:translation && npm run test:nlu && npm run test:session && npm run test:restart && npm run build",
     "preview": "electron-vite preview",
     "test:session": "tsx scripts/test-session.ts",
     "dist:linux": "electron-vite build && electron-builder --linux AppImage --publish never",
@@ -28,6 +28,7 @@
     "test:map": "tsx scripts/test-map.ts",
     "test:commands": "tsx scripts/test-commands.ts",
     "test:shortcuts": "tsx scripts/test-shortcuts.ts",
+    "test:actions": "tsx scripts/test-actions.ts",
     "test:parser": "tsx scripts/test-parser.ts",
     "test:coverage": "tsx scripts/test-translation-coverage.ts",
     "fetch:runtime": "node scripts/fetch-runtime.mjs",
@@ -128,7 +129,7 @@
       "category": "public.app-category.games"
     },
     "icon": "resources/icon.png",
-    "artifactName": "Zork-I-CN-v${version}.2.${ext}",
+    "artifactName": "Zork-I-CN-v${version}.0.${ext}",
     "publish": [
       {
         "provider": "github",

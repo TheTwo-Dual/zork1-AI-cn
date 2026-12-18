@@ -64,7 +64,7 @@ __桌面版（中文，离线）__
 cd app
 npm install
 npm run dev          # 开发
-npm run dist:linux   # 生成 release/Zork-I-CN-v2.6.14.2.AppImage
+npm run dist:linux   # 生成 release/Zork-I-CN-v2.6.15.0.AppImage
 npm run dist:win     # 生成 Windows NSIS 安装包
 ```
 
