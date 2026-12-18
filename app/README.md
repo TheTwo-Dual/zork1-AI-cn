@@ -56,7 +56,19 @@ APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a \
 npm run api:serve
 ```
 
-然后访问 `http://127.0.0.1:8787/state`，或用 `POST /command` 发送命令。完整说明见 [docs/api-play.md](../docs/api-play.md)。
+然后访问 `http://127.0.0.1:8787/state`，或用 `POST /command` 发送命令。
+
+想自己看着 AI 玩，加 `SPECTATE=1` 让命令逐条输入到游戏窗口：
+
+```bash
+SPECTATE=1 STEP_DELAY_MS=1500 \
+LLM_BASE_URL=https://api.openai.com/v1 \
+LLM_MODEL=gpt-4o-mini \
+LLM_API_KEY=你的密钥 \
+npm run api:play
+```
+
+完整说明见 [docs/api-play.md](../docs/api-play.md)。
 
 ## 自然语言理解（Qwen3-0.6B）
 

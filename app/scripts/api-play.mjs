@@ -79,6 +79,27 @@ async function sendCommand(page, command) {
   return { result, state: await readState(page) };
 }
 
+async function typeCommand(page, command) {
+  const selector = 'input[aria-label="游戏命令输入"]';
+  await page.waitForFunction(
+    (target) => {
+      const element = document.querySelector(target);
+      return Boolean(element && !element.disabled);
+    },
+    { timeout: 15000 },
+    selector
+  );
+  await page.click(selector);
+  await page.keyboard.down('Control');
+  await page.keyboard.press('A');
+  await page.keyboard.up('Control');
+  await page.keyboard.press('Backspace');
+  await page.type(selector, command, { delay: 20 });
+  await page.keyboard.press('Enter');
+  await sleep(800);
+  return { result: { ok: true }, state: await readState(page) };
+}
+
 async function restartGame(page) {
   const result = await page.evaluate(() => window.api.restartGame());
   await sleep(800);
@@ -156,6 +177,17 @@ async function main() {
         json(res, 200, { ok: true, saves });
         return;
       }
+      if (req.method === 'POST' && url.pathname === '/say') {
+        const payload = JSON.parse((await readBody(req)) || '{}');
+        const command = String(payload.command || '').trim();
+        if (!command) {
+          json(res, 400, { ok: false, error: '缺少 command。' });
+          return;
+        }
+        const { state } = await typeCommand(page, command);
+        json(res, 200, { ok: true, command: null, clarify: null, source: 'ui', state });
+        return;
+      }
       if (req.method === 'POST' && url.pathname === '/command') {
         const payload = JSON.parse((await readBody(req)) || '{}');
         const command = String(payload.command || '').trim();
@@ -198,7 +230,7 @@ async function main() {
   server.listen(PORT, HOST, () => {
     console.log(`Zork I API 已启动：http://${HOST}:${PORT}`);
     console.log(`游戏版本：${version}；CDP：${CDP_URL}`);
-    console.log('接口：GET /health /state /saves；POST /command /restart /restore');
+    console.log('接口：GET /health /state /saves；POST /say /command /restart /restore');
   });
 
   const shutdown = () => {

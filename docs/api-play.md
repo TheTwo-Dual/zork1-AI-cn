@@ -183,7 +183,31 @@ RESET=1 LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=qwen3-0.6b npm run api:p
 
 模型只输出命令，不直接接触 Electron 或文件系统；所有输入仍然经过应用自己的中文解析层。
 
-## 5. 用途建议
+## 5. 自己看着 AI 玩
+
+如果只想旁观，不想让 AI 在后台偷偷跑：
+
+1. 在**有桌面的机器**上启动游戏窗口，保留窗口可见；
+2. 启动 `npm run api:serve`；
+3. 自动试玩时加 `SPECTATE=1`。
+
+```bash
+cd app
+SPECTATE=1 \
+STEP_DELAY_MS=1500 \
+LLM_BASE_URL=https://api.openai.com/v1 \
+LLM_MODEL=gpt-4o-mini \
+LLM_API_KEY=你的密钥 \
+npm run api:play
+```
+
+`SPECTATE=1` 会让脚本把每条命令输入到游戏输入框并回车，所以命令和游戏回复都会显示在游戏窗口的对话区。`STEP_DELAY_MS` 控制每条命令后的停顿，默认 1500 毫秒；想看得更慢可以改成 3000 或 5000。
+
+云端 API 只负责“想下一条命令”，游戏窗口、画面和存档都在本机。API Key 只放在本机环境变量里，不需要发给别人。
+
+> 如果你在云容器或无桌面的 `xvfb` 里启动游戏，本机是看不到窗口的；这种情况需要 VNC/远程桌面，或者直接在本机运行游戏。
+
+## 6. 用途建议
 
 - **解析层回归**：用固定命令列表循环调用 `/command`，检查 `ok`、`command`、`clarify`。
 - **LLM 可玩性测试**：让模型从 `/state` 自主决策，记录卡住的位置和重复命令。

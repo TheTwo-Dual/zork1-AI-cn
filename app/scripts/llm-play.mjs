@@ -8,6 +8,8 @@ const GAME_API_TOKEN = process.env.GAME_API_TOKEN || '';
 const MAX_STEPS = Number(process.env.MAX_STEPS || 200);
 const GOAL_SCORE = Number(process.env.GOAL_SCORE || 350);
 const RESET = process.env.RESET === '1';
+const SPECTATE = process.env.SPECTATE === '1';
+const STEP_DELAY_MS = Number(process.env.STEP_DELAY_MS || (SPECTATE ? 1500 : 0));
 
 const SYSTEM_PROMPT =
   process.env.SYSTEM_PROMPT ||
@@ -48,7 +50,7 @@ async function gameState() {
 }
 
 async function gameCommand(command) {
-  return requestJson(`${GAME_API}/command`, {
+  return requestJson(`${GAME_API}/${SPECTATE ? 'say' : 'command'}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...gameHeaders() },
     body: JSON.stringify({ command }),
@@ -101,6 +103,7 @@ function recentContext(history) {
 async function main() {
   console.log(`游戏 API：${GAME_API}`);
   console.log(`模型：${LLM_MODEL} @ ${LLM_BASE}`);
+  console.log(SPECTATE ? '旁观模式：命令会显示在游戏窗口里。' : '接口模式：只通过 HTTP 发送命令。');
   if (RESET) {
     const reset = await requestJson(`${GAME_API}/restart`, {
       method: 'POST',
@@ -162,6 +165,7 @@ async function main() {
     if (!result.ok) console.log(`  被拒绝：${result.clarify || '未知原因'}`);
     if (next) console.log(`  → ${next.room} · ${next.score} 分 · ${next.turns} 步`);
     history.push({ command, ok: Boolean(result.ok), clarify: result.clarify });
+    if (STEP_DELAY_MS > 0) await sleep(STEP_DELAY_MS);
   }
 
   console.log(`达到最大步数 ${MAX_STEPS}，停止。`);
