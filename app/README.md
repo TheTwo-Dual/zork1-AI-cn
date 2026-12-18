@@ -11,6 +11,13 @@ chmod +x Zork-I-CN-*.AppImage
 ./Zork-I-CN-*.AppImage
 ```
 
+Windows x64 发行包：
+
+- `Zork-I-CN-v3.0.0.0.exe`：NSIS 安装版，运行安装程序后从开始菜单启动。
+- `Zork-I-CN-v3.0.0.0-Windows-x64-Portable.zip`：解压后运行 `Zork I 中文版.exe`。
+
+Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
+
 > 在容器/CI 中以 root 运行时，Electron 可能要求加 `--no-sandbox`。普通桌面用户不需要。
 > 如果系统没有 FUSE，运行 `./Zork-I-CN-*.AppImage --appimage-extract-and-run`。
 

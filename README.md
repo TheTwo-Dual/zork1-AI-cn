@@ -68,9 +68,10 @@ npm run dist:linux   # 生成 release/Zork-I-CN-v3.0.0.0.AppImage
 npm run dist:win     # 生成 Windows NSIS 安装包
 ```
 
-当前 Release 提供 Linux AppImage。Windows 用户可继续使用历史版本
-`Zork-I-CN-v2.6.14.0.exe`，或解压 `Zork-I-CN-v2.6.14.0-Windows-x64-Portable.zip`
-后运行 `Zork I 中文版.exe`。Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
+当前 Release 同时提供 Linux AppImage 和 Windows x64 安装版/便携版：
+`Zork-I-CN-v3.0.0.0.exe` 安装后运行；或解压
+`Zork-I-CN-v3.0.0.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`。
+Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 详见 [app/README.md](app/README.md)。
 

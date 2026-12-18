@@ -4,6 +4,7 @@
 
 - 发布整理：统一桌面版版本号，`package.json` 为 `3.0.0`，应用内版本为 `3.0.0.0`，安装包名为 `Zork-I-CN-v3.0.0.0.AppImage`。
 - 版本历史从 `app/README.md` 迁入本文件，README 只保留当前版本和入口链接。
+- 提供 Linux x64 AppImage、Windows x64 NSIS 安装版和 Windows x64 便携版。
 - 在打包版 AppImage 中完整通关：350/350 分、515 步，评价 Master Adventurer。
 - 覆盖地图、物品栏、存档/读档、重新开始、冥界、盗贼、煤矿和最终石冢结局。
 - 本版本不改变游戏逻辑；沿用 2.6.15.0 的中文解析和动作同义词实现。
