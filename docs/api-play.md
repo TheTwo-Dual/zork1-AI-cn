@@ -207,7 +207,44 @@ npm run api:play
 
 > 如果你在云容器或无桌面的 `xvfb` 里启动游戏，本机是看不到窗口的；这种情况需要 VNC/远程桌面，或者直接在本机运行游戏。
 
-## 6. 用途建议
+## 6. 怎么改提示词
+
+提示词分两层，不要混在一起：
+
+1. **系统提示词**：告诉模型“你是谁、怎么输出、总体策略”。放在 `prompts/zork-player.txt`。
+2. **用户提示词**：脚本每回合自动拼出来，包含当前画面、物品栏、分数和最近命令。不要手工写死。
+
+默认使用 `app/prompts/zork-player.txt`。也可以换成自己的文件：
+
+```bash
+cd app
+SYSTEM_PROMPT_FILE=prompts/my-zork-prompt.txt \
+LLM_BASE_URL=https://api.openai.com/v1 \
+LLM_MODEL=gpt-4o-mini \
+LLM_API_KEY=你的密钥 \
+npm run api:play
+```
+
+或者直接写在环境变量里：
+
+```bash
+SYSTEM_PROMPT='你在玩中文 Zork I。只输出下一条中文命令，不要解释。' \
+LLM_BASE_URL=https://api.openai.com/v1 \
+LLM_MODEL=gpt-4o-mini \
+LLM_API_KEY=你的密钥 \
+npm run api:play
+```
+
+一个好的 Zork 提示词至少要有四块：
+
+- **角色**：你是 Zork I 中文版玩家，目标是探索、拿宝物、得分。
+- **输出格式**：只输出一行中文命令，不要解释、编号、Markdown、引号。
+- **策略**：先看房间、拿光源和武器、宝物放回奖杯柜、失败两次就换命令、遇到追问回答具体物品名。
+- **禁止项**：不要编造不存在的物品，不要重复最近失败的命令。
+
+如果模型老是聊天不执行，就把“只输出一行命令”放到系统提示词最前面；如果模型重复撞墙，就在系统提示词里加“连续失败两次必须换方向”；如果模型乱拿东西，就加“优先拿宝物、灯、火柴、武器和钥匙”。
+
+## 7. 用途建议
 
 - **解析层回归**：用固定命令列表循环调用 `/command`，检查 `ok`、`command`、`clarify`。
 - **LLM 可玩性测试**：让模型从 `/state` 自主决策，记录卡住的位置和重复命令。

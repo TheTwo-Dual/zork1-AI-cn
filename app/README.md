@@ -68,6 +68,12 @@ LLM_API_KEY=你的密钥 \
 npm run api:play
 ```
 
+默认提示词在 `prompts/zork-player.txt`；也可以指定自己的文件：
+
+```bash
+SYSTEM_PROMPT_FILE=prompts/my-zork-prompt.txt npm run api:play
+```
+
 完整说明见 [docs/api-play.md](../docs/api-play.md)。
 
 ## 自然语言理解（Qwen3-0.6B）

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import process from 'node:process';
 
 const GAME_API = (process.env.GAME_API_URL || 'http://127.0.0.1:8787').replace(/\/$/, '');
@@ -11,8 +12,10 @@ const RESET = process.env.RESET === '1';
 const SPECTATE = process.env.SPECTATE === '1';
 const STEP_DELAY_MS = Number(process.env.STEP_DELAY_MS || (SPECTATE ? 1500 : 0));
 
-const SYSTEM_PROMPT =
-  process.env.SYSTEM_PROMPT ||
+const SYSTEM_PROMPT_FILE = process.env.SYSTEM_PROMPT_FILE || '';
+const SYSTEM_PROMPT = SYSTEM_PROMPT_FILE
+  ? readFileSync(SYSTEM_PROMPT_FILE, 'utf8')
+  : process.env.SYSTEM_PROMPT ||
   [
     '你在玩中文版 Zork I。根据当前画面只输出下一条要执行的命令。',
     '只输出命令本身，不要解释、编号、Markdown、引号或句号。',
@@ -128,7 +131,12 @@ async function main() {
       return;
     }
 
+    const inventory = state.inventory.length
+      ? state.inventory.map((item) => item.name || item).join('、')
+      : '（空）';
     const prompt = [
+      `地点：${state.room}｜分数：${state.score}｜步数：${state.turns}`,
+      `物品栏：${inventory}`,
       `当前画面：\n${state.text.slice(-5000)}`,
       `\n最近命令：\n${recentContext(history)}`,
       repeatCount >= 2 ? `\n注意：你已连续重复「${lastCommand}」${repeatCount} 次，必须换一个命令。` : '',
