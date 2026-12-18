@@ -155,6 +155,7 @@ export const ACTION_SPECS: readonly ActionSpec[] = [
   { action: 'touch', kind: 'verb', synonyms: ['触摸', '摸'], label: '触摸', command: objectCommand('touch'), context: true },
   { action: 'climb', kind: 'verb', synonyms: ['爬上', '攀上', '攀爬', '爬'], command: objectCommand('climb'), intransitive: true },
   { action: 'enter', kind: 'verb', synonyms: ['走进', '进入', '钻入', '钻进', '进'], label: '进入', command: enterCommand, nounObjects: true },
+  { action: 'enter-window', kind: 'verb', synonyms: ['钻窗', '钻窗户', '穿窗', '穿窗户', '爬窗', '爬窗户', '翻窗', '翻窗户'], command: fixed('enter window'), intransitive: true },
   { action: 'lock', kind: 'verb', synonyms: ['锁上', '锁住', '锁'], command: lockCommand, instrument: true, instrumentBefore: true, instrumentTarget: true },
   { action: 'unlock', kind: 'verb', synonyms: ['解锁', '开锁'], command: unlockCommand, instrument: true, instrumentBefore: true, instrumentTarget: true },
   { action: 'turn-on', kind: 'verb', synonyms: ['点灯', '开灯'], command: fixed('turn on lamp'), noObjectCommand: true },

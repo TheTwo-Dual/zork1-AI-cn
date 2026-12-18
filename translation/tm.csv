@@ -3057,3 +3057,9 @@ P0143,You can't see any {obj} here!,你在这里看不到{obj}！,PATTERN,patter
 P0144,You can't see any {obj} here.,你在这里看不到{obj}。,PATTERN,pattern,runtime:pattern
 P0145,A {obj},{obj},PATTERN,pattern,runtime:pattern
 P0146,Release {release} / Serial number {serial},版本 {release} / 序列号 {serial},PATTERN,pattern,runtime:pattern
+T220dfab9,What do you want to attack the {thing} with?,你想用什么攻击{thing}？,P0,pattern,pattern:attack
+Taa839116,You don't have the {thing}.,你没有{thing}。,P0,pattern,pattern:inventory
+Tf06ffa76,(with the sword),（用剑）,P0,runtime,runtime:combat
+T09d805dd,"quick stroke, but the troll is on guard.",你迅速一击，但巨魔早有防备。,P0,runtime,runtime:combat
+T38da2b35,The axe hits your sword and knocks it spinning.,斧头击中你的剑，把它打飞了。,P0,runtime,runtime:combat
+T25d3423b,It is pitch black. You are likely to be eaten by a grue.,一片漆黑。你很可能被格鲁吃掉。,P0,runtime,runtime:combat

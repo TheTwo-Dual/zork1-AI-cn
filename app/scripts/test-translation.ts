@@ -30,6 +30,28 @@ async function main() {
   assert.equal(translator.translateTerm('The kitchen window'), '厨房窗户');
   assert.equal(result.find((line) => line.original === 'The kitchen window is closed.')?.text, '厨房窗户是关着的。');
   assert.ok(result.find((line) => line.original === 'The kitchen window is closed.')?.translated);
+
+  const combat = await translator.translateLines(
+    [
+      { style: 'normal', text: 'What do you want to attack the troll with?' },
+      { style: 'normal', text: "You don't have the sword." },
+      { style: 'normal', text: '(with the sword)' },
+      { style: 'normal', text: 'quick stroke, but the troll is on guard.' },
+      { style: 'normal', text: 'The axe hits your sword and knocks it spinning.' },
+      { style: 'normal', text: 'It is pitch black. You are likely to be eaten by a grue.' },
+    ],
+    DEFAULT_CONFIG,
+    glossary
+  );
+  const translated = combat.map((line) => line.text);
+  assert.deepEqual(translated, [
+    '你想用什么攻击巨魔？',
+    '你没有剑。',
+    '（用剑）',
+    '你迅速一击，但巨魔早有防备。',
+    '斧头击中你的剑，把它打飞了。',
+    '一片漆黑。你很可能被格鲁吃掉。',
+  ]);
 }
 
 void main();

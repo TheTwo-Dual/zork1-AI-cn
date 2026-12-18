@@ -28,6 +28,8 @@ const cases: Array<[string, string | null]> = [
   ['环顾四周', 'look'],
   ['进入窗户', 'enter window'],
   ['钻进那个小窗户', 'enter window'],
+  ['钻窗', 'enter window'],
+  ['钻窗户', 'enter window'],
   ['拿袋子', 'take brown sack'],
   ['拿胡椒', 'take brown sack'],
   ['看看邮箱', 'examine mailbox'],

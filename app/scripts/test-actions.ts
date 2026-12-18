@@ -37,7 +37,7 @@ for (const spec of ACTION_SPECS) {
   }
 }
 
-assert.equal(ACTION_LEXICON.length, 201);
+assert.equal(ACTION_LEXICON.length, 209);
 assert.equal(ACTION_LEXICON.find((entry) => entry.zh === '砸碎')?.action, 'destroy');
 assert.equal(ACTION_LEXICON.find((entry) => entry.zh === '拿')?.action, 'take');
 assert.equal(ACTION_LEXICON.find((entry) => entry.zh === '周围')?.kind, 'meta');
@@ -50,7 +50,7 @@ for (const entry of ACTION_LEXICON) {
 
 assert.deepEqual(
   [...INTRANSITIVE_ACTIONS].sort(),
-  ['again', 'climb', 'jump', 'listen', 'look', 'pray', 'swim', 'wait']
+  ['again', 'climb', 'enter-window', 'jump', 'listen', 'look', 'pray', 'swim', 'wait']
 );
 assert.ok(CONTEXT_ACTIONS.has('destroy'));
 assert.ok(INVENTORY_ACTIONS.has('drop'));
@@ -103,6 +103,7 @@ assert.equal(command('swim'), 'swim');
 assert.equal(command('pray'), 'pray');
 assert.equal(command('again'), 'again');
 assert.equal(command('enter', { thing: 'window' }), 'enter window');
+assert.equal(command('enter-window'), 'enter window');
 assert.equal(command('push', { thing: 'block' }), 'push block');
 
 console.log('ACTIONS OK');

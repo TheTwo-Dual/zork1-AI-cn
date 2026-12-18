@@ -14498,6 +14498,54 @@
       "priority": "PATTERN",
       "category": "pattern",
       "contexts": "runtime:pattern"
+    },
+    "T220dfab9": {
+      "id": "T220dfab9",
+      "source": "What do you want to attack the {thing} with?",
+      "translation": "你想用什么攻击{thing}？",
+      "priority": "P0",
+      "category": "pattern",
+      "contexts": "pattern:attack"
+    },
+    "Taa839116": {
+      "id": "Taa839116",
+      "source": "You don't have the {thing}.",
+      "translation": "你没有{thing}。",
+      "priority": "P0",
+      "category": "pattern",
+      "contexts": "pattern:inventory"
+    },
+    "Tf06ffa76": {
+      "id": "Tf06ffa76",
+      "source": "(with the sword)",
+      "translation": "（用剑）",
+      "priority": "P0",
+      "category": "runtime",
+      "contexts": "runtime:combat"
+    },
+    "T09d805dd": {
+      "id": "T09d805dd",
+      "source": "quick stroke, but the troll is on guard.",
+      "translation": "你迅速一击，但巨魔早有防备。",
+      "priority": "P0",
+      "category": "runtime",
+      "contexts": "runtime:combat"
+    },
+    "T38da2b35": {
+      "id": "T38da2b35",
+      "source": "The axe hits your sword and knocks it spinning.",
+      "translation": "斧头击中你的剑，把它打飞了。",
+      "priority": "P0",
+      "category": "runtime",
+      "contexts": "runtime:combat"
+    },
+    "T25d3423b": {
+      "id": "T25d3423b",
+      "source": "It is pitch black. You are likely to be eaten by a grue.",
+      "translation": "一片漆黑。你很可能被格鲁吃掉。",
+      "priority": "P0",
+      "category": "runtime",
+      "contexts": "runtime:combat"
     }
   }
 }

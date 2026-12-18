@@ -346,9 +346,7 @@ function BuildingShape({ building }: { building: Building }) {
         </>
       )}
       <text className="map-building-label" x={centerX} y={labelY} textAnchor="middle">
-        {building.floors.length > 1
-          ? `${building.label} · ${floorLabel(building.floor)}`
-          : building.label}
+        {building.label}
       </text>
     </g>
   );
@@ -895,7 +893,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
               </g>
             </svg>
             {Array.from(floorGroups.entries()).map(([baseId, group]) => {
-              if (group.floors.length < 2) return null;
+              // The white house already has rooms on the map; its per-building floor switch
+              // overlaps record points and is not needed.
+              if (group.floors.length < 2 || baseId === 'white-house') return null;
               const active = visibleBuildings.find((building) => building.baseId === baseId);
               if (!active) return null;
               const activeFloor = activeFloorFor(baseId, group.floors);

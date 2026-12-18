@@ -847,6 +847,11 @@ export default function App() {
     await loadInventory();
   }
 
+  useEffect(() => {
+    if (busy || !inventoryDirty.current) return;
+    void loadInventory(true);
+  }, [busy]);
+
   async function newGame() {
     if (exitedRef.current) {
       await window.api.relaunchApp();

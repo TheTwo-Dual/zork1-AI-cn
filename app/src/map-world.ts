@@ -55,6 +55,7 @@ interface BuildingRule {
   pattern: RegExp;
   interior: RegExp;
   doorSide: Building['doorSide'];
+  fixedSlots?: Partial<Record<number, Record<string, Point>>>;
 }
 
 const BUILDING_RULES: BuildingRule[] = [
@@ -64,6 +65,27 @@ const BUILDING_RULES: BuildingRule[] = [
     pattern: /白房子|屋后|厨房|客厅|阁楼|楼上|地窖|地下室|white house|west of house|north of house|south of house|east of house|behind house|kitchen|living room|attic|upstairs|cellar|basement/i,
     interior: /厨房|客厅|阁楼|楼上|地窖|地下室|kitchen|living room|attic|upstairs|cellar|basement/i,
     doorSide: 'west',
+    // Keep the white house footprint fixed; discovering a room must not grow the building.
+    fixedSlots: {
+      0: {
+        '客厅': { x: 0, y: 0 },
+        'living room': { x: 0, y: 0 },
+        '厨房': { x: 1, y: 0 },
+        'kitchen': { x: 1, y: 0 },
+      },
+      1: {
+        '阁楼': { x: 0, y: 0 },
+        '楼上': { x: 0, y: 0 },
+        'attic': { x: 0, y: 0 },
+        'upstairs': { x: 0, y: 0 },
+      },
+      [-1]: {
+        '地窖': { x: 0, y: 0 },
+        '地下室': { x: 0, y: 0 },
+        'cellar': { x: 0, y: 0 },
+        'basement': { x: 0, y: 0 },
+      },
+    },
   },
   {
     id: 'studio',
@@ -252,6 +274,20 @@ interface GroupedRoom {
   floor: number;
 }
 
+function fixedInteriorLayout(rule: BuildingRule, floor: number, rooms: GroupedRoom[]) {
+  const slots = rule.fixedSlots?.[floor];
+  if (!slots) return null;
+  const relative = new Map<string, Point>();
+  for (const item of rooms) {
+    const key = item.room.name.toLowerCase();
+    const slot =
+      slots[key] ??
+      Object.entries(slots).find(([name]) => key.includes(name) || name.includes(key))?.[1];
+    relative.set(item.room.id, slot ?? { x: 0, y: 0 });
+  }
+  return relative;
+}
+
 function layoutInterior(rooms: GroupedRoom[], state: MapState) {
   const ids = new Set(rooms.map((item) => item.room.id));
   const relative = new Map<string, Point>();
@@ -325,8 +361,16 @@ export function collectBuildings(state: MapState): Building[] {
       const floorInterior = floorRooms.filter((room) => room.interior);
       if (!floorInterior.length) {
         if (floor !== 0) continue;
-        const width = MAP_CELL * 0.95;
-        const height = MAP_CELL * 0.75;
+        const fixedPoints = Object.values(rule.fixedSlots?.[0] ?? {});
+        const width = fixedPoints.length
+          ? (Math.max(...fixedPoints.map((point) => point.x)) -
+              Math.min(...fixedPoints.map((point) => point.x)) +
+              1) *
+              MAP_CELL *
+              0.92 +
+            28
+          : MAP_CELL * 0.95;
+        const height = fixedPoints.length ? MAP_CELL * 0.72 + 28 : MAP_CELL * 0.75;
         const bounds = {
           x: sharedCenter.x - width / 2,
           y: sharedCenter.y - height / 2,
@@ -352,11 +396,15 @@ export function collectBuildings(state: MapState): Building[] {
       const padding = 14;
       const cellWidth = MAP_CELL * 0.92;
       const cellHeight = MAP_CELL * 0.72;
-      const relative = layoutInterior(floorInterior, state);
-      const minRelX = Math.min(...[...relative.values()].map((point) => point.x));
-      const minRelY = Math.min(...[...relative.values()].map((point) => point.y));
-      const maxRelX = Math.max(...[...relative.values()].map((point) => point.x));
-      const maxRelY = Math.max(...[...relative.values()].map((point) => point.y));
+      const relative =
+        fixedInteriorLayout(rule, floor, floorInterior) ??
+        layoutInterior(floorInterior, state);
+      const fixedPoints = Object.values(rule.fixedSlots?.[floor] ?? {});
+      const layoutPoints = [...relative.values(), ...fixedPoints];
+      const minRelX = Math.min(...layoutPoints.map((point) => point.x));
+      const minRelY = Math.min(...layoutPoints.map((point) => point.y));
+      const maxRelX = Math.max(...layoutPoints.map((point) => point.x));
+      const maxRelY = Math.max(...layoutPoints.map((point) => point.y));
       const layoutWidth = (maxRelX - minRelX + 1) * cellWidth;
       const layoutHeight = (maxRelY - minRelY + 1) * cellHeight;
       const interiorCenter = average(floorInterior.map((room) => room.point));
@@ -405,15 +453,11 @@ export function collectBuildings(state: MapState): Building[] {
           },
         };
       });
-      const minX = Math.min(...roomCells.map((room) => room.bounds.x));
-      const maxX = Math.max(...roomCells.map((room) => room.bounds.x + room.bounds.width));
-      const minY = Math.min(...roomCells.map((room) => room.bounds.y));
-      const maxY = Math.max(...roomCells.map((room) => room.bounds.y + room.bounds.height));
       const bounds = {
-        x: minX - padding,
-        y: minY - padding,
-        width: maxX - minX + padding * 2,
-        height: maxY - minY + padding * 2,
+        x: center.x - layoutWidth / 2 - padding,
+        y: center.y - layoutHeight / 2 - padding,
+        width: layoutWidth + padding * 2,
+        height: layoutHeight + padding * 2,
       };
       const exterior = exteriorLayout(floor === 0 ? floor0Exterior : [], center, bounds);
       buildings.push({

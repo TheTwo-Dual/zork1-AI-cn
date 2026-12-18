@@ -428,6 +428,7 @@ function parseInventory(rawLines: GameLine[]) {
     const noteMatch = raw.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
     const original = (noteMatch?.[1] ?? raw)
       .replace(/\s+contains:\s*$/i, '')
+      .replace(/[.!?。！？]+$/g, '')
       .trim();
     const id = original.toLowerCase();
     if (!id || seen.has(id)) continue;

@@ -284,6 +284,7 @@ const legacyCases: Array<[string, string]> = [
   ['放下灯笼', 'drop lantern'],
   ['阅读传单', 'read leaflet'],
   ['攻击巨魔', 'attack Troll'],
+  ['钻窗', 'enter window'],
   ['推门', 'push door'],
   ['拉门', 'pull door'],
   ['吃三明治', 'eat sandwich'],
@@ -603,6 +604,15 @@ const fallback = ruleBasedMap('拿它', glossary, vocabulary, {
   observation: 'You see a large egg here.',
 });
 assert.equal(fallback.command, 'take egg', '代词仍应回退到上下文规则');
+
+const armed = parseChinese('攻击巨魔', glossary, {
+  room: '巨魔房间',
+  score: 0,
+  turns: 0,
+  recent: [],
+  inventory: ['sword'],
+});
+assert.equal(armed?.command, 'attack Troll with sword', '攻击时自动使用物品栏里的剑');
 
 const throwCases: Array<[string, string]> = [
   ['向巨魔扔宝石', 'throw jewel at Troll'],

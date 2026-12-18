@@ -819,7 +819,9 @@ function parseVerbFirst(
     if (CONTEXT_ACTIONS.has(action) && !hasUnknown && !INTRANSITIVE_ACTIONS.has(action)) {
       return contextualResult(action, context, glossary);
     }
-    return INTRANSITIVE_ACTIONS.has(action) ? result(action) : null;
+    return INTRANSITIVE_ACTIONS.has(action)
+      ? result(commandFor(action) ?? action)
+      : null;
   }
   if (objects.length === 1) {
     if (SERIAL_DESTINATION_ACTIONS.has(action)) {
@@ -850,7 +852,7 @@ function parseVerbFirst(
   return multipleObjectsClarify(action, objects, glossary);
 }
 
-export function parseChinese(
+function parseChineseRaw(
   utterance: string,
   glossary: GlossaryEntry[],
   context?: CommandContext
@@ -923,6 +925,33 @@ export function parseChinese(
     return parseDirection(significant);
   }
   return parseVerbFirst(significant, context, glossary);
+}
+
+function inventoryWeapon(context?: CommandContext): string | null {
+  const items = context?.inventory ?? [];
+  return (
+    items.find((item) =>
+      /(?:^|\s)(?:sword|axe|knife|dagger|mace|sceptre|staff)$/i.test(item)
+    ) ?? null
+  );
+}
+
+function applyInventoryDefaults(
+  result: CommandResult | null,
+  context?: CommandContext
+): CommandResult | null {
+  if (!result?.command || !/^attack\s+.+$/i.test(result.command)) return result;
+  if (/\swith\s+/i.test(result.command)) return result;
+  const weapon = inventoryWeapon(context);
+  return weapon ? { ...result, command: `${result.command} with ${weapon}` } : result;
+}
+
+export function parseChinese(
+  utterance: string,
+  glossary: GlossaryEntry[],
+  context?: CommandContext
+): CommandResult | null {
+  return applyInventoryDefaults(parseChineseRaw(utterance, glossary, context), context);
 }
 
 export interface ChineseDiagnostics {

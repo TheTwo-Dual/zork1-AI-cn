@@ -153,8 +153,23 @@ check(
   '白房子内部按房间划分布局'
 );
 check(
+  interiorHouse.bounds.width === houseBounds.width &&
+    interiorHouse.bounds.height === houseBounds.height,
+  '进入白房子后建筑轮廓不会因探索房间而扩大'
+);
+check(
   interiorHouse.bounds.width < 120 * 3 && interiorHouse.bounds.height < 120 * 2,
   '室内建筑尺寸贴合房间网格，不会无限放大'
+);
+const withAttic = recordVisit(withLivingRoom, 'Attic', 'Living Room', 'up');
+const atticFirstFloor = collectBuildings(withAttic).find((building) => building.floor === 0);
+check(
+  Boolean(
+    atticFirstFloor &&
+      atticFirstFloor.bounds.width === interiorHouse.bounds.width &&
+      atticFirstFloor.bounds.height === interiorHouse.bounds.height
+  ),
+  '发现楼上房间后白房子一层轮廓不会继续扩大'
 );
 check(
   terrainPatches('林间空地', '', { x: 0, y: 0 }, 1).some((patch) => patch.kind === 'forest'),
