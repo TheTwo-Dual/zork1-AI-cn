@@ -717,6 +717,27 @@ function inferReturnTarget(
   return null;
 }
 
+const CURRENT_PLACEMENT = /(这里|这儿|那里|那儿|地上|地面|脚下|原地)/;
+
+function hasCurrentPlacementMarker(tokens: ChineseToken[]): boolean {
+  return CURRENT_PLACEMENT.test(tokens.map((token) => token.text).join(''));
+}
+
+// 回/回去/回来 means return to the source container. Deictic locations such as
+// 这里/地上 keep the object at the current scene and must not infer the nest.
+function placementTarget(
+  tokens: ChineseToken[],
+  theme: ChineseToken | undefined,
+  context: CommandContext | undefined,
+  glossary: GlossaryEntry[],
+  explicit?: ChineseToken
+): ChineseToken | undefined {
+  if (explicit) return explicit;
+  if (!hasReturnMarker(tokens) || hasCurrentPlacementMarker(tokens)) return undefined;
+  const inferred = inferReturnTarget(theme, context, glossary);
+  return inferred ? objectToken(inferred, glossary) : undefined;
+}
+
 const INVENTORY_ACTIONS = new Set([
   'drop',
   'wear',
@@ -912,13 +933,9 @@ function parseDisposal(
     return result(commandFor('give', theme, target));
   }
   if (action === 'place' || action === 'throw' || action === 'pour') {
-    if (!target && action === 'place' && hasReturnMarker(tokens)) {
-      const returnTarget = inferReturnTarget(theme, context, glossary);
-      if (returnTarget) {
-        return result(commandFor('place', theme, objectToken(returnTarget, glossary)));
-      }
-    }
-    return result(commandFor(action, theme, target));
+    const destination =
+      action === 'place' ? placementTarget(tokens, theme, context, glossary, target) : target;
+    return result(commandFor(action, theme, destination));
   }
   if (action === 'attack') {
     return result(commandFor('attack', target ?? theme, undefined, instrument));
@@ -1072,13 +1089,9 @@ function parseVerbFirst(
   }
   if (objects.length === 0) {
     if (preTheme) {
-      if (action === 'place' && hasReturnMarker(tokens)) {
-        const returnTarget = inferReturnTarget(preTheme, context, glossary);
-        if (returnTarget) {
-          return result(commandFor('place', preTheme, objectToken(returnTarget, glossary)));
-        }
-      }
-      return result(commandFor(action, preTheme));
+      const destination =
+        action === 'place' ? placementTarget(tokens, preTheme, context, glossary) : undefined;
+      return result(commandFor(action, preTheme, destination));
     }
     if (hasReferent(tokens) && CONTEXT_ACTIONS.has(action)) {
       return contextualResult(action, context, glossary);
@@ -1102,13 +1115,11 @@ function parseVerbFirst(
         firstThemeAfter(tokens, targetIndex) ??
         firstThemeAfter(tokens, intoIndex) ??
         firstThemeAfter(tokens, enterIndex);
-      if (!target && action === 'place' && hasReturnMarker(tokens)) {
-        const returnTarget = inferReturnTarget(objects[0], context, glossary);
-        if (returnTarget) {
-          return result(commandFor('place', objects[0], objectToken(returnTarget, glossary)));
-        }
-      }
-      return result(commandFor(action, objects[0], target));
+      const destination =
+        action === 'place'
+          ? placementTarget(tokens, objects[0], context, glossary, target)
+          : target;
+      return result(commandFor(action, objects[0], destination));
     }
     if (preTheme && ['attack', 'open', 'unlock', 'lock'].includes(action)) {
       return result(commandFor(action, objects[0], undefined, preTheme));

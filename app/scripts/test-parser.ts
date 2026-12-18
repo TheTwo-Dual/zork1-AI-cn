@@ -21,6 +21,13 @@ const cases: Array<[string, string | null]> = [
   ['把蛋放下来', 'drop egg'],
   ['把蛋放回去', 'drop egg'],
   ['把蛋放回鸟巢', 'put egg in nest'],
+  ['把蛋放着', 'drop egg'],
+  ['把蛋放这儿', 'drop egg'],
+  ['把蛋放回这儿', 'drop egg'],
+  ['把蛋放回地上', 'drop egg'],
+  ['把蛋放在地上', 'drop egg'],
+  ['把蛋放到地上', 'drop egg'],
+  ['把蛋放回原处', 'drop egg'],
   ['用钥匙打开门', 'unlock door with key'],
   ['把门用钥匙打开', 'unlock door with key'],
   ['用钥匙锁门', 'lock door with key'],
@@ -365,6 +372,20 @@ assert.equal(
   'drop egg',
   '上下文：没有容器时放回去仍回退为 drop egg'
 );
+for (const [utterance, expected] of [
+  ['把蛋放着', 'drop egg'],
+  ['把蛋放下', 'drop egg'],
+  ['把蛋放在这儿', 'drop egg'],
+  ['把蛋放回这儿', 'drop egg'],
+  ['把蛋放回地上', 'drop egg'],
+  ['把蛋放回原处', 'put egg in nest'],
+] as const) {
+  assert.equal(
+    parseChinese(utterance, glossary, treeContext)?.command,
+    expected,
+    `上下文：${utterance} -> ${expected}`
+  );
+}
 assert.equal(
   parseChinese('拿它', glossary, {
     ...treeContext,
