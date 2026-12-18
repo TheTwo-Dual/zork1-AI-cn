@@ -1,6 +1,7 @@
 import http from 'node:http';
 import process from 'node:process';
 import puppeteer from 'puppeteer-core';
+import { formatMapText } from './map-text.mjs';
 
 const CDP_URL = process.env.CDP_URL || 'http://127.0.0.1:9222';
 const HOST = process.env.API_HOST || '127.0.0.1';
@@ -66,6 +67,27 @@ async function readState(page) {
       text,
     };
   });
+}
+
+
+async function readMapText(page, state) {
+  const raw = await page.evaluate(() => localStorage.getItem('zork1-cn-map-v2'));
+  let map = null;
+  try {
+    map = raw ? JSON.parse(raw) : null;
+  } catch {
+    map = null;
+  }
+  return formatMapText(map, state?.room ?? '');
+}
+
+async function readInventory(page) {
+  const result = await page.evaluate(() => window.api.inventory());
+  const items = result?.ok && Array.isArray(result.items) ? result.items : [];
+  const text = items.length
+    ? items.map((item, index) => `${index + 1}. ${item.name}`).join('\n')
+    : '物品栏是空的。';
+  return { items, text };
 }
 
 async function sendCommand(page, command) {
@@ -172,6 +194,16 @@ async function main() {
         json(res, 200, { ok: true, state: await readState(page) });
         return;
       }
+      if (req.method === 'GET' && url.pathname === '/map') {
+        const state = await readState(page);
+        json(res, 200, { ok: true, map: await readMapText(page, state), room: state.room });
+        return;
+      }
+      if (req.method === 'GET' && url.pathname === '/inventory') {
+        const inventory = await readInventory(page);
+        json(res, 200, { ok: true, ...inventory });
+        return;
+      }
       if (req.method === 'GET' && url.pathname === '/saves') {
         const saves = await page.evaluate(() => window.api.listSaves());
         json(res, 200, { ok: true, saves });
@@ -230,7 +262,7 @@ async function main() {
   server.listen(PORT, HOST, () => {
     console.log(`Zork I API 已启动：http://${HOST}:${PORT}`);
     console.log(`游戏版本：${version}；CDP：${CDP_URL}`);
-    console.log('接口：GET /health /state /saves；POST /say /command /restart /restore');
+    console.log('接口：GET /health /state /map /inventory /saves；POST /say /command /restart /restore');
   });
 
   const shutdown = () => {

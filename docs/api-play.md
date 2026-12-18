@@ -16,6 +16,8 @@ Start-ZorkAI.cmd
 - API 地址
 - 模型名
 - API Key
+- 思考强度（`off` / `low` / `medium` / `high`）
+- 是否显示思考链
 
 配置会保存到 `ai-config.json`。以后每次双击 `Start-ZorkAI.cmd`，它会自动启动游戏、启动游戏 API、开始 AI 试玩。`ai-config.json` 已被 gitignore，不会上传。
 
@@ -116,6 +118,22 @@ curl http://127.0.0.1:8787/health
 curl http://127.0.0.1:8787/state
 ```
 
+### `GET /map`
+
+返回已探索地图的文字版：楼层、房间、已记录出口和受阻方向。模型自动试玩时通过 `view_map` 工具读取它。
+
+```bash
+curl http://127.0.0.1:8787/map
+```
+
+### `GET /inventory`
+
+返回物品栏 JSON 和文字列表。模型自动试玩时通过 `view_inventory` 工具读取它。
+
+```bash
+curl http://127.0.0.1:8787/inventory
+```
+
 ### `POST /command`
 
 发送一条中文命令，等待游戏处理，并返回新状态。
@@ -211,7 +229,36 @@ RESET=1 LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=qwen3-0.6b npm run api:p
 - `MAX_STEPS`，默认 200；
 - 画面出现 `Master Adventurer`、`游戏结束` 或 `你已通关`。
 
-模型只输出命令，不直接接触 Electron 或文件系统；所有输入仍然经过应用自己的中文解析层。
+模型只输出命令或调用只读工具，不直接接触 Electron 或文件系统；所有输入仍然经过应用自己的中文解析层。
+
+### 模型工具
+
+自动试玩循环给模型提供两个只读工具：
+
+- `view_map`：读取 `/map`，返回文字地图；
+- `view_inventory`：读取 `/inventory`，返回背包物品列表。
+
+模型需要路线或背包信息时会先调用工具，拿到结果后再输出下一条命令。如果模型或接口不支持 OpenAI 工具调用，脚本会自动回退为文本工具模式：模型输出 `TOOL view_map` 或 `TOOL view_inventory` 也能执行，不会中断游戏。
+
+### 思考链和思考强度
+
+`llm-play.mjs` 会读取模型返回的 `reasoning_content`、`reasoning`、`thinking` 字段，也兼容正文里的 `<thinking>…</thinking>`。控制项可以写在 `ai-config.json`，也可以用同名环境变量覆盖：
+
+| 配置 | 环境变量 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `enableTools` | `ENABLE_TOOLS` | `true` | 启用 `view_map` / `view_inventory` 工具 |
+| `showReasoning` | `SHOW_REASONING` | `true` | 在控制台打印模型思考链 |
+| `reasoningEffort` | `REASONING_EFFORT` | `off` | `off` / `low` / `medium` / `high` |
+| `thinkingBudget` | `THINKING_BUDGET` | `0` | 可选思考 token 预算，`0` 表示由服务端决定 |
+| `maxTokens` | `MAX_TOKENS` | `0` | 输出上限，`0` 表示按思考强度自动选择 |
+
+例子：
+
+```bash
+SHOW_REASONING=1 REASONING_EFFORT=medium THINKING_BUDGET=512 LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=qwen3-0.6b npm run api:play
+```
+
+对 Qwen3 本地模型，脚本会通过 `chat_template_kwargs.enable_thinking` 开关思考；对支持 `reasoning_effort` 的接口会同时发送该字段。服务端不接受这些参数时，脚本会自动去掉它们重试。思考链只显示在本机控制台，不会写进游戏记录或上传。
 
 ## 5. 自己看着 AI 玩
 
