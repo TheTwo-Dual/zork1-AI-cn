@@ -50,7 +50,7 @@ Linux AppImage（有桌面环境时）：
 
 ```bash
 cd app
-./release/Zork-I-CN-v3.0.0.0.AppImage --remote-debugging-port=9222
+./release/Zork-I-CN-v3.0.1.0.AppImage --remote-debugging-port=9222
 ```
 
 没有 FUSE 或容器里运行时：
@@ -58,13 +58,13 @@ cd app
 ```bash
 cd app
 APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a \
-  ./release/Zork-I-CN-v3.0.0.0.AppImage --remote-debugging-port=9222
+  ./release/Zork-I-CN-v3.0.1.0.AppImage --remote-debugging-port=9222
 ```
 
 Windows：
 
 ```powershell
-.\Zork-I-CN-v3.0.0.0.exe --remote-debugging-port=9222
+.\Zork-I-CN-v3.0.1.0.exe --remote-debugging-port=9222
 ```
 
 确认端口可用：

@@ -64,13 +64,13 @@ __桌面版（中文，离线）__
 cd app
 npm install
 npm run dev          # 开发
-npm run dist:linux   # 生成 release/Zork-I-CN-v3.0.0.0.AppImage
+npm run dist:linux   # 生成 release/Zork-I-CN-v3.0.1.0.AppImage
 npm run dist:win     # 生成 Windows NSIS 安装包
 ```
 
 当前 Release 同时提供 Linux AppImage 和 Windows x64 安装版/便携版：
-`Zork-I-CN-v3.0.0.0.exe` 安装后运行；或解压
-`Zork-I-CN-v3.0.0.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`。
+`Zork-I-CN-v3.0.1.0.exe` 安装后运行；或解压
+`Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`。
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 详见 [app/README.md](app/README.md)。

@@ -1,5 +1,5 @@
 {
-  "gameExe": "C:\\ZorkAI\\Zork-I-CN-v3.0.0.0-Windows-x64-Portable\\Zork I 中文版.exe",
+  "gameExe": "C:\\ZorkAI\\Zork-I-CN-v3.0.1.0-Windows-x64-Portable\\Zork I 中文版.exe",
   "llmBaseUrl": "https://api.openai.com/v1",
   "llmModel": "gpt-4o-mini",
   "llmApiKey": "",

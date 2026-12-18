@@ -25,11 +25,11 @@ const DEFAULTS = {
 function detectGame() {
   const candidates = [
     path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),
-    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.0.0.exe'),
-    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.0.0.AppImage'),
+    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.exe'),
+    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.AppImage'),
     process.env.LOCALAPPDATA &&
       path.join(process.env.LOCALAPPDATA, 'Programs', 'zork1-cn-desktop', 'Zork I 中文版.exe'),
-    'C:\\ZorkAI\\Zork-I-CN-v3.0.0.0-Windows-x64-Portable\\Zork I 中文版.exe',
+    'C:\\ZorkAI\\Zork-I-CN-v3.0.1.0-Windows-x64-Portable\\Zork I 中文版.exe',
   ].filter(Boolean);
   return candidates.find((candidate) => existsSync(candidate)) || '';
 }

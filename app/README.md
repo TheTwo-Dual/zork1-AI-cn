@@ -13,8 +13,8 @@ chmod +x Zork-I-CN-*.AppImage
 
 Windows x64 发行包：
 
-- `Zork-I-CN-v3.0.0.0.exe`：NSIS 安装版，运行安装程序后从开始菜单启动。
-- `Zork-I-CN-v3.0.0.0-Windows-x64-Portable.zip`：解压后运行 `Zork I 中文版.exe`。
+- `Zork-I-CN-v3.0.1.0.exe`：NSIS 安装版，运行安装程序后从开始菜单启动。
+- `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip`：解压后运行 `Zork I 中文版.exe`。
 
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
@@ -58,7 +58,7 @@ npm run ai
 ```bash
 # 先带调试端口启动游戏
 APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a \
-  ./release/Zork-I-CN-v3.0.0.0.AppImage --remote-debugging-port=9222
+  ./release/Zork-I-CN-v3.0.1.0.AppImage --remote-debugging-port=9222
 
 # 再启动桥接服务
 npm run api:serve
@@ -197,7 +197,7 @@ app/
 
 - 本应用是《Zork I》的玩家自制中文化前端。Zork I 的版权归 Activision/Infocom 所有；请仅在合法拥有的副本上使用。
 - 翻译数据采用人工审校流程：机翻只作为「翻译记忆 + 本地模型」模式下的兜底，不会覆盖人工译文。
-- 当前桌面版为 3.0.0.0；翻译记忆为空时界面会显示英文原文和「未翻译」标记，这是预期行为。
+- 当前桌面版为 3.0.1.0；翻译记忆为空时界面会显示英文原文和「未翻译」标记，这是预期行为。
 - 版本记录见 [../CHANGELOG.md](../CHANGELOG.md)。
 - macOS 构建可运行规则模式和翻译记忆，但未内置 llama.cpp 运行库；导入本地模型时会提示不可用。
 - API Key 使用 Electron `safeStorage` 加密后写入本机配置；Linux 上是否使用系统密钥环取决于桌面环境。
