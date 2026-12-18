@@ -77,6 +77,8 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 版本记录：[CHANGELOG.md](CHANGELOG.md)。
 
+用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。
+
 v2.5.x 阶段任务总结：[docs/v2.5-summary.md](docs/v2.5-summary.md)。
 
 __汉化与 AI UI 方案（中文）__

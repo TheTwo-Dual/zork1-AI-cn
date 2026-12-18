@@ -43,6 +43,21 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 - 快捷键：默认 `Ctrl/Cmd+M` 地图、`Ctrl/Cmd+I` 物品栏、`Ctrl/Cmd+S` 存档、`Ctrl/Cmd+O` 读档、`Ctrl/Cmd+,` 设置、`Ctrl/Cmd+/` 帮助、`Ctrl/Cmd+Shift+D` 解析诊断、`Esc` 关闭面板；可在「设置 → 快捷键」逐项修改，再次按同一快捷键会关闭对应面板。
 - 内置中文字体：Noto Sans SC，Linux 上不装中文字体也不会出现方框。
 
+## 用 API 自动试玩
+
+开发/测试时可以让脚本或 OpenAI 兼容模型通过本地 HTTP 接口读取画面并发送中文命令：
+
+```bash
+# 先带调试端口启动游戏
+APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a \
+  ./release/Zork-I-CN-v3.0.0.0.AppImage --remote-debugging-port=9222
+
+# 再启动桥接服务
+npm run api:serve
+```
+
+然后访问 `http://127.0.0.1:8787/state`，或用 `POST /command` 发送命令。完整说明见 [docs/api-play.md](../docs/api-play.md)。
+
 ## 自然语言理解（Qwen3-0.6B）
 
 命令理解默认走本地 Qwen3-0.6B。推荐用 llama.cpp：

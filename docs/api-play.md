@@ -1,0 +1,197 @@
+# 用 API 自动玩 Zork I
+
+桌面版没有把游戏逻辑改成 HTTP 服务，但可以通过 Electron 的调试端口，把现有 `window.api` 包装成一个本地 HTTP 接口。这样任何脚本、Agent 或 OpenAI 兼容模型都可以读取画面并发送中文命令。
+
+整体结构：
+
+```text
+LLM / 测试脚本
+      │  HTTP
+      ▼
+scripts/api-play.mjs  ── CDP ──▶  Electron 游戏窗口
+      │                         window.api.sendCommand(...)
+      └── /state、/command、/restart、/restore
+```
+
+## 1. 带调试端口启动游戏
+
+先启动桌面版，并加 `--remote-debugging-port=9222`。
+
+Linux AppImage（有桌面环境时）：
+
+```bash
+cd app
+./release/Zork-I-CN-v3.0.0.0.AppImage --remote-debugging-port=9222
+```
+
+没有 FUSE 或容器里运行时：
+
+```bash
+cd app
+APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a \
+  ./release/Zork-I-CN-v3.0.0.0.AppImage --remote-debugging-port=9222
+```
+
+Windows：
+
+```powershell
+.\Zork-I-CN-v3.0.0.0.exe --remote-debugging-port=9222
+```
+
+确认端口可用：
+
+```bash
+curl http://127.0.0.1:9222/json
+```
+
+## 2. 启动本地游戏 API
+
+```bash
+cd app
+npm run api:serve
+# 等价于 node scripts/api-play.mjs
+```
+
+默认地址是 `http://127.0.0.1:8787`。可用环境变量修改：
+
+```bash
+CDP_URL=http://127.0.0.1:9222 \
+API_PORT=8787 \
+API_HOST=127.0.0.1 \
+API_TOKEN=local-test-token \
+npm run api:serve
+```
+
+如果设置了 `API_TOKEN`，请求需要带：
+
+```text
+Authorization: Bearer local-test-token
+```
+
+## 3. 接口
+
+### `GET /health`
+
+```bash
+curl http://127.0.0.1:8787/health
+```
+
+返回版本、地点、分数和步数。
+
+### `GET /state`
+
+返回当前画面文本、地点、分数、步数和物品栏。`state.text` 是模型最需要的上下文。
+
+```bash
+curl http://127.0.0.1:8787/state
+```
+
+### `POST /command`
+
+发送一条中文命令，等待游戏处理，并返回新状态。
+
+```bash
+curl -X POST http://127.0.0.1:8787/command \
+  -H 'Content-Type: application/json' \
+  -d '{"command":"打开邮箱"}'
+```
+
+返回示例：
+
+```json
+{
+  "ok": true,
+  "command": "open mailbox",
+  "clarify": null,
+  "source": "rules",
+  "state": {
+    "room": "白房子西侧",
+    "score": 0,
+    "turns": 3,
+    "inventory": [],
+    "text": "..."
+  }
+}
+```
+
+如果规则层没识别，`ok` 为 `false`，`clarify` 会给出提示；也可以直接用英文命令测试游戏本身。
+
+### `GET /saves`
+
+列出当前存档槽位，方便从检查点开始测试。
+
+### `POST /restore`
+
+读取一个存档槽位：
+
+```bash
+curl -X POST http://127.0.0.1:8787/restore \
+  -H 'Content-Type: application/json' \
+  -d '{"slotId":"mxsv900e-1b9d5f7c"}'
+```
+
+### `POST /restart`
+
+重新开始一局。
+
+```bash
+curl -X POST http://127.0.0.1:8787/restart
+```
+
+## 4. 让 OpenAI 兼容模型自动玩
+
+`scripts/llm-play.mjs` 是一个最小 Agent 循环：读取 `/state`，让模型输出下一条中文命令，调用 `/command`，重复直到达到目标分数或最大步数。
+
+本地 llama.cpp / Ollama / LM Studio：
+
+```bash
+cd app
+LLM_BASE_URL=http://127.0.0.1:8080/v1 \
+LLM_MODEL=qwen3-0.6b \
+MAX_STEPS=200 \
+npm run api:play
+```
+
+云端 OpenAI 兼容 API：
+
+```bash
+cd app
+LLM_BASE_URL=https://api.openai.com/v1 \
+LLM_MODEL=gpt-4o-mini \
+LLM_API_KEY=你的密钥 \
+MAX_STEPS=200 \
+npm run api:play
+```
+
+如果桥接服务设置了 `API_TOKEN`，自动试玩脚本再加：
+
+```bash
+GAME_API_TOKEN=local-test-token
+```
+
+从新游戏开始：
+
+```bash
+RESET=1 LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=qwen3-0.6b npm run api:play
+```
+
+停止条件：
+
+- `GOAL_SCORE`，默认 350；
+- `MAX_STEPS`，默认 200；
+- 画面出现 `Master Adventurer`、`游戏结束` 或 `你已通关`。
+
+模型只输出命令，不直接接触 Electron 或文件系统；所有输入仍然经过应用自己的中文解析层。
+
+## 5. 用途建议
+
+- **解析层回归**：用固定命令列表循环调用 `/command`，检查 `ok`、`command`、`clarify`。
+- **LLM 可玩性测试**：让模型从 `/state` 自主决策，记录卡住的位置和重复命令。
+- **检查点测试**：用 `/saves` + `/restore` 从地窖、迷宫、盗贼、最终石冢等位置继续。
+- **端到端冒烟**：先 `/health`，再 `/command` 发「看」「打开邮箱」「拿传单」「北」，确认状态变化。
+
+## 注意
+
+- API 默认只监听 `127.0.0.1`，不要直接暴露到公网；需要远程访问时请加反向代理和鉴权。
+- 这是测试桥接，不是游戏正式网络接口；Electron 调试端口本身也应只在本机开放。
+- 模型自动玩不保证通关，尤其是小模型；它更适合发现「命令无法解析」「画面状态异常」「地图/分数不更新」这类问题。
