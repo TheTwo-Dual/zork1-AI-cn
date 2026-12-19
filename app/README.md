@@ -45,16 +45,17 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 ## 用 API 自动试玩
 
-Windows 下最省事：双击 `Start-ZorkAI.cmd`，首次填一次游戏路径、API 地址、模型名、Key、思考强度和是否显示思考链，之后它会自动启动游戏、API 和 AI。
+Windows 下最省事：双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，调整模型、思考、上下文和运行参数，并直接开始/停止 AI。也可以双击 `Start-ZorkAI.cmd` 走命令行首次配置。
 
 Windows 用户可以直接下载 Release 中的 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，
-解压后双击 `Start-ZorkAI.cmd`。工具包自带 Node 和依赖，不需要另外安装 Node.js。
+解压后双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，或双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
 
 也可以从源码手动运行：
 
 ```bash
 npm install
-npm run ai
+npm run ai:ui   # 图形控制台
+npm run ai      # 命令行
 ```
 
 开发/测试时可以让脚本或 OpenAI 兼容模型通过本地 HTTP 接口读取画面并发送中文命令：
@@ -72,7 +73,9 @@ npm run api:serve
 
 自动试玩模型现在带有两个只读工具：`view_map` 查看文字地图，`view_inventory` 查看物品栏。控制台会显示模型思考链；在 `ai-config.json` 里用 `showReasoning` 开关显示，用 `reasoningEffort`（`off` / `low` / `medium` / `high`）调整思考强度。
 
-启动前会先预检模型接口；429、5xx 和网络错误会自动重试，401/403/404/400/422 会直接停止并提示检查配置。当前画面和工具结果也会按字符预算裁剪，避免上下文过长。
+每回合会保留最近的命令和结果作为滚动历史，默认 `maxHistoryMessages: 12`、`maxHistoryChars: 6000`；当前画面默认 4000 字符，工具结果 3000 字符。`Start-ZorkAI-UI.cmd` 提供这些参数的图形界面。
+
+启动前会先预检模型接口；429、5xx 和网络错误会自动重试，401/403/404/400/422 会直接停止并提示检查配置。命令发出后会等待游戏画面和步数稳定，再调用下一次模型，不会在固定时刻抢跑。
 
 想自己看着 AI 玩，加 `SPECTATE=1` 让命令逐条输入到游戏窗口：
 

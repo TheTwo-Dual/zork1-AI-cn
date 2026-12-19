@@ -23,8 +23,11 @@ const TOOL_ROUNDS = Math.max(1, Number(process.env.TOOL_ROUNDS || 4));
 const CONFIGURED_MAX_TOKENS = Math.max(0, Number(process.env.MAX_TOKENS || 0));
 const MAX_TOKENS =
   CONFIGURED_MAX_TOKENS > 0 ? CONFIGURED_MAX_TOKENS : REASONING_EFFORT === 'off' ? 256 : 1024;
-const MAX_STATE_CHARS = Math.max(1000, Number(process.env.MAX_STATE_CHARS || 3000));
-const MAX_TOOL_CHARS = Math.max(500, Number(process.env.MAX_TOOL_CHARS || 2500));
+const MAX_STATE_CHARS = Math.max(1000, Number(process.env.MAX_STATE_CHARS || 4000));
+const MAX_TOOL_CHARS = Math.max(500, Number(process.env.MAX_TOOL_CHARS || 3000));
+const MAX_HISTORY_MESSAGES = Math.max(0, Number(process.env.MAX_HISTORY_MESSAGES || 12));
+const MAX_HISTORY_CHARS = Math.max(0, Number(process.env.MAX_HISTORY_CHARS || 6000));
+const MAX_HISTORY_COMMANDS = Math.max(1, Number(process.env.MAX_HISTORY_COMMANDS || 12));
 const LLM_TIMEOUT_MS = Math.max(5000, Number(process.env.LLM_TIMEOUT_MS || 120000));
 const LLM_RETRIES = Math.max(0, Number(process.env.LLM_RETRIES || 2));
 const LLM_RETRY_BASE_MS = Math.max(250, Number(process.env.LLM_RETRY_BASE_MS || 1000));
@@ -356,9 +359,24 @@ function extractCommand(content) {
 function recentContext(history) {
   if (!history.length) return '（还没有执行过命令）';
   return history
-    .slice(-8)
-    .map((item) => `- ${item.command} → ${item.ok ? '成功' : `失败：${item.clarify || '未知原因'}`}`)
+    .slice(-MAX_HISTORY_COMMANDS)
+    .map((item) => {
+      const result = item.ok ? '成功' : `失败：${item.clarify || '未知原因'}`;
+      const where = item.room ? `；到达 ${item.room}（${item.score ?? 0} 分）` : '';
+      return `- ${item.command} → ${result}${where}`;
+    })
     .join('\n');
+}
+
+function trimConversation(messages) {
+  if (!MAX_HISTORY_MESSAGES) return [];
+  let trimmed = messages.slice(-MAX_HISTORY_MESSAGES);
+  let chars = trimmed.reduce((total, message) => total + String(message.content || '').length, 0);
+  while (trimmed.length > 2 && MAX_HISTORY_CHARS > 0 && chars > MAX_HISTORY_CHARS) {
+    const removed = trimmed.shift();
+    chars -= String(removed.content || '').length;
+  }
+  return trimmed;
 }
 
 function statePrompt(state, history, repeatCount, lastCommand) {
@@ -375,9 +393,10 @@ function statePrompt(state, history, repeatCount, lastCommand) {
   ].join('\n');
 }
 
-async function nextCommand(state, history, repeatCount, lastCommand) {
+async function nextCommand(state, history, repeatCount, lastCommand, conversation = []) {
   const messages = [
     { role: 'system', content: SYSTEM_PROMPT },
+    ...conversation,
     { role: 'user', content: statePrompt(state, history, repeatCount, lastCommand) },
   ];
   let toolsAvailable = ENABLE_TOOLS;
@@ -463,6 +482,7 @@ async function main() {
   }
 
   const history = [];
+  let conversation = [];
   let lastCommand = '';
   let repeatCount = 0;
   let modelFailures = 0;
@@ -481,7 +501,7 @@ async function main() {
 
     let command;
     try {
-      command = await nextCommand(state, history, repeatCount, lastCommand);
+      command = await nextCommand(state, history, repeatCount, lastCommand, conversation);
     } catch (error) {
       modelFailures += 1;
       const detail = error instanceof Error ? error.message : String(error);
@@ -525,7 +545,19 @@ async function main() {
     console.log(`> ${command}${result.command ? `  (${result.command})` : ''}`);
     if (!result.ok) console.log(`  被拒绝：${result.clarify || '未知原因'}`);
     if (next) console.log(`  → ${next.room} · ${next.score} 分 · ${next.turns} 步`);
-    history.push({ command, ok: Boolean(result.ok), clarify: result.clarify });
+    history.push({
+      command,
+      ok: Boolean(result.ok),
+      clarify: result.clarify,
+      room: next?.room,
+      score: next?.score,
+    });
+    conversation.push({ role: 'assistant', content: command });
+    conversation.push({
+      role: 'user',
+      content: `上一条命令「${command}」${result.ok ? '成功' : `失败：${result.clarify || '未知原因'}`}；现在在 ${next?.room || state.room}，${next?.score ?? state.score} 分。`,
+    });
+    conversation = trimConversation(conversation);
     if (STEP_DELAY_MS > 0) await sleep(STEP_DELAY_MS);
   }
 

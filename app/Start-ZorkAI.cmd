@@ -1,6 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
+echo 提示：双击 Start-ZorkAI-UI.cmd 可以用图形界面调整参数。
 
 set "BUNDLED_NODE=%~dp0node\node.exe"
 if exist "%BUNDLED_NODE%" (

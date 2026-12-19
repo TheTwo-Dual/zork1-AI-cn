@@ -1,38 +1,12 @@
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import readline from 'node:readline/promises';
-import { fileURLToPath } from 'node:url';
+import { APP_DIR, CONFIG_PATH, DEFAULTS, loadConfig, saveConfig } from './ai-config.mjs';
 
-const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CONFIG_PATH = process.env.AI_CONFIG || path.join(APP_DIR, 'ai-config.json');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const envFlag = (value) => (value === undefined ? undefined : /^(1|true|yes|on)$/i.test(value));
-
-const DEFAULTS = {
-  gameExe: '',
-  llmBaseUrl: 'https://api.openai.com/v1',
-  llmModel: 'gpt-4o-mini',
-  llmApiKey: '',
-  spectate: true,
-  stepDelayMs: 2000,
-  maxSteps: 200,
-  goalScore: 350,
-  enableTools: true,
-  showReasoning: true,
-  reasoningEffort: 'off',
-  thinkingBudget: 0,
-  maxTokens: 0,
-  llmTimeoutMs: 120000,
-  llmRetries: 2,
-  maxModelFailures: 5,
-  maxStateChars: 3000,
-  maxToolChars: 2500,
-  llmPreflight: true,
-  cdpPort: 9222,
-  apiPort: 8787,
-};
 
 function findPortableGames() {
   const roots = [APP_DIR, path.dirname(APP_DIR), process.cwd()];
@@ -62,41 +36,6 @@ function detectGame() {
       path.join(process.env.LOCALAPPDATA, 'Programs', 'zork1-cn-desktop', 'Zork I 中文版.exe'),
   ].filter(Boolean);
   return candidates.find((candidate) => existsSync(candidate)) || '';
-}
-
-function loadConfig() {
-  if (!existsSync(CONFIG_PATH)) return null;
-  const loaded = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'));
-  return {
-    ...DEFAULTS,
-    ...loaded,
-    enableTools: !/^(0|false|no|off)$/i.test(String(loaded.enableTools ?? DEFAULTS.enableTools)),
-    showReasoning: !/^(0|false|no|off)$/i.test(
-      String(loaded.showReasoning ?? DEFAULTS.showReasoning)
-    ),
-    reasoningEffort: ['low', 'medium', 'high'].includes(
-      String(loaded.reasoningEffort || '').toLowerCase()
-    )
-      ? String(loaded.reasoningEffort).toLowerCase()
-      : 'off',
-    thinkingBudget: Math.max(0, Number(loaded.thinkingBudget || 0)),
-    maxTokens: Math.max(0, Number(loaded.maxTokens || 0)),
-    llmTimeoutMs: Math.max(5000, Number(loaded.llmTimeoutMs || DEFAULTS.llmTimeoutMs)),
-    llmRetries: Math.max(0, Number(loaded.llmRetries ?? DEFAULTS.llmRetries)),
-    maxModelFailures: Math.max(
-      1,
-      Number(loaded.maxModelFailures || DEFAULTS.maxModelFailures)
-    ),
-    maxStateChars: Math.max(1000, Number(loaded.maxStateChars || DEFAULTS.maxStateChars)),
-    maxToolChars: Math.max(500, Number(loaded.maxToolChars || DEFAULTS.maxToolChars)),
-    llmPreflight: !/^(0|false|no|off)$/i.test(
-      String(loaded.llmPreflight ?? DEFAULTS.llmPreflight)
-    ),
-  };
-}
-
-function saveConfig(config) {
-  writeFileSync(CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`);
 }
 
 async function ask(rl, label, fallback = '') {
@@ -131,6 +70,15 @@ async function ensureConfig() {
       : undefined,
     maxStateChars: process.env.MAX_STATE_CHARS ? Number(process.env.MAX_STATE_CHARS) : undefined,
     maxToolChars: process.env.MAX_TOOL_CHARS ? Number(process.env.MAX_TOOL_CHARS) : undefined,
+    maxHistoryMessages: process.env.MAX_HISTORY_MESSAGES
+      ? Number(process.env.MAX_HISTORY_MESSAGES)
+      : undefined,
+    maxHistoryChars: process.env.MAX_HISTORY_CHARS
+      ? Number(process.env.MAX_HISTORY_CHARS)
+      : undefined,
+    maxHistoryCommands: process.env.MAX_HISTORY_COMMANDS
+      ? Number(process.env.MAX_HISTORY_COMMANDS)
+      : undefined,
     llmPreflight: envFlag(process.env.LLM_PREFLIGHT),
     cdpPort: process.env.CDP_PORT ? Number(process.env.CDP_PORT) : undefined,
     apiPort: process.env.API_PORT ? Number(process.env.API_PORT) : undefined,
@@ -294,6 +242,9 @@ function startPlayer(config) {
     MAX_MODEL_FAILURES: String(config.maxModelFailures),
     MAX_STATE_CHARS: String(config.maxStateChars),
     MAX_TOOL_CHARS: String(config.maxToolChars),
+    MAX_HISTORY_MESSAGES: String(config.maxHistoryMessages),
+    MAX_HISTORY_CHARS: String(config.maxHistoryChars),
+    MAX_HISTORY_COMMANDS: String(config.maxHistoryCommands),
   };
   console.log(`开始自动试玩：${config.llmModel} @ ${config.llmBaseUrl}`);
   return spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'llm-play.mjs')], {

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zork AI 控制台</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d1117;
+        --panel: #161b22;
+        --panel-2: #1c2330;
+        --line: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+        --green: #3fb950;
+        --red: #f85149;
+        --amber: #d29922;
+        --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top left, #1a2332 0, var(--bg) 42rem);
+        color: var(--text);
+        font: 14px/1.55 "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.4rem 1.6rem 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      h1 { margin: 0; font-size: 1.25rem; letter-spacing: .04em; }
+      h2 { margin: 0 0 .9rem; font-size: .95rem; color: var(--accent); font-weight: 600; }
+      p { margin: .25rem 0; color: var(--muted); }
+      #configPath { font-family: var(--mono); font-size: .76rem; word-break: break-all; }
+      .status {
+        display: inline-flex; align-items: center; gap: .45rem;
+        padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--panel); white-space: nowrap;
+      }
+      .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--muted); }
+      .dot.running { background: var(--green); box-shadow: 0 0 10px var(--green); }
+      .dot.error { background: var(--red); }
+      main { padding: 1.2rem 1.6rem 2rem; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: 1rem; align-items: start; }
+      .card {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem;
+        margin-bottom: 1rem;
+      }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+      .grid .wide { grid-column: 1 / -1; }
+      label { display: flex; flex-direction: column; gap: .3rem; color: var(--muted); font-size: .8rem; }
+      input, select {
+        width: 100%; padding: .52rem .6rem; border-radius: 8px; border: 1px solid var(--line);
+        background: #0b0f14; color: var(--text); font: inherit; outline: none;
+      }
+      input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px #58a6ff22; }
+      input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--accent); }
+      .check { flex-direction: row; align-items: center; gap: .55rem; color: var(--text); }
+      .hint { color: var(--muted); font-size: .74rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+      button {
+        border: 1px solid var(--line); border-radius: 8px; padding: .55rem .95rem;
+        background: #21262d; color: var(--text); font: inherit; cursor: pointer;
+      }
+      button:hover { border-color: var(--accent); }
+      button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+      button.danger { background: #4a1e1e; border-color: #8e2f2f; color: #ffb4b4; }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      .log-card { position: sticky; top: 1rem; }
+      .log-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+      .log-head button { padding: .25rem .55rem; font-size: .76rem; }
+      pre {
+        margin: .7rem 0 0; height: min(62vh, 640px); overflow: auto; white-space: pre-wrap;
+        word-break: break-word; background: #070a0e; border: 1px solid var(--line);
+        border-radius: 8px; padding: .75rem; font: .78rem/1.45 var(--mono); color: #c9d1d9;
+      }
+      .toast { min-height: 1.2rem; margin-top: .5rem; color: var(--muted); font-size: .8rem; }
+      .toast.ok { color: var(--green); }
+      .toast.err { color: var(--red); }
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; }
+        .log-card { position: static; }
+        pre { height: 42vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Zork AI 控制台</h1>
+        <p id="configPath">读取配置中…</p>
+      </div>
+      <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">未运行</span></div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <div>
+          <section class="card">
+            <h2>模型接口</h2>
+            <div class="grid">
+              <label class="wide">API 地址
+                <input data-key="llmBaseUrl" placeholder="https://api.openai.com/v1" />
+                <span class="hint">也可以填写完整的 /chat/completions 地址。</span>
+              </label>
+              <label>模型名
+                <input data-key="llmModel" placeholder="gpt-4o-mini" />
+              </label>
+              <label>API Key
+                <input data-key="llmApiKey" type="password" autocomplete="off" placeholder="本地接口通常不需要" />
+              </label>
+              <label>请求超时（毫秒）
+                <input data-key="llmTimeoutMs" type="number" min="5000" step="1000" />
+              </label>
+              <label>请求内重试次数
+                <input data-key="llmRetries" type="number" min="0" step="1" />
+              </label>
+              <label>连续失败上限
+                <input data-key="maxModelFailures" type="number" min="1" step="1" />
+              </label>
+              <label class="check"><input data-key="llmPreflight" type="checkbox" /> 启动前预检模型接口</label>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>思考与工具</h2>
+            <div class="grid">
+              <label>思考强度
+                <select data-key="reasoningEffort">
+                  <option value="off">off · 关闭</option>
+                  <option value="low">low · 低</option>
+                  <option value="medium">medium · 中</option>
+                  <option value="high">high · 高</option>
+                </select>
+              </label>
+              <label>思考预算（0 = 服务端决定）
+                <input data-key="thinkingBudget" type="number" min="0" step="64" />
+              </label>
+              <label>输出上限 max_tokens（0 = 自动）
+                <input data-key="maxTokens" type="number" min="0" step="64" />
+              </label>
+              <label class="check"><input data-key="showReasoning" type="checkbox" /> 在日志显示思考链</label>
+              <label class="check"><input data-key="enableTools" type="checkbox" /> 启用地图 / 物品栏工具</label>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>AI 上下文</h2>
+            <div class="grid">
+              <label>当前画面字符数
+                <input data-key="maxStateChars" type="number" min="1000" step="500" />
+              </label>
+              <label>工具结果字符数
+                <input data-key="maxToolChars" type="number" min="500" step="500" />
+              </label>
+              <label>保留历史消息数
+                <input data-key="maxHistoryMessages" type="number" min="0" step="2" />
+              </label>
+              <label>历史消息字符上限
+                <input data-key="maxHistoryChars" type="number" min="0" step="500" />
+              </label>
+              <label>最近命令条数
+                <input data-key="maxHistoryCommands" type="number" min="1" step="1" />
+              </label>
+              <span class="hint wide">历史消息会把之前的命令和结果一起发给模型；模型上下文较小时请调低这些值。</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>运行</h2>
+            <div class="grid">
+              <label class="wide">游戏 exe 路径
+                <input data-key="gameExe" placeholder="C:\ZorkAI\...\Zork I 中文版.exe" />
+              </label>
+              <label class="check"><input data-key="spectate" type="checkbox" /> 旁观模式（命令显示在游戏窗口）</label>
+              <label>每步延迟（毫秒）
+                <input data-key="stepDelayMs" type="number" min="0" step="100" />
+              </label>
+              <label>最大步数
+                <input data-key="maxSteps" type="number" min="1" step="1" />
+              </label>
+              <label>目标分数
+                <input data-key="goalScore" type="number" min="1" step="10" />
+              </label>
+              <label>游戏调试端口
+                <input data-key="cdpPort" type="number" min="1" step="1" />
+              </label>
+              <label>游戏 API 端口
+                <input data-key="apiPort" type="number" min="1" step="1" />
+              </label>
+            </div>
+            <div class="actions">
+              <button id="save" type="button">保存配置</button>
+              <button id="start" class="primary" type="button">开始 AI 试玩</button>
+              <button id="stop" class="danger" type="button" disabled>停止</button>
+              <button id="reload" type="button">重新读取</button>
+            </div>
+            <div id="toast" class="toast"></div>
+          </section>
+        </div>
+
+        <section class="card log-card">
+          <div class="log-head">
+            <h2>运行日志</h2>
+            <button id="clearLog" type="button">清空</button>
+          </div>
+          <pre id="log"></pre>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const fields = [...document.querySelectorAll('[data-key]')];
+      let running = false;
+
+      function setToast(text, kind = '') {
+        const toast = $('toast');
+        toast.textContent = text;
+        toast.className = `toast ${kind}`;
+      }
+
+      function setStatus(nextRunning) {
+        running = nextRunning;
+        $('statusDot').className = `dot ${running ? 'running' : ''}`;
+        $('statusText').textContent = running ? '运行中' : '未运行';
+        $('start').disabled = running;
+        $('stop').disabled = !running;
+        $('save').disabled = running;
+      }
+
+      function fill(config) {
+        for (const field of fields) {
+          const key = field.dataset.key;
+          const value = config[key];
+          if (field.type === 'checkbox') field.checked = Boolean(value);
+          else field.value = value ?? '';
+        }
+      }
+
+      function collect() {
+        const config = {};
+        for (const field of fields) {
+          const key = field.dataset.key;
+          if (field.type === 'checkbox') config[key] = field.checked;
+          else if (field.type === 'number') config[key] = Number(field.value || 0);
+          else config[key] = field.value.trim();
+        }
+        return config;
+      }
+
+      function appendLog(text) {
+        if (!text) return;
+        const log = $('log');
+        const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 24;
+        log.textContent += text.endsWith('\n') ? text : `${text}\n`;
+        if (atBottom) log.scrollTop = log.scrollHeight;
+      }
+
+      async function request(path, options) {
+        const response = await fetch(path, options);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.ok === false) throw new Error(data.error || `HTTP ${response.status}`);
+        return data;
+      }
+
+      async function load() {
+        try {
+          const data = await request('/api/config');
+          $('configPath').textContent = `配置：${data.configPath}`;
+          fill(data.config);
+          setStatus(Boolean(data.running));
+          if (data.logs?.length) {
+            $('log').textContent = '';
+            for (const line of data.logs) appendLog(line);
+          }
+        } catch (error) {
+          setToast(`读取配置失败：${error.message}`, 'err');
+        }
+      }
+
+      async function save() {
+        try {
+          const data = await request('/api/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(collect()),
+          });
+          fill(data.config);
+          setToast('配置已保存。', 'ok');
+        } catch (error) {
+          setToast(`保存失败：${error.message}`, 'err');
+        }
+      }
+
+      async function start() {
+        setToast('正在启动…');
+        $('log').textContent = '';
+        try {
+          const data = await request('/api/start', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(collect()),
+          });
+          fill(data.config);
+          setStatus(true);
+          setToast('已开始，日志会显示在右侧。', 'ok');
+        } catch (error) {
+          setToast(`启动失败：${error.message}`, 'err');
+        }
+      }
+
+      async function stop() {
+        setToast('正在停止…');
+        try {
+          await request('/api/stop', { method: 'POST' });
+          setStatus(false);
+          setToast('已停止。', 'ok');
+        } catch (error) {
+          setToast(`停止失败：${error.message}`, 'err');
+        }
+      }
+
+      $('save').addEventListener('click', save);
+      $('start').addEventListener('click', start);
+      $('stop').addEventListener('click', stop);
+      $('reload').addEventListener('click', load);
+      $('clearLog').addEventListener('click', () => { $('log').textContent = ''; });
+
+      const events = new EventSource('/api/events');
+      events.onmessage = (event) => {
+        try {
+          const message = JSON.parse(event.data);
+          if (message.type === 'status') setStatus(Boolean(message.running));
+          if (message.type === 'log') appendLog(message.text);
+          if (message.type === 'snapshot') {
+            setStatus(Boolean(message.running));
+            if (Array.isArray(message.logs) && !$('log').textContent) {
+              for (const line of message.logs) appendLog(line);
+            }
+          }
+        } catch {
+          // Ignore malformed events.
+        }
+      };
+
+      void load();
+    </script>
+  </body>
+</html>

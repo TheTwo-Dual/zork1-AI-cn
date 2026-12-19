@@ -150,6 +150,26 @@ assert.equal(truncated.llmRequests.length, 2);
 assert.equal(truncated.llmRequests[0].max_tokens, 256);
 assert.equal(truncated.llmRequests[1].max_tokens, 512);
 
+const memory = await runCase({
+  state,
+  env: { MAX_STEPS: '2', LLM_RETRIES: '0' },
+  llmHandler: ({ index, res }) => {
+    const content = index === 0 ? '看' : '往北走';
+    res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content } }] }));
+  },
+});
+assert.equal(memory.code, 0, memory.stderr);
+assert.equal(memory.llmRequests.length, 2);
+const secondMessages = memory.llmRequests[1].messages;
+assert.ok(
+  secondMessages.some((message) => message.role === 'assistant' && message.content === '看'),
+  '第二轮没有带上之前的命令'
+);
+assert.ok(
+  secondMessages.some((message) => message.role === 'user' && /上一条命令/.test(message.content)),
+  '第二轮没有带上上一轮结果'
+);
+
 const longText = `${'A'.repeat(10000)}\n这是当前房间的结尾。`;
 const trimmed = await runCase({
   state: { ...state, text: longText },

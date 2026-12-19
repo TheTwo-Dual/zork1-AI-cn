@@ -21,6 +21,22 @@ Start-ZorkAI.cmd
 
 配置会保存到 `ai-config.json`。以后每次双击 `Start-ZorkAI.cmd`，它会自动启动游戏、启动游戏 API、开始 AI 试玩。`ai-config.json` 已被 gitignore，不会上传。
 
+### 图形界面（推荐调参数）
+
+双击：
+
+```text
+Start-ZorkAI-UI.cmd
+```
+
+会打开本地控制台 `http://127.0.0.1:8790/`，可以调整模型、思考、上下文、运行参数，并直接开始/停止 AI，右侧实时显示日志。界面只监听本机，配置仍然写入同一个 `ai-config.json`。也可以从源码运行：
+
+```powershell
+npm run ai:ui
+```
+
+如果只想用命令行，继续用 `Start-ZorkAI.cmd` 或 `npm run ai`。
+
 也可以命令行运行：
 
 ```powershell
@@ -254,8 +270,11 @@ RESET=1 LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=qwen3-0.6b npm run api:p
 | `llmTimeoutMs` | `LLM_TIMEOUT_MS` | `120000` | 单次模型请求超时 |
 | `llmRetries` | `LLM_RETRIES` | `2` | 429/5xx/网络错误的请求内重试次数 |
 | `maxModelFailures` | `MAX_MODEL_FAILURES` | `5` | 连续模型失败多少次后停止 |
-| `maxStateChars` | `MAX_STATE_CHARS` | `3000` | 当前画面最多发给模型的字符数 |
-| `maxToolChars` | `MAX_TOOL_CHARS` | `2500` | 地图工具结果最多字符数 |
+| `maxStateChars` | `MAX_STATE_CHARS` | `4000` | 当前画面最多发给模型的字符数 |
+| `maxToolChars` | `MAX_TOOL_CHARS` | `3000` | 地图/物品栏工具结果最多字符数 |
+| `maxHistoryMessages` | `MAX_HISTORY_MESSAGES` | `12` | 跨回合保留的历史消息数，`0` 关闭 |
+| `maxHistoryChars` | `MAX_HISTORY_CHARS` | `6000` | 历史消息总字符上限 |
+| `maxHistoryCommands` | `MAX_HISTORY_COMMANDS` | `12` | 提示词里列出的最近命令条数 |
 | `llmPreflight` | `LLM_PREFLIGHT` | `true` | 启动游戏前先检查模型接口 |
 
 例子：
@@ -273,6 +292,11 @@ SHOW_REASONING=1 REASONING_EFFORT=medium THINKING_BUDGET=512 LLM_BASE_URL=http:/
 - 连续 `maxModelFailures` 次模型失败或拿不到命令后停止，不再无限刷屏。
 - `Start-ZorkAI.cmd` 启动前会先用一个很小的请求预检模型接口；不想预检可设置 `LLM_PREFLIGHT=0`。
 - 当前画面和工具结果会按字符预算裁剪，避免把过长上下文硬塞给模型。
+- 每个回合会把之前的命令和结果作为滚动历史一起发送，模型能记住刚走过的路线和失败命令；可用 `maxHistoryMessages` / `maxHistoryChars` 控制长度。
+
+### 为什么不会在固定时刻调用 AI
+
+自动试玩是串行循环，不是定时器：脚本发出命令后，会轮询游戏窗口，等输入框重新可用、画面和步数稳定，才读取 `/state` 并调用下一次模型。`STEP_DELAY_MS` 只是命令完成后的额外停顿，不会在模型还没返回时抢先发下一条。
 
 ## 5. 自己看着 AI 玩
 

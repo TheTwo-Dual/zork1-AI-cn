@@ -15,8 +15,11 @@
   "llmTimeoutMs": 120000,
   "llmRetries": 2,
   "maxModelFailures": 5,
-  "maxStateChars": 3000,
-  "maxToolChars": 2500,
+  "maxStateChars": 4000,
+  "maxToolChars": 3000,
+  "maxHistoryMessages": 12,
+  "maxHistoryChars": 6000,
+  "maxHistoryCommands": 12,
   "llmPreflight": true,
   "cdpPort": 9222,
   "apiPort": 8787

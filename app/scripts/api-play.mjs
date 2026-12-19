@@ -58,12 +58,14 @@ async function readState(page) {
     } catch {
       // 游戏处理中时物品栏可能暂时不可用。
     }
+    const input = document.querySelector('input[aria-label="游戏命令输入"]');
     return {
       title: document.title,
       room: lines[1] || '',
       score: numberFrom(/^\d+\s*分$/),
       turns: numberFrom(/^\d+\s*步$/),
       inventory,
+      busy: Boolean(input?.disabled),
       text,
     };
   });
@@ -90,18 +92,45 @@ async function readInventory(page) {
   return { items, text };
 }
 
+async function waitForGame(page, before, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  let last = before;
+  let stable = 0;
+  let sawBusy = before.busy;
+  while (Date.now() < deadline) {
+    await sleep(120);
+    const state = await readState(page);
+    if (state.busy) {
+      sawBusy = true;
+      stable = 0;
+      last = state;
+      continue;
+    }
+    const changed =
+      state.text !== before.text || state.turns !== before.turns || (sawBusy && !state.busy);
+    if (!changed) continue;
+    if (state.text === last.text && state.turns === last.turns) stable += 1;
+    else stable = 0;
+    last = state;
+    if (stable >= 2) return state;
+  }
+  return last;
+}
+
 async function sendCommand(page, command) {
+  const before = await readState(page);
   let result;
   for (let attempt = 0; attempt < 20; attempt += 1) {
     result = await page.evaluate((input) => window.api.sendCommand(input), command);
     if (result?.ok || !String(result?.clarify || '').includes('还在处理')) break;
     await sleep(250);
   }
-  await sleep(350);
-  return { result, state: await readState(page) };
+  if (!result?.ok) return { result, state: await readState(page) };
+  return { result, state: await waitForGame(page, before) };
 }
 
 async function typeCommand(page, command) {
+  const before = await readState(page);
   const selector = 'input[aria-label="游戏命令输入"]';
   await page.waitForFunction(
     (target) => {
@@ -118,27 +147,27 @@ async function typeCommand(page, command) {
   await page.keyboard.press('Backspace');
   await page.type(selector, command, { delay: 20 });
   await page.keyboard.press('Enter');
-  await sleep(800);
-  return { result: { ok: true }, state: await readState(page) };
+  return { result: { ok: true }, state: await waitForGame(page, before) };
 }
 
 async function restartGame(page) {
+  const before = await readState(page);
   const result = await page.evaluate(() => window.api.restartGame());
-  await sleep(800);
-  return { result, state: await readState(page) };
+  if (!result?.ok) return { result, state: await readState(page) };
+  return { result, state: await waitForGame(page, before) };
 }
 
 async function restoreGame(page, slotId) {
   const load = await sendCommand(page, '读档');
   if (!load.result?.ok) return { ok: false, error: load.result?.clarify || '读档命令失败。' };
+  const before = await readState(page);
   for (let attempt = 0; attempt < 20; attempt += 1) {
     const result = await page.evaluate(
       (id) => window.api.respondSpecial({ action: 'restore', slotId: id }),
       slotId
     );
     if (result?.ok) {
-      await sleep(1200);
-      return { ok: true, state: await readState(page) };
+      return { ok: true, state: await waitForGame(page, before, 15000) };
     }
     await sleep(250);
   }

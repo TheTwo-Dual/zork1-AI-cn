@@ -1,0 +1,249 @@
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import process from 'node:process';
+import { APP_DIR, CONFIG_PATH, DEFAULTS, loadConfig, saveConfig } from './ai-config.mjs';
+
+const HOST = process.env.AI_UI_HOST || '127.0.0.1';
+const PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
+const MAX_LOG_LINES = 500;
+const HTML = readFileSync(new URL('./ai-ui.html', import.meta.url), 'utf8');
+
+let child = null;
+let logs = [];
+const clients = new Set();
+
+function pushLog(text) {
+  if (!text) return;
+  for (const line of String(text).split(/\r?\n/)) {
+    if (!line) continue;
+    logs.push(line);
+    broadcast({ type: 'log', text: line });
+  }
+  if (logs.length > MAX_LOG_LINES) logs = logs.slice(-MAX_LOG_LINES);
+}
+
+function broadcast(message) {
+  const data = `data: ${JSON.stringify(message)}\n\n`;
+  for (const client of clients) {
+    try {
+      client.write(data);
+    } catch {
+      clients.delete(client);
+    }
+  }
+}
+
+function broadcastStatus() {
+  broadcast({ type: 'status', running: Boolean(child) });
+}
+
+function bool(value, fallback) {
+  if (value === undefined) return fallback;
+  return !/^(0|false|no|off)$/i.test(String(value));
+}
+
+function number(value, fallback, min = 0) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? Math.max(min, parsed) : fallback;
+}
+
+function normalize(input) {
+  const current = loadConfig() ?? { ...DEFAULTS };
+  const next = { ...current, ...input };
+  next.gameExe = String(next.gameExe || '').trim();
+  next.llmBaseUrl = String(next.llmBaseUrl || DEFAULTS.llmBaseUrl).trim();
+  next.llmModel = String(next.llmModel || DEFAULTS.llmModel).trim();
+  next.llmApiKey = String(next.llmApiKey ?? current.llmApiKey ?? '');
+  next.spectate = bool(next.spectate, DEFAULTS.spectate);
+  next.enableTools = bool(next.enableTools, DEFAULTS.enableTools);
+  next.showReasoning = bool(next.showReasoning, DEFAULTS.showReasoning);
+  next.llmPreflight = bool(next.llmPreflight, DEFAULTS.llmPreflight);
+  next.reasoningEffort = ['low', 'medium', 'high'].includes(String(next.reasoningEffort).toLowerCase())
+    ? String(next.reasoningEffort).toLowerCase()
+    : 'off';
+  next.thinkingBudget = number(next.thinkingBudget, DEFAULTS.thinkingBudget, 0);
+  next.maxTokens = number(next.maxTokens, DEFAULTS.maxTokens, 0);
+  next.stepDelayMs = number(next.stepDelayMs, DEFAULTS.stepDelayMs, 0);
+  next.maxSteps = number(next.maxSteps, DEFAULTS.maxSteps, 1);
+  next.goalScore = number(next.goalScore, DEFAULTS.goalScore, 1);
+  next.llmTimeoutMs = number(next.llmTimeoutMs, DEFAULTS.llmTimeoutMs, 5000);
+  next.llmRetries = number(next.llmRetries, DEFAULTS.llmRetries, 0);
+  next.maxModelFailures = number(next.maxModelFailures, DEFAULTS.maxModelFailures, 1);
+  next.maxStateChars = number(next.maxStateChars, DEFAULTS.maxStateChars, 1000);
+  next.maxToolChars = number(next.maxToolChars, DEFAULTS.maxToolChars, 500);
+  next.maxHistoryMessages = number(next.maxHistoryMessages, DEFAULTS.maxHistoryMessages, 0);
+  next.maxHistoryChars = number(next.maxHistoryChars, DEFAULTS.maxHistoryChars, 0);
+  next.maxHistoryCommands = number(next.maxHistoryCommands, DEFAULTS.maxHistoryCommands, 1);
+  next.cdpPort = number(next.cdpPort, DEFAULTS.cdpPort, 1);
+  next.apiPort = number(next.apiPort, DEFAULTS.apiPort, 1);
+  return next;
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 1024 * 1024) {
+        reject(new Error('请求体过大。'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
+}
+
+function json(res, status, payload) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(JSON.stringify(payload));
+}
+
+function startAi(input) {
+  if (child) throw new Error('AI 已经在运行，请先停止。');
+  const config = normalize(input);
+  if (!config.gameExe) throw new Error('请先填写游戏 exe 路径。');
+  if (!existsSync(config.gameExe)) throw new Error(`游戏 exe 不存在：${config.gameExe}`);
+  saveConfig(config);
+  logs = [];
+  pushLog('--- 启动 AI 自动试玩 ---');
+  child = spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'start-ai.mjs')], {
+    cwd: APP_DIR,
+    env: { ...process.env, AI_CONFIG: CONFIG_PATH },
+    detached: process.platform !== 'win32',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    windowsHide: true,
+  });
+  child.stdout?.on('data', (chunk) => pushLog(chunk.toString('utf8')));
+  child.stderr?.on('data', (chunk) => pushLog(chunk.toString('utf8')));
+  child.on('error', (error) => pushLog(`启动失败：${error.message}`));
+  child.on('exit', (code) => {
+    pushLog(`--- AI 已退出（代码 ${code ?? 0}）---`);
+    child = null;
+    broadcastStatus();
+  });
+  broadcastStatus();
+  return config;
+}
+
+async function stopAi() {
+  const current = child;
+  if (!current) return false;
+  pushLog('--- 正在停止 AI ---');
+  const exited = new Promise((resolve) => {
+    if (current.exitCode !== null) resolve();
+    else current.once('exit', resolve);
+  });
+  if (process.platform === 'win32') {
+    spawn('taskkill', ['/pid', String(current.pid), '/T', '/F'], {
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+  } else {
+    try {
+      process.kill(-current.pid, 'SIGTERM');
+    } catch {
+      current.kill('SIGTERM');
+    }
+    setTimeout(() => {
+      if (current.exitCode === null) {
+        try {
+          process.kill(-current.pid, 'SIGKILL');
+        } catch {
+          current.kill('SIGKILL');
+        }
+      }
+    }, 3000).unref();
+  }
+  await Promise.race([exited, new Promise((resolve) => setTimeout(resolve, 5000).unref())]);
+  broadcast({ type: 'status', running: Boolean(child) });
+  return true;
+}
+
+function openBrowser(url) {
+  if (process.env.AI_UI_OPEN === '0') return;
+  const command = process.platform === 'win32' ? 'cmd' : process.platform === 'darwin' ? 'open' : 'xdg-open';
+  const args = process.platform === 'win32' ? ['/c', 'start', '', url] : [url];
+  try {
+    const opener = spawn(command, args, { stdio: 'ignore', windowsHide: true });
+    opener.on('error', () => {});
+  } catch {
+    // The user can open the URL manually.
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+    if (req.method === 'GET' && url.pathname === '/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(HTML);
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/health') {
+      json(res, 200, { ok: true, running: Boolean(child) });
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/api/config') {
+      json(res, 200, {
+        ok: true,
+        config: loadConfig() ?? { ...DEFAULTS },
+        configPath: CONFIG_PATH,
+        running: Boolean(child),
+        logs,
+      });
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/api/events') {
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-store',
+        Connection: 'keep-alive',
+      });
+      res.write(`data: ${JSON.stringify({ type: 'snapshot', running: Boolean(child), logs })}\n\n`);
+      clients.add(res);
+      const heartbeat = setInterval(() => res.write(': keep-alive\n\n'), 15000);
+      req.on('close', () => {
+        clearInterval(heartbeat);
+        clients.delete(res);
+      });
+      return;
+    }
+    if (req.method === 'POST' && url.pathname === '/api/config') {
+      const config = normalize(JSON.parse((await readBody(req)) || '{}'));
+      saveConfig(config);
+      json(res, 200, { ok: true, config });
+      return;
+    }
+    if (req.method === 'POST' && url.pathname === '/api/start') {
+      const config = startAi(JSON.parse((await readBody(req)) || '{}'));
+      json(res, 200, { ok: true, config, running: true });
+      return;
+    }
+    if (req.method === 'POST' && url.pathname === '/api/stop') {
+      await stopAi();
+      json(res, 200, { ok: true, running: Boolean(child) });
+      return;
+    }
+    json(res, 404, { ok: false, error: '未知接口。' });
+  } catch (error) {
+    json(res, 500, { ok: false, error: error instanceof Error ? error.message : String(error) });
+  }
+});
+
+server.on('error', (error) => {
+  console.error(`AI 控制台启动失败：${error.message}`);
+  process.exitCode = 1;
+});
+
+server.listen(PORT, HOST, () => {
+  const url = `http://${HOST}:${PORT}/`;
+  console.log(`Zork AI 控制台：${url}`);
+  console.log(`配置文件：${CONFIG_PATH}`);
+  openBrowser(url);
+});
