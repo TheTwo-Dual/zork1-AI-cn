@@ -250,7 +250,13 @@ RESET=1 LLM_BASE_URL=http://127.0.0.1:8080/v1 LLM_MODEL=qwen3-0.6b npm run api:p
 | `showReasoning` | `SHOW_REASONING` | `true` | 在控制台打印模型思考链 |
 | `reasoningEffort` | `REASONING_EFFORT` | `off` | `off` / `low` / `medium` / `high` |
 | `thinkingBudget` | `THINKING_BUDGET` | `0` | 可选思考 token 预算，`0` 表示由服务端决定 |
-| `maxTokens` | `MAX_TOKENS` | `0` | 输出上限，`0` 表示按思考强度自动选择 |
+| `maxTokens` | `MAX_TOKENS` | `0` | 输出上限；`0` 时关闭思考用 256，开启思考用 1024 |
+| `llmTimeoutMs` | `LLM_TIMEOUT_MS` | `120000` | 单次模型请求超时 |
+| `llmRetries` | `LLM_RETRIES` | `2` | 429/5xx/网络错误的请求内重试次数 |
+| `maxModelFailures` | `MAX_MODEL_FAILURES` | `5` | 连续模型失败多少次后停止 |
+| `maxStateChars` | `MAX_STATE_CHARS` | `3000` | 当前画面最多发给模型的字符数 |
+| `maxToolChars` | `MAX_TOOL_CHARS` | `2500` | 地图工具结果最多字符数 |
+| `llmPreflight` | `LLM_PREFLIGHT` | `true` | 启动游戏前先检查模型接口 |
 
 例子：
 
@@ -259,6 +265,14 @@ SHOW_REASONING=1 REASONING_EFFORT=medium THINKING_BUDGET=512 LLM_BASE_URL=http:/
 ```
 
 对 Qwen3 本地模型，脚本会通过 `chat_template_kwargs.enable_thinking` 开关思考；对支持 `reasoning_effort` 的接口会同时发送该字段。服务端不接受这些参数时，脚本会自动去掉它们重试。思考链只显示在本机控制台，不会写进游戏记录或上传。
+
+### 稳定性处理
+
+- 429、5xx、网络错误和超时会自动重试；如果服务端返回 `Retry-After`，会按它等待。
+- 401/403/404/400/422 视为配置或请求错误，直接停止并提示检查 API 地址、Key、模型名和上下文长度。
+- 连续 `maxModelFailures` 次模型失败或拿不到命令后停止，不再无限刷屏。
+- `Start-ZorkAI.cmd` 启动前会先用一个很小的请求预检模型接口；不想预检可设置 `LLM_PREFLIGHT=0`。
+- 当前画面和工具结果会按字符预算裁剪，避免把过长上下文硬塞给模型。
 
 ## 5. 自己看着 AI 玩
 

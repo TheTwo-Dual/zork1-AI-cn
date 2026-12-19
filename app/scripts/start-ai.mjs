@@ -24,6 +24,12 @@ const DEFAULTS = {
   reasoningEffort: 'off',
   thinkingBudget: 0,
   maxTokens: 0,
+  llmTimeoutMs: 120000,
+  llmRetries: 2,
+  maxModelFailures: 5,
+  maxStateChars: 3000,
+  maxToolChars: 2500,
+  llmPreflight: true,
   cdpPort: 9222,
   apiPort: 8787,
 };
@@ -75,6 +81,17 @@ function loadConfig() {
       : 'off',
     thinkingBudget: Math.max(0, Number(loaded.thinkingBudget || 0)),
     maxTokens: Math.max(0, Number(loaded.maxTokens || 0)),
+    llmTimeoutMs: Math.max(5000, Number(loaded.llmTimeoutMs || DEFAULTS.llmTimeoutMs)),
+    llmRetries: Math.max(0, Number(loaded.llmRetries ?? DEFAULTS.llmRetries)),
+    maxModelFailures: Math.max(
+      1,
+      Number(loaded.maxModelFailures || DEFAULTS.maxModelFailures)
+    ),
+    maxStateChars: Math.max(1000, Number(loaded.maxStateChars || DEFAULTS.maxStateChars)),
+    maxToolChars: Math.max(500, Number(loaded.maxToolChars || DEFAULTS.maxToolChars)),
+    llmPreflight: !/^(0|false|no|off)$/i.test(
+      String(loaded.llmPreflight ?? DEFAULTS.llmPreflight)
+    ),
   };
 }
 
@@ -107,6 +124,14 @@ async function ensureConfig() {
       ? Number(process.env.THINKING_BUDGET)
       : undefined,
     maxTokens: process.env.MAX_TOKENS ? Number(process.env.MAX_TOKENS) : undefined,
+    llmTimeoutMs: process.env.LLM_TIMEOUT_MS ? Number(process.env.LLM_TIMEOUT_MS) : undefined,
+    llmRetries: process.env.LLM_RETRIES ? Number(process.env.LLM_RETRIES) : undefined,
+    maxModelFailures: process.env.MAX_MODEL_FAILURES
+      ? Number(process.env.MAX_MODEL_FAILURES)
+      : undefined,
+    maxStateChars: process.env.MAX_STATE_CHARS ? Number(process.env.MAX_STATE_CHARS) : undefined,
+    maxToolChars: process.env.MAX_TOOL_CHARS ? Number(process.env.MAX_TOOL_CHARS) : undefined,
+    llmPreflight: envFlag(process.env.LLM_PREFLIGHT),
     cdpPort: process.env.CDP_PORT ? Number(process.env.CDP_PORT) : undefined,
     apiPort: process.env.API_PORT ? Number(process.env.API_PORT) : undefined,
   };
@@ -143,6 +168,60 @@ async function ensureConfig() {
   } finally {
     rl.close();
   }
+}
+
+function completionUrl(baseUrl) {
+  const base = baseUrl.trim().replace(/\/$/, '');
+  return base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
+}
+
+async function preflightLlm(config) {
+  if (!config.llmPreflight) return;
+  const url = completionUrl(config.llmBaseUrl);
+  const timeoutMs = Math.min(60000, config.llmTimeoutMs);
+  console.log(`检查模型接口：${config.llmModel} @ ${config.llmBaseUrl}`);
+  let response;
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(config.llmApiKey ? { Authorization: `Bearer ${config.llmApiKey}` } : {}),
+      },
+      body: JSON.stringify({
+        model: config.llmModel,
+        messages: [{ role: 'user', content: '只回复 OK' }],
+        max_tokens: 16,
+        temperature: 0,
+        stream: false,
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`模型接口预检失败：${reason}。可设置 LLM_PREFLIGHT=0 跳过预检。`);
+  }
+  const text = await response.text();
+  if (!response.ok) {
+    throw new Error(
+      `模型接口预检失败：HTTP ${response.status} ${text.slice(0, 200)}。请检查 API 地址、Key 和模型名；可设置 LLM_PREFLIGHT=0 跳过预检。`
+    );
+  }
+  let payload;
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    throw new Error(`模型接口预检失败：返回的不是 JSON：${text.slice(0, 200)}`);
+  }
+  if (payload?.error) {
+    throw new Error(
+      `模型接口预检失败：${payload.error.message || JSON.stringify(payload.error).slice(0, 200)}`
+    );
+  }
+  if (!Array.isArray(payload?.choices) || !payload.choices.length) {
+    throw new Error('模型接口预检失败：响应里没有 choices。');
+  }
+  console.log('模型接口连通。');
 }
 
 async function waitFor(url, label, timeoutMs = 30000) {
@@ -210,6 +289,11 @@ function startPlayer(config) {
     REASONING_EFFORT: config.reasoningEffort,
     THINKING_BUDGET: String(config.thinkingBudget ?? 0),
     MAX_TOKENS: String(config.maxTokens ?? 0),
+    LLM_TIMEOUT_MS: String(config.llmTimeoutMs),
+    LLM_RETRIES: String(config.llmRetries),
+    MAX_MODEL_FAILURES: String(config.maxModelFailures),
+    MAX_STATE_CHARS: String(config.maxStateChars),
+    MAX_TOOL_CHARS: String(config.maxToolChars),
   };
   console.log(`开始自动试玩：${config.llmModel} @ ${config.llmBaseUrl}`);
   return spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'llm-play.mjs')], {
@@ -221,6 +305,7 @@ function startPlayer(config) {
 
 async function main() {
   const config = await ensureConfig();
+  await preflightLlm(config);
   const cdpUrl = `http://127.0.0.1:${config.cdpPort}/json/version`;
   const apiUrl = `http://127.0.0.1:${config.apiPort}/health`;
   let game;

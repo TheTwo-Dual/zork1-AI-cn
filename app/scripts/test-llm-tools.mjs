@@ -138,6 +138,7 @@ try {
   assert.match(stdout, /> 看/);
   assert.equal(llmRequests.length, 2);
   assert.equal(llmRequests[0].tools.length, 2);
+  assert.equal(llmRequests[0].max_tokens, 1024);
   assert.equal(llmRequests[0].reasoning_effort, 'low');
   assert.equal(llmRequests[0].reasoning_budget, 128);
   assert.equal(llmRequests[0].chat_template_kwargs.enable_thinking, true);

@@ -80,7 +80,7 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 版本记录：[CHANGELOG.md](CHANGELOG.md)。
 
-用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。模型支持文字地图/物品栏工具，并可显示思考链、调整思考强度。
+用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。模型支持文字地图/物品栏工具，并可显示思考链、调整思考强度；外部 API 调用带预检、超时、重试和失败上限。
 
 v2.5.x 阶段任务总结：[docs/v2.5-summary.md](docs/v2.5-summary.md)。
 

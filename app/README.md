@@ -72,6 +72,8 @@ npm run api:serve
 
 自动试玩模型现在带有两个只读工具：`view_map` 查看文字地图，`view_inventory` 查看物品栏。控制台会显示模型思考链；在 `ai-config.json` 里用 `showReasoning` 开关显示，用 `reasoningEffort`（`off` / `low` / `medium` / `high`）调整思考强度。
 
+启动前会先预检模型接口；429、5xx 和网络错误会自动重试，401/403/404/400/422 会直接停止并提示检查配置。当前画面和工具结果也会按字符预算裁剪，避免上下文过长。
+
 想自己看着 AI 玩，加 `SPECTATE=1` 让命令逐条输入到游戏窗口：
 
 ```bash

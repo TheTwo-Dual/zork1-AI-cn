@@ -22,7 +22,13 @@ const THINKING_BUDGET = Math.max(0, Number(process.env.THINKING_BUDGET || 0));
 const TOOL_ROUNDS = Math.max(1, Number(process.env.TOOL_ROUNDS || 4));
 const CONFIGURED_MAX_TOKENS = Math.max(0, Number(process.env.MAX_TOKENS || 0));
 const MAX_TOKENS =
-  CONFIGURED_MAX_TOKENS > 0 ? CONFIGURED_MAX_TOKENS : REASONING_EFFORT === 'off' ? 64 : 1024;
+  CONFIGURED_MAX_TOKENS > 0 ? CONFIGURED_MAX_TOKENS : REASONING_EFFORT === 'off' ? 256 : 1024;
+const MAX_STATE_CHARS = Math.max(1000, Number(process.env.MAX_STATE_CHARS || 3000));
+const MAX_TOOL_CHARS = Math.max(500, Number(process.env.MAX_TOOL_CHARS || 2500));
+const LLM_TIMEOUT_MS = Math.max(5000, Number(process.env.LLM_TIMEOUT_MS || 120000));
+const LLM_RETRIES = Math.max(0, Number(process.env.LLM_RETRIES || 2));
+const LLM_RETRY_BASE_MS = Math.max(250, Number(process.env.LLM_RETRY_BASE_MS || 1000));
+const MAX_MODEL_FAILURES = Math.max(1, Number(process.env.MAX_MODEL_FAILURES || 5));
 const THINKING_TEMPLATE = /qwen3|qwq|deepseek-r1|reason/i.test(LLM_MODEL);
 
 const TOOLS = [
@@ -80,24 +86,67 @@ function truncate(text, max = 4000) {
   return text.length > max ? `${text.slice(0, max)}\n…（已截断）` : text;
 }
 
+function tailTruncate(text, max) {
+  return text.length > max ? `…（前面已省略）\n${text.slice(-max)}` : text;
+}
+
 async function requestJson(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    signal: AbortSignal.timeout(120000),
-  });
+  let response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+    });
+  } catch (cause) {
+    const timedOut = cause?.name === 'TimeoutError' || cause?.name === 'AbortError';
+    const error = new Error(
+      `${url} ${timedOut ? '请求超时' : `网络错误：${cause instanceof Error ? cause.message : cause}`}`
+    );
+    error.retryable = true;
+    error.cause = cause;
+    throw error;
+  }
   const body = await response.text();
   let payload;
   try {
     payload = body ? JSON.parse(body) : {};
   } catch {
-    throw new Error(`${url} 返回了非 JSON 内容：${body.slice(0, 200)}`);
+    const error = new Error(`${url} 返回了非 JSON 内容：${body.slice(0, 200)}`);
+    error.status = response.status;
+    if (response.ok) error.fatal = true;
+    throw error;
   }
   if (!response.ok) {
     const error = new Error(`${url} HTTP ${response.status}: ${body.slice(0, 300)}`);
     error.status = response.status;
+    const retryAfter = response.headers.get('retry-after');
+    if (retryAfter) {
+      const seconds = Number(retryAfter);
+      const date = Date.parse(retryAfter);
+      if (Number.isFinite(seconds)) error.retryAfterMs = Math.max(0, seconds * 1000);
+      else if (Number.isFinite(date)) error.retryAfterMs = Math.max(0, date - Date.now());
+    }
     throw error;
   }
   return payload;
+}
+
+function llmCompletionUrl() {
+  return LLM_BASE.endsWith('/chat/completions') ? LLM_BASE : `${LLM_BASE}/chat/completions`;
+}
+
+function isRetryable(error) {
+  if (error?.fatal) return false;
+  const status = Number(error?.status);
+  if (Number.isFinite(status) && status > 0) {
+    return status === 408 || status === 409 || status === 425 || status === 429 || status >= 500;
+  }
+  return error?.retryable !== false;
+}
+
+function describeError(error) {
+  if (error?.status) return `HTTP ${error.status}`;
+  return error instanceof Error ? error.message : String(error);
 }
 
 function gameHeaders() {
@@ -121,11 +170,11 @@ async function gameCommand(command) {
 async function runTool(call) {
   if (call.name === 'view_map') {
     const payload = await requestJson(`${GAME_API}/map`, { headers: gameHeaders() });
-    return truncate(String(payload.map ?? payload.text ?? '地图不可用。'), 6000);
+    return truncate(String(payload.map ?? payload.text ?? '地图不可用。'), MAX_TOOL_CHARS);
   }
   if (call.name === 'view_inventory') {
     const payload = await requestJson(`${GAME_API}/inventory`, { headers: gameHeaders() });
-    return truncate(String(payload.text ?? '物品栏不可用。'), 3000);
+    return truncate(String(payload.text ?? '物品栏不可用。'), Math.min(MAX_TOOL_CHARS, 1500));
   }
   return `未知工具：${call.name || '(空)'}`;
 }
@@ -184,26 +233,64 @@ function buildBody(messages, tools) {
 async function postChat(body) {
   const headers = { 'Content-Type': 'application/json' };
   if (LLM_API_KEY) headers.Authorization = `Bearer ${LLM_API_KEY}`;
-  const payload = await requestJson(`${LLM_BASE}/chat/completions`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body),
-  });
-  const message = payload?.choices?.[0]?.message ?? {};
-  const rawContent = typeof message.content === 'string' ? message.content : '';
-  const split = splitThinking(rawContent);
-  const reasoning = [split.reasoning, reasoningFrom(message, payload)].filter(Boolean).join('\n');
-  const toolCalls = Array.isArray(message.tool_calls)
-    ? message.tool_calls.map((call, index) => {
-        const args = call?.function?.arguments;
-        return {
-          id: call?.id || `tool-${index + 1}`,
-          name: call?.function?.name || '',
-          arguments: typeof args === 'string' ? args : JSON.stringify(args ?? {}),
-        };
-      })
-    : [];
-  return { content: split.content, reasoning, toolCalls, toolsSupported: true };
+  let lastError;
+  for (let attempt = 0; attempt <= LLM_RETRIES; attempt += 1) {
+    try {
+      const payload = await requestJson(llmCompletionUrl(), {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(body),
+      });
+      if (payload?.error) {
+        const error = new Error(
+          `模型接口返回错误：${payload.error.message || JSON.stringify(payload.error).slice(0, 300)}`
+        );
+        error.fatal = true;
+        throw error;
+      }
+      const choice = payload?.choices?.[0];
+      if (!choice) {
+        const error = new Error('模型接口没有返回 choices。');
+        error.fatal = true;
+        throw error;
+      }
+      const message = choice.message ?? {};
+      const rawContent = typeof message.content === 'string' ? message.content : '';
+      const split = splitThinking(rawContent);
+      const reasoning = [split.reasoning, reasoningFrom(message, payload)].filter(Boolean).join('\n');
+      const toolCalls = Array.isArray(message.tool_calls)
+        ? message.tool_calls.map((call, index) => {
+            const args = call?.function?.arguments;
+            return {
+              id: call?.id || `tool-${index + 1}`,
+              name: call?.function?.name || '',
+              arguments: typeof args === 'string' ? args : JSON.stringify(args ?? {}),
+            };
+          })
+        : [];
+      if (choice.finish_reason === 'length' && !split.content && !toolCalls.length) {
+        console.warn('模型输出达到 max_tokens 上限，内容为空；将重试。');
+        const error = new Error('模型输出被 max_tokens 截断。');
+        error.retryable = true;
+        error.truncated = true;
+        throw error;
+      }
+      return { content: split.content, reasoning, toolCalls, toolsSupported: true };
+    } catch (error) {
+      lastError = error;
+      if (!isRetryable(error) || attempt === LLM_RETRIES) throw error;
+      if (error.truncated) {
+        body = { ...body, max_tokens: Math.min(4096, (body.max_tokens || MAX_TOKENS) * 2) };
+        console.warn(`提高 max_tokens 到 ${body.max_tokens} 后重试。`);
+      }
+      const delay = Math.min(30000, error.retryAfterMs ?? LLM_RETRY_BASE_MS * 2 ** attempt);
+      console.warn(
+        `模型请求失败（${describeError(error)}），${Math.round(delay / 1000)} 秒后重试 ${attempt + 1}/${LLM_RETRIES}…`
+      );
+      await sleep(delay);
+    }
+  }
+  throw lastError;
 }
 
 async function chat(messages, { tools = [] } = {}) {
@@ -281,7 +368,7 @@ function statePrompt(state, history, repeatCount, lastCommand) {
   return [
     `地点：${state.room}｜分数：${state.score}｜步数：${state.turns}`,
     `物品栏：${inventory}`,
-    `当前画面：\n${state.text.slice(-5000)}`,
+    `当前画面：\n${tailTruncate(state.text, MAX_STATE_CHARS)}`,
     `\n最近命令：\n${recentContext(history)}`,
     repeatCount >= 2 ? `\n注意：你已连续重复「${lastCommand}」${repeatCount} 次，必须换一个命令。` : '',
     '\n需要路线或背包信息时先调用工具；否则请只输出下一条中文命令。',
@@ -353,6 +440,12 @@ async function nextCommand(state, history, repeatCount, lastCommand) {
   return response ? extractCommand(response.content) : '';
 }
 
+const FATAL_MODEL_STATUSES = new Set([400, 401, 403, 404, 405, 422]);
+
+function isFatalModelError(error) {
+  return Boolean(error?.fatal) || FATAL_MODEL_STATUSES.has(Number(error?.status));
+}
+
 async function main() {
   console.log(`游戏 API：${GAME_API}`);
   console.log(`模型：${LLM_MODEL} @ ${LLM_BASE}`);
@@ -372,6 +465,7 @@ async function main() {
   const history = [];
   let lastCommand = '';
   let repeatCount = 0;
+  let modelFailures = 0;
 
   for (let step = 1; step <= MAX_STEPS; step += 1) {
     const state = await gameState();
@@ -389,15 +483,36 @@ async function main() {
     try {
       command = await nextCommand(state, history, repeatCount, lastCommand);
     } catch (error) {
-      console.error(`模型调用失败：${error instanceof Error ? error.message : error}`);
-      await sleep(2000);
+      modelFailures += 1;
+      const detail = error instanceof Error ? error.message : String(error);
+      console.error(`模型调用失败（${describeError(error)}）：${detail}`);
+      if (isFatalModelError(error)) {
+        console.error('这是配置或请求错误，停止自动试玩。请检查 API 地址、Key、模型名和上下文长度。');
+        process.exitCode = 1;
+        return;
+      }
+      if (modelFailures >= MAX_MODEL_FAILURES) {
+        console.error(`连续 ${modelFailures} 次模型调用失败，停止自动试玩。`);
+        process.exitCode = 1;
+        return;
+      }
+      const delay = Math.min(30000, LLM_RETRY_BASE_MS * 2 ** (modelFailures - 1));
+      console.error(`${Math.round(delay / 1000)} 秒后重试（${modelFailures}/${MAX_MODEL_FAILURES}）…`);
+      await sleep(delay);
       continue;
     }
     if (!command) {
-      console.error('模型没有返回可执行命令。');
-      await sleep(1000);
+      modelFailures += 1;
+      console.error(`模型没有返回可执行命令（连续 ${modelFailures}/${MAX_MODEL_FAILURES} 次）。`);
+      if (modelFailures >= MAX_MODEL_FAILURES) {
+        console.error('连续多次没有拿到命令，停止自动试玩。');
+        process.exitCode = 1;
+        return;
+      }
+      await sleep(LLM_RETRY_BASE_MS);
       continue;
     }
+    modelFailures = 0;
 
     if (command === lastCommand) repeatCount += 1;
     else {

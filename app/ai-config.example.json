@@ -12,6 +12,12 @@
   "reasoningEffort": "off",
   "thinkingBudget": 0,
   "maxTokens": 0,
+  "llmTimeoutMs": 120000,
+  "llmRetries": 2,
+  "maxModelFailures": 5,
+  "maxStateChars": 3000,
+  "maxToolChars": 2500,
+  "llmPreflight": true,
   "cdpPort": 9222,
   "apiPort": 8787
 }
