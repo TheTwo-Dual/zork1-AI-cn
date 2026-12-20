@@ -6,9 +6,16 @@ import process from 'node:process';
 import { APP_DIR, CONFIG_PATH, DEFAULTS, detectGame, loadConfig, saveConfig } from './ai-config.mjs';
 
 const HOST = process.env.AI_UI_HOST || '127.0.0.1';
-const PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
+const BASE_PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
+let actualPort = BASE_PORT;
 const MAX_LOG_LINES = 500;
-const HTML = readFileSync(new URL('./ai-ui.html', import.meta.url), 'utf8');
+let HTML;
+try {
+  HTML = readFileSync(new URL('./ai-ui.html', import.meta.url), 'utf8');
+} catch (error) {
+  console.error(`缺少 ai-ui.html：${error instanceof Error ? error.message : error}`);
+  process.exit(1);
+}
 
 let child = null;
 let logs = [];
@@ -185,7 +192,7 @@ function openBrowser(url) {
 
 const server = http.createServer(async (req, res) => {
   try {
-    const url = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+    const url = new URL(req.url || '/', `http://${HOST}:${actualPort}`);
     if (req.method === 'GET' && url.pathname === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(HTML);
@@ -243,14 +250,27 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.on('error', (error) => {
-  console.error(`AI 控制台启动失败：${error.message}`);
-  process.exitCode = 1;
-});
+function listen(port, attemptsLeft) {
+  server.once('error', (error) => {
+    if (error.code === 'EADDRINUSE' && attemptsLeft > 0) {
+      console.error(`端口 ${port} 被占用，尝试 ${port + 1}…`);
+      listen(port + 1, attemptsLeft - 1);
+      return;
+    }
+    console.error(`AI 控制台启动失败：${error.message}`);
+    process.exitCode = 1;
+  });
+  server.listen(port, HOST, () => {
+    const address = server.address();
+    const boundPort = address && typeof address === 'object' ? address.port : port;
+    if (boundPort !== port) return;
+    actualPort = port;
+    const url = `http://${HOST}:${actualPort}/`;
+    console.log(`Zork AI 控制台：${url}`);
+    console.log(`配置文件：${CONFIG_PATH}`);
+    console.log('如果浏览器没有自动打开，请手动访问上面的地址。按 Ctrl+C 停止。');
+    openBrowser(url);
+  });
+}
 
-server.listen(PORT, HOST, () => {
-  const url = `http://${HOST}:${PORT}/`;
-  console.log(`Zork AI 控制台：${url}`);
-  console.log(`配置文件：${CONFIG_PATH}`);
-  openBrowser(url);
-});
+listen(BASE_PORT, 10);
