@@ -1,42 +1,12 @@
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import readline from 'node:readline/promises';
-import { APP_DIR, CONFIG_PATH, DEFAULTS, loadConfig, saveConfig } from './ai-config.mjs';
+import { APP_DIR, CONFIG_PATH, DEFAULTS, detectGame, loadConfig, saveConfig } from './ai-config.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const envFlag = (value) => (value === undefined ? undefined : /^(1|true|yes|on)$/i.test(value));
-
-function findPortableGames() {
-  const roots = [APP_DIR, path.dirname(APP_DIR), process.cwd()];
-  const found = [];
-  for (const root of roots) {
-    try {
-      for (const name of readdirSync(root)) {
-        if (!/^Zork-I-CN-.*Windows-x64-Portable$/i.test(name)) continue;
-        const exe = path.join(root, name, 'Zork I 中文版.exe');
-        if (existsSync(exe)) found.push(exe);
-      }
-    } catch {
-      // Ignore unreadable folders and keep looking.
-    }
-  }
-  return found;
-}
-
-function detectGame() {
-  const candidates = [
-    ...findPortableGames(),
-    path.join(APP_DIR, 'Zork I 中文版.exe'),
-    path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),
-    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.exe'),
-    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.AppImage'),
-    process.env.LOCALAPPDATA &&
-      path.join(process.env.LOCALAPPDATA, 'Programs', 'zork1-cn-desktop', 'Zork I 中文版.exe'),
-  ].filter(Boolean);
-  return candidates.find((candidate) => existsSync(candidate)) || '';
-}
 
 async function ask(rl, label, fallback = '') {
   const suffix = fallback ? ` [${fallback}]` : '';
@@ -85,8 +55,21 @@ async function ensureConfig() {
   };
   config = { ...DEFAULTS, ...config, ...Object.fromEntries(Object.entries(envConfig).filter(([, value]) => value !== undefined)) };
 
-  if (!process.stdin.isTTY && !existsSync(CONFIG_PATH)) {
-    throw new Error(`找不到 ${CONFIG_PATH}，且当前不是交互终端。`);
+  if (!process.stdin.isTTY) {
+    if (!existsSync(CONFIG_PATH)) {
+      throw new Error(`找不到 ${CONFIG_PATH}，且当前不是交互终端。`);
+    }
+    const localUrl = /^https?:\/\/(127\.0\.0\.1|localhost)/.test(config.llmBaseUrl);
+    const missing = [];
+    if (!config.gameExe) missing.push('游戏 exe 路径');
+    if (!config.llmBaseUrl) missing.push('API 地址');
+    if (!config.llmModel) missing.push('模型名');
+    if (!config.llmApiKey && !localUrl) missing.push('API Key');
+    if (missing.length) {
+      throw new Error(
+        `配置缺少：${missing.join('、')}。请用 Start-ZorkAI-UI.cmd 填写，或直接编辑 ai-config.json。`
+      );
+    }
   }
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });

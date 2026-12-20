@@ -1,9 +1,39 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CONFIG_PATH = process.env.AI_CONFIG || path.join(APP_DIR, 'ai-config.json');
+
+export function findPortableGames() {
+  const roots = [APP_DIR, path.dirname(APP_DIR), process.cwd()];
+  const found = [];
+  for (const root of roots) {
+    try {
+      for (const name of readdirSync(root)) {
+        if (!/^Zork-I-CN-.*Windows-x64-Portable$/i.test(name)) continue;
+        const exe = path.join(root, name, 'Zork I 中文版.exe');
+        if (existsSync(exe)) found.push(exe);
+      }
+    } catch {
+      // Ignore unreadable folders and keep looking.
+    }
+  }
+  return found;
+}
+
+export function detectGame() {
+  const candidates = [
+    ...findPortableGames(),
+    path.join(APP_DIR, 'Zork I 中文版.exe'),
+    path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),
+    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.exe'),
+    path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.AppImage'),
+    process.env.LOCALAPPDATA &&
+      path.join(process.env.LOCALAPPDATA, 'Programs', 'zork1-cn-desktop', 'Zork I 中文版.exe'),
+  ].filter(Boolean);
+  return candidates.find((candidate) => existsSync(candidate)) || '';
+}
 
 export const DEFAULTS = {
   gameExe: '',

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import process from 'node:process';
-import { APP_DIR, CONFIG_PATH, DEFAULTS, loadConfig, saveConfig } from './ai-config.mjs';
+import { APP_DIR, CONFIG_PATH, DEFAULTS, detectGame, loadConfig, saveConfig } from './ai-config.mjs';
 
 const HOST = process.env.AI_UI_HOST || '127.0.0.1';
 const PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
@@ -52,7 +52,9 @@ function number(value, fallback, min = 0) {
 function normalize(input) {
   const current = loadConfig() ?? { ...DEFAULTS };
   const next = { ...current, ...input };
-  next.gameExe = String(next.gameExe || '').trim();
+  next.gameExe = String(next.gameExe || '')
+    .trim()
+    .replace(/^"(.*)"$/, '$1');
   next.llmBaseUrl = String(next.llmBaseUrl || DEFAULTS.llmBaseUrl).trim();
   next.llmModel = String(next.llmModel || DEFAULTS.llmModel).trim();
   next.llmApiKey = String(next.llmApiKey ?? current.llmApiKey ?? '');
@@ -107,8 +109,12 @@ function json(res, status, payload) {
 function startAi(input) {
   if (child) throw new Error('AI 已经在运行，请先停止。');
   const config = normalize(input);
-  if (!config.gameExe) throw new Error('请先填写游戏 exe 路径。');
+  if (!config.gameExe) config.gameExe = detectGame();
+  if (!config.gameExe) throw new Error('没有找到游戏 exe。请填写完整路径，或把游戏便携版放在工具包旁边。');
   if (!existsSync(config.gameExe)) throw new Error(`游戏 exe 不存在：${config.gameExe}`);
+  if (!/^https?:\/\/(127\.0\.0\.1|localhost)/.test(config.llmBaseUrl) && !config.llmApiKey) {
+    throw new Error('远程 API 需要填写 API Key。');
+  }
   saveConfig(config);
   logs = [];
   pushLog('--- 启动 AI 自动试玩 ---');
@@ -194,6 +200,7 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         config: loadConfig() ?? { ...DEFAULTS },
         configPath: CONFIG_PATH,
+        detectedGame: detectGame(),
         running: Boolean(child),
         logs,
       });

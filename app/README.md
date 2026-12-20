@@ -45,7 +45,7 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 ## 用 API 自动试玩
 
-Windows 下最省事：双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，调整模型、思考、上下文和运行参数，并直接开始/停止 AI。也可以双击 `Start-ZorkAI.cmd` 走命令行首次配置。
+Windows 下最省事：双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，调整模型、思考、上下文和运行参数，并直接开始/停止 AI。游戏路径留空会自动检测；启动失败时右侧日志会显示具体原因。也可以双击 `Start-ZorkAI.cmd` 走命令行首次配置。
 
 Windows 用户可以直接下载 Release 中的 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，
 解压后双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，或双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
