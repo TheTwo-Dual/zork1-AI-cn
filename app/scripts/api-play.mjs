@@ -59,6 +59,13 @@ async function readState(page) {
       // 游戏处理中时物品栏可能暂时不可用。
     }
     const input = document.querySelector('input[aria-label="游戏命令输入"]');
+    const transcript = document.querySelector('.transcript');
+    const gameText = transcript
+      ? Array.from(transcript.querySelectorAll('.game-line'))
+          .map((line) => line.innerText.trim())
+          .filter(Boolean)
+          .join('\n')
+      : '';
     return {
       title: document.title,
       room: lines[1] || '',
@@ -67,6 +74,8 @@ async function readState(page) {
       inventory,
       busy: Boolean(input?.disabled),
       text,
+      transcript: transcript?.innerText ?? '',
+      gameText,
     };
   });
 }
@@ -106,10 +115,11 @@ async function waitForGame(page, before, timeoutMs = 15000) {
       last = state;
       continue;
     }
+    const textOf = (value) => value.gameText || value.text;
     const changed =
-      state.text !== before.text || state.turns !== before.turns || (sawBusy && !state.busy);
+      textOf(state) !== textOf(before) || state.turns !== before.turns || (sawBusy && !state.busy);
     if (!changed) continue;
-    if (state.text === last.text && state.turns === last.turns) stable += 1;
+    if (textOf(state) === textOf(last) && state.turns === last.turns) stable += 1;
     else stable = 0;
     last = state;
     if (stable >= 2) return state;

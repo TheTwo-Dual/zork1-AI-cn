@@ -379,25 +379,26 @@ function trimConversation(messages) {
   return trimmed;
 }
 
-function statePrompt(state, history, repeatCount, lastCommand) {
+function statePrompt(state, history, repeatCount, lastCommand, noEffect = 0) {
   const inventory = state.inventory.length
     ? state.inventory.map((item) => item.name || item).join('、')
     : '（空）';
   return [
     `地点：${state.room}｜分数：${state.score}｜步数：${state.turns}`,
     `物品栏：${inventory}`,
-    `当前画面：\n${tailTruncate(state.text, MAX_STATE_CHARS)}`,
+    `当前画面：\n${tailTruncate(state.gameText || state.text, MAX_STATE_CHARS)}`,
     `\n最近命令：\n${recentContext(history)}`,
     repeatCount >= 2 ? `\n注意：你已连续重复「${lastCommand}」${repeatCount} 次，必须换一个命令。` : '',
+    noEffect >= 2 ? `\n注意：最近 ${noEffect} 条命令没有产生新的游戏文本，必须换动作或换方向。` : '',
     '\n需要路线或背包信息时先调用工具；否则请只输出下一条中文命令。',
   ].join('\n');
 }
 
-async function nextCommand(state, history, repeatCount, lastCommand, conversation = []) {
+async function nextCommand(state, history, repeatCount, lastCommand, conversation = [], noEffect = 0) {
   const messages = [
     { role: 'system', content: SYSTEM_PROMPT },
     ...conversation,
-    { role: 'user', content: statePrompt(state, history, repeatCount, lastCommand) },
+    { role: 'user', content: statePrompt(state, history, repeatCount, lastCommand, noEffect) },
   ];
   let toolsAvailable = ENABLE_TOOLS;
   let response = null;
@@ -486,10 +487,16 @@ async function main() {
   let lastCommand = '';
   let repeatCount = 0;
   let modelFailures = 0;
+  let actions = 0;
+  let attempts = 0;
+  let noEffect = 0;
 
-  for (let step = 1; step <= MAX_STEPS; step += 1) {
+  while (actions < MAX_STEPS) {
     const state = await gameState();
-    console.log(`\n[${step}] ${state.room} · ${state.score} 分 · ${state.turns} 步`);
+    const beforeGameText = state.gameText || state.text || '';
+    console.log(
+      `\n[动作 ${actions + 1} · 尝试 ${attempts + 1}] ${state.room} · ${state.score} 分 · ${state.turns} 步`
+    );
     if (state.score >= GOAL_SCORE) {
       console.log(`达到目标分数 ${GOAL_SCORE}，停止。`);
       return;
@@ -501,8 +508,16 @@ async function main() {
 
     let command;
     try {
-      command = await nextCommand(state, history, repeatCount, lastCommand, conversation);
+      command = await nextCommand(
+        state,
+        history,
+        repeatCount,
+        lastCommand,
+        conversation,
+        noEffect
+      );
     } catch (error) {
+      attempts += 1;
       modelFailures += 1;
       const detail = error instanceof Error ? error.message : String(error);
       console.error(`模型调用失败（${describeError(error)}）：${detail}`);
@@ -522,8 +537,11 @@ async function main() {
       continue;
     }
     if (!command) {
+      attempts += 1;
       modelFailures += 1;
-      console.error(`模型没有返回可执行命令（连续 ${modelFailures}/${MAX_MODEL_FAILURES} 次）。`);
+      console.error(
+        `模型没有返回可执行命令（连续 ${modelFailures}/${MAX_MODEL_FAILURES} 次）；本轮没有动作，游戏步数不变。`
+      );
       if (modelFailures >= MAX_MODEL_FAILURES) {
         console.error('连续多次没有拿到命令，停止自动试玩。');
         process.exitCode = 1;
@@ -532,6 +550,7 @@ async function main() {
       await sleep(LLM_RETRY_BASE_MS);
       continue;
     }
+    attempts += 1;
     modelFailures = 0;
 
     if (command === lastCommand) repeatCount += 1;
@@ -541,10 +560,18 @@ async function main() {
     }
 
     const result = await gameCommand(command);
+    actions += 1;
     const next = result.state;
-    console.log(`> ${command}${result.command ? `  (${result.command})` : ''}`);
+    const afterGameText = next?.gameText || next?.text || '';
+    if (afterGameText === beforeGameText) noEffect += 1;
+    else noEffect = 0;
+
+    console.log(`[动作 ${actions}] > ${command}${result.command ? `  (${result.command})` : ''}`);
     if (!result.ok) console.log(`  被拒绝：${result.clarify || '未知原因'}`);
     if (next) console.log(`  → ${next.room} · ${next.score} 分 · ${next.turns} 步`);
+    if (noEffect > 0) {
+      console.log(`  注意：这条命令没有产生新的游戏文本（连续 ${noEffect} 次）。`);
+    }
     history.push({
       command,
       ok: Boolean(result.ok),
@@ -558,10 +585,15 @@ async function main() {
       content: `上一条命令「${command}」${result.ok ? '成功' : `失败：${result.clarify || '未知原因'}`}；现在在 ${next?.room || state.room}，${next?.score ?? state.score} 分。`,
     });
     conversation = trimConversation(conversation);
+    if (noEffect >= 6) {
+      console.error('连续 6 条命令没有产生新的游戏文本，停止自动试玩，避免空转。');
+      process.exitCode = 1;
+      return;
+    }
     if (STEP_DELAY_MS > 0) await sleep(STEP_DELAY_MS);
   }
 
-  console.log(`达到最大步数 ${MAX_STEPS}，停止。`);
+  console.log(`达到最大动作数 ${MAX_STEPS}，停止。`);
 }
 
 main().catch((error) => {

@@ -293,6 +293,8 @@ SHOW_REASONING=1 REASONING_EFFORT=medium THINKING_BUDGET=512 LLM_BASE_URL=http:/
 - `Start-ZorkAI.cmd` 启动前会先用一个很小的请求预检模型接口；不想预检可设置 `LLM_PREFLIGHT=0`。
 - 当前画面和工具结果会按字符预算裁剪，避免把过长上下文硬塞给模型。
 - 每个回合会把之前的命令和结果作为滚动历史一起发送，模型能记住刚走过的路线和失败命令；可用 `maxHistoryMessages` / `maxHistoryChars` 控制长度。
+- `MAX_STEPS` 统计的是真正发给游戏的命令数；模型没返回命令时只增加“尝试”次数，不会增加动作数或游戏步数。
+- 如果模型连续输出不产生新游戏文本的命令，脚本会在提示词里警告，连续 6 次后停止，避免空转。
 
 ### 为什么不会在固定时刻调用 AI
 

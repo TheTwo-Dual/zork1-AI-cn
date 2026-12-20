@@ -73,7 +73,7 @@ npm run api:serve
 
 自动试玩模型现在带有两个只读工具：`view_map` 查看文字地图，`view_inventory` 查看物品栏。控制台会显示模型思考链；在 `ai-config.json` 里用 `showReasoning` 开关显示，用 `reasoningEffort`（`off` / `low` / `medium` / `high`）调整思考强度。
 
-每回合会保留最近的命令和结果作为滚动历史，默认 `maxHistoryMessages: 12`、`maxHistoryChars: 6000`；当前画面默认 4000 字符，工具结果 3000 字符。`Start-ZorkAI-UI.cmd` 提供这些参数的图形界面。
+每回合会保留最近的命令和结果作为滚动历史，默认 `maxHistoryMessages: 12`、`maxHistoryChars: 6000`；当前画面默认 4000 字符，工具结果 3000 字符。`Start-ZorkAI-UI.cmd` 提供这些参数的图形界面。日志里的“动作”是真正发给游戏的命令数，“尝试”是模型调用次数；模型没返回命令时不会增加动作数。
 
 启动前会先预检模型接口；429、5xx 和网络错误会自动重试，401/403/404/400/422 会直接停止并提示检查配置。命令发出后会等待游戏画面和步数稳定，再调用下一次模型，不会在固定时刻抢跑。
 
