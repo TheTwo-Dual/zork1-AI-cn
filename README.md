@@ -74,7 +74,7 @@ npm run dist:win     # 生成 Windows NSIS 安装包
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 想用 AI 自动试玩，另外下载 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，解压后双击
-`Start-ZorkAI-UI.cmd` 打开图形控制台，或双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
+`Start-ZorkAI-UI.cmd` 打开独立图形控制台（无地址栏），或双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
 
 详见 [app/README.md](app/README.md)。
 

@@ -170,6 +170,17 @@ assert.ok(
   '第二轮没有带上上一轮结果'
 );
 
+
+const customPrompt = await runCase({
+  state,
+  env: { SYSTEM_PROMPT: '自定义系统提示词：只输出命令。', MAX_STEPS: '1' },
+  llmHandler: ({ res }) => {
+    res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: '看' } }] }));
+  },
+});
+assert.equal(customPrompt.code, 0, customPrompt.stderr);
+assert.match(customPrompt.llmRequests[0].messages[0].content, /^自定义系统提示词/);
+
 const longText = `${'A'.repeat(10000)}\n这是当前房间的结尾。`;
 const trimmed = await runCase({
   state: { ...state, text: longText },

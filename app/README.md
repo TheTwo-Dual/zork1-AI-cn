@@ -45,7 +45,7 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 ## 用 API 自动试玩
 
-Windows 下最省事：双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，调整模型、思考、上下文和运行参数，并直接开始/停止 AI。游戏路径留空会自动检测；端口被占用会自动换端口；启动失败时右侧日志会显示具体原因。也可以双击 `Start-ZorkAI.cmd` 走命令行首次配置。
+Windows 下最省事：双击 `Start-ZorkAI-UI.cmd` 打开图形控制台。它优先用 Edge/Chrome 的独立窗口模式打开，没有地址栏和标签页；找不到时退回默认浏览器。可以调整模型、思考、上下文、提示词和运行参数，并直接开始/停止 AI。游戏路径留空会自动检测；端口被占用会自动换端口；启动失败时右侧日志会显示具体原因。也可以双击 `Start-ZorkAI.cmd` 走命令行首次配置。
 
 Windows 用户可以直接下载 Release 中的 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，
 解压后双击 `Start-ZorkAI-UI.cmd` 打开图形控制台，或双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
@@ -87,7 +87,7 @@ LLM_API_KEY=你的密钥 \
 npm run api:play
 ```
 
-默认提示词在 `prompts/zork-player.txt`；也可以指定自己的文件：
+默认提示词在 `prompts/zork-player.txt`；图形控制台的「提示词」卡片可以直接编辑，留空使用内置文件。也可以指定自己的文件：
 
 ```bash
 SYSTEM_PROMPT_FILE=prompts/my-zork-prompt.txt npm run api:play

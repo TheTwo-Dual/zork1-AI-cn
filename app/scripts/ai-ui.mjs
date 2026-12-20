@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import process from 'node:process';
-import { APP_DIR, CONFIG_PATH, DEFAULTS, detectGame, loadConfig, saveConfig } from './ai-config.mjs';
+import { APP_DIR, CONFIG_PATH, DEFAULTS, defaultPrompt, detectGame, loadConfig, saveConfig } from './ai-config.mjs';
 
 const HOST = process.env.AI_UI_HOST || '127.0.0.1';
 const BASE_PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
@@ -65,6 +65,7 @@ function normalize(input) {
   next.llmBaseUrl = String(next.llmBaseUrl || DEFAULTS.llmBaseUrl).trim();
   next.llmModel = String(next.llmModel || DEFAULTS.llmModel).trim();
   next.llmApiKey = String(next.llmApiKey ?? current.llmApiKey ?? '');
+  next.systemPrompt = String(next.systemPrompt ?? current.systemPrompt ?? '').trim();
   next.spectate = bool(next.spectate, DEFAULTS.spectate);
   next.enableTools = bool(next.enableTools, DEFAULTS.enableTools);
   next.showReasoning = bool(next.showReasoning, DEFAULTS.showReasoning);
@@ -178,15 +179,46 @@ async function stopAi() {
   return true;
 }
 
+function findAppBrowser() {
+  if (process.platform !== 'win32') return '';
+  const roots = [
+    process.env['ProgramFiles(x86)'],
+    process.env.ProgramFiles,
+    process.env.LOCALAPPDATA,
+  ].filter(Boolean);
+  const candidates = [];
+  for (const root of roots) {
+    candidates.push(path.join(root, 'Microsoft', 'Edge', 'Application', 'msedge.exe'));
+    candidates.push(path.join(root, 'Google', 'Chrome', 'Application', 'chrome.exe'));
+  }
+  return candidates.find((candidate) => existsSync(candidate)) || '';
+}
+
 function openBrowser(url) {
-  if (process.env.AI_UI_OPEN === '0') return;
+  if (process.env.AI_UI_OPEN === '0') return false;
+  const appBrowser = findAppBrowser();
+  if (appBrowser) {
+    try {
+      const opener = spawn(appBrowser, [`--app=${url}`, '--window-size=1180,860'], {
+        stdio: 'ignore',
+        windowsHide: true,
+        detached: true,
+      });
+      opener.on('error', () => {});
+      opener.unref();
+      return true;
+    } catch {
+      // Fall back to the default browser below.
+    }
+  }
   const command = process.platform === 'win32' ? 'cmd' : process.platform === 'darwin' ? 'open' : 'xdg-open';
   const args = process.platform === 'win32' ? ['/c', 'start', '', url] : [url];
   try {
     const opener = spawn(command, args, { stdio: 'ignore', windowsHide: true });
     opener.on('error', () => {});
+    return true;
   } catch {
-    // The user can open the URL manually.
+    return false;
   }
 }
 
@@ -226,6 +258,15 @@ const server = http.createServer(async (req, res) => {
         clearInterval(heartbeat);
         clients.delete(res);
       });
+      return;
+    }
+    if (req.method === 'POST' && url.pathname === '/api/open-window') {
+      const opened = openBrowser(`http://${HOST}:${actualPort}/`);
+      json(res, 200, { ok: true, opened });
+      return;
+    }
+    if (req.method === 'GET' && url.pathname === '/api/prompt') {
+      json(res, 200, { ok: true, prompt: defaultPrompt() });
       return;
     }
     if (req.method === 'POST' && url.pathname === '/api/config') {

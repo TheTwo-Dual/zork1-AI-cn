@@ -60,6 +60,15 @@ try {
   const initial = await fetch(`http://127.0.0.1:${port}/api/config`).then((res) => res.json());
   assert.equal(initial.ok, true);
   assert.equal(initial.config.llmModel, 'gpt-4o-mini');
+  assert.equal(initial.config.systemPrompt, '');
+
+  const prompt = await fetch(`http://127.0.0.1:${port}/api/prompt`).then((res) => res.json());
+  assert.equal(prompt.ok, true);
+  assert.match(prompt.prompt, /Zork I 中文版/);
+
+  const opened = await fetch(`http://127.0.0.1:${port}/api/open-window`, { method: 'POST' }).then((res) => res.json());
+  assert.equal(opened.ok, true);
+  assert.equal(opened.opened, false);
 
   const saved = await fetch(`http://127.0.0.1:${port}/api/config`, {
     method: 'POST',
@@ -69,6 +78,7 @@ try {
       maxStateChars: 4321,
       enableTools: false,
       maxHistoryMessages: 20,
+      systemPrompt: '自定义提示词：先拿灯。',
     }),
   }).then((res) => res.json());
   assert.equal(saved.ok, true);
@@ -76,10 +86,12 @@ try {
   assert.equal(saved.config.maxStateChars, 4321);
   assert.equal(saved.config.enableTools, false);
   assert.equal(saved.config.maxHistoryMessages, 20);
+  assert.equal(saved.config.systemPrompt, '自定义提示词：先拿灯。');
 
   const onDisk = JSON.parse(readFileSync(configPath, 'utf8'));
   assert.equal(onDisk.llmModel, 'test-model');
   assert.equal(onDisk.enableTools, false);
+  assert.equal(onDisk.systemPrompt, '自定义提示词：先拿灯。');
   console.log('ai ui tests passed');
 } finally {
   child.kill('SIGTERM');

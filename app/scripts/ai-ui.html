@@ -38,6 +38,8 @@
       h2 { margin: 0 0 .9rem; font-size: .95rem; color: var(--accent); font-weight: 600; }
       p { margin: .25rem 0; color: var(--muted); }
       #configPath { font-family: var(--mono); font-size: .76rem; word-break: break-all; }
+      .head-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: flex-end; }
+      .head-actions button { padding: .4rem .7rem; font-size: .8rem; }
       .status {
         display: inline-flex; align-items: center; gap: .45rem;
         padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 999px;
@@ -56,11 +58,12 @@
       .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
       .grid .wide { grid-column: 1 / -1; }
       label { display: flex; flex-direction: column; gap: .3rem; color: var(--muted); font-size: .8rem; }
-      input, select {
+      input, select, textarea {
         width: 100%; padding: .52rem .6rem; border-radius: 8px; border: 1px solid var(--line);
         background: #0b0f14; color: var(--text); font: inherit; outline: none;
       }
-      input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px #58a6ff22; }
+      textarea { min-height: 13rem; resize: vertical; font: .8rem/1.5 var(--mono); }
+      input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px #58a6ff22; }
       input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--accent); }
       .check { flex-direction: row; align-items: center; gap: .55rem; color: var(--text); }
       .hint { color: var(--muted); font-size: .74rem; }
@@ -97,7 +100,10 @@
         <h1>Zork AI 控制台</h1>
         <p id="configPath">读取配置中…</p>
       </div>
-      <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">未运行</span></div>
+      <div class="head-actions">
+        <button id="openWindow" type="button">打开独立窗口</button>
+        <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">未运行</span></div>
+      </div>
     </header>
 
     <main>
@@ -170,6 +176,20 @@
                 <input data-key="maxHistoryCommands" type="number" min="1" step="1" />
               </label>
               <span class="hint wide">历史消息会把之前的命令和结果一起发给模型；模型上下文较小时请调低这些值。</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>提示词</h2>
+            <div class="grid">
+              <label class="wide">系统提示词
+                <textarea data-key="systemPrompt" spellcheck="false" placeholder="留空使用内置提示词（prompts/zork-player.txt）"></textarea>
+                <span class="hint">这里的内容会作为 system prompt 发给模型；留空则使用工具包内置提示词。</span>
+              </label>
+            </div>
+            <div class="actions">
+              <button id="loadPrompt" type="button">载入内置提示词</button>
+              <button id="clearPrompt" type="button">恢复默认</button>
             </div>
           </section>
 
@@ -322,6 +342,32 @@
         }
       }
 
+      async function openWindow() {
+        try {
+          const data = await request('/api/open-window', { method: 'POST' });
+          setToast(data.opened ? '已打开独立窗口。' : '未能自动打开，请手动访问当前地址。', data.opened ? 'ok' : 'err');
+        } catch (error) {
+          setToast(`打开窗口失败：${error.message}`, 'err');
+        }
+      }
+
+      async function loadPrompt() {
+        try {
+          const data = await request('/api/prompt');
+          const field = fields.find((item) => item.dataset.key === 'systemPrompt');
+          if (field) field.value = data.prompt || '';
+          setToast('已载入内置提示词，保存后生效。', 'ok');
+        } catch (error) {
+          setToast(`读取提示词失败：${error.message}`, 'err');
+        }
+      }
+
+      function clearPrompt() {
+        const field = fields.find((item) => item.dataset.key === 'systemPrompt');
+        if (field) field.value = '';
+        setToast('已恢复为内置提示词，保存后生效。', 'ok');
+      }
+
       async function stop() {
         setToast('正在停止…');
         try {
@@ -333,6 +379,9 @@
         }
       }
 
+      $('openWindow').addEventListener('click', openWindow);
+      $('loadPrompt').addEventListener('click', loadPrompt);
+      $('clearPrompt').addEventListener('click', clearPrompt);
       $('save').addEventListener('click', save);
       $('start').addEventListener('click', start);
       $('stop').addEventListener('click', stop);

@@ -4,6 +4,15 @@ import { fileURLToPath } from 'node:url';
 
 export const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CONFIG_PATH = process.env.AI_CONFIG || path.join(APP_DIR, 'ai-config.json');
+export const PROMPT_PATH = path.join(APP_DIR, 'prompts', 'zork-player.txt');
+
+export function defaultPrompt() {
+  try {
+    return readFileSync(PROMPT_PATH, 'utf8');
+  } catch {
+    return '';
+  }
+}
 
 export function findPortableGames() {
   const roots = [APP_DIR, path.dirname(APP_DIR), process.cwd()];
@@ -40,6 +49,7 @@ export const DEFAULTS = {
   llmBaseUrl: 'https://api.openai.com/v1',
   llmModel: 'gpt-4o-mini',
   llmApiKey: '',
+  systemPrompt: '',
   spectate: true,
   stepDelayMs: 2000,
   maxSteps: 200,
