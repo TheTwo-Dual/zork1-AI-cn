@@ -216,7 +216,44 @@ function stopAiConsoleServer() {
   aiConsoleStarting = null;
 }
 
+function standaloneAiConsoleCandidates() {
+  const names = process.platform === 'win32'
+    ? ['Zork AI 控制台.exe', 'Zork-AI-Console-v3.0.1.0-Windows-x64-Portable.exe']
+    : ['zork-ai-console'];
+  const roots = [
+    path.dirname(process.execPath),
+    path.dirname(path.dirname(process.execPath)),
+    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs', 'zork-ai-console'),
+  ].filter(Boolean) as string[];
+  const candidates = roots.flatMap((root) => names.map((name) => path.join(root, name)));
+  for (const root of roots) {
+    try {
+      for (const name of fs.readdirSync(root)) {
+        if (/^Zork-AI-Console-.*-Portable\.exe$/i.test(name)) candidates.push(path.join(root, name));
+      }
+    } catch {
+      // Ignore unreadable folders and keep looking.
+    }
+  }
+  return candidates;
+}
+
+function openStandaloneAiConsole() {
+  const exe = standaloneAiConsoleCandidates().find((candidate) => fs.existsSync(candidate));
+  if (!exe) return false;
+  try {
+    const args = process.platform !== 'win32' && process.getuid?.() === 0 ? ['--no-sandbox'] : [];
+    const child = spawn(exe, args, { detached: true, stdio: 'ignore', windowsHide: false });
+    child.on('error', () => {});
+    child.unref();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function openAiConsole() {
+  if (openStandaloneAiConsole()) return;
   if (aiConsoleWindow) {
     if (aiConsoleWindow.isMinimized()) aiConsoleWindow.restore();
     aiConsoleWindow.focus();

@@ -45,9 +45,9 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 ## 用 API 自动试玩
 
-Windows 下最省事：打开游戏窗口，点顶栏的「AI」按钮。AI 控制台会在 Electron 原生窗口中打开，没有地址栏和标签页，也不会启动浏览器。可以调整模型、思考、上下文、提示词和运行参数，并直接开始/停止 AI。游戏路径由主程序自动填写；端口被占用会自动换端口；启动失败时右侧日志会显示具体原因。
+Windows 下最省事：单独安装 `Zork-AI-Console-v3.0.1.0-Windows-x64-Setup.exe`，打开独立的「Zork AI 控制台」应用。它有独立窗口、独立任务栏图标，不需要浏览器，也不需要先打开游戏。填写游戏 exe 路径和模型配置后，它会自动启动游戏并开始 AI 试玩。
 
-也可以运行 `Zork I 中文版.exe --ai-console`，启动游戏的同时打开控制台。`Start-ZorkAI-UI.cmd` 会寻找游戏主程序并用这个参数启动；如果只下载了 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，把它放到游戏目录旁边，或直接双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
+游戏顶栏的「AI」按钮会优先打开这个独立应用；没有安装独立应用时才回退到游戏内置窗口。也可以运行 `Zork I 中文版.exe --ai-console`。`Start-ZorkAI-UI.cmd` 同样优先寻找独立控制台；如果只下载了 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，把它放到游戏目录旁边，或直接双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
 
 也可以从源码手动运行：
 

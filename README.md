@@ -66,6 +66,11 @@ npm install
 npm run dev          # 开发
 npm run dist:linux   # 生成 release/Zork-I-CN-v3.0.1.0.AppImage
 npm run dist:win     # 生成 Windows NSIS 安装包
+
+cd ../ai-console-app
+npm install
+npm start            # 开发独立 AI 控制台
+npm run dist:win     # 生成独立控制台安装包
 ```
 
 当前 Release 同时提供 Linux AppImage 和 Windows x64 安装版/便携版：
@@ -74,9 +79,11 @@ npm run dist:win     # 生成 Windows NSIS 安装包
 也可以直接运行单文件便携版 `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.exe`。
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
-想用 AI 自动试玩，直接打开游戏窗口，点顶栏的「AI」按钮，会在 Electron 原生窗口中打开 AI 控制台（没有地址栏、标签页，也不启动浏览器）。也可以从命令行运行 `Zork I 中文版.exe --ai-console`。
+想用 AI 自动试玩，单独下载并安装 `Zork-AI-Console-v3.0.1.0-Windows-x64-Setup.exe`（或解压单文件便携版 `Zork-AI-Console-v3.0.1.0-Windows-x64-Portable.exe`）。这是独立的「Zork AI 控制台」桌面应用，有自己的窗口和任务栏图标，不需要浏览器，也不依赖游戏窗口先启动。
 
-`Zork-I-CN-v3.0.1.0-AI-tools.zip` 只用于命令行或单独调试：双击 `Start-ZorkAI-UI.cmd` 会优先启动游戏主程序的桌面版控制台；`Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
+安装后打开控制台，填写游戏 exe 路径和模型配置即可；它会自动启动游戏、连接调试端口并开始 AI 试玩。游戏顶栏的「AI」按钮也会优先打开这个独立应用；没有安装独立应用时才回退到游戏内置窗口。
+
+`Zork-I-CN-v3.0.1.0-AI-tools.zip` 只用于命令行或单独调试：`Start-ZorkAI-UI.cmd` 会优先启动独立控制台；`Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
 
 详见 [app/README.md](app/README.md)。
 

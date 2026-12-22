@@ -1,0 +1,80 @@
+{
+  "name": "zork-ai-console",
+  "version": "3.0.1",
+  "description": "Zork I 中文版独立 AI 自动试玩控制台（Electron）",
+  "main": "main.js",
+  "author": "zork1-AI-cn",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheTwo-Dual/zork1-AI-cn.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage --publish never",
+    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:win:portable": "electron-builder --win portable --publish never"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.1.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "cn.zork1.ai-console",
+    "productName": "Zork AI 控制台",
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../app/scripts",
+        "to": "ai/scripts",
+        "filter": [
+          "ai-config.mjs",
+          "ai-ui.html",
+          "ai-ui.js",
+          "ai-ui.mjs",
+          "api-play.mjs",
+          "llm-play.mjs",
+          "map-text.mjs",
+          "start-ai.mjs"
+        ]
+      },
+      {
+        "from": "../app/prompts",
+        "to": "ai/prompts"
+      },
+      {
+        "from": "resources/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "resources/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/icon.png"
+    },
+    "artifactName": "Zork-AI-Console-v3.0.1.0-${os}-${arch}.${ext}",
+    "publish": null
+  }
+}
