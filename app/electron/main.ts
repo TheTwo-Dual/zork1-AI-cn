@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { app, BrowserWindow, Menu, ipcMain, dialog as electronDialog, session as electronSession, shell } from 'electron';
 import { GameSession, type GameLine, type GameSnapshot } from './game-session';
 import { ElectronDialog } from './dialog';
@@ -31,6 +32,10 @@ import { LocalModelRuntime, type ModelRuntimeStatus } from './model-runtime';
 const RELEASES_URL = 'https://github.com/TheTwo-Dual/zork1-AI-cn/releases/latest';
 
 let mainWindow: BrowserWindow | null = null;
+let aiConsoleWindow: BrowserWindow | null = null;
+let aiConsoleServer: ChildProcess | null = null;
+let aiConsoleUrl = '';
+let aiConsoleStarting: Promise<string> | null = null;
 let session: GameSession | null = null;
 let translator: Translator | null = null;
 let nlu: NluService | null = null;
@@ -128,6 +133,129 @@ function installCsp() {
       },
     });
   });
+}
+
+function aiScriptsDir() {
+  const packaged = path.join(process.resourcesPath, 'ai', 'scripts');
+  if (fs.existsSync(path.join(packaged, 'ai-ui.mjs'))) return packaged;
+  return path.join(app.getAppPath(), 'scripts');
+}
+
+function aiNodeModulesDir() {
+  const packaged = path.join(process.resourcesPath, 'app.asar', 'node_modules');
+  if (fs.existsSync(packaged)) return packaged;
+  return path.join(app.getAppPath(), 'node_modules');
+}
+
+function startAiConsoleServer(): Promise<string> {
+  if (aiConsoleUrl) return Promise.resolve(aiConsoleUrl);
+  if (aiConsoleStarting) return aiConsoleStarting;
+  const scriptsDir = aiScriptsDir();
+  aiConsoleStarting = new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [path.join(scriptsDir, 'ai-ui.mjs')], {
+      cwd: scriptsDir,
+      env: {
+        ...process.env,
+        ELECTRON_RUN_AS_NODE: '1',
+        AI_CONFIG: path.join(app.getPath('userData'), 'ai-config.json'),
+        AI_UI_OPEN: '0',
+        ...(app.isPackaged ? { GAME_EXE: process.execPath } : {}),
+        NODE_PATH: [aiNodeModulesDir(), process.env.NODE_PATH].filter(Boolean).join(path.delimiter),
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
+    aiConsoleServer = child;
+    let settled = false;
+    const timer = setTimeout(() => fail(new Error('AI 控制台服务启动超时。')), 15000);
+    const fail = (error: Error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      aiConsoleStarting = null;
+      if (aiConsoleServer === child) aiConsoleServer = null;
+      reject(error);
+    };
+    child.stdout?.on('data', (chunk) => {
+      const text = chunk.toString('utf8');
+      console.log(`[ai-ui] ${text}`.trimEnd());
+      const match = text.match(/Zork AI 控制台：(http:\/\/\S+)/);
+      if (!match) return;
+      settled = true;
+      clearTimeout(timer);
+      aiConsoleUrl = match[1];
+      resolve(aiConsoleUrl);
+    });
+    child.stderr?.on('data', (chunk) => {
+      console.error(`[ai-ui] ${chunk.toString('utf8')}`.trimEnd());
+    });
+    child.on('error', fail);
+    child.on('exit', (code) => {
+      if (aiConsoleServer === child) aiConsoleServer = null;
+      aiConsoleUrl = '';
+      aiConsoleStarting = null;
+      if (!settled) fail(new Error(`AI 控制台服务退出（代码 ${code ?? 0}）。`));
+    });
+  });
+  return aiConsoleStarting;
+}
+
+function stopAiConsoleServer() {
+  const current = aiConsoleServer;
+  if (!current) return;
+  if (process.platform === 'win32') {
+    spawn('taskkill', ['/pid', String(current.pid), '/T', '/F'], {
+      stdio: 'ignore',
+      windowsHide: true,
+    });
+  } else {
+    current.kill('SIGTERM');
+  }
+  aiConsoleServer = null;
+  aiConsoleUrl = '';
+  aiConsoleStarting = null;
+}
+
+function openAiConsole() {
+  if (aiConsoleWindow) {
+    if (aiConsoleWindow.isMinimized()) aiConsoleWindow.restore();
+    aiConsoleWindow.focus();
+    return;
+  }
+  const win = new BrowserWindow({
+    width: 1180,
+    height: 860,
+    minWidth: 900,
+    minHeight: 640,
+    title: 'Zork AI 控制台',
+    backgroundColor: '#0d1117',
+    autoHideMenuBar: true,
+    show: false,
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  aiConsoleWindow = win;
+  win.once('ready-to-show', () => win.show());
+  win.on('closed', () => {
+    if (aiConsoleWindow === win) aiConsoleWindow = null;
+  });
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    openExternalUrl(url);
+    return { action: 'deny' };
+  });
+  startAiConsoleServer()
+    .then((url) => {
+      if (!win.isDestroyed()) void win.loadURL(url);
+    })
+    .catch((error) => {
+      if (win.isDestroyed()) return;
+      const message = error instanceof Error ? error.message : String(error);
+      const html = `<!doctype html><meta charset="utf-8"><title>AI 控制台启动失败</title><body style="background:#0d1117;color:#e6edf3;font:15px/1.6 system-ui;padding:2rem"><h1>AI 控制台启动失败</h1><p>${message.replace(/[&<>]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char] || char)}</p><p>请查看主窗口控制台日志，或重新安装完整版本。</p></body>`;
+      void win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
+    });
 }
 
 function createWindow() {
@@ -887,6 +1015,27 @@ function registerIpc() {
     const query = safeText(term, 200);
     return translator?.translateTerm(query) ?? query;
   });
+
+  ipcMain.handle('ai-console:open', () => {
+    openAiConsole();
+    return { ok: true };
+  });
+}
+
+if (!app.commandLine.hasSwitch('remote-debugging-port')) {
+  app.commandLine.appendSwitch('remote-debugging-port', process.env.ZORK_AI_CDP_PORT || '9222');
+}
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', (_event, argv) => {
+    if (argv.includes('--ai-console')) openAiConsole();
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+    }
+  });
 }
 
 app.whenReady().then(async () => {
@@ -895,9 +1044,14 @@ app.whenReady().then(async () => {
   if (!process.env.ELECTRON_RENDERER_URL) installCsp();
   registerIpc();
   createWindow();
+  if (process.argv.includes('--ai-console')) openAiConsole();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
+});
+
+app.on('will-quit', () => {
+  stopAiConsoleServer();
 });
 
 app.on('window-all-closed', () => {

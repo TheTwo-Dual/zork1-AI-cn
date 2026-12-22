@@ -33,8 +33,11 @@ export function findPortableGames() {
 
 export function detectGame() {
   const candidates = [
+    process.env.GAME_EXE,
     ...findPortableGames(),
     path.join(APP_DIR, 'Zork I 中文版.exe'),
+    path.join(path.dirname(path.dirname(APP_DIR)), 'Zork I 中文版.exe'),
+    path.join(path.dirname(path.dirname(APP_DIR)), 'zork1-cn-desktop'),
     path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),
     path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.exe'),
     path.join(APP_DIR, 'release', 'Zork-I-CN-v3.0.1.0.AppImage'),

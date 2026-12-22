@@ -175,6 +175,7 @@ async function waitFor(url, label, timeoutMs = 30000) {
 function startGame(config) {
   const args = [`--remote-debugging-port=${config.cdpPort}`];
   const env = { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
   if (config.gameExe.endsWith('.AppImage')) env.APPIMAGE_EXTRACT_AND_RUN = '1';
   console.log(`启动游戏：${config.gameExe}`);
   const child = spawn(config.gameExe, args, {

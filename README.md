@@ -70,17 +70,19 @@ npm run dist:win     # 生成 Windows NSIS 安装包
 
 当前 Release 同时提供 Linux AppImage 和 Windows x64 安装版/便携版：
 `Zork-I-CN-v3.0.1.0.exe` 安装后运行；或解压
-`Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`。
+`Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`，
+也可以直接运行单文件便携版 `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.exe`。
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
-想用 AI 自动试玩，另外下载 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，解压后双击
-`Start-ZorkAI-UI.cmd` 打开独立图形控制台（无地址栏），或双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
+想用 AI 自动试玩，直接打开游戏窗口，点顶栏的「AI」按钮，会在 Electron 原生窗口中打开 AI 控制台（没有地址栏、标签页，也不启动浏览器）。也可以从命令行运行 `Zork I 中文版.exe --ai-console`。
+
+`Zork-I-CN-v3.0.1.0-AI-tools.zip` 只用于命令行或单独调试：双击 `Start-ZorkAI-UI.cmd` 会优先启动游戏主程序的桌面版控制台；`Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
 
 详见 [app/README.md](app/README.md)。
 
 版本记录：[CHANGELOG.md](CHANGELOG.md)。
 
-用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。模型支持文字地图/物品栏工具、思考链和滚动上下文；`Start-ZorkAI-UI.cmd` 可图形化调整参数；外部 API 调用带预检、超时、重试和失败上限。
+用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。模型支持文字地图/物品栏工具、思考链和滚动上下文；游戏窗口顶栏「AI」按钮可图形化调整参数；外部 API 调用带预检、超时、重试和失败上限。
 
 v2.5.x 阶段任务总结：[docs/v2.5-summary.md](docs/v2.5-summary.md)。
 

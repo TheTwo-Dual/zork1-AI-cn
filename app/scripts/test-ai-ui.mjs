@@ -55,7 +55,14 @@ try {
 
   const page = await fetch(`http://127.0.0.1:${port}/`);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Zork AI 控制台/);
+  const pageHtml = await page.text();
+  assert.match(pageHtml, /Zork AI 控制台/);
+  assert.match(pageHtml, /src="\/ai-ui.js"/);
+  assert.doesNotMatch(pageHtml, /<script>\s*const \$/);
+
+  const script = await fetch(`http://127.0.0.1:${port}/ai-ui.js`);
+  assert.equal(script.status, 200);
+  assert.match(await script.text(), /async function load/);
 
   const initial = await fetch(`http://127.0.0.1:${port}/api/config`).then((res) => res.json());
   assert.equal(initial.ok, true);

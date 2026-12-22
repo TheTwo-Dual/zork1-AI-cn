@@ -10,10 +10,12 @@ const BASE_PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
 let actualPort = BASE_PORT;
 const MAX_LOG_LINES = 500;
 let HTML;
+let UI_SCRIPT;
 try {
   HTML = readFileSync(new URL('./ai-ui.html', import.meta.url), 'utf8');
+  UI_SCRIPT = readFileSync(new URL('./ai-ui.js', import.meta.url), 'utf8');
 } catch (error) {
-  console.error(`缺少 ai-ui.html：${error instanceof Error ? error.message : error}`);
+  console.error(`缺少 ai-ui.html 或 ai-ui.js：${error instanceof Error ? error.message : error}`);
   process.exit(1);
 }
 
@@ -230,6 +232,14 @@ const server = http.createServer(async (req, res) => {
       res.end(HTML);
       return;
     }
+    if (req.method === 'GET' && url.pathname === '/ai-ui.js') {
+      res.writeHead(200, {
+        'Content-Type': 'text/javascript; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+      res.end(UI_SCRIPT);
+      return;
+    }
     if (req.method === 'GET' && url.pathname === '/health') {
       json(res, 200, { ok: true, running: Boolean(child) });
       return;
@@ -309,7 +319,11 @@ function listen(port, attemptsLeft) {
     const url = `http://${HOST}:${actualPort}/`;
     console.log(`Zork AI 控制台：${url}`);
     console.log(`配置文件：${CONFIG_PATH}`);
-    console.log('如果浏览器没有自动打开，请手动访问上面的地址。按 Ctrl+C 停止。');
+    if (process.env.AI_UI_OPEN !== '0') {
+  console.log('如果浏览器没有自动打开，请手动访问上面的地址。按 Ctrl+C 停止。');
+} else {
+  console.log('按 Ctrl+C 停止。');
+}
     openBrowser(url);
   });
 }
