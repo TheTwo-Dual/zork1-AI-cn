@@ -14,7 +14,7 @@ chmod +x Zork-I-CN-*.AppImage
 Windows x64 发行包：
 
 - `Zork-I-CN-v3.0.1.0.exe`：NSIS 安装版，运行安装程序后从开始菜单启动。
-- `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip`：解压后运行 `Zork I 中文版.exe`。
+- `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip`：解压后进入 `win-unpacked` 运行 `Zork I 中文版.exe`。
 
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
@@ -47,7 +47,7 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 Windows 下最省事：单独安装 `Zork-AI-Console-v3.0.1.0-Windows-x64-Setup.exe`，打开独立的「Zork AI 控制台」应用。它有独立窗口、独立任务栏图标，不需要浏览器，也不需要先打开游戏。填写游戏 exe 路径和模型配置后，它会自动启动游戏并开始 AI 试玩。
 
-游戏顶栏的「AI」按钮会优先打开这个独立应用；没有安装独立应用时才回退到游戏内置窗口。也可以运行 `Zork I 中文版.exe --ai-console`。`Start-ZorkAI-UI.cmd` 同样优先寻找独立控制台；如果只下载了 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，把它放到游戏目录旁边，或直接双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
+游戏顶栏已移除「AI」按钮；请直接启动独立控制台，或运行 `Zork I 中文版.exe --ai-console`。`Start-ZorkAI-UI.cmd` 同样优先寻找独立控制台；如果只下载了 `Zork-I-CN-v3.0.1.0-AI-tools.zip`，把它放到游戏目录旁边，或直接双击 `Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要另外安装 Node.js。
 
 也可以从源码手动运行：
 
@@ -72,7 +72,7 @@ npm run api:serve
 
 自动试玩模型现在带有两个只读工具：`view_map` 查看文字地图，`view_inventory` 查看物品栏。控制台会显示模型思考链；在 `ai-config.json` 里用 `showReasoning` 开关显示，用 `reasoningEffort`（`off` / `low` / `medium` / `high`）调整思考强度。
 
-每回合会保留最近的命令和结果作为滚动历史，默认 `maxHistoryMessages: 12`、`maxHistoryChars: 6000`；当前画面默认 4000 字符，工具结果 3000 字符。游戏窗口顶栏「AI」按钮提供这些参数的图形界面。日志里的“动作”是真正发给游戏的命令数，“尝试”是模型调用次数；模型没返回命令时不会增加动作数。
+每回合会保留最近的命令和结果作为滚动历史，默认 `maxHistoryMessages: 12`、`maxHistoryChars: 6000`；当前画面默认 4000 字符，工具结果 3000 字符。独立控制台提供这些参数的图形界面。日志里的“动作”是真正发给游戏的命令数，“尝试”是模型调用次数；模型没返回命令时不会增加动作数。
 
 启动前会先预检模型接口；429、5xx 和网络错误会自动重试，401/403/404/400/422 会直接停止并提示检查配置。命令发出后会等待游戏画面和步数稳定，再调用下一次模型，不会在固定时刻抢跑。
 
@@ -209,6 +209,7 @@ app/
 - 翻译数据采用人工审校流程：机翻只作为「翻译记忆 + 本地模型」模式下的兜底，不会覆盖人工译文。
 - 当前桌面版为 3.0.1.0；翻译记忆为空时界面会显示英文原文和「未翻译」标记，这是预期行为。
 - 版本记录见 [../CHANGELOG.md](../CHANGELOG.md)。
+- 交接与审查：[v3.0.1.0 交接](../docs/v3.0.1.0-handoff.md)、[代码审查](../docs/v3.0.1.0-review.md)、[独立 AI 控制台架构](../docs/ai-console-standalone.md)。
 - macOS 构建可运行规则模式和翻译记忆，但未内置 llama.cpp 运行库；导入本地模型时会提示不可用。
 - API Key 使用 Electron `safeStorage` 加密后写入本机配置；Linux 上是否使用系统密钥环取决于桌面环境。
 - 渲染进程启用 `sandbox`、`contextIsolation`，生产构建带 CSP；外部链接只允许 `http/https`。

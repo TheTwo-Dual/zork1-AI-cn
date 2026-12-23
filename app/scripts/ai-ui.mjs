@@ -128,9 +128,12 @@ function startAi(input) {
   saveConfig(config);
   logs = [];
   pushLog('--- 启动 AI 自动试玩 ---');
+  const childEnv = { ...process.env, AI_CONFIG: CONFIG_PATH };
+  // 用户在控制台里明确填写的游戏路径优先于启动器自动探测到的 GAME_EXE。
+  if (config.gameExe) delete childEnv.GAME_EXE;
   child = spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'start-ai.mjs')], {
     cwd: APP_DIR,
-    env: { ...process.env, AI_CONFIG: CONFIG_PATH },
+    env: childEnv,
     detached: process.platform !== 'win32',
     stdio: ['ignore', 'pipe', 'pipe'],
     windowsHide: true,

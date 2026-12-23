@@ -230,7 +230,6 @@ export interface Api {
   appVersion(): Promise<string>;
   openReleases(): Promise<void>;
   quitApp(): Promise<void>;
-  openAiConsole(): Promise<{ ok: boolean; error?: string }>;
   reloadTranslation(): Promise<{ tmSize: number }>;
   translateTerm(term: string): Promise<string>;
   onSnapshot(handler: (snapshot: GameSnapshot) => void): void;

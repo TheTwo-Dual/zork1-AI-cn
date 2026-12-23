@@ -174,6 +174,7 @@ async function waitFor(url, label, timeoutMs = 30000) {
 
 function startGame(config) {
   const args = [`--remote-debugging-port=${config.cdpPort}`];
+  if (process.platform !== 'win32' && process.getuid?.() === 0) args.push('--no-sandbox');
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
   if (config.gameExe.endsWith('.AppImage')) env.APPIMAGE_EXTRACT_AND_RUN = '1';

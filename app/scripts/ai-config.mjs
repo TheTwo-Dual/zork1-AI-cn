@@ -15,20 +15,45 @@ export function defaultPrompt() {
 }
 
 export function findPortableGames() {
-  const roots = [APP_DIR, path.dirname(APP_DIR), process.cwd()];
+  const roots = [
+    APP_DIR,
+    path.dirname(APP_DIR),
+    process.cwd(),
+    path.dirname(process.execPath),
+    process.env.APPIMAGE && path.dirname(process.env.APPIMAGE),
+  ].filter(Boolean);
+  const gameNames =
+    process.platform === 'win32'
+      ? ['Zork I 中文版.exe']
+      : ['zork1-cn-desktop', 'Zork I 中文版'];
   const found = [];
-  for (const root of roots) {
+  for (const root of new Set(roots)) {
+    for (const gameName of gameNames) {
+      const direct = path.join(root, gameName);
+      if (existsSync(direct)) found.push(direct);
+      for (const unpackedDir of ['win-unpacked', 'linux-unpacked']) {
+        const unpacked = path.join(root, unpackedDir, gameName);
+        if (existsSync(unpacked)) found.push(unpacked);
+      }
+    }
     try {
       for (const name of readdirSync(root)) {
-        if (!/^Zork-I-CN-.*Windows-x64-Portable$/i.test(name)) continue;
-        const exe = path.join(root, name, 'Zork I 中文版.exe');
-        if (existsSync(exe)) found.push(exe);
+        if (/^Zork-I-CN-.*Windows-x64-Portable$/i.test(name)) {
+          const exe = path.join(root, name, 'Zork I 中文版.exe');
+          if (existsSync(exe)) found.push(exe);
+        }
+        if (/^Zork-I-CN-.*Windows-x64-Portable\.exe$/i.test(name)) {
+          found.push(path.join(root, name));
+        }
+        if (/^Zork-I-CN-.*\.AppImage$/i.test(name)) {
+          found.push(path.join(root, name));
+        }
       }
     } catch {
       // Ignore unreadable folders and keep looking.
     }
   }
-  return found;
+  return [...new Set(found)];
 }
 
 export function detectGame() {
@@ -36,6 +61,9 @@ export function detectGame() {
     process.env.GAME_EXE,
     ...findPortableGames(),
     path.join(APP_DIR, 'Zork I 中文版.exe'),
+    path.join(path.dirname(APP_DIR), 'Zork I 中文版.exe'),
+    path.join(path.dirname(APP_DIR), 'win-unpacked', 'Zork I 中文版.exe'),
+    path.join(path.dirname(APP_DIR), 'zork1-cn-desktop'),
     path.join(path.dirname(path.dirname(APP_DIR)), 'Zork I 中文版.exe'),
     path.join(path.dirname(path.dirname(APP_DIR)), 'zork1-cn-desktop'),
     path.join(APP_DIR, 'release', 'win-unpacked', 'Zork I 中文版.exe'),

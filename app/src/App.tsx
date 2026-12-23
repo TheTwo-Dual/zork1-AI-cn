@@ -1276,15 +1276,6 @@ export default function App() {
           <button
             type="button"
             className="topbar-settings"
-            onClick={() => void window.api.openAiConsole()}
-            aria-label="打开 AI 试玩控制台"
-            title="AI 试玩控制台"
-          >
-            AI
-          </button>
-          <button
-            type="button"
-            className="topbar-settings"
             onClick={() => togglePanel('settings')}
             aria-pressed={settingsOpen}
             aria-label="打开或关闭设置"

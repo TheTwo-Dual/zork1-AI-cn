@@ -38,10 +38,19 @@ function findGame() {
   ].filter(Boolean);
   for (const root of roots) {
     for (const name of gameNames()) candidates.push(path.join(root, name));
+    candidates.push(path.join(root, 'win-unpacked', 'Zork I 中文版.exe'));
+    candidates.push(path.join(root, 'win-unpacked', 'zork1-cn-desktop'));
     try {
       for (const entry of fs.readdirSync(root)) {
-        if (!/^Zork-I-CN-.*Windows-x64-Portable$/i.test(entry)) continue;
-        candidates.push(path.join(root, entry, 'Zork I 中文版.exe'));
+        if (/^Zork-I-CN-.*Windows-x64-Portable$/i.test(entry)) {
+          candidates.push(path.join(root, entry, 'Zork I 中文版.exe'));
+        }
+        if (/^Zork-I-CN-.*Windows-x64-Portable\.exe$/i.test(entry)) {
+          candidates.push(path.join(root, entry));
+        }
+        if (/^Zork-I-CN-.*\.AppImage$/i.test(entry)) {
+          candidates.push(path.join(root, entry));
+        }
       }
     } catch {
       // Keep looking in the next root.

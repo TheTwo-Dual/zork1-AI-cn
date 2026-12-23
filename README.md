@@ -75,13 +75,13 @@ npm run dist:win     # 生成独立控制台安装包
 
 当前 Release 同时提供 Linux AppImage 和 Windows x64 安装版/便携版：
 `Zork-I-CN-v3.0.1.0.exe` 安装后运行；或解压
-`Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip` 后运行 `Zork I 中文版.exe`，
+`Zork-I-CN-v3.0.1.0-Windows-x64-Portable.zip` 后进入 `win-unpacked` 运行 `Zork I 中文版.exe`，
 也可以直接运行单文件便携版 `Zork-I-CN-v3.0.1.0-Windows-x64-Portable.exe`。
 Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 想用 AI 自动试玩，单独下载并安装 `Zork-AI-Console-v3.0.1.0-Windows-x64-Setup.exe`（或解压单文件便携版 `Zork-AI-Console-v3.0.1.0-Windows-x64-Portable.exe`）。这是独立的「Zork AI 控制台」桌面应用，有自己的窗口和任务栏图标，不需要浏览器，也不依赖游戏窗口先启动。
 
-安装后打开控制台，填写游戏 exe 路径和模型配置即可；它会自动启动游戏、连接调试端口并开始 AI 试玩。游戏顶栏的「AI」按钮也会优先打开这个独立应用；没有安装独立应用时才回退到游戏内置窗口。
+安装后打开控制台，填写游戏 exe 路径和模型配置即可；它会自动启动游戏、连接调试端口并开始 AI 试玩。游戏顶栏不再提供「AI」按钮，请直接启动独立控制台。
 
 `Zork-I-CN-v3.0.1.0-AI-tools.zip` 只用于命令行或单独调试：`Start-ZorkAI-UI.cmd` 会优先启动独立控制台；`Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
 
@@ -89,9 +89,15 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 版本记录：[CHANGELOG.md](CHANGELOG.md)。
 
-用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。模型支持文字地图/物品栏工具、思考链和滚动上下文；游戏窗口顶栏「AI」按钮可图形化调整参数；外部 API 调用带预检、超时、重试和失败上限。
+用 API/LLM 自动试玩：[docs/api-play.md](docs/api-play.md)。模型支持文字地图/物品栏工具、思考链和滚动上下文；独立控制台可图形化调整参数；外部 API 调用带预检、超时、重试和失败上限。
 
 v2.5.x 阶段任务总结：[docs/v2.5-summary.md](docs/v2.5-summary.md)。
+
+v3.0.1.0 交接与审查：
+
+- [交接文档](docs/v3.0.1.0-handoff.md)
+- [代码审查与验收报告](docs/v3.0.1.0-review.md)
+- [独立 AI 控制台架构](docs/ai-console-standalone.md)
 
 __汉化与 AI UI 方案（中文）__
 

@@ -66,7 +66,9 @@
         "AppImage"
       ],
       "category": "Utility",
-      "icon": "resources/icon.png"
+      "icon": "resources/icon.png",
+      "syncDesktopName": true,
+      "artifactName": "Zork-AI-Console-v${version}.0-Linux-x64.${ext}"
     },
     "win": {
       "target": [
@@ -74,7 +76,8 @@
       ],
       "icon": "resources/icon.png"
     },
-    "artifactName": "Zork-AI-Console-v3.0.1.0-${os}-${arch}.${ext}",
+    "artifactName": "Zork-AI-Console-v${version}.0-${os}-${arch}.${ext}",
     "publish": null
-  }
+  },
+  "desktopName": "zork-ai-console"
 }

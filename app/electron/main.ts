@@ -223,13 +223,23 @@ function standaloneAiConsoleCandidates() {
   const roots = [
     path.dirname(process.execPath),
     path.dirname(path.dirname(process.execPath)),
+    process.cwd(),
+    process.env.APPIMAGE && path.dirname(process.env.APPIMAGE),
     process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs', 'zork-ai-console'),
   ].filter(Boolean) as string[];
-  const candidates = roots.flatMap((root) => names.map((name) => path.join(root, name)));
+  const candidates = roots.flatMap((root) => [
+    ...names.map((name) => path.join(root, name)),
+    ...['win-unpacked', 'linux-unpacked'].flatMap((dir) =>
+      names.map((name) => path.join(root, dir, name))
+    ),
+  ]);
   for (const root of roots) {
     try {
       for (const name of fs.readdirSync(root)) {
         if (/^Zork-AI-Console-.*-Portable\.exe$/i.test(name)) candidates.push(path.join(root, name));
+        if (process.platform !== 'win32' && /^Zork-AI-Console-.*\.AppImage$/i.test(name)) {
+          candidates.push(path.join(root, name));
+        }
       }
     } catch {
       // Ignore unreadable folders and keep looking.
@@ -243,7 +253,8 @@ function openStandaloneAiConsole() {
   if (!exe) return false;
   try {
     const args = process.platform !== 'win32' && process.getuid?.() === 0 ? ['--no-sandbox'] : [];
-    const child = spawn(exe, args, { detached: true, stdio: 'ignore', windowsHide: false });
+    const env = exe.endsWith('.AppImage') ? { ...process.env, APPIMAGE_EXTRACT_AND_RUN: '1' } : process.env;
+    const child = spawn(exe, args, { detached: true, stdio: 'ignore', windowsHide: false, env });
     child.on('error', () => {});
     child.unref();
     return true;
@@ -1051,11 +1062,6 @@ function registerIpc() {
   ipcMain.handle('translation:term', (_event, term: unknown) => {
     const query = safeText(term, 200);
     return translator?.translateTerm(query) ?? query;
-  });
-
-  ipcMain.handle('ai-console:open', () => {
-    openAiConsole();
-    return { ok: true };
   });
 }
 
