@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
       const fields = [...document.querySelectorAll('[data-key]')];
+      const token = new URLSearchParams(location.hash.slice(1)).get('token') || '';
       let running = false;
 
       if (navigator.userAgent.includes('Electron')) {
@@ -21,11 +22,14 @@ const $ = (id) => document.getElementById(id);
         $('save').disabled = running;
       }
 
-      function fill(config, detectedGame = '') {
+      function fill(config, detectedGame = '', hasApiKey = false) {
         for (const field of fields) {
           const key = field.dataset.key;
           const value = config[key];
-          if (field.type === 'checkbox') field.checked = Boolean(value);
+          if (key === 'llmApiKey') {
+            field.value = '';
+            field.placeholder = hasApiKey ? '已保存，留空保持不变' : '本地接口通常不需要';
+          } else if (field.type === 'checkbox') field.checked = Boolean(value);
           else field.value = value ?? '';
         }
         if (!config.gameExe && detectedGame) {
@@ -53,18 +57,31 @@ const $ = (id) => document.getElementById(id);
         if (atBottom) log.scrollTop = log.scrollHeight;
       }
 
-      async function request(path, options) {
-        const response = await fetch(path, options);
+      async function request(path, options = {}) {
+        const headers = new Headers(options.headers || {});
+        headers.set('Authorization', `Bearer ${token}`);
+        const response = await fetch(path, { ...options, headers });
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data.ok === false) throw new Error(data.error || `HTTP ${response.status}`);
         return data;
+      }
+
+      async function storeApiKey(config) {
+        if (!config.llmApiKey) return false;
+        if (!window.zorkSecrets?.set) return false;
+        try {
+          await window.zorkSecrets.set(config.llmApiKey);
+          return true;
+        } catch {
+          return false;
+        }
       }
 
       async function load() {
         try {
           const data = await request('/api/config');
           $('configPath').textContent = `配置：${data.configPath}`;
-          fill(data.config, data.detectedGame);
+          fill(data.config, data.detectedGame, Boolean(data.hasApiKey));
           setStatus(Boolean(data.running));
           if (data.logs?.length) {
             $('log').textContent = '';
@@ -77,13 +94,20 @@ const $ = (id) => document.getElementById(id);
 
       async function save() {
         try {
+          const payload = collect();
+          const stored = await storeApiKey(payload);
           const data = await request('/api/config', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(collect()),
+            body: JSON.stringify(payload),
           });
-          fill(data.config);
-          setToast('配置已保存。', 'ok');
+          fill(data.config, '', Boolean(data.hasApiKey));
+          setToast(
+            payload.llmApiKey && !stored
+              ? '配置已保存；当前环境无法持久化 API Key，本次会话仍可使用。'
+              : '配置已保存。',
+            'ok'
+          );
         } catch (error) {
           setToast(`保存失败：${error.message}`, 'err');
         }
@@ -93,12 +117,14 @@ const $ = (id) => document.getElementById(id);
         setToast('正在启动…');
         $('log').textContent = '';
         try {
+          const payload = collect();
+          await storeApiKey(payload);
           const data = await request('/api/start', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(collect()),
+            body: JSON.stringify(payload),
           });
-          fill(data.config);
+          fill(data.config, '', Boolean(data.hasApiKey));
           setStatus(true);
           setToast('已开始，日志会显示在右侧。', 'ok');
         } catch (error) {
@@ -153,7 +179,7 @@ const $ = (id) => document.getElementById(id);
       $('reload').addEventListener('click', load);
       $('clearLog').addEventListener('click', () => { $('log').textContent = ''; });
 
-      const events = new EventSource('/api/events');
+      const events = new EventSource(`/api/events?token=${encodeURIComponent(token)}`);
       events.onmessage = (event) => {
         try {
           const message = JSON.parse(event.data);

@@ -81,7 +81,7 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 
 想用 AI 自动试玩，单独下载并安装 `Zork-AI-Console-v3.0.1.0-Windows-x64-Setup.exe`（或解压单文件便携版 `Zork-AI-Console-v3.0.1.0-Windows-x64-Portable.exe`）。这是独立的「Zork AI 控制台」桌面应用，有自己的窗口和任务栏图标，不需要浏览器，也不依赖游戏窗口先启动。
 
-安装后打开控制台，填写游戏 exe 路径和模型配置即可；它会自动启动游戏、连接调试端口并开始 AI 试玩。游戏顶栏不再提供「AI」按钮，请直接启动独立控制台。
+安装后打开控制台，填写游戏 exe 路径和模型配置即可；它会自动启动游戏、连接调试端口并开始 AI 试玩。游戏顶栏不再提供「AI」按钮，请直接启动独立控制台。控制台 API 只监听本机，所有 `/api/*` 需要每次启动的随机 token；API Key 用系统密钥库加密保存。
 
 `Zork-I-CN-v3.0.1.0-AI-tools.zip` 只用于命令行或单独调试：`Start-ZorkAI-UI.cmd` 会优先启动独立控制台；`Start-ZorkAI.cmd` 走命令行。工具包自带 Node 和依赖，不需要单独安装 Node.js。
 

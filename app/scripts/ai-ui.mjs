@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import { APP_DIR, CONFIG_PATH, DEFAULTS, defaultPrompt, detectGame, loadConfig, 
 
 const HOST = process.env.AI_UI_HOST || '127.0.0.1';
 const BASE_PORT = Math.max(1, Number(process.env.AI_UI_PORT || 8790));
+const TOKEN = process.env.AI_UI_TOKEN || randomBytes(32).toString('hex');
 let actualPort = BASE_PORT;
 const MAX_LOG_LINES = 500;
 let HTML;
@@ -21,6 +23,7 @@ try {
 
 let child = null;
 let logs = [];
+let sessionApiKey = process.env.AI_LLM_API_KEY || process.env.LLM_API_KEY || '';
 const clients = new Set();
 
 function pushLog(text) {
@@ -66,7 +69,9 @@ function normalize(input) {
     .replace(/^"(.*)"$/, '$1');
   next.llmBaseUrl = String(next.llmBaseUrl || DEFAULTS.llmBaseUrl).trim();
   next.llmModel = String(next.llmModel || DEFAULTS.llmModel).trim();
-  next.llmApiKey = String(next.llmApiKey ?? current.llmApiKey ?? '');
+  next.llmApiKey =
+    String(input.llmApiKey || '').trim() || sessionApiKey || String(current.llmApiKey || '');
+  if (next.llmApiKey) sessionApiKey = next.llmApiKey;
   next.systemPrompt = String(next.systemPrompt ?? current.systemPrompt ?? '').trim();
   next.spectate = bool(next.spectate, DEFAULTS.spectate);
   next.enableTools = bool(next.enableTools, DEFAULTS.enableTools);
@@ -112,8 +117,32 @@ function json(res, status, payload) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
   });
   res.end(JSON.stringify(payload));
+}
+
+function publicConfig(config) {
+  const { llmApiKey, ...rest } = config;
+  return { ...rest, llmApiKey: '', hasApiKey: Boolean(llmApiKey) };
+}
+
+function authorized(req, url) {
+  const header = String(req.headers.authorization || '');
+  const supplied =
+    header.replace(/^Bearer\s+/i, '') ||
+    String(req.headers['x-ai-token'] || '') ||
+    url.searchParams.get('token') ||
+    '';
+  if (!supplied) return false;
+  const suppliedBuffer = Buffer.from(supplied);
+  const tokenBuffer = Buffer.from(TOKEN);
+  if (suppliedBuffer.length !== tokenBuffer.length) return false;
+  return timingSafeEqual(suppliedBuffer, tokenBuffer);
+}
+
+function uiUrl() {
+  return `http://${HOST}:${actualPort}/#token=${encodeURIComponent(TOKEN)}`;
 }
 
 function startAi(input) {
@@ -129,6 +158,13 @@ function startAi(input) {
   logs = [];
   pushLog('--- 启动 AI 自动试玩 ---');
   const childEnv = { ...process.env, AI_CONFIG: CONFIG_PATH };
+  if (config.llmApiKey) {
+    childEnv.AI_LLM_API_KEY = config.llmApiKey;
+    childEnv.LLM_API_KEY = config.llmApiKey;
+  } else {
+    delete childEnv.AI_LLM_API_KEY;
+    delete childEnv.LLM_API_KEY;
+  }
   // 用户在控制台里明确填写的游戏路径优先于启动器自动探测到的 GAME_EXE。
   if (config.gameExe) delete childEnv.GAME_EXE;
   child = spawn(process.execPath, [path.join(APP_DIR, 'scripts', 'start-ai.mjs')], {
@@ -247,10 +283,17 @@ const server = http.createServer(async (req, res) => {
       json(res, 200, { ok: true, running: Boolean(child) });
       return;
     }
+    if (url.pathname.startsWith('/api/') && !authorized(req, url)) {
+      json(res, 401, { ok: false, error: '未授权：请从控制台启动，或带上本次启动的 token。' });
+      return;
+    }
     if (req.method === 'GET' && url.pathname === '/api/config') {
+      const config = loadConfig() ?? { ...DEFAULTS };
+      if (sessionApiKey) config.llmApiKey = sessionApiKey;
       json(res, 200, {
         ok: true,
-        config: loadConfig() ?? { ...DEFAULTS },
+        config: publicConfig(config),
+        hasApiKey: Boolean(config.llmApiKey),
         configPath: CONFIG_PATH,
         detectedGame: detectGame(),
         running: Boolean(child),
@@ -274,7 +317,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (req.method === 'POST' && url.pathname === '/api/open-window') {
-      const opened = openBrowser(`http://${HOST}:${actualPort}/`);
+      const opened = openBrowser(uiUrl());
       json(res, 200, { ok: true, opened });
       return;
     }
@@ -285,12 +328,17 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/config') {
       const config = normalize(JSON.parse((await readBody(req)) || '{}'));
       saveConfig(config);
-      json(res, 200, { ok: true, config });
+      json(res, 200, { ok: true, config: publicConfig(config), hasApiKey: Boolean(config.llmApiKey) });
       return;
     }
     if (req.method === 'POST' && url.pathname === '/api/start') {
       const config = startAi(JSON.parse((await readBody(req)) || '{}'));
-      json(res, 200, { ok: true, config, running: true });
+      json(res, 200, {
+        ok: true,
+        config: publicConfig(config),
+        hasApiKey: Boolean(config.llmApiKey),
+        running: true,
+      });
       return;
     }
     if (req.method === 'POST' && url.pathname === '/api/stop') {
@@ -319,7 +367,7 @@ function listen(port, attemptsLeft) {
     const boundPort = address && typeof address === 'object' ? address.port : port;
     if (boundPort !== port) return;
     actualPort = port;
-    const url = `http://${HOST}:${actualPort}/`;
+    const url = uiUrl();
     console.log(`Zork AI 控制台：${url}`);
     console.log(`配置文件：${CONFIG_PATH}`);
     if (process.env.AI_UI_OPEN !== '0') {

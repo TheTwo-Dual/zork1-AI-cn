@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- 安全：独立控制台本地 `/api/*` 增加每次启动随机 token，未授权请求返回 401；`/health` 和静态页面保持公开。
+- 安全：独立控制台的 API Key 不再明文写入 `ai-config.json`，改由 Electron `safeStorage` 加密保存到 `ai-secrets.json`；配置接口只返回 `hasApiKey`，旧明文 Key 启动时自动迁移。
 - 外部 API 稳定性：模型请求支持超时、429/5xx/网络错误重试和 `Retry-After`。
 - 认证、地址、模型名或请求错误（401/403/404/400/422）直接停止，不再无限重试。
 - 连续多次模型失败或拿不到命令后自动停止；`Start-ZorkAI.cmd` 启动前预检模型接口。

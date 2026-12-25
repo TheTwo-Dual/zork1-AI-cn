@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -106,9 +106,14 @@ export const DEFAULTS = {
 export function loadConfig() {
   if (!existsSync(CONFIG_PATH)) return null;
   const loaded = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'));
+  const legacyApiKey =
+    typeof loaded.llmApiKey === 'string' && !loaded.llmApiKey.startsWith('enc:v1:')
+      ? loaded.llmApiKey
+      : '';
   return {
     ...DEFAULTS,
     ...loaded,
+    llmApiKey: process.env.AI_LLM_API_KEY || process.env.LLM_API_KEY || legacyApiKey,
     enableTools: !/^(0|false|no|off)$/i.test(String(loaded.enableTools ?? DEFAULTS.enableTools)),
     showReasoning: !/^(0|false|no|off)$/i.test(
       String(loaded.showReasoning ?? DEFAULTS.showReasoning)
@@ -144,5 +149,16 @@ export function loadConfig() {
 }
 
 export function saveConfig(config) {
-  writeFileSync(CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`);
+  const disk = { ...config };
+  delete disk.llmApiKey;
+  delete disk.llmApiKeyEnc;
+  mkdirSync(path.dirname(CONFIG_PATH), { recursive: true });
+  const temporary = `${CONFIG_PATH}.tmp`;
+  writeFileSync(temporary, `${JSON.stringify(disk, null, 2)}\n`, { mode: 0o600 });
+  try {
+    chmodSync(temporary, 0o600);
+  } catch {
+    // Windows does not enforce POSIX modes.
+  }
+  renameSync(temporary, CONFIG_PATH);
 }

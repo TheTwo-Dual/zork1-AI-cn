@@ -26,7 +26,7 @@ Windows 包未做代码签名，SmartScreen 可能提示“未知发布者”。
 - 中文自然语言输入：例如「看看邮箱」「往北走」「拿灯笼」「用剑砍巨魔」「把灯点着」「挥动权杖」「爬上去」。
 - 规则映射兜底：没有本地模型时也能玩；方向、上下楼、攀爬、把字句、点灯/熄灯、挥动、给予和否定句由规则层直接处理，界面会提示「模型未连接，已使用规则映射。」
 - 本地模型增强：默认使用 Qwen3-0.6B，兼容 llama.cpp、Ollama、LM Studio 等 OpenAI 兼容接口。
-- 云端 API：可切换到任意 OpenAI 兼容云端服务；API Key 只保存在本机配置文件中。
+- 云端 API：可切换到任意 OpenAI 兼容云端服务；独立控制台的 API Key 由系统密钥库加密保存，不写入 `ai-config.json`。
 - 自由对话：可问规则、攻略、背景故事，不会执行游戏命令；输入「自由对话」切换，输入「游戏命令」切回。
 - 翻译记忆：优先使用 `tm.json`；可切换「翻译记忆 + 本地模型」对未翻译文本做机翻。
 - 英文原文对照：设置里可开启「同时显示英文原文」。
@@ -211,7 +211,7 @@ app/
 - 版本记录见 [../CHANGELOG.md](../CHANGELOG.md)。
 - 交接与审查：[v3.0.1.0 交接](../docs/v3.0.1.0-handoff.md)、[代码审查](../docs/v3.0.1.0-review.md)、[独立 AI 控制台架构](../docs/ai-console-standalone.md)。
 - macOS 构建可运行规则模式和翻译记忆，但未内置 llama.cpp 运行库；导入本地模型时会提示不可用。
-- API Key 使用 Electron `safeStorage` 加密后写入本机配置；Linux 上是否使用系统密钥环取决于桌面环境。
+- 游戏和独立控制台的 API Key 使用 Electron `safeStorage` 加密；独立控制台写入 `userData/ai-secrets.json`，Linux 上是否使用系统密钥环取决于桌面环境。
 - 渲染进程启用 `sandbox`、`contextIsolation`，生产构建带 CSP；外部链接只允许 `http/https`。
 - 存档索引带版本号，旧版数组格式会自动读取并在下次写入时迁移。
 - 默认在退出时写入「自动存档」槽；可在设置中关闭，自动存档也能像普通存档一样读取。

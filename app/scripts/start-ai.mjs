@@ -68,7 +68,7 @@ async function ensureConfig() {
     if (!config.llmApiKey && !localUrl) missing.push('API Key');
     if (missing.length) {
       throw new Error(
-        `配置缺少：${missing.join('、')}。请用 Start-ZorkAI-UI.cmd 填写，或直接编辑 ai-config.json。`
+        `配置缺少：${missing.join('、')}。请用独立控制台填写，或设置 AI_LLM_API_KEY / LLM_API_KEY 环境变量。`
       );
     }
   }

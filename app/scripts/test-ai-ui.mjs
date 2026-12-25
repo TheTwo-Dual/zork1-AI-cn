@@ -19,6 +19,7 @@ function sleep(ms) {
 }
 
 const port = await freePort();
+const token = 'test-token';
 const configPath = `/tmp/zork-ai-ui-test-${process.pid}.json`;
 rmSync(configPath, { force: true });
 const child = spawn(process.execPath, ['scripts/ai-ui.mjs'], {
@@ -28,6 +29,9 @@ const child = spawn(process.execPath, ['scripts/ai-ui.mjs'], {
     AI_CONFIG: configPath,
     AI_UI_PORT: String(port),
     AI_UI_OPEN: '0',
+    AI_UI_TOKEN: token,
+    AI_LLM_API_KEY: '',
+    LLM_API_KEY: '',
   },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
@@ -36,6 +40,13 @@ let stderr = '';
 child.stderr.on('data', (data) => {
   stderr += data;
 });
+
+function api(pathname, options = {}) {
+  return fetch(`http://127.0.0.1:${port}${pathname}`, {
+    ...options,
+    headers: { ...(options.headers || {}), Authorization: `Bearer ${token}` },
+  });
+}
 
 try {
   let ready = false;
@@ -53,6 +64,13 @@ try {
   }
   assert.ok(ready, `AI UI 没有启动：${stderr}`);
 
+  const unauthorized = await fetch(`http://127.0.0.1:${port}/api/config`);
+  assert.equal(unauthorized.status, 401);
+  const wrongToken = await fetch(`http://127.0.0.1:${port}/api/config`, {
+    headers: { Authorization: 'Bearer wrong-token' },
+  });
+  assert.equal(wrongToken.status, 401);
+
   const page = await fetch(`http://127.0.0.1:${port}/`);
   assert.equal(page.status, 200);
   const pageHtml = await page.text();
@@ -64,20 +82,22 @@ try {
   assert.equal(script.status, 200);
   assert.match(await script.text(), /async function load/);
 
-  const initial = await fetch(`http://127.0.0.1:${port}/api/config`).then((res) => res.json());
+  const initial = await api('/api/config').then((res) => res.json());
   assert.equal(initial.ok, true);
   assert.equal(initial.config.llmModel, 'gpt-4o-mini');
   assert.equal(initial.config.systemPrompt, '');
+  assert.equal(initial.config.llmApiKey, '');
+  assert.equal(initial.hasApiKey, false);
 
-  const prompt = await fetch(`http://127.0.0.1:${port}/api/prompt`).then((res) => res.json());
+  const prompt = await api('/api/prompt').then((res) => res.json());
   assert.equal(prompt.ok, true);
   assert.match(prompt.prompt, /Zork I 中文版/);
 
-  const opened = await fetch(`http://127.0.0.1:${port}/api/open-window`, { method: 'POST' }).then((res) => res.json());
+  const opened = await api('/api/open-window', { method: 'POST' }).then((res) => res.json());
   assert.equal(opened.ok, true);
   assert.equal(opened.opened, false);
 
-  const saved = await fetch(`http://127.0.0.1:${port}/api/config`, {
+  const saved = await api('/api/config', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -86,6 +106,7 @@ try {
       enableTools: false,
       maxHistoryMessages: 20,
       systemPrompt: '自定义提示词：先拿灯。',
+      llmApiKey: 'secret-test-key',
     }),
   }).then((res) => res.json());
   assert.equal(saved.ok, true);
@@ -94,11 +115,14 @@ try {
   assert.equal(saved.config.enableTools, false);
   assert.equal(saved.config.maxHistoryMessages, 20);
   assert.equal(saved.config.systemPrompt, '自定义提示词：先拿灯。');
+  assert.equal(saved.config.llmApiKey, '');
+  assert.equal(saved.hasApiKey, true);
 
   const onDisk = JSON.parse(readFileSync(configPath, 'utf8'));
   assert.equal(onDisk.llmModel, 'test-model');
   assert.equal(onDisk.enableTools, false);
   assert.equal(onDisk.systemPrompt, '自定义提示词：先拿灯。');
+  assert.equal('llmApiKey' in onDisk, false);
   console.log('ai ui tests passed');
 } finally {
   child.kill('SIGTERM');

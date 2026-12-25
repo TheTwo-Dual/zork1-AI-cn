@@ -1,5 +1,6 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain, safeStorage } = require('electron');
 const { spawn } = require('node:child_process');
+const { randomBytes } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -76,16 +77,102 @@ function stopServer() {
   }
 }
 
-function startServer() {
-  if (serverUrl) return Promise.resolve(serverUrl);
+const SECRET_PREFIX = 'enc:v1:';
+
+function configPath() {
+  return path.join(app.getPath('userData'), 'ai-config.json');
+}
+
+function secretsPath() {
+  return path.join(app.getPath('userData'), 'ai-secrets.json');
+}
+
+function writePrivateJson(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const temporary = `${file}.tmp`;
+  fs.writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 });
+  try {
+    fs.chmodSync(temporary, 0o600);
+  } catch {
+    // Windows does not enforce POSIX modes.
+  }
+  fs.renameSync(temporary, file);
+}
+
+async function loadApiKey() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(secretsPath(), 'utf8'));
+    if (typeof raw.llmApiKey !== 'string' || !raw.llmApiKey.startsWith(SECRET_PREFIX)) return '';
+    if (!(await safeStorage.isAsyncEncryptionAvailable())) return '';
+    const decrypted = await safeStorage.decryptStringAsync(
+      Buffer.from(raw.llmApiKey.slice(SECRET_PREFIX.length), 'base64')
+    );
+    return decrypted.result || '';
+  } catch {
+    return '';
+  }
+}
+
+async function saveApiKey(value) {
+  const apiKey = String(value || '').trim();
+  if (!apiKey) {
+    fs.rmSync(secretsPath(), { force: true });
+    return;
+  }
+  if (!(await safeStorage.isAsyncEncryptionAvailable())) {
+    throw new Error('系统密钥库不可用，无法安全保存 API Key。请改用环境变量 AI_LLM_API_KEY。');
+  }
+  const encrypted = await safeStorage.encryptStringAsync(apiKey);
+  writePrivateJson(secretsPath(), {
+    llmApiKey: `${SECRET_PREFIX}${encrypted.toString('base64')}`,
+  });
+}
+
+async function migrateLegacyApiKey() {
+  try {
+    const file = configPath();
+    if (!fs.existsSync(file)) return;
+    const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (typeof config.llmApiKey !== 'string' || !config.llmApiKey) return;
+    if (!config.llmApiKey.startsWith(SECRET_PREFIX)) {
+      try {
+        await saveApiKey(config.llmApiKey);
+      } catch (error) {
+        console.error(`旧 API Key 无法迁移到系统密钥库：${error.message}；已从 ai-config.json 移除，请重新填写或使用 AI_LLM_API_KEY。`);
+      }
+    }
+    delete config.llmApiKey;
+    writePrivateJson(file, config);
+  } catch (error) {
+    console.error(`读取旧配置失败：${error.message}`);
+  }
+}
+
+function registerSecretIpc() {
+  ipcMain.handle('secrets:has', async () => Boolean(await loadApiKey()));
+  ipcMain.handle('secrets:set', async (_event, value) => {
+    await saveApiKey(value);
+    return { ok: true };
+  });
+  ipcMain.handle('secrets:clear', async () => {
+    await saveApiKey('');
+    return { ok: true };
+  });
+}
+
+async function startServer() {
+  if (serverUrl) return serverUrl;
   if (serverStarting) return serverStarting;
   const scripts = scriptsDir();
+  const apiKey = await loadApiKey();
   const env = {
     ...process.env,
     ELECTRON_RUN_AS_NODE: '1',
-    AI_CONFIG: path.join(app.getPath('userData'), 'ai-config.json'),
+    AI_CONFIG: configPath(),
     AI_UI_OPEN: '0',
+    AI_UI_TOKEN: randomBytes(32).toString('hex'),
     NODE_PATH: [nodeModulesDir(), process.env.NODE_PATH].filter(Boolean).join(path.delimiter),
+    ...(apiKey ? { AI_LLM_API_KEY: apiKey } : {}),
   };
   const game = findGame();
   if (game && !env.GAME_EXE) env.GAME_EXE = game;
@@ -146,6 +233,7 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      preload: path.join(__dirname, 'preload.js'),
     },
   });
   mainWindow = win;
@@ -177,7 +265,11 @@ if (!app.requestSingleInstanceLock()) {
     if (mainWindow.isMinimized()) mainWindow.restore();
     mainWindow.focus();
   });
-  app.whenReady().then(createWindow);
+  app.whenReady().then(async () => {
+    await migrateLegacyApiKey();
+    registerSecretIpc();
+    createWindow();
+  });
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });

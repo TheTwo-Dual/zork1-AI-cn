@@ -47,7 +47,7 @@ Zork AI 控制台 (Electron main, ai-console-app/main.js)
 
 1. `main.js` 获取单实例锁；重复启动只聚焦已有窗口。
 2. `startServer()` 以 `ELECTRON_RUN_AS_NODE=1` 启动 `ai-ui.mjs`。
-3. `ai-ui.mjs` 绑定 `127.0.0.1:8790`；端口占用时尝试 8791、8792……。
+3. `ai-ui.mjs` 绑定 `127.0.0.1:8790`；端口占用时尝试 8791、8792……；每次启动生成随机 token，主进程加载带 `#token=` 的页面。
 4. 主进程从 stdout 解析 `Zork AI 控制台：http://...`，用 `BrowserWindow.loadURL()` 加载页面。
 5. 页面读取 `/api/config`，显示参数、探测到的游戏路径和日志。
 6. 用户点开始后，`/api/start` 保存配置并启动 `start-ai.mjs`。
@@ -56,14 +56,14 @@ Zork AI 控制台 (Electron main, ai-console-app/main.js)
 
 ## 配置字段
 
-独立控制台配置写入独立应用的 `userData/ai-config.json`。主要字段：
+独立控制台配置写入独立应用的 `userData/ai-config.json`；API Key 单独加密写入 `userData/ai-secrets.json`。主要字段：
 
 | 字段 | 默认值 | 说明 |
 | --- | --- | --- |
 | `gameExe` | 空 | 游戏可执行文件路径；空时自动探测 |
 | `llmBaseUrl` | `https://api.openai.com/v1` | OpenAI 兼容 API 地址 |
 | `llmModel` | `gpt-4o-mini` | 模型名 |
-| `llmApiKey` | 空 | API Key；本地 API 可留空 |
+| `llmApiKey` | 空 | API Key；不写入 `ai-config.json`，由独立控制台保存到系统密钥库；界面留空表示保持已保存值 |
 | `systemPrompt` | 空 | 空时使用内置 `prompts/zork-player.txt` |
 | `spectate` | `true` | 命令是否逐条显示在游戏窗口 |
 | `stepDelayMs` | `2000` | 每条命令后的等待 |
@@ -88,13 +88,15 @@ Zork AI 控制台 (Electron main, ai-console-app/main.js)
 
 ## HTTP 接口
 
+所有 `/api/*` 接口都要求本次启动生成的 token：请求头 `Authorization: Bearer <token>`，或查询参数 `?token=<token>`（SSE 用查询参数）。token 在启动 URL 的 `#token=` 片段中，每次启动随机生成；`/`、`/ai-ui.js` 和 `/health` 不返回敏感信息，保持公开。
+
 `ai-ui.mjs`：
 
 | 方法 | 路径 | 作用 |
 | --- | --- | --- |
 | GET | `/` | 控制台页面 |
 | GET | `/health` | 服务健康状态 |
-| GET | `/api/config` | 配置、配置路径、自动探测游戏、日志 |
+| GET | `/api/config` | 配置（`llmApiKey` 已脱敏）、`hasApiKey`、配置路径、自动探测游戏、日志 |
 | POST | `/api/config` | 保存配置 |
 | GET | `/api/prompt` | 读取内置提示词 |
 | POST | `/api/start` | 保存配置并启动 AI |
@@ -143,12 +145,19 @@ Zork AI 控制台 (Electron main, ai-console-app/main.js)
 | AI 不动/空步 | 查看日志的「动作/尝试」；模型是否返回命令；连续无文本是否触发停止 |
 | 端口被占用 | AI UI 会自动试 8791、8792；游戏 API/CDP 端口可在配置里改 |
 | 重复启动 | 独立应用有单实例锁，会聚焦已有窗口 |
+| `/api/*` 返回 401 | 从控制台启动并使用带 `#token=` 的地址；不要直接访问裸端口 |
+| API Key 没有保存 | 检查系统密钥库；Linux 可设置 `AI_LLM_API_KEY`，或每次在界面重新填写 |
 
 ## 安全边界
 
 - AI UI 只绑定 `127.0.0.1`，不是公网服务。
-- 但 `/api/config` 会返回完整配置（含 `llmApiKey`），且接口没有 token；同一台机器上的其他进程可以访问。
-- `ai-config.json` 中的 Key 是明文；游戏主进程配置使用 Electron `safeStorage`，独立控制台没有同等加密。
+- 每次启动生成随机 token；所有 `/api/*` 都校验 token，未授权请求返回 401。`/api/events` 通过查询参数带 token，静态页面和 `/health` 不返回敏感信息。
+- token 放在启动 URL 的 `#token=` 片段中，不会发送给服务器；不要把这个完整 URL 分享给其他人。
+- `/api/config` 不再返回 API Key，只返回 `hasApiKey`；前端输入框留空表示保持已保存的 Key。
+- 独立控制台的 API Key 由 Electron 主进程用 `safeStorage` 加密后写入 `userData/ai-secrets.json`；`ai-config.json` 不包含 Key。
+- 旧版本留在 `ai-config.json` 的明文 Key 会在启动时迁移到密钥库并从配置文件删除；如果系统密钥库不可用，会删除明文并提示重新填写。
+- 命令行工具包没有 Electron 主进程时，Key 只从 `AI_LLM_API_KEY` / `LLM_API_KEY` 环境变量或当前会话读取，不落盘。
+- Linux 上 `safeStorage` 的后端取决于桌面密钥环；没有可用密钥环时，Key 可能只能保存在当前会话，或需要设置环境变量。
 - 不要把 AI UI 端口转发到公网；不要在共享机器上保存高权限云端 Key。
 - 打包版设置 `AI_UI_OPEN=0`，不会自动打开浏览器。
 
@@ -174,10 +183,11 @@ Linux 产物默认名由 `ai-console-app/package.json` 的 `linux.artifactName` 
 # Linux 无头启动打包版
 xvfb-run -a release/linux-unpacked/zork-ai-console --no-sandbox \
   --user-data-dir=/tmp/zork-ai-console-test \
-  --remote-debugging-port=9230
+  --remote-debugging-port=9230 > /tmp/zork-ai-console.log 2>&1 &
 
 curl http://127.0.0.1:8790/health
-curl http://127.0.0.1:8790/api/config
+TOKEN=$(grep -o 'token=[0-9a-f]*' /tmp/zork-ai-console.log | tail -1 | cut -d= -f2)
+curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8790/api/config
 ```
 
-期望：`/health` 返回 `{"ok":true,"running":false}`；`/api/config` 返回 `detectedGame` 或空字符串；窗口标题为 `Zork AI 控制台`。
+期望：`/health` 返回 `{"ok":true,"running":false}`；带 token 的 `/api/config` 返回 `detectedGame` 或空字符串、`hasApiKey` 和脱敏后的配置；不带 token 返回 401；窗口标题为 `Zork AI 控制台`。

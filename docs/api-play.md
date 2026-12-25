@@ -19,7 +19,7 @@ Start-ZorkAI.cmd
 - 思考强度（`off` / `low` / `medium` / `high`）
 - 是否显示思考链
 
-配置会保存到 `ai-config.json`。以后每次双击 `Start-ZorkAI.cmd`，它会自动启动游戏、启动游戏 API、开始 AI 试玩。`ai-config.json` 已被 gitignore，不会上传。
+配置会保存到 `ai-config.json`，但 API Key 不写入该文件；命令行模式从 `AI_LLM_API_KEY` / `LLM_API_KEY` 环境变量或当前会话读取。以后每次双击 `Start-ZorkAI.cmd`，它会自动启动游戏、启动游戏 API、开始 AI 试玩。`ai-config.json` 已被 gitignore，不会上传。
 
 ### 图形界面（推荐调参数）
 
@@ -31,7 +31,7 @@ Zork-AI-Console-v3.0.1.0-Windows-x64-Setup.exe
 
 它有自己的 Electron 窗口和任务栏图标，不需要浏览器，也不需要先打开游戏。填写游戏 exe 路径和模型配置后，它会自动启动游戏、连接调试端口并开始 AI 试玩。游戏顶栏已移除「AI」按钮；也可以运行 `Zork I 中文版.exe --ai-console`。
 
-控制台可以调整模型、思考、上下文、提示词、运行参数，并直接开始/停止 AI，右侧实时显示日志。端口被占用时会自动尝试 8791、8792……；启动失败时日志里会显示具体原因。界面只监听本机，配置写入独立应用的 `ai-config.json`。`Start-ZorkAI-UI.cmd` 会优先寻找独立控制台。
+控制台可以调整模型、思考、上下文、提示词、运行参数，并直接开始/停止 AI，右侧实时显示日志。端口被占用时会自动尝试 8791、8792……；启动失败时日志里会显示具体原因。界面只监听本机；所有 `/api/*` 需要本次启动的 token，配置写入独立应用的 `ai-config.json`，API Key 由 `safeStorage` 加密保存到 `ai-secrets.json`。`Start-ZorkAI-UI.cmd` 会优先寻找独立控制台。
 
 源码开发时也可以运行 `npm run ai:ui`，此时会启动本地 HTTP 控制台供浏览器调试。
 
@@ -320,7 +320,7 @@ npm run api:play
 
 `SPECTATE=1` 会让脚本把每条命令输入到游戏输入框并回车，所以命令和游戏回复都会显示在游戏窗口的对话区。`STEP_DELAY_MS` 控制每条命令后的停顿，默认 1500 毫秒；想看得更慢可以改成 3000 或 5000。
 
-云端 API 只负责“想下一条命令”，游戏窗口、画面和存档都在本机。API Key 只放在本机环境变量里，不需要发给别人。
+云端 API 只负责“想下一条命令”，游戏窗口、画面和存档都在本机。命令行模式的 API Key 只放在本机环境变量里；独立控制台使用系统密钥库，不需要发给别人。
 
 > 如果你在云容器或无桌面的 `xvfb` 里启动游戏，本机是看不到窗口的；这种情况需要 VNC/远程桌面，或者直接在本机运行游戏。
 
