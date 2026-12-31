@@ -38,6 +38,13 @@
   --map-accent: #d6b56c;
   --map-viewport-bg: #0a0e0a;
   --map-inset: rgba(0, 0, 0, 0.8);
+  --map-iso-ground: rgba(215, 208, 191, 0.018);
+  --map-iso-grid-line: rgba(215, 208, 191, 0.09);
+  --map-iso-wall-east: rgba(215, 208, 191, 0.2);
+  --map-iso-wall-south: rgba(215, 208, 191, 0.1);
+  --map-iso-roof: rgba(215, 208, 191, 0.28);
+  --map-iso-shadow: rgba(0, 0, 0, 0.38);
+  --map-iso-cutaway: rgba(215, 208, 191, 0.025);
   --font-mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", Consolas,
     "Noto Sans SC", "Microsoft YaHei", monospace;
 }
@@ -73,6 +80,13 @@
   --map-accent: #8a5c1b;
   --map-viewport-bg: #eee7d6;
   --map-inset: rgba(61, 58, 49, 0.12);
+  --map-iso-ground: rgba(61, 58, 49, 0.02);
+  --map-iso-grid-line: rgba(61, 58, 49, 0.1);
+  --map-iso-wall-east: rgba(61, 58, 49, 0.18);
+  --map-iso-wall-south: rgba(61, 58, 49, 0.09);
+  --map-iso-roof: rgba(61, 58, 49, 0.18);
+  --map-iso-shadow: rgba(61, 58, 49, 0.16);
+  --map-iso-cutaway: rgba(61, 58, 49, 0.025);
 }
 
 * {
@@ -521,6 +535,21 @@ button:disabled {
   text-decoration: underline;
 }
 
+.map-view-toggle {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.map-view-toggle:hover,
+.map-view-toggle[aria-pressed="true"] {
+  border-color: var(--map-accent);
+  color: var(--map-accent);
+}
+
 /* Map */
 
 .map-viewport {
@@ -611,6 +640,216 @@ button:disabled {
 .map-grid-dot {
   fill: var(--map-grid);
   opacity: 0.55;
+}
+
+.map-iso-ground {
+  fill: var(--map-iso-ground);
+}
+
+.map-iso-grid-line {
+  fill: none;
+  stroke: var(--map-iso-grid-line);
+  stroke-width: 1;
+}
+
+.map-iso-tile {
+  fill: var(--map-iso-ground);
+  stroke: var(--map-iso-grid-line);
+  stroke-width: 1;
+}
+
+.map-iso-shadow {
+  fill: var(--map-iso-shadow);
+  opacity: 0.62;
+}
+
+.map-iso-wash {
+  opacity: 0.55;
+}
+
+.map-iso-building-shadow {
+  fill: var(--map-iso-shadow);
+  opacity: 0.55;
+}
+
+.map-iso-building-base {
+  fill: var(--map-iso-ground);
+  stroke: var(--map-building-line);
+  stroke-width: 1.4;
+}
+
+.map-iso-wall {
+  stroke: var(--map-building-line);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.map-iso-wall-east {
+  fill: var(--map-iso-wall-east);
+}
+
+.map-iso-wall-south {
+  fill: var(--map-iso-wall-south);
+}
+
+.map-iso-roof {
+  fill: var(--map-iso-roof);
+  stroke: var(--map-building-line);
+  stroke-width: 1.8;
+}
+
+.map-iso-roof-detail {
+  fill: none;
+  stroke: var(--map-label-border);
+  stroke-width: 0.8;
+  stroke-dasharray: 4 3;
+}
+
+.map-iso-cutaway {
+  fill: none;
+  stroke: var(--map-label-border);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+}
+
+.map-iso-room-fill {
+  fill: color-mix(in srgb, var(--map-paper) 82%, transparent);
+  stroke: var(--map-label-border);
+  stroke-width: 0.8;
+}
+
+.map-iso-building-label {
+  font-size: 10px;
+}
+
+.map-iso-cliff-face {
+  fill: var(--map-iso-wall-south);
+  stroke: var(--map-cliff);
+  stroke-width: 1;
+}
+
+.map-iso-water {
+  stroke: var(--map-water);
+}
+
+.map-iso-grass {
+  stroke: var(--map-terrain);
+}
+
+.map-iso-object {
+  pointer-events: none;
+}
+
+.map-current-beacon {
+  pointer-events: none;
+}
+
+.map-current-beacon-ring {
+  fill: color-mix(in srgb, var(--map-accent) 16%, transparent);
+  stroke: var(--map-accent);
+  stroke-width: 1.2;
+}
+
+.map-current-beacon-line {
+  stroke: var(--map-accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  opacity: 0.8;
+}
+
+.map-current-beacon-head {
+  fill: var(--map-accent);
+}
+
+.map-iso-selection {
+  fill: none;
+  stroke: var(--map-accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.map-stage-iso .map-record-label {
+  top: calc(100% + 9px);
+}
+
+.map-stage-iso .map-record-label.map-label-top {
+  top: auto;
+  bottom: calc(100% + 9px);
+}
+
+.map-stage-iso .map-record-label.map-label-right {
+  top: 50%;
+  left: calc(100% + 9px);
+}
+
+.map-stage-iso .map-record-label.map-label-left {
+  top: 50%;
+  right: calc(100% + 9px);
+}
+
+.map-stage-iso .map-record-label::before {
+  position: absolute;
+  content: "";
+  background: var(--map-label-border);
+  opacity: 0.55;
+}
+
+.map-stage-iso .map-label-bottom::before {
+  top: -9px;
+  left: 50%;
+  width: 1px;
+  height: 9px;
+}
+
+.map-stage-iso .map-label-top::before {
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 9px;
+}
+
+.map-stage-iso .map-label-right::before {
+  top: 50%;
+  left: -9px;
+  width: 9px;
+  height: 1px;
+}
+
+.map-stage-iso .map-label-left::before {
+  top: 50%;
+  right: -9px;
+  width: 9px;
+  height: 1px;
+}
+
+.map-stage-iso .map-record-dot {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.map-stage-iso .map-record-dot::before {
+  border-radius: 1px;
+}
+
+.map-stage-iso .map-record.current::before {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.map-stage-iso .map-record.selected {
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.map-stage-iso .map-record.selected .map-record-label,
+.map-stage-iso .map-record.selected .map-record-dot {
+  transform: rotate(-45deg);
+}
+
+.map-stage-iso .map-record.selected .map-record-label {
+  transform: translateX(-50%) rotate(-45deg);
 }
 
 .map-road-shadow {

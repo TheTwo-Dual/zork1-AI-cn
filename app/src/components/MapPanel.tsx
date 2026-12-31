@@ -1,11 +1,22 @@
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { edgeIsAligned, roomLabel, type MapState } from '../map';
 import { layoutRoomLabels } from '../map-labels';
+import {
+  ISO_TILE_HEIGHT,
+  ISO_TILE_WIDTH,
+  boundsOf,
+  diamondPath,
+  projectPoint,
+  projectedPolygonPath,
+  sortByDepth,
+  type IsoPoint,
+} from '../map-iso';
 import {
   EXTERIOR_MARGIN,
   MAP_HEIGHT,
@@ -94,6 +105,8 @@ const OPPOSITE: Record<string, string> = {
 };
 
 const FLOOR_NAMES = ['一层', '二层', '三层', '四层', '五层', '六层', '七层', '八层', '九层'];
+const ISO_WALL_HEIGHT = 56;
+const ISO_INTERIOR_WALL_HEIGHT = 16;
 const VIEW_PADDING = 110;
 const MIN_VIEW_SCALE = 0.45;
 const MAX_VIEW_SCALE = 2.6;
@@ -352,6 +365,261 @@ function BuildingShape({ building }: { building: Building }) {
   );
 }
 
+function isoPolygon(points: IsoPoint[]): string {
+  return `${points
+    .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
+    .join(' ')} Z`;
+}
+
+function isoBuildingCenter(building: Building): IsoPoint {
+  return projectPoint(
+    {
+      x: building.bounds.x + building.bounds.width / 2,
+      y: building.bounds.y + building.bounds.height / 2,
+    },
+    building.floor
+  );
+}
+
+function IsoTerrainShape({ patch, point }: { patch: TerrainPatch; point: Point }) {
+  const washRadius = patch.kind === 'forest' ? 62 : 74;
+  const wash = (
+    <ellipse
+      className={`map-terrain-wash map-terrain-wash-${patch.kind} map-iso-wash`}
+      cx={point.x}
+      cy={point.y}
+      rx={washRadius}
+      ry={washRadius * 0.5}
+      fill={`url(#map-wash-${patch.kind})`}
+    />
+  );
+  if (patch.kind === 'forest') {
+    return (
+      <g className="map-forest map-iso-forest">
+        {wash}
+        {TREE_OFFSETS.map(([dx, dy, scale], index) => {
+          const treeX = point.x + dx * 0.9 + (((patch.seed + index * 17) % 9) - 4);
+          const treeY = point.y + dy * 0.48 + (((patch.seed + index * 23) % 7) - 3);
+          return (
+            <g key={`${dx}-${dy}`}>
+              <ellipse
+                className="map-iso-shadow"
+                cx={treeX}
+                cy={treeY + 2}
+                rx={10 * scale}
+                ry={4 * scale}
+              />
+              <Tree x={treeX} y={treeY} scale={scale} />
+            </g>
+          );
+        })}
+      </g>
+    );
+  }
+  if (patch.kind === 'cliff') {
+    return (
+      <g className="map-cliff map-iso-cliff">
+        {wash}
+        <path
+          className="map-iso-cliff-face"
+          d={`M ${point.x - 48} ${point.y + 2} L ${point.x - 34} ${point.y + 30} L ${point.x + 34} ${point.y + 30} L ${point.x + 48} ${point.y + 2}`}
+        />
+        <path
+          className="map-cliff"
+          d={`M ${point.x - 48} ${point.y + 2} L ${point.x - 34} ${point.y + 30} L ${point.x - 18} ${point.y + 18} L ${point.x - 4} ${point.y + 32} L ${point.x + 12} ${point.y + 17} L ${point.x + 28} ${point.y + 31} L ${point.x + 48} ${point.y + 2}`}
+        />
+      </g>
+    );
+  }
+  if (patch.kind === 'water') {
+    return (
+      <g className="map-water map-iso-water">
+        {wash}
+        <path
+          d={`M ${point.x - 66} ${point.y + 10} C ${point.x - 40} ${point.y - 8} ${point.x - 14} ${point.y + 22} ${point.x + 12} ${point.y + 4} S ${point.x + 50} ${point.y - 10} ${point.x + 72} ${point.y + 10}`}
+        />
+        <path
+          d={`M ${point.x - 52} ${point.y + 22} C ${point.x - 28} ${point.y + 8} ${point.x - 2} ${point.y + 32} ${point.x + 22} ${point.y + 18} S ${point.x + 50} ${point.y + 8} ${point.x + 62} ${point.y + 20}`}
+        />
+      </g>
+    );
+  }
+  return (
+    <g className="map-grass map-iso-grass">
+      {wash}
+      <path
+        d={`M ${point.x - 30} ${point.y + 16} l 4 -11 l 4 11 M ${point.x - 8} ${point.y + 22} l 4 -10 l 4 10 M ${point.x + 18} ${point.y + 14} l 4 -12 l 4 12`}
+      />
+    </g>
+  );
+}
+
+function IsoObjectShape({ kind, point }: { kind: ObjectKind; point: Point }) {
+  return (
+    <g className="map-iso-object" transform={`translate(${point.x} ${point.y})`}>
+      <ellipse className="map-iso-shadow" cx="0" cy="5" rx="14" ry="5" />
+      <g transform="translate(0 -8)">
+        <ObjectShape kind={kind} point={{ x: 0, y: 0 }} />
+      </g>
+    </g>
+  );
+}
+
+function IsoBuildingShape({ building }: { building: Building }) {
+  const { x, y, width, height } = building.bounds;
+  const wallHeight = building.interior ? ISO_INTERIOR_WALL_HEIGHT : ISO_WALL_HEIGHT;
+  const base = [
+    projectPoint({ x, y }, building.floor),
+    projectPoint({ x: x + width, y }, building.floor),
+    projectPoint({ x: x + width, y: y + height }, building.floor),
+    projectPoint({ x, y: y + height }, building.floor),
+  ];
+  const top = base.map((point) => ({ ...point, y: point.y - wallHeight }));
+  const shadow = base.map((point) => ({ ...point, y: point.y + 8 }));
+  const roofCenter = projectPoint({ x: x + width / 2, y: y + height / 2 }, building.floor);
+  const roofTopCenter = { ...roofCenter, y: roofCenter.y - wallHeight };
+  const roofDetail = top.map((point) => ({
+    ...point,
+    x: point.x + (roofTopCenter.x - point.x) * 0.18,
+    y: point.y + (roofTopCenter.y - point.y) * 0.18,
+  }));
+  const wall = (a: IsoPoint, b: IsoPoint, c: IsoPoint, d: IsoPoint) =>
+    isoPolygon([a, b, c, d]);
+  const doorCenter = (() => {
+    if (building.doorSide === 'west') return { x, y: y + height / 2 };
+    if (building.doorSide === 'east') return { x: x + width, y: y + height / 2 };
+    if (building.doorSide === 'north') return { x: x + width / 2, y };
+    return { x: x + width / 2, y: y + height };
+  })();
+  const doorBase = projectPoint(doorCenter, building.floor);
+  const doorTop = { x: doorBase.x, y: doorBase.y - wallHeight * 0.62 };
+  const windowOnHorizontalWall = building.doorSide === 'west' || building.doorSide === 'east';
+  const windowWorld = windowOnHorizontalWall
+    ? [
+        { x: x + width * 0.25, y: y + height },
+        { x: x + width * 0.75, y: y + height },
+      ]
+    : [
+        { x: x + width, y: y + height * 0.25 },
+        { x: x + width, y: y + height * 0.75 },
+      ];
+  const windowCenters = windowWorld.map((point) => projectPoint(point, building.floor));
+  const windowLines = windowWorld.map((point) => {
+    const span = windowOnHorizontalWall ? { x: 7, y: 0 } : { x: 0, y: 7 };
+    const start = projectPoint(
+      { x: point.x - span.x, y: point.y - span.y },
+      building.floor
+    );
+    const end = projectPoint({ x: point.x + span.x, y: point.y + span.y }, building.floor);
+    return {
+      start: { x: start.x, y: start.y - wallHeight * 0.55 },
+      end: { x: end.x, y: end.y - wallHeight * 0.55 },
+    };
+  });
+  const roofLabelY = roofCenter.y - wallHeight - 10;
+  return (
+    <g className={`map-building map-building-${building.baseId} map-iso-building`}>
+      <path className="map-iso-building-shadow" d={isoPolygon(shadow)} />
+      <path className="map-iso-building-base" d={isoPolygon(base)} />
+      <path className="map-iso-wall map-iso-wall-east" d={wall(base[1], base[2], top[2], top[1])} />
+      <path className="map-iso-wall map-iso-wall-south" d={wall(base[3], base[2], top[2], top[3])} />
+      {!building.interior && (
+        <>
+          <path className="map-iso-roof" d={isoPolygon(top)} />
+          <path className="map-iso-roof-detail" d={isoPolygon(roofDetail)} />
+        </>
+      )}
+      {building.rooms.map((room) => (
+        <path
+          key={room.id}
+          className="map-room-fill map-iso-room-fill"
+          d={projectedPolygonPath(
+            [
+              { x: room.bounds.x, y: room.bounds.y },
+              { x: room.bounds.x + room.bounds.width, y: room.bounds.y },
+              { x: room.bounds.x + room.bounds.width, y: room.bounds.y + room.bounds.height },
+              { x: room.bounds.x, y: room.bounds.y + room.bounds.height },
+            ],
+            building.floor
+          )}
+        />
+      ))}
+      {building.interior && (
+        <path className="map-iso-cutaway" d={isoPolygon(top)} />
+      )}
+      {!building.interior && (
+        <>
+          <line
+            className="map-building-door map-iso-door"
+            x1={doorBase.x}
+            y1={doorBase.y}
+            x2={doorTop.x}
+            y2={doorTop.y}
+          />
+          <text
+            className="map-building-fixture-label map-iso-fixture"
+            x={doorBase.x}
+            y={doorBase.y + 12}
+            textAnchor="middle"
+          >
+            门
+          </text>
+          {windowCenters.map((windowPoint, index) => (
+            <g key={index} className="map-building-window map-iso-window">
+              <line
+                x1={windowLines[index].start.x}
+                y1={windowLines[index].start.y}
+                x2={windowLines[index].end.x}
+                y2={windowLines[index].end.y}
+              />
+              {index === 0 && (
+                <text
+                  className="map-building-fixture-label map-iso-fixture"
+                  x={windowPoint.x}
+                  y={windowPoint.y - wallHeight * 0.55 - 5}
+                  textAnchor="middle"
+                >
+                  窗
+                </text>
+              )}
+            </g>
+          ))}
+        </>
+      )}
+      <text
+        className="map-building-label map-iso-building-label"
+        x={roofCenter.x}
+        y={roofLabelY}
+        textAnchor="middle"
+      >
+        {building.label}
+      </text>
+    </g>
+  );
+}
+
+function IsoCurrentBeacon({ point }: { point: Point }) {
+  return (
+    <g className="map-current-beacon" transform={`translate(${point.x} ${point.y})`}>
+      <ellipse className="map-current-beacon-ring" cx="0" cy="0" rx="24" ry="12" />
+      <line className="map-current-beacon-line" x1="0" y1="-2" x2="0" y2="-54" />
+      <circle className="map-current-beacon-head" cx="0" cy="-58" r="4" />
+    </g>
+  );
+}
+
+function IsoSelectionRing({ point }: { point: Point }) {
+  return (
+    <ellipse
+      className="map-iso-selection"
+      cx={point.x}
+      cy={point.y}
+      rx="22"
+      ry="11"
+    />
+  );
+}
+
 function pointForId(map: MapState, buildings: Building[], id: string): Point {
   for (const building of buildings) {
     const exterior = building.exteriorPoints?.[id];
@@ -379,6 +647,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const [globalFloor, setGlobalFloor] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [viewMode, setViewMode] = useState<'top' | 'iso'>('top');
+  const isIso = viewMode === 'iso';
   const [viewportSize, setViewportSize] = useState({ width: 1000, height: 620 });
   const zoomAnchorRef = useRef<{ x: number; y: number } | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -390,7 +660,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     top: number;
   } | null>(null);
 
-  const allBuildings = collectBuildings(map);
+  const allBuildings = useMemo(() => collectBuildings(map), [map]);
   const floorGroups = new Map<string, { label: string; floors: number[] }>();
   for (const building of allBuildings) {
     const group = floorGroups.get(building.baseId) ?? {
@@ -428,6 +698,19 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     (building) => building.floor === activeGlobalFloor
   );
   const pointFor = (id: string) => pointForId(map, visibleBuildings, id);
+  const displayWorldPoint = (point: Point, floor = activeGlobalFloor): Point =>
+    isIso ? projectPoint(point, floor) : point;
+  const displayPointFor = (id: string) =>
+    displayWorldPoint(pointFor(id), map.rooms[id]?.floor ?? activeGlobalFloor);
+  const buildingCorners = (building: Building): Point[] => {
+    const { x, y, width, height } = building.bounds;
+    return [
+      { x, y },
+      { x: x + width, y },
+      { x: x + width, y: y + height },
+      { x, y: y + height },
+    ].map((point) => displayWorldPoint(point, building.floor));
+  };
 
   const buildingByRoom = new Map<string, Building>();
   for (const building of allBuildings) {
@@ -463,12 +746,9 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
 
   const viewportWidth = viewportSize.width || 1000;
   const viewportHeight = viewportSize.height || 620;
-  const worldPoints = visibleEntries.map(([id]) => pointFor(id));
+  const worldPoints = visibleEntries.map(([id]) => displayPointFor(id));
   for (const building of visibleBuildings) {
-    worldPoints.push(
-      { x: building.bounds.x, y: building.bounds.y },
-      { x: building.bounds.x + building.bounds.width, y: building.bounds.y + building.bounds.height }
-    );
+    worldPoints.push(...buildingCorners(building));
   }
   const worldMinX = Math.min(...worldPoints.map((point) => point.x)) - VIEW_PADDING;
   const worldMinY = Math.min(...worldPoints.map((point) => point.y)) - VIEW_PADDING;
@@ -497,6 +777,16 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   const worldTransform = `translate(${viewOffsetX - worldMinX * viewScale} ${
     viewOffsetY - worldMinY * viewScale
   }) scale(${viewScale})`;
+  const buildingScreenBox = (building: Building) => {
+    const bounds = boundsOf(buildingCorners(building));
+    const topLeft = screenPoint({ x: bounds.minX, y: bounds.minY });
+    return {
+      x: topLeft.x,
+      y: topLeft.y,
+      width: bounds.width * viewScale,
+      height: bounds.height * viewScale,
+    };
+  };
 
   const applyZoom = (nextZoom: number) => {
     const clamped = Math.max(
@@ -557,7 +847,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport || !currentId) return;
-    const point = screenPoint(pointForId(map, allBuildings, currentId));
+    const room = map.rooms[currentId];
+    const point = screenPoint(
+      displayWorldPoint(pointForId(map, allBuildings, currentId), room?.floor ?? activeGlobalFloor)
+    );
     const center = () => {
       viewport.scrollLeft = Math.max(0, point.x - viewport.clientWidth / 2);
       viewport.scrollTop = Math.max(0, point.y - viewport.clientHeight / 2);
@@ -568,7 +861,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [currentId, map, activeGlobalFloor, viewportSize.width, viewportSize.height]);
+  }, [currentId, map, activeGlobalFloor, viewMode, viewportSize.width, viewportSize.height]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -592,19 +885,25 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     );
   }
 
-  const selectedPoint = pointFor(selectedId);
+  const selectedPoint = displayPointFor(selectedId);
   const patches = visibleEntries.flatMap(([id, room]) => {
-    const point = pointFor(id);
+    const point = displayPointFor(id);
     return terrainPatches(room.name, room.description || '', point, seedFrom(id));
   });
   const objects = visibleEntries.flatMap(([id, room]) =>
-    objectKinds(room.name, room.description || '').map((kind) => ({
-      kind,
-      point: {
-        x: pointFor(id).x + OBJECT_OFFSETS[kind].x,
-        y: pointFor(id).y + OBJECT_OFFSETS[kind].y,
-      },
-    }))
+    objectKinds(room.name, room.description || '').map((kind) => {
+      const base = pointFor(id);
+      return {
+        kind,
+        point: displayWorldPoint(
+          {
+            x: base.x + OBJECT_OFFSETS[kind].x,
+            y: base.y + OBJECT_OFFSETS[kind].y,
+          },
+          room.floor
+        ),
+      };
+    })
   );
   const nearby = Array.from(
     new Set([
@@ -641,8 +940,22 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
       item.direction !== 'down'
   );
 
+  const blockedOffset = (item: { roomId: string; direction: string }): Point => {
+    const room = map.rooms[item.roomId];
+    const floor = room?.floor ?? activeGlobalFloor;
+    const baseWorld = pointFor(item.roomId);
+    const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
+    if (!isIso) return offset;
+    const base = displayWorldPoint(baseWorld, floor);
+    const moved = displayWorldPoint(
+      { x: baseWorld.x + offset.x, y: baseWorld.y + offset.y },
+      floor
+    );
+    return { x: (moved.x - base.x) * 2.6, y: (moved.y - base.y) * 2.6 };
+  };
+
   const labelAnchors = visibleEntries.map(([id]) => {
-    const point = screenPoint(pointFor(id));
+    const point = screenPoint(displayPointFor(id));
     return {
       id,
       label: roomLabel(map, id),
@@ -653,21 +966,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
   });
   const labelOccupied = [
     ...visibleEntries.map(([id]) => {
-      const point = screenPoint(pointFor(id));
+      const point = screenPoint(displayPointFor(id));
       return { x: point.x - 9, y: point.y - 9, width: 18, height: 18 };
     }),
-    ...visibleBuildings.map((building) => {
-      const topLeft = screenPoint({
-        x: building.bounds.x,
-        y: building.bounds.y,
-      });
-      return {
-        x: topLeft.x,
-        y: topLeft.y,
-        width: building.bounds.width * viewScale,
-        height: building.bounds.height * viewScale,
-      };
-    }),
+    ...visibleBuildings.map((building) => buildingScreenBox(building)),
     ...(map.blockedMoves ?? [])
       .filter(
         (item) =>
@@ -676,8 +978,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
           item.direction !== 'down'
       )
       .map((item) => {
-        const point = screenPoint(pointFor(item.roomId));
-        const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
+        const point = screenPoint(displayPointFor(item.roomId));
+        const offset = blockedOffset(item);
         return {
           x: point.x + offset.x * viewScale - 6,
           y: point.y + offset.y * viewScale - 6,
@@ -693,6 +995,20 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
     canvasWidth,
     canvasHeight
   );
+  const orderedPatches = isIso
+    ? patches.slice().sort((a, b) => a.point.y - b.point.y)
+    : patches;
+  const orderedObjects = isIso
+    ? objects.slice().sort((a, b) => a.point.y - b.point.y)
+    : objects;
+  const renderedBuildings = isIso
+    ? sortByDepth(
+        visibleBuildings.map((building) => ({
+          building,
+          depth: isoBuildingCenter(building).depth,
+        }))
+      ).map((item) => item.building)
+    : visibleBuildings;
 
   const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
@@ -758,14 +1074,23 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
         >
           本层 {visibleEntries.length} / 共 {Object.keys(map.rooms).length} 个地点
         </span>
+        <button
+          className="map-view-toggle"
+          type="button"
+          onClick={() => setViewMode(isIso ? 'top' : 'iso')}
+          title={isIso ? '切换回平面地图' : '切换为 2.5D 立体地图'}
+          aria-pressed={isIso}
+        >
+          {isIso ? '平面' : '立体'}
+        </button>
         <button className="map-clear" type="button" onClick={onClear} title="清除已探索地图">
           清除
         </button>
       </h3>
-      <div className="map-stage">
+      <div className={`map-stage${isIso ? ' map-stage-iso' : ''}`}>
         <div
           ref={viewportRef}
-          className={`map-viewport${dragging ? ' dragging' : ''}`}
+          className={`map-viewport${dragging ? ' dragging' : ''}${isIso ? ' map-viewport-iso' : ''}`}
           role="region"
           aria-label="探索地图，可拖动查看"
           onPointerDown={startDrag}
@@ -773,7 +1098,10 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
-          <div className="map-canvas" style={{ width: canvasWidth, height: canvasHeight }}>
+          <div
+            className={`map-canvas${isIso ? ' map-canvas-iso' : ''}`}
+            style={{ width: canvasWidth, height: canvasHeight }}
+          >
             <svg
               className="map-world"
               width={canvasWidth}
@@ -810,14 +1138,54 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 <pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse">
                   <circle className="map-grid-dot" cx="1" cy="1" r="0.9" />
                 </pattern>
+                <pattern
+                  id="map-iso-grid"
+                  width={ISO_TILE_WIDTH}
+                  height={ISO_TILE_HEIGHT}
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    className="map-iso-grid-line"
+                    d={`M ${ISO_TILE_WIDTH / 2} 0 L ${ISO_TILE_WIDTH} ${ISO_TILE_HEIGHT / 2} L ${
+                      ISO_TILE_WIDTH / 2
+                    } ${ISO_TILE_HEIGHT} L 0 ${ISO_TILE_HEIGHT / 2} Z`}
+                  />
+                </pattern>
               </defs>
               <rect className="map-paper" width={canvasWidth} height={canvasHeight} />
-              <rect width={canvasWidth} height={canvasHeight} fill="url(#map-grid)" />
+              {!isIso && <rect width={canvasWidth} height={canvasHeight} fill="url(#map-grid)" />}
               <g transform={worldTransform}>
+              {isIso && (
+                <>
+                  <rect
+                    className="map-iso-ground"
+                    x={worldMinX}
+                    y={worldMinY}
+                    width={worldWidth}
+                    height={worldHeight}
+                    fill="url(#map-iso-grid)"
+                  />
+                  <g className="map-iso-tiles">
+                    {visibleEntries.map(([id]) => (
+                      <path
+                        key={id}
+                        className="map-iso-tile"
+                        d={diamondPath(
+                          projectPoint(pointFor(id), map.rooms[id]?.floor ?? activeGlobalFloor)
+                        )}
+                      />
+                    ))}
+                  </g>
+                </>
+              )}
               <g className="map-terrain" mask="url(#map-terrain-mask)">
-                {patches.map((patch, index) => (
-                  <TerrainShape key={`${patch.kind}-${index}`} patch={patch} />
-                ))}
+                {orderedPatches.map((patch, index) =>
+                  isIso ? (
+                    <IsoTerrainShape key={`${patch.kind}-${index}`} patch={patch} point={patch.point} />
+                  ) : (
+                    <TerrainShape key={`${patch.kind}-${index}`} patch={patch} />
+                  )
+                )}
               </g>
               <g className="map-roads">
                 {map.edges.map((edge) => {
@@ -830,8 +1198,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   ) {
                     return null;
                   }
-                  const from = pointFor(edge.from);
-                  const to = pointFor(edge.to);
+                  const from = displayPointFor(edge.from);
+                  const to = displayPointFor(edge.to);
                   const fromBuilding = buildingByRoom.get(edge.from);
                   const toBuilding = buildingByRoom.get(edge.to);
                   const fromExterior = fromBuilding?.exteriorRoomIds.includes(edge.from) ?? false;
@@ -851,7 +1219,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   const dy = to.y - from.y;
                   if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return null;
                   const direct = Math.abs(dx) < 0.5 || Math.abs(dy) < 0.5;
-                  const bend = direct ? null : { x: to.x, y: from.y };
+                  const bend = isIso || direct ? null : { x: to.x, y: from.y };
                   const roadPath = bend
                     ? `M ${from.x} ${from.y} L ${bend.x} ${bend.y} L ${to.x} ${to.y}`
                     : `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
@@ -865,15 +1233,27 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 })}
               </g>
               <g className="map-buildings">
-                {visibleBuildings.map((building) => (
-                  <BuildingShape key={building.id} building={building} />
-                ))}
+                {renderedBuildings.map((building) =>
+                  isIso ? (
+                    <IsoBuildingShape key={building.id} building={building} />
+                  ) : (
+                    <BuildingShape key={building.id} building={building} />
+                  )
+                )}
               </g>
               <g className="map-objects">
-                {objects.map((object, index) => (
-                  <ObjectShape key={`${object.kind}-${index}`} {...object} />
-                ))}
+                {orderedObjects.map((object, index) =>
+                  isIso ? (
+                    <IsoObjectShape key={`${object.kind}-${index}`} {...object} />
+                  ) : (
+                    <ObjectShape key={`${object.kind}-${index}`} {...object} />
+                  )
+                )}
               </g>
+              {isIso && selectedId !== currentId && (
+                <IsoSelectionRing point={displayPointFor(selectedId)} />
+              )}
+              {isIso && <IsoCurrentBeacon point={displayPointFor(currentId)} />}
               </g>
               <g className="map-compass" transform={`translate(${canvasWidth - 66} 66)`}>
                 <circle className="map-compass-ring" cx="0" cy="0" r="29" />
@@ -904,14 +1284,24 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   key={baseId}
                   className="map-floor-switch"
                   style={{
-                    left: screenPoint({
-                      x: active.bounds.x + active.bounds.width + 10,
-                      y: active.bounds.y,
-                    }).x,
-                    top: screenPoint({
-                      x: active.bounds.x + active.bounds.width + 10,
-                      y: active.bounds.y,
-                    }).y,
+                    left: screenPoint(
+                      displayWorldPoint(
+                        {
+                          x: active.bounds.x + active.bounds.width + 10,
+                          y: active.bounds.y,
+                        },
+                        active.floor
+                      )
+                    ).x,
+                    top: screenPoint(
+                      displayWorldPoint(
+                        {
+                          x: active.bounds.x + active.bounds.width + 10,
+                          y: active.bounds.y,
+                        },
+                        active.floor
+                      )
+                    ).y,
                   }}
                   onPointerDown={(event) => event.stopPropagation()}
                 >
@@ -938,8 +1328,8 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                   item.direction !== 'down'
               )
               .map((item) => {
-                const point = screenPoint(pointFor(item.roomId));
-                const offset = BLOCKED_OFFSET[item.direction] ?? { x: 0, y: 0 };
+                const point = screenPoint(displayPointFor(item.roomId));
+                const offset = blockedOffset(item);
                 const label = DIRECTION_LABEL[item.direction] || item.direction;
                 const room = map.rooms[item.roomId];
                 return (
@@ -964,7 +1354,7 @@ export function MapPanel({ map, currentRoom, onClear }: MapPanelProps) {
                 );
               })}
             {visibleEntries.map(([id, room]) => {
-              const point = screenPoint(pointFor(id));
+              const point = screenPoint(displayPointFor(id));
               const label = roomLabel(map, id);
               const duplicate =
                 Object.values(map.rooms).filter((item) => item.name === room.name).length > 1;
